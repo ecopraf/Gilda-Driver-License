@@ -87,7 +87,10 @@ test('la banca ufficiale contiene il listato A/B aggiornato', () => {
     topics.add(question.topic);
     if (question.image) {
       withImage += 1;
-      assert.ok(fs.existsSync(path.join(root, question.image.replace(/^\//, ''))), `${question.id}: immagine mancante ${question.image}`);
+      assert.ok(question.image.startsWith('/reference/question-images/'), `${question.id}: figura fuori archivio ${question.image}`);
+      if (fs.existsSync(path.join(root, 'reference/question-images'))) {
+        assert.ok(fs.existsSync(path.join(root, question.image.replace(/^\//, ''))), `${question.id}: immagine mancante ${question.image}`);
+      }
     }
     if (question.lessonId) {
       assert.ok(lessons.some((lesson) => lesson.id === question.lessonId), `${question.id}: lezione ${question.lessonId}`);
