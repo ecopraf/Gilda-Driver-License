@@ -1,0 +1,83 @@
+{
+  "id": "L19",
+  "order": 19,
+  "part": 3,
+  "topic": "ingombro",
+  "title": "Carico e ingombro della carreggiata",
+  "subtitle": "Un carico mal fissato è un pericolo per tutti, anche per chi guida.",
+  "minutes": 11,
+  "level": 2,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "carico",
+    "sporgenza",
+    "3/10",
+    "pannello",
+    "massa",
+    "bagagliaio",
+    "animali"
+  ],
+  "objectives": [
+    "Sapere come si fissa e si distribuisce un carico.",
+    "Conoscere i limiti di sporgenza.",
+    "Riconoscere i divieti legati al trasporto."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Il carico cambia l’auto",
+      "html": "<p>Un carico pesante o sporgente modifica la stabilità, la frenata e la visibilità. Non basta «metterlo nel bagagliaio»: va distribuito e fissato correttamente.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Le regole principali",
+      "html": "<ul><li>Il carico non deve superare la <strong>massa massima</strong> indicata sul libretto.</li><li>Deve essere <strong>fissato</strong> e disposto in modo da non compromettere stabilità e frenata.</li><li>Non deve <strong>oscurare luci, targa, specchietti</strong> o limitare la visibilità.</li><li>Anteriormente non può sporgere oltre la sagoma del veicolo.</li><li>Posteriormente può sporgere fino a <strong>3/10 della lunghezza</strong> del veicolo.</li><li>Se il carico sporge posteriormente oltre la sagoma, va segnalato con l’apposito <strong>pannello quadrato a strisce bianche e rosse</strong>.</li><li>Non si possono trasportare più persone dei posti indicati.</li><li>Gli animali vanno sistemati in modo da non creare pericolo e non ostacolare la guida.</li></ul>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Perché 3/10",
+      "html": "<p>Il limite di 3/10 della lunghezza serve a evitare che un carico lungo sbilanci il veicolo o invada pericolosamente la carreggiata. Se il carico sporge posteriormente, deve essere visibile e segnalato, soprattutto di notte.</p><p>Attenzione anche all’altezza: un carico alto alza il baricentro e aumenta il rischio di ribaltamento in curva.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "figure",
+      "diagram": "carico",
+      "caption": "La sporgenza posteriore massima è di 3/10 della lunghezza del veicolo; il carico va segnalato se necessario.",
+      "html": ""
+    },
+    {
+      "id": "s5",
+      "kind": "example",
+      "title": "Trasportare un divano",
+      "html": "<p>Devi portare un divano. Non entra chiuso nel bagagliaio, quindi lo fissi sul tetto con le barre e le cinghie. Controlli che non superi la massa massima, che non copra luci e targa e che sia ben ancorato. Prima di partire, tiri le cinghie e dopo qualche chilometro le ricontrolli. In curva rallenti: il baricentro è più alto.</p>"
+    },
+    {
+      "id": "s6",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Il carico può sporgere davanti quanto vuole»: <strong>falso</strong>. Anteriormente non può superare la sagoma.</li><li>«Posso caricare quanto voglio se il bagagliaio si chiude»: <strong>falso</strong>. Esiste una massa massima.</li><li>«Il pannello serve solo di notte»: <strong>falso</strong>. Serve per rendere visibile la sporgenza.</li><li>«Posso mettere un passeggero in più se è piccolo»: <strong>falso</strong>. I posti sono quelli indicati sulla carta di circolazione.</li></ul>"
+    },
+    {
+      "id": "s7",
+      "kind": "trick",
+      "title": "Fissa, distribuisci, non coprire",
+      "html": "<p>Tre controlli: <strong>fissa</strong> il carico, <strong>distribuiscilo</strong> in modo uniforme, <strong>non coprire</strong> luci e targa. Se il carico sporge dietro, pensa al pannello e a chi ti segue.</p>"
+    },
+    {
+      "id": "s8",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Rispetta la massa massima e fissa il carico.</li><li>Nessuna sporgenza anteriore oltre la sagoma; posteriormente massimo 3/10 della lunghezza.</li><li>Non coprire luci, targa e visibilità.</li><li>Attenzione al baricentro alto e alla stabilità in curva.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-ING-01",
+    "Q-ING-02",
+    "Q-ING-03",
+    "Q-ING-04",
+    "Q-ING-05"
+  ]
+}

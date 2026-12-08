@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/2000/svg" style="background:#eef2f9;border-radius:12px">
+  <rect width="640" height="360" fill="#eef2f9"/>
+  <defs>
+    <marker id="arrow-4f46e5" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4f46e5"/></marker>
+    <marker id="arrow-e11d48" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#e11d48"/></marker>
+    <marker id="arrow-0e7490" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0e7490"/></marker>
+  </defs>
+    <text x="320" y="32" font-family="Manrope, Inter, sans-serif" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">La cintura passa su spalla e bacino, mai sotto il braccio</text>
+    <g transform="translate(250 90)">
+      <rect x="0" y="0" width="150" height="60" rx="14" fill="#cbd5e1"/>
+      <rect x="18" y="52" width="114" height="140" rx="18" fill="#cbd5e1"/>
+      <rect x="18" y="190" width="114" height="24" rx="10" fill="#94a3b8"/>
+      <path d="M132 62 L36 210" stroke="#e11d48" stroke-width="10" stroke-linecap="round"/>
+      <path d="M30 214 L142 214" stroke="#e11d48" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="132" cy="62" r="7" fill="#7f1d1d"/>
+      <circle cx="30" cy="214" r="7" fill="#7f1d1d"/>
+      <text x="158" y="120" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="start">spalla</text>
+      <text x="158" y="200" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="start">bacino</text>
+    </g>
+    <text x="320" y="330" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Il seggiolino per bambini va scelto in base a peso e altezza; se è rivolto all’indietro, disattiva l’airbag frontale.</text>
+  </svg>

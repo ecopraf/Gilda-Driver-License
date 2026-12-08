@@ -1,0 +1,101 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createStore, defaultState, normalizeState, APP_ID } from '../assets/js/core/storage.js';
+
+function memoryStorage() {
+  const map = new Map();
+  return {
+    getItem: (key) => (map.has(key) ? map.get(key) : null),
+    setItem: (key, value) => map.set(key, String(value)),
+    removeItem: (key) => map.delete(key),
+    clear: () => map.clear(),
+    get size() { return map.size; }
+  };
+}
+
+test('defaultState contiene tutte le sezioni attese', () => {
+  const state = defaultState(1700000000000);
+  assert.equal(state.version, 1);
+  assert.equal(state.profile.onboarded, false);
+  assert.equal(state.settings.dailyGoal, 10);
+  assert.deepEqual(state.favorites, { lessons: [], signs: [] });
+  assert.deepEqual(state.sessions, []);
+  assert.equal(state.createdAt, new Date(1700000000000).toISOString());
+});
+
+test('normalizeState gestisce dati corrotti e valori fuori scala', () => {
+  const state = normalizeState({
+    settings: { dailyGoal: 999, theme: 'viola' },
+    lessons: { L01: { status: 'boh', scroll: 4 } },
+    questionStats: { Q1: { seen: -3, correct: '2', wrong: 1, flagged: 'si' } },
+    sessions: [{ total: 10, correct: 8, type: 'exam', passed: true }, { total: 0 }, null],
+    streak: { current: -5, best: '7' }
+  });
+  assert.equal(state.settings.dailyGoal, 100);
+  assert.equal(state.settings.theme, 'auto');
+  assert.equal(state.lessons.L01.status, 'started');
+  assert.equal(state.lessons.L01.scroll, 1);
+  assert.equal(state.questionStats.Q1.seen, 0);
+  assert.equal(state.questionStats.Q1.flagged, false);
+  assert.equal(state.sessions.length, 1);
+  assert.equal(state.streak.best, 7);
+});
+
+test('salva e ricarica i progressi', () => {
+  const storage = memoryStorage();
+  const store = createStore({ storage, now: () => 1000 });
+  store.update((state) => {
+    state.profile.name = 'Gilda';
+    state.lessons.L01 = { status: 'done', scroll: 1 };
+  });
+  const reloaded = createStore({ storage, now: () => 2000 });
+  assert.equal(reloaded.state.profile.name, 'Gilda');
+  assert.equal(reloaded.state.lessons.L01.status, 'done');
+  assert.equal(storage.size, 1);
+});
+
+test('esporta e importa un backup completo', () => {
+  const storage = memoryStorage();
+  const store = createStore({ storage });
+  store.update((state) => {
+    state.profile.name = 'Gilda';
+    state.sessions.push({ id: 's1', type: 'quiz', total: 5, correct: 4, at: new Date().toISOString() });
+  });
+  const text = store.exportText();
+  const parsed = JSON.parse(text);
+  assert.equal(parsed.app, APP_ID);
+  assert.equal(parsed.state.profile.name, 'Gilda');
+
+  const other = createStore({ storage: memoryStorage() });
+  const result = other.importText(text);
+  assert.equal(result.ok, true);
+  assert.equal(other.state.profile.name, 'Gilda');
+  assert.equal(other.state.sessions.length, 1);
+});
+
+test('rifiuta backup non validi', () => {
+  const store = createStore({ storage: memoryStorage() });
+  assert.equal(store.importText('non-json').ok, false);
+  assert.equal(store.importText('{"foo":1}').ok, false);
+  assert.equal(store.importText(JSON.stringify({ app: 'altra-app', state: { lessons: {} } })).ok, false);
+});
+
+test('reset riporta allo stato iniziale', () => {
+  const store = createStore({ storage: memoryStorage() });
+  store.update((state) => { state.profile.name = 'X'; state.lessons.L01 = { status: 'done' }; });
+  store.reset();
+  assert.equal(store.state.profile.name, '');
+  assert.deepEqual(store.state.lessons, {});
+});
+
+test('funziona anche senza localStorage disponibile', () => {
+  const broken = {
+    getItem() { throw new Error('no'); },
+    setItem() { throw new Error('no'); },
+    removeItem() { throw new Error('no'); }
+  };
+  const store = createStore({ storage: broken });
+  assert.equal(store.available, false);
+  store.update((state) => { state.profile.name = 'Gilda'; });
+  assert.equal(store.state.profile.name, 'Gilda');
+});

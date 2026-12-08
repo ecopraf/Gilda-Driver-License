@@ -1,0 +1,29 @@
+<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/2000/svg" style="background:#eef2f9;border-radius:12px">
+  <rect width="640" height="360" fill="#eef2f9"/>
+  <defs>
+    <marker id="arrow-4f46e5" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4f46e5"/></marker>
+    <marker id="arrow-e11d48" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#e11d48"/></marker>
+    <marker id="arrow-0e7490" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0e7490"/></marker>
+  </defs>
+    <rect x="0" y="270" width="640" height="20" fill="#cbd5e1"/>
+    <text x="320" y="34" font-family="Manrope, Inter, sans-serif" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">Carico sporgente: massimo 3/10 della lunghezza del veicolo</text>
+    <g transform="translate(210 250)">
+      <path d="M-90 0 L-70 -80 L70 -80 L90 0 Z" fill="#4f46e5"/>
+      <rect x="-58" y="-72" width="116" height="34" rx="6" fill="#c7d2fe"/>
+      <circle cx="-52" cy="2" r="18" fill="#1f2937"/><circle cx="52" cy="2" r="18" fill="#1f2937"/>
+      <circle cx="-52" cy="2" r="7" fill="#94a3b8"/><circle cx="52" cy="2" r="7" fill="#94a3b8"/>
+      <rect x="90" y="-56" width="220" height="10" fill="#a16207"/>
+      <rect x="90" y="-70" width="220" height="14" fill="#d97706"/>
+    </g>
+    <line x1="300" y1="186" x2="520" y2="186" stroke="#e11d48" stroke-width="2.5"/>
+    <line x1="300" y1="178" x2="300" y2="194" stroke="#e11d48" stroke-width="2.5"/>
+    <line x1="520" y1="178" x2="520" y2="194" stroke="#e11d48" stroke-width="2.5"/>
+    <text x="410" y="174" font-family="Manrope, Inter, sans-serif" font-size="12" font-weight="700" fill="#e11d48" text-anchor="middle">max 3/10</text>
+    <g transform="translate(548 208)">
+      <rect x="0" y="0" width="34" height="34" fill="#fff" stroke="#111" stroke-width="2"/>
+      <path d="M0 0 L34 34 M34 0 L0 34" stroke="#e11d48" stroke-width="6"/>
+      <path d="M0 17 L34 17 M17 0 L17 34" stroke="#fff" stroke-width="2"/>
+    </g>
+    <text x="565" y="262" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">pannello</text>
+    <text x="320" y="318" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Se il carico sporge posteriormente oltre il limite o non è visibile, va segnalato con il pannello.</text>
+  </svg>

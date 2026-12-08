@@ -1,0 +1,77 @@
+{
+  "id": "L02",
+  "order": 2,
+  "part": 1,
+  "topic": "pericolo",
+  "title": "Segnali di pericolo",
+  "subtitle": "Il triangolo non dice «vietato»: dice «attenzione, adatta la guida».",
+  "minutes": 14,
+  "level": 1,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "triangolo",
+    "curva",
+    "dosso",
+    "strettoia",
+    "bambini",
+    "lavori",
+    "passaggio a livello",
+    "150 metri"
+  ],
+  "objectives": [
+    "Riconoscere la forma e il significato dei segnali di pericolo.",
+    "Sapere a che distanza vengono collocati e cosa impongono.",
+    "Distinguere i segnali permanenti da quelli temporanei di cantiere."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Un avviso, non un divieto",
+      "html": "<p>I segnali di pericolo sono triangoli con il bordo rosso e il fondo bianco. Servono ad avvisarti che più avanti c’è una situazione che richiede attenzione: una curva, un dosso, dei bambini, un cantiere.</p><p>Non ti dicono «non passare». Ti dicono: <strong>rallenta, guarda, preparati</strong>. Il pericolo non è ancora davanti a te: arriverà dopo il segnale.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Forma, colore e distanza",
+      "html": "<p>Fuori dai centri abitati i segnali di pericolo sono collocati di norma <strong>150 metri prima</strong> del punto pericoloso. Nei centri abitati la distanza può essere ridotta, perché lo spazio è minore e la velocità è più bassa. Se la distanza è diversa, viene indicata con un pannello integrativo.</p><p>I segnali <strong>temporanei</strong> hanno il fondo <strong>giallo</strong> e bordo rosso: indicano un pericolo legato a lavori o a una situazione momentanea. Hanno la stessa forza dei segnali permanenti finché il cantiere è attivo.</p><p>Cosa devi fare? Ridurre la velocità, aumentare la distanza di sicurezza, tenere le mani sul volante e guardare più avanti possibile. Se il segnale è accompagnato da un divieto di sorpasso o da un limite di velocità, quelle indicazioni vanno rispettate.</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "I pericoli più frequenti",
+      "html": "<ul><li><strong>Curva a destra / a sinistra</strong>: la strada gira. Rallenta prima della curva, non dentro.</li><li><strong>Doppia curva</strong>: due curve vicine, la prima nel senso indicato. Non sorpassare.</li><li><strong>Dosso</strong> e <strong>cunetta</strong>: la strada sale o scende e nasconde la visuale.</li><li><strong>Strettoia</strong>: la carreggiata si restringe, a destra, a sinistra o da entrambi i lati.</li><li><strong>Strada sdrucciolevole</strong>: asfalto scivoloso per pioggia, ghiaccio o ghiaia.</li><li><strong>Bambini</strong>, <strong>pedoni</strong>, <strong>attraversamento ciclisti</strong>, <strong>animali</strong>: possono attraversare all’improvviso.</li><li><strong>Lavori</strong>: operai e mezzi sulla carreggiata.</li><li><strong>Passaggio a livello</strong> con o senza barriere: non impegnarlo se non hai spazio oltre.</li><li><strong>Caduta massi</strong>, <strong>ponte mobile</strong>, <strong>banchina pericolosa</strong>, <strong>vento laterale</strong>, <strong>neve o ghiaccio</strong>, <strong>galleria</strong>.</li></ul>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Curva a destra: cosa fai davvero",
+      "html": "<p>Vedi il triangolo con la curva a destra mentre viaggi a 90 km/h. Il segnale ti avvisa che tra 150 metri la strada girerà. Non aspettare la curva per frenare: riduci la velocità <strong>prima</strong>, entra in curva a velocità costante, con lo sguardo verso l’uscita. Se freni dentro la curva, rischi di perdere aderenza o di allargarti sulla corsia opposta.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Il triangolo significa divieto»: <strong>falso</strong>. È un avviso di pericolo.</li><li>«Il segnale di pericolo è posto esattamente nel punto pericoloso»: <strong>falso</strong>. Di norma è 150 m prima.</li><li>«I segnali con fondo giallo sono decorativi»: <strong>falso</strong>. Sono temporanei e vanno rispettati.</li><li>«Doppia curva a destra» significa che la prima curva è a sinistra: <strong>falso</strong>. La prima curva è nel senso indicato.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "Triangolo = attenzione",
+      "html": "<p>Il triangolo ha tre lati e tre punte: ti fa «rizzare le antenne». Il bordo rosso è il campanello d’allarme. Se è giallo, aggiungi «cantiere»: qualcosa di temporaneo sta modificando la strada.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Triangolo con bordo rosso = pericolo; fondo giallo = pericolo temporaneo.</li><li>Di norma il segnale è 150 m prima del pericolo fuori dai centri abitati.</li><li>Obbligo di rallentare, aumentare la distanza e adattare la guida.</li><li>Non è un divieto di transito: è un avviso.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-PER-01",
+    "Q-PER-02",
+    "Q-PER-03",
+    "Q-PER-04",
+    "Q-PER-05"
+  ]
+}

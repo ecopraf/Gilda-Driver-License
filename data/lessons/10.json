@@ -1,0 +1,76 @@
+{
+  "id": "L10",
+  "order": 10,
+  "part": 2,
+  "topic": "cantieri",
+  "title": "Cantieri e segnaletica temporanea",
+  "subtitle": "Il giallo cambia la strada. Rallenta e leggi i segnali come se fossero definitivi.",
+  "minutes": 11,
+  "level": 2,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "cantieri",
+    "segnaletica temporanea",
+    "fondo giallo",
+    "lavori",
+    "cono",
+    "barriera",
+    "deviazione"
+  ],
+  "objectives": [
+    "Riconoscere la segnaletica temporanea.",
+    "Capire perché prevale su quella permanente.",
+    "Comportarti in modo sicuro in un cantiere."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Una strada che cambia",
+      "html": "<p>Quando ci sono lavori, la strada non è più quella di sempre: corsie chiuse, operai, mezzi, percorsi deviati. La segnaletica temporanea serve a guidarti in questa situazione che cambia.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Come si riconosce",
+      "html": "<ul><li>Fondo <strong>giallo</strong> per i segnali di pericolo e di indicazione temporanei.</li><li>Coni, delineatori, barriere, luci gialle lampeggianti e pannelli mobili.</li><li>Limiti di velocità temporanei, spesso più bassi di quelli ordinari.</li><li>Divieti temporanei di sorpasso o di sosta.</li><li>Deviazioni e restringimenti di carreggiata.</li></ul><p>La segnaletica temporanea <strong>prevale</strong> su quella permanente finché il cantiere è attivo. Se un cartello giallo dice 30 km/h e quello bianco dice 50, vale 30. Quando i lavori finiscono, la segnaletica temporanea viene rimossa.</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Cosa devi fare",
+      "html": "<ul><li>Rallentare <strong>prima</strong> di arrivare al restringimento.</li><li>Aumentare la distanza di sicurezza dal veicolo che precede.</li><li>Non sorpassare dove è vietato e non invadere le corsie chiuse.</li><li>Prestare attenzione agli operai, che possono essere poco visibili.</li><li>Seguire le deviazioni senza improvvisare manovre.</li><li>Non spostare coni o barriere.</li></ul>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Corsia chiusa in autostrada",
+      "html": "<p>Vedi il segnale giallo «lavori» e più avanti i coni che chiudono la corsia di destra. Inizi a spostarti a sinistra con anticipo, dopo aver controllato specchietti e angolo cieco. Rispetti il limite temporaneo di 60 km/h e non ti infili all’ultimo momento tra i coni. Se il cantiere è lungo, mantieni la distanza: gli operai possono attraversare.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«I segnali gialli sono solo un avviso, non hanno valore»: <strong>falso</strong>. Sono segnali a tutti gli effetti.</li><li>«Il limite permanente prevale su quello di cantiere»: <strong>falso</strong>. Prevale quello temporaneo, finché il cantiere è attivo.</li><li>«Posso superare la coda usando la corsia chiusa»: <strong>falso</strong>. È pericoloso e vietato.</li><li>«I coni si possono spostare se intralciano»: <strong>falso</strong>. Delimitano un’area di lavoro.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "Giallo = temporaneo, ma obbligatorio",
+      "html": "<p>Il giallo è il colore del cantiere, non dell’avviso facoltativo. Trattalo come un cartello normale, con una marcia in più: <strong>rallenta prima</strong>, <strong>guarda gli operai</strong>, <strong>non improvvisare</strong>.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Segnaletica temporanea: fondo giallo, coni, barriere, luci.</li><li>Prevale sulla segnaletica permanente mentre il cantiere è attivo.</li><li>Rallenta, aumenta la distanza, rispetta deviazioni e divieti.</li><li>Non spostare coni e barriere.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-CAN-01",
+    "Q-CAN-02",
+    "Q-CAN-03",
+    "Q-CAN-04",
+    "Q-CAN-05"
+  ]
+}

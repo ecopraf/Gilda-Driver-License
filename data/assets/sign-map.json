@@ -1,0 +1,359 @@
+{
+  "curva-destra": {
+    "name": "Curva a destra",
+    "file": "Italian_traffic_signs_-_curva_pericolosa_a_destra.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_destra.svg"
+  },
+  "curva-sinistra": {
+    "name": "Curva a sinistra",
+    "file": "Italian_traffic_signs_-_curva_pericolosa_a_sinistra.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_sinistra.svg"
+  },
+  "doppia-curva": {
+    "name": "Doppia curva, la prima a destra",
+    "file": "Italian_traffic_signs_-_doppia_curva_dx.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_doppia_curva_dx.svg"
+  },
+  "dosso": {
+    "name": "Dosso",
+    "file": "Italian_traffic_signs_-_dosso.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dosso.svg"
+  },
+  "cunetta": {
+    "name": "Cunetta",
+    "file": "Italian_traffic_signs_-_cunetta.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_cunetta.svg"
+  },
+  "strettoia": {
+    "name": "Strettoia simmetrica",
+    "file": "Italian_traffic_signs_-_strettoia_simmetrica.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_simmetrica.svg"
+  },
+  "sdrucciolevole": {
+    "name": "Strada sdrucciolevole",
+    "file": "Italian_traffic_signs_-_strada_sdrucciolevole.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_sdrucciolevole.svg"
+  },
+  "bambini": {
+    "name": "Bambini",
+    "file": "Italian_traffic_signs_-_bambini.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_bambini.svg"
+  },
+  "pedoni": {
+    "name": "Attraversamento pedonale (segnale di pericolo)",
+    "file": "Italian_traffic_signs_-_attraversamento_pericoloso.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_pericoloso.svg"
+  },
+  "ciclisti": {
+    "name": "Attraversamento ciclabile (segnale di pericolo)",
+    "file": "Italian_traffic_signs_-_attraversamento_ciclabile.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_ciclabile.svg"
+  },
+  "animali": {
+    "name": "Animali domestici vaganti",
+    "file": "Italian_traffic_signs_-_animali_domestici_vaganti.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_animali_domestici_vaganti.svg"
+  },
+  "lavori": {
+    "name": "Lavori",
+    "file": "Italian_traffic_signs_-_lavori.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_lavori.svg"
+  },
+  "passaggio-livello": {
+    "name": "Passaggio a livello con barriere",
+    "file": "Italian_traffic_signs_-_passaggio_a_livello_con_barriere.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_a_livello_con_barriere.svg"
+  },
+  "caduta-massi": {
+    "name": "Caduta massi da destra",
+    "file": "Italian_traffic_signs_-_caduta_massi_da_destra.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_caduta_massi_da_destra.svg"
+  },
+  "vento-laterale": {
+    "name": "Forte vento laterale",
+    "file": "Italian_traffic_signs_-_forte_vento_laterale.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_forte_vento_laterale.svg"
+  },
+  "stop": {
+    "name": "Fermarsi e dare precedenza (STOP)",
+    "file": "Italian_traffic_signs_-_fermarsi_e_dare_precedenza_-_stop.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fermarsi_e_dare_precedenza_-_stop.svg"
+  },
+  "dare-precedenza": {
+    "name": "Dare precedenza",
+    "file": "Italian_traffic_signs_-_dare_precedenza.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dare_precedenza.svg"
+  },
+  "diritto-precedenza": {
+    "name": "Diritto di precedenza",
+    "file": "Italian_traffic_signs_-_diritto_di_precedenza.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_diritto_di_precedenza.svg"
+  },
+  "fine-diritto": {
+    "name": "Fine del diritto di precedenza",
+    "file": "Italian_traffic_signs_-_fine_del_diritto_di_precedenza.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_del_diritto_di_precedenza.svg"
+  },
+  "intersezione-destra": {
+    "name": "Intersezione con precedenza a destra",
+    "file": "Italian_traffic_signs_-_intersezione_con_precedenza_a_destra.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_intersezione_con_precedenza_a_destra.svg"
+  },
+  "senso-vietato": {
+    "name": "Senso vietato",
+    "file": "Italian_traffic_signs_-_senso_vietato.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_senso_vietato.svg"
+  },
+  "divieto-transito": {
+    "name": "Divieto di transito",
+    "file": "Italian_traffic_signs_-_divieto_di_transito.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito.svg"
+  },
+  "divieto-sorpasso": {
+    "name": "Divieto di sorpasso",
+    "file": "Italian_traffic_signs_-_divieto_di_sorpasso.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sorpasso.svg"
+  },
+  "divieto-sosta": {
+    "name": "Divieto di sosta",
+    "file": "Italian_traffic_signs_-_divieto_di_sosta.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sosta.svg"
+  },
+  "divieto-fermata": {
+    "name": "Divieto di fermata",
+    "file": "Italian_traffic_signs_-_divieto_di_fermata.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_fermata.svg"
+  },
+  "limite-50": {
+    "name": "Limite massimo di velocità (50 km/h)",
+    "file": "Italian_traffic_signs_-_limite_di_velocità_50.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocit%C3%A0_50.svg"
+  },
+  "divieto-clacson": {
+    "name": "Divieto di segnalazioni acustiche",
+    "file": "Italian_traffic_signs_-_divieto_di_segnalazioni_acustiche.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_segnalazioni_acustiche.svg"
+  },
+  "divieto-bici": {
+    "name": "Transito vietato ai velocipedi",
+    "file": "Italian_traffic_signs_-_transito_vietato_ai_velocipedi_(figura_II_55).svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_velocipedi_(figura_II_55).svg"
+  },
+  "divieto-pedoni": {
+    "name": "Transito vietato ai pedoni",
+    "file": "Italian_traffic_signs_-_transito_vietato_ai_pedoni.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_pedoni.svg"
+  },
+  "divieto-mezzi-pesanti": {
+    "name": "Transito vietato ai veicoli di massa a pieno carico superiore a 3,5 t (autocarri)",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_da_trasporto.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_da_trasporto.svg"
+  },
+  "limite-altezza": {
+    "name": "Transito vietato ai veicoli aventi altezza superiore a 3,50 m (valore d'esempio)",
+    "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_altezza_superiore_a_..._metri_(figura_II_66).svg",
+    "license": "Public domain",
+    "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_altezza_superiore_a_..._metri_(figura_II_66).svg"
+  },
+  "direzione-dritto": {
+    "name": "Direzione obbligatoria diritto",
+    "file": "Italian_traffic_signs_-_direzione_obbligatoria_dritto.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_dritto.svg"
+  },
+  "direzione-destra": {
+    "name": "Direzione obbligatoria a destra",
+    "file": "Italian_traffic_signs_-_direzione_obbligatoria_a_destra.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_destra.svg"
+  },
+  "direzione-sinistra": {
+    "name": "Direzione obbligatoria a sinistra",
+    "file": "Italian_traffic_signs_-_direzione_obbligatoria_a_sinistra.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_sinistra.svg"
+  },
+  "rotatoria-obbligo": {
+    "name": "Rotatoria (segnale di obbligo)",
+    "file": "Italian_traffic_signs_-_rotatoria.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rotatoria.svg"
+  },
+  "tenere-destra": {
+    "name": "Passaggio obbligatorio a destra",
+    "file": "Italian_traffic_signs_-_passaggio_obbligatorio_a_destra.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_obbligatorio_a_destra.svg"
+  },
+  "velocita-minima": {
+    "name": "Limite minimo di velocità (30 km/h)",
+    "file": "Italian_traffic_signs_-_limite_minimo_di_velocità_(figura_II_85).svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_minimo_di_velocit%C3%A0_(figura_II_85).svg"
+  },
+  "pista-ciclabile": {
+    "name": "Pista ciclabile",
+    "file": "Italian_traffic_signs_-_pista_ciclabile.svg",
+    "license": "CC BY-SA 4.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_pista_ciclabile.svg"
+  },
+  "percorso-pedonale": {
+    "name": "Percorso pedonale",
+    "file": "Italian_traffic_signs_-_percorso_pedonale.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_percorso_pedonale.svg"
+  },
+  "catene-neve": {
+    "name": "Catene per neve obbligatorie",
+    "file": "Italian_traffic_signs_-_catene_da_neve_obbligatorie.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_catene_da_neve_obbligatorie.svg"
+  },
+  "parcheggio": {
+    "name": "Parcheggio",
+    "file": "Italian_traffic_signs_-_parcheggio_(figura_II_76).svg",
+    "license": "Public domain",
+    "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_parcheggio_(figura_II_76).svg"
+  },
+  "ospedale": {
+    "name": "Ospedale",
+    "file": "Italian_traffic_signs_-_ospedale.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_ospedale.svg"
+  },
+  "autostrada": {
+    "name": "Autostrada (inizio)",
+    "file": "Italian_traffic_signs_-_inizio_autostrada_(figura_II_345).svg",
+    "license": "Public domain",
+    "author": "Gigillo83",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_autostrada_(figura_II_345).svg"
+  },
+  "una-direzione": {
+    "name": "Senso unico frontale",
+    "file": "Italian_traffic_signs_-_senso_unico_frontale.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_senso_unico_frontale.svg"
+  },
+  "strada-senza-uscita": {
+    "name": "Strada senza uscita",
+    "file": "Italian_traffic_signs_-_strada_senza_uscita.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_senza_uscita.svg"
+  },
+  "attraversamento-ind": {
+    "name": "Attraversamento pedonale (segnale di indicazione)",
+    "file": "Italian_traffic_signs_-_attraversamento_pedonale.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_pedonale.svg"
+  },
+  "distributore": {
+    "name": "Rifornimento",
+    "file": "Italian_traffic_signs_-_rifornimento.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Gigillo83",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rifornimento.svg"
+  },
+  "area-servizio": {
+    "name": "Area di servizio",
+    "file": "Italian_traffic_signs_-_area_di_servizio.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "Gigillo83",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_area_di_servizio.svg"
+  },
+  "centro-abitato": {
+    "name": "Inizio centro abitato",
+    "file": "Italian_traffic_signs_-_inizio_centro_abitato_(figura_II_273).svg",
+    "license": "Public domain",
+    "author": "Original: Ministero delle Infrastrutture e dei Trasporti Vectorization: Arbalete",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_centro_abitato_(figura_II_273).svg"
+  },
+  "lavori-temp": {
+    "name": "Lavori",
+    "file": "Italian_traffic_signs_-_lavori.svg",
+    "license": "Public domain",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_lavori.svg"
+  },
+  "strettoia-temp": {
+    "name": "Strettoia simmetrica",
+    "file": "Italian_traffic_signs_-_strettoia_simmetrica.svg",
+    "license": "CC BY-SA 3.0",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_simmetrica.svg"
+  }
+}

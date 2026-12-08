@@ -1,0 +1,2260 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-08",
+  "summary": {
+    "assets": 826,
+    "signs": 73,
+    "diagrams": 9,
+    "questionFigures": 744,
+    "questionAssociations": 3959,
+    "byLicense": {
+      "MIT (raccolta QuizPatenteB)": 67,
+      "Public domain": 747,
+      "CC BY 4.0": 3,
+      "CC0 1.0": 9
+    },
+    "byDistribution": {
+      "public": 826
+    },
+    "byRightsStatus": {
+      "collection-license": 67,
+      "verified": 3,
+      "original": 12,
+      "public-domain": 744
+    }
+  },
+  "signs": [
+    {
+      "id": "curva-destra",
+      "name": "Curva a destra",
+      "category": "pericolo",
+      "path": "assets/images/official/4.png",
+      "creditId": "sign-curva-destra",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Curva a destra",
+        "file": "Italian_traffic_signs_-_curva_pericolosa_a_destra.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_destra.svg"
+      }
+    },
+    {
+      "id": "curva-sinistra",
+      "name": "Curva a sinistra",
+      "category": "pericolo",
+      "path": "assets/images/official/5.png",
+      "creditId": "sign-curva-sinistra",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Curva a sinistra",
+        "file": "Italian_traffic_signs_-_curva_pericolosa_a_sinistra.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_sinistra.svg"
+      }
+    },
+    {
+      "id": "doppia-curva",
+      "name": "Doppia curva",
+      "category": "pericolo",
+      "path": "assets/images/official/6.png",
+      "creditId": "sign-doppia-curva",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Doppia curva, la prima a destra",
+        "file": "Italian_traffic_signs_-_doppia_curva_dx.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_doppia_curva_dx.svg"
+      }
+    },
+    {
+      "id": "dosso",
+      "name": "Dosso",
+      "category": "pericolo",
+      "path": "assets/images/official/2.png",
+      "creditId": "sign-dosso",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Dosso",
+        "file": "Italian_traffic_signs_-_dosso.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dosso.svg"
+      }
+    },
+    {
+      "id": "cunetta",
+      "name": "Cunetta",
+      "category": "pericolo",
+      "path": "assets/images/official/3.png",
+      "creditId": "sign-cunetta",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Cunetta",
+        "file": "Italian_traffic_signs_-_cunetta.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_cunetta.svg"
+      }
+    },
+    {
+      "id": "strettoia",
+      "name": "Strettoia",
+      "category": "pericolo",
+      "path": "assets/images/official/19.png",
+      "creditId": "sign-strettoia",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Strettoia simmetrica",
+        "file": "Italian_traffic_signs_-_strettoia_simmetrica.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_simmetrica.svg"
+      }
+    },
+    {
+      "id": "sdrucciolevole",
+      "name": "Strada sdrucciolevole",
+      "category": "pericolo",
+      "path": "assets/images/official/24.png",
+      "creditId": "sign-sdrucciolevole",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Strada sdrucciolevole",
+        "file": "Italian_traffic_signs_-_strada_sdrucciolevole.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_sdrucciolevole.svg"
+      }
+    },
+    {
+      "id": "bambini",
+      "name": "Bambini",
+      "category": "pericolo",
+      "path": "assets/images/official/25.png",
+      "creditId": "sign-bambini",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Bambini",
+        "file": "Italian_traffic_signs_-_bambini.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_bambini.svg"
+      }
+    },
+    {
+      "id": "pedoni",
+      "name": "Attraversamento pedonale (pericolo)",
+      "category": "pericolo",
+      "path": "assets/images/official/15.png",
+      "creditId": "sign-pedoni",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Attraversamento pedonale (segnale di pericolo)",
+        "file": "Italian_traffic_signs_-_attraversamento_pericoloso.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_pericoloso.svg"
+      }
+    },
+    {
+      "id": "ciclisti",
+      "name": "Attraversamento ciclisti",
+      "category": "pericolo",
+      "path": "assets/images/official/16.png",
+      "creditId": "sign-ciclisti",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Attraversamento ciclabile (segnale di pericolo)",
+        "file": "Italian_traffic_signs_-_attraversamento_ciclabile.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_ciclabile.svg"
+      }
+    },
+    {
+      "id": "animali",
+      "name": "Animali",
+      "category": "pericolo",
+      "path": "assets/images/official/26.png",
+      "creditId": "sign-animali",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Animali domestici vaganti",
+        "file": "Italian_traffic_signs_-_animali_domestici_vaganti.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_animali_domestici_vaganti.svg"
+      }
+    },
+    {
+      "id": "lavori",
+      "name": "Lavori",
+      "category": "pericolo",
+      "path": "assets/images/official/275.png",
+      "creditId": "sign-lavori",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Lavori",
+        "file": "Italian_traffic_signs_-_lavori.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_lavori.svg"
+      }
+    },
+    {
+      "id": "passaggio-livello",
+      "name": "Passaggio a livello",
+      "category": "pericolo",
+      "path": "assets/images/official/8.png",
+      "creditId": "sign-passaggio-livello",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Passaggio a livello con barriere",
+        "file": "Italian_traffic_signs_-_passaggio_a_livello_con_barriere.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_a_livello_con_barriere.svg"
+      }
+    },
+    {
+      "id": "caduta-massi",
+      "name": "Caduta massi",
+      "category": "pericolo",
+      "path": "assets/images/official/32.png",
+      "creditId": "sign-caduta-massi",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Caduta massi da destra",
+        "file": "Italian_traffic_signs_-_caduta_massi_da_destra.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_caduta_massi_da_destra.svg"
+      }
+    },
+    {
+      "id": "vento-laterale",
+      "name": "Vento laterale",
+      "category": "pericolo",
+      "path": "assets/images/official/37.png",
+      "creditId": "sign-vento-laterale",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Forte vento laterale",
+        "file": "Italian_traffic_signs_-_forte_vento_laterale.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_forte_vento_laterale.svg"
+      }
+    },
+    {
+      "id": "stop",
+      "name": "STOP",
+      "category": "precedenza",
+      "path": "assets/images/official/41.png",
+      "creditId": "sign-stop",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Fermarsi e dare precedenza (STOP)",
+        "file": "Italian_traffic_signs_-_fermarsi_e_dare_precedenza_-_stop.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fermarsi_e_dare_precedenza_-_stop.svg"
+      }
+    },
+    {
+      "id": "dare-precedenza",
+      "name": "Dare precedenza",
+      "category": "precedenza",
+      "path": "assets/images/official/40.png",
+      "creditId": "sign-dare-precedenza",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Dare precedenza",
+        "file": "Italian_traffic_signs_-_dare_precedenza.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dare_precedenza.svg"
+      }
+    },
+    {
+      "id": "diritto-precedenza",
+      "name": "Diritto di precedenza",
+      "category": "precedenza",
+      "path": "assets/images/official/52.png",
+      "creditId": "sign-diritto-precedenza",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Diritto di precedenza",
+        "file": "Italian_traffic_signs_-_diritto_di_precedenza.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_diritto_di_precedenza.svg"
+      }
+    },
+    {
+      "id": "fine-diritto",
+      "name": "Fine del diritto di precedenza",
+      "category": "precedenza",
+      "path": "assets/images/official/46.png",
+      "creditId": "sign-fine-diritto",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Fine del diritto di precedenza",
+        "file": "Italian_traffic_signs_-_fine_del_diritto_di_precedenza.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_del_diritto_di_precedenza.svg"
+      }
+    },
+    {
+      "id": "intersezione-destra",
+      "name": "Intersezione con precedenza a destra",
+      "category": "precedenza",
+      "path": "assets/images/official/44.png",
+      "creditId": "sign-intersezione-destra",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Intersezione con precedenza a destra",
+        "file": "Italian_traffic_signs_-_intersezione_con_precedenza_a_destra.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_intersezione_con_precedenza_a_destra.svg"
+      }
+    },
+    {
+      "id": "senso-vietato",
+      "name": "Senso vietato",
+      "category": "divieto",
+      "path": "assets/images/official/55.png",
+      "creditId": "sign-senso-vietato",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Senso vietato",
+        "file": "Italian_traffic_signs_-_senso_vietato.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_senso_vietato.svg"
+      }
+    },
+    {
+      "id": "divieto-transito",
+      "name": "Divieto di transito",
+      "category": "divieto",
+      "path": "assets/images/official/54.png",
+      "creditId": "sign-divieto-transito",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Divieto di transito",
+        "file": "Italian_traffic_signs_-_divieto_di_transito.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito.svg"
+      }
+    },
+    {
+      "id": "divieto-sorpasso",
+      "name": "Divieto di sorpasso",
+      "category": "divieto",
+      "path": "assets/images/official/56.png",
+      "creditId": "sign-divieto-sorpasso",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Divieto di sorpasso",
+        "file": "Italian_traffic_signs_-_divieto_di_sorpasso.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sorpasso.svg"
+      }
+    },
+    {
+      "id": "divieto-sosta",
+      "name": "Divieto di sosta",
+      "category": "divieto",
+      "path": "assets/images/official/84.png",
+      "creditId": "sign-divieto-sosta",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Divieto di sosta",
+        "file": "Italian_traffic_signs_-_divieto_di_sosta.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sosta.svg"
+      }
+    },
+    {
+      "id": "divieto-fermata",
+      "name": "Divieto di fermata",
+      "category": "divieto",
+      "path": "assets/images/official/85.png",
+      "creditId": "sign-divieto-fermata",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Divieto di fermata",
+        "file": "Italian_traffic_signs_-_divieto_di_fermata.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_fermata.svg"
+      }
+    },
+    {
+      "id": "limite-50",
+      "name": "Limite di velocità 50 km/h",
+      "category": "divieto",
+      "path": "assets/images/signs/limite-50.svg",
+      "creditId": "sign-limite-50",
+      "source": "Wikimedia Commons — serie Italian traffic signs",
+      "author": "F l a n k e r",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocità_50.svg",
+      "commons": {
+        "name": "Limite massimo di velocità (50 km/h)",
+        "file": "Italian_traffic_signs_-_limite_di_velocità_50.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocit%C3%A0_50.svg"
+      }
+    },
+    {
+      "id": "limite-30",
+      "name": "Limite di velocità 30 km/h",
+      "category": "divieto",
+      "path": "assets/images/signs/limite-30.svg",
+      "creditId": "sign-limite-30",
+      "source": "Wikimedia Commons — serie Italian traffic signs",
+      "author": "F l a n k e r",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocità_30.svg",
+      "commons": null
+    },
+    {
+      "id": "limite-90",
+      "name": "Limite di velocità 90 km/h",
+      "category": "divieto",
+      "path": "assets/images/signs/limite-90.svg",
+      "creditId": "sign-limite-90",
+      "source": "Wikimedia Commons — serie Italian traffic signs",
+      "author": "F l a n k e r",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocità_90.svg",
+      "commons": null
+    },
+    {
+      "id": "divieto-clacson",
+      "name": "Divieto di segnalazioni acustiche",
+      "category": "divieto",
+      "path": "assets/images/official/59.png",
+      "creditId": "sign-divieto-clacson",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Divieto di segnalazioni acustiche",
+        "file": "Italian_traffic_signs_-_divieto_di_segnalazioni_acustiche.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_segnalazioni_acustiche.svg"
+      }
+    },
+    {
+      "id": "divieto-bici",
+      "name": "Divieto di transito ai velocipedi",
+      "category": "divieto",
+      "path": "assets/images/official/63.png",
+      "creditId": "sign-divieto-bici",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Transito vietato ai velocipedi",
+        "file": "Italian_traffic_signs_-_transito_vietato_ai_velocipedi_(figura_II_55).svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_velocipedi_(figura_II_55).svg"
+      }
+    },
+    {
+      "id": "divieto-pedoni",
+      "name": "Divieto di transito ai pedoni",
+      "category": "divieto",
+      "path": "assets/images/official/62.png",
+      "creditId": "sign-divieto-pedoni",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Transito vietato ai pedoni",
+        "file": "Italian_traffic_signs_-_transito_vietato_ai_pedoni.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_pedoni.svg"
+      }
+    },
+    {
+      "id": "divieto-mezzi-pesanti",
+      "name": "Divieto di transito ai mezzi pesanti",
+      "category": "divieto",
+      "path": "assets/images/official/68.png",
+      "creditId": "sign-divieto-mezzi-pesanti",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Transito vietato ai veicoli di massa a pieno carico superiore a 3,5 t (autocarri)",
+        "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_da_trasporto.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_da_trasporto.svg"
+      }
+    },
+    {
+      "id": "limite-altezza",
+      "name": "Limite di altezza",
+      "category": "divieto",
+      "path": "assets/images/official/76.png",
+      "creditId": "sign-limite-altezza",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Transito vietato ai veicoli aventi altezza superiore a 3,50 m (valore d'esempio)",
+        "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_altezza_superiore_a_..._metri_(figura_II_66).svg",
+        "license": "Public domain",
+        "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_altezza_superiore_a_..._metri_(figura_II_66).svg"
+      }
+    },
+    {
+      "id": "direzione-dritto",
+      "name": "Direzione obbligatoria: dritto",
+      "category": "obbligo",
+      "path": "assets/images/official/93.png",
+      "creditId": "sign-direzione-dritto",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Direzione obbligatoria diritto",
+        "file": "Italian_traffic_signs_-_direzione_obbligatoria_dritto.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_dritto.svg"
+      }
+    },
+    {
+      "id": "direzione-destra",
+      "name": "Direzione obbligatoria: destra",
+      "category": "obbligo",
+      "path": "assets/images/official/95.png",
+      "creditId": "sign-direzione-destra",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Direzione obbligatoria a destra",
+        "file": "Italian_traffic_signs_-_direzione_obbligatoria_a_destra.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_destra.svg"
+      }
+    },
+    {
+      "id": "direzione-sinistra",
+      "name": "Direzione obbligatoria: sinistra",
+      "category": "obbligo",
+      "path": "assets/images/official/94.png",
+      "creditId": "sign-direzione-sinistra",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Direzione obbligatoria a sinistra",
+        "file": "Italian_traffic_signs_-_direzione_obbligatoria_a_sinistra.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_sinistra.svg"
+      }
+    },
+    {
+      "id": "rotatoria-obbligo",
+      "name": "Rotatoria",
+      "category": "obbligo",
+      "path": "assets/images/official/104.png",
+      "creditId": "sign-rotatoria-obbligo",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Rotatoria (segnale di obbligo)",
+        "file": "Italian_traffic_signs_-_rotatoria.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rotatoria.svg"
+      }
+    },
+    {
+      "id": "tenere-destra",
+      "name": "Tenere la destra",
+      "category": "obbligo",
+      "path": "assets/images/official/102.png",
+      "creditId": "sign-tenere-destra",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Passaggio obbligatorio a destra",
+        "file": "Italian_traffic_signs_-_passaggio_obbligatorio_a_destra.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_obbligatorio_a_destra.svg"
+      }
+    },
+    {
+      "id": "velocita-minima",
+      "name": "Velocità minima 30 km/h",
+      "category": "obbligo",
+      "path": "assets/images/official/105.png",
+      "creditId": "sign-velocita-minima",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Limite minimo di velocità (30 km/h)",
+        "file": "Italian_traffic_signs_-_limite_minimo_di_velocità_(figura_II_85).svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_minimo_di_velocit%C3%A0_(figura_II_85).svg"
+      }
+    },
+    {
+      "id": "pista-ciclabile",
+      "name": "Pista ciclabile",
+      "category": "obbligo",
+      "path": "assets/images/official/110.png",
+      "creditId": "sign-pista-ciclabile",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Pista ciclabile",
+        "file": "Italian_traffic_signs_-_pista_ciclabile.svg",
+        "license": "CC BY-SA 4.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_pista_ciclabile.svg"
+      }
+    },
+    {
+      "id": "percorso-pedonale",
+      "name": "Percorso pedonale",
+      "category": "obbligo",
+      "path": "assets/images/official/108.png",
+      "creditId": "sign-percorso-pedonale",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Percorso pedonale",
+        "file": "Italian_traffic_signs_-_percorso_pedonale.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_percorso_pedonale.svg"
+      }
+    },
+    {
+      "id": "catene-neve",
+      "name": "Catene per neve obbligatorie",
+      "category": "obbligo",
+      "path": "assets/images/official/107.png",
+      "creditId": "sign-catene-neve",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Catene per neve obbligatorie",
+        "file": "Italian_traffic_signs_-_catene_da_neve_obbligatorie.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_catene_da_neve_obbligatorie.svg"
+      }
+    },
+    {
+      "id": "parcheggio",
+      "name": "Parcheggio",
+      "category": "indicazione",
+      "path": "assets/images/official/86.png",
+      "creditId": "sign-parcheggio",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Parcheggio",
+        "file": "Italian_traffic_signs_-_parcheggio_(figura_II_76).svg",
+        "license": "Public domain",
+        "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_parcheggio_(figura_II_76).svg"
+      }
+    },
+    {
+      "id": "ospedale",
+      "name": "Ospedale",
+      "category": "indicazione",
+      "path": "assets/images/official/214.png",
+      "creditId": "sign-ospedale",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Ospedale",
+        "file": "Italian_traffic_signs_-_ospedale.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_ospedale.svg"
+      }
+    },
+    {
+      "id": "autostrada",
+      "name": "Autostrada",
+      "category": "indicazione",
+      "path": "assets/images/official/200.png",
+      "creditId": "sign-autostrada",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Autostrada (inizio)",
+        "file": "Italian_traffic_signs_-_inizio_autostrada_(figura_II_345).svg",
+        "license": "Public domain",
+        "author": "Gigillo83",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_autostrada_(figura_II_345).svg"
+      }
+    },
+    {
+      "id": "una-direzione",
+      "name": "Senso unico",
+      "category": "indicazione",
+      "path": "assets/images/official/152.png",
+      "creditId": "sign-una-direzione",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Senso unico frontale",
+        "file": "Italian_traffic_signs_-_senso_unico_frontale.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_senso_unico_frontale.svg"
+      }
+    },
+    {
+      "id": "strada-senza-uscita",
+      "name": "Strada senza uscita",
+      "category": "indicazione",
+      "path": "assets/images/official/224.png",
+      "creditId": "sign-strada-senza-uscita",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Strada senza uscita",
+        "file": "Italian_traffic_signs_-_strada_senza_uscita.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_senza_uscita.svg"
+      }
+    },
+    {
+      "id": "attraversamento-ind",
+      "name": "Attraversamento pedonale (indicazione)",
+      "category": "indicazione",
+      "path": "assets/images/official/218.png",
+      "creditId": "sign-attraversamento-ind",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Attraversamento pedonale (segnale di indicazione)",
+        "file": "Italian_traffic_signs_-_attraversamento_pedonale.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_pedonale.svg"
+      }
+    },
+    {
+      "id": "distributore",
+      "name": "Distributore di carburante",
+      "category": "indicazione",
+      "path": "assets/images/official/254.png",
+      "creditId": "sign-distributore",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Rifornimento",
+        "file": "Italian_traffic_signs_-_rifornimento.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "Gigillo83",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rifornimento.svg"
+      }
+    },
+    {
+      "id": "area-servizio",
+      "name": "Area di servizio",
+      "category": "indicazione",
+      "path": null,
+      "creditId": "sign-area-servizio",
+      "source": "Illustrazione originale Gilda Drive License",
+      "author": "Gilda Drive License",
+      "license": "CC BY 4.0",
+      "sourceUrl": null,
+      "commons": {
+        "name": "Area di servizio",
+        "file": "Italian_traffic_signs_-_area_di_servizio.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "Gigillo83",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_area_di_servizio.svg"
+      }
+    },
+    {
+      "id": "uscita",
+      "name": "Uscita autostradale",
+      "category": "indicazione",
+      "path": null,
+      "creditId": "sign-uscita",
+      "source": "Illustrazione originale Gilda Drive License",
+      "author": "Gilda Drive License",
+      "license": "CC BY 4.0",
+      "sourceUrl": null,
+      "commons": null
+    },
+    {
+      "id": "centro-abitato",
+      "name": "Inizio centro abitato",
+      "category": "indicazione",
+      "path": "assets/images/official/207.png",
+      "creditId": "sign-centro-abitato",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Inizio centro abitato",
+        "file": "Italian_traffic_signs_-_inizio_centro_abitato_(figura_II_273).svg",
+        "license": "Public domain",
+        "author": "Original: Ministero delle Infrastrutture e dei Trasporti Vectorization: Arbalete",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_centro_abitato_(figura_II_273).svg"
+      }
+    },
+    {
+      "id": "lavori-temp",
+      "name": "Lavori in corso",
+      "category": "temporanei",
+      "path": "assets/images/official/275.png",
+      "creditId": "sign-lavori-temp",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Lavori",
+        "file": "Italian_traffic_signs_-_lavori.svg",
+        "license": "Public domain",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_lavori.svg"
+      }
+    },
+    {
+      "id": "strettoia-temp",
+      "name": "Strettoia temporanea",
+      "category": "temporanei",
+      "path": "assets/images/official/19.png",
+      "creditId": "sign-strettoia-temp",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": {
+        "name": "Strettoia simmetrica",
+        "file": "Italian_traffic_signs_-_strettoia_simmetrica.svg",
+        "license": "CC BY-SA 3.0",
+        "author": "F l a n k e r",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_simmetrica.svg"
+      }
+    },
+    {
+      "id": "deviazione",
+      "name": "Deviazione",
+      "category": "temporanei",
+      "path": "assets/images/official/282.png",
+      "creditId": "sign-deviazione",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "cantiere-mobile",
+      "name": "Cantiere mobile",
+      "category": "temporanei",
+      "path": "assets/images/official/280.png",
+      "creditId": "sign-cantiere-mobile",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "pannello-distanza",
+      "name": "Pannello di distanza",
+      "category": "pannelli",
+      "path": "assets/images/official/121.png",
+      "creditId": "sign-pannello-distanza",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "pannello-estensione",
+      "name": "Pannello di estensione",
+      "category": "pannelli",
+      "path": "assets/images/official/122.png",
+      "creditId": "sign-pannello-estensione",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "pannello-inizio",
+      "name": "Pannello di inizio",
+      "category": "pannelli",
+      "path": "assets/images/official/128.png",
+      "creditId": "sign-pannello-inizio",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "pannello-fine",
+      "name": "Pannello di fine",
+      "category": "pannelli",
+      "path": "assets/images/official/130.png",
+      "creditId": "sign-pannello-fine",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "pannello-continuazione",
+      "name": "Pannello di continuazione",
+      "category": "pannelli",
+      "path": "assets/images/official/129.png",
+      "creditId": "sign-pannello-continuazione",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "zona-rimozione",
+      "name": "Zona rimozione",
+      "category": "complementari",
+      "path": "assets/images/official/141.png",
+      "creditId": "sign-zona-rimozione",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "sosta-tempo",
+      "name": "Sosta a tempo",
+      "category": "complementari",
+      "path": "assets/images/official/92.png",
+      "creditId": "sign-sosta-tempo",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "eccetto-residenti",
+      "name": "Eccetto residenti",
+      "category": "complementari",
+      "path": "assets/images/official/127.png",
+      "creditId": "sign-eccetto-residenti",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "eccetto-elettrici",
+      "name": "Eccetto veicoli elettrici",
+      "category": "complementari",
+      "path": "assets/images/official/127.png",
+      "creditId": "sign-eccetto-elettrici",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "linea-continua",
+      "name": "Linea continua",
+      "category": "orizzontale",
+      "path": "assets/images/official/567.png",
+      "creditId": "sign-linea-continua",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "linea-tratteggiata",
+      "name": "Linea tratteggiata",
+      "category": "orizzontale",
+      "path": "assets/images/official/502.png",
+      "creditId": "sign-linea-tratteggiata",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "strisce-pedonali",
+      "name": "Attraversamento pedonale",
+      "category": "orizzontale",
+      "path": "assets/images/official/517.png",
+      "creditId": "sign-strisce-pedonali",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "linea-arresto",
+      "name": "Linea di arresto",
+      "category": "orizzontale",
+      "path": "assets/images/official/563.png",
+      "creditId": "sign-linea-arresto",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "stalli-blu",
+      "name": "Stalli di sosta a pagamento",
+      "category": "orizzontale",
+      "path": null,
+      "creditId": "sign-stalli-blu",
+      "source": "Illustrazione originale Gilda Drive License",
+      "author": "Gilda Drive License",
+      "license": "CC BY 4.0",
+      "sourceUrl": null,
+      "commons": null
+    },
+    {
+      "id": "freccia-dritto",
+      "name": "Freccia direzionale",
+      "category": "orizzontale",
+      "path": "assets/images/official/547.png",
+      "creditId": "sign-freccia-dritto",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "semaforo-veicolare",
+      "name": "Semaforo veicolare",
+      "category": "luminosi",
+      "path": "assets/images/official/154.png",
+      "creditId": "sign-semaforo-veicolare",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    },
+    {
+      "id": "semaforo-pedonale",
+      "name": "Semaforo pedonale",
+      "category": "luminosi",
+      "path": "assets/images/official/157.png",
+      "creditId": "sign-semaforo-pedonale",
+      "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
+      "author": "Autori della raccolta QuizPatenteB",
+      "license": "MIT (raccolta QuizPatenteB)",
+      "sourceUrl": "https://github.com/Ed0ardo/QuizPatenteB",
+      "commons": null
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "diagram-carico",
+      "name": "Carico",
+      "path": "assets/images/diagrams/carico.svg",
+      "creditId": "diagram-carico"
+    },
+    {
+      "id": "diagram-cinture",
+      "name": "Cinture",
+      "path": "assets/images/diagrams/cinture.svg",
+      "creditId": "diagram-cinture"
+    },
+    {
+      "id": "diagram-distanza",
+      "name": "Distanza",
+      "path": "assets/images/diagrams/distanza.svg",
+      "creditId": "diagram-distanza"
+    },
+    {
+      "id": "diagram-fermata",
+      "name": "Fermata",
+      "path": "assets/images/diagrams/fermata.svg",
+      "creditId": "diagram-fermata"
+    },
+    {
+      "id": "diagram-incrocio-destra",
+      "name": "Incrocio Destra",
+      "path": "assets/images/diagrams/incrocio-destra.svg",
+      "creditId": "diagram-incrocio-destra"
+    },
+    {
+      "id": "diagram-luci",
+      "name": "Luci",
+      "path": "assets/images/diagrams/luci.svg",
+      "creditId": "diagram-luci"
+    },
+    {
+      "id": "diagram-rotatoria",
+      "name": "Rotatoria",
+      "path": "assets/images/diagrams/rotatoria.svg",
+      "creditId": "diagram-rotatoria"
+    },
+    {
+      "id": "diagram-sorpasso",
+      "name": "Sorpasso",
+      "path": "assets/images/diagrams/sorpasso.svg",
+      "creditId": "diagram-sorpasso"
+    },
+    {
+      "id": "diagram-tipi-strada",
+      "name": "Tipi Strada",
+      "path": "assets/images/diagrams/tipi-strada.svg",
+      "creditId": "diagram-tipi-strada"
+    }
+  ],
+  "questionFigures": {
+    "enabled": true,
+    "directory": "assets/images/official",
+    "uniqueImages": 744,
+    "associations": 3959,
+    "rightsStatus": "public-domain",
+    "note": "Figure dichiarate di pubblico dominio dal committente; incluse nella banca dati pubblica."
+  },
+  "commonsReferences": [
+    {
+      "name": "Curva a destra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_destra.svg",
+      "file": "Italian_traffic_signs_-_curva_pericolosa_a_destra.svg"
+    },
+    {
+      "name": "Curva a sinistra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_sinistra.svg",
+      "file": "Italian_traffic_signs_-_curva_pericolosa_a_sinistra.svg"
+    },
+    {
+      "name": "Doppia curva, la prima a destra",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_doppia_curva_dx.svg",
+      "file": "Italian_traffic_signs_-_doppia_curva_dx.svg"
+    },
+    {
+      "name": "Doppia curva, la prima a sinistra",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_doppia_curva_sx.svg",
+      "file": "Italian_traffic_signs_-_doppia_curva_sx.svg"
+    },
+    {
+      "name": "Dosso",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dosso.svg",
+      "file": "Italian_traffic_signs_-_dosso.svg"
+    },
+    {
+      "name": "Cunetta",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_cunetta.svg",
+      "file": "Italian_traffic_signs_-_cunetta.svg"
+    },
+    {
+      "name": "Strada deformata",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_deformata_(figura_II_1).svg",
+      "file": "Italian_traffic_signs_-_strada_deformata_(figura_II_1).svg"
+    },
+    {
+      "name": "Strettoia simmetrica",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_simmetrica.svg",
+      "file": "Italian_traffic_signs_-_strettoia_simmetrica.svg"
+    },
+    {
+      "name": "Strettoia asimmetrica a destra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_asimmetrica_a_destra.svg",
+      "file": "Italian_traffic_signs_-_strettoia_asimmetrica_a_destra.svg"
+    },
+    {
+      "name": "Strettoia asimmetrica a sinistra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_asimmetrica_a_sinistra.svg",
+      "file": "Italian_traffic_signs_-_strettoia_asimmetrica_a_sinistra.svg"
+    },
+    {
+      "name": "Passaggio a livello con barriere",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_a_livello_con_barriere.svg",
+      "file": "Italian_traffic_signs_-_passaggio_a_livello_con_barriere.svg"
+    },
+    {
+      "name": "Passaggio a livello senza barriere",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_a_livello_senza_barriere.svg",
+      "file": "Italian_traffic_signs_-_passaggio_a_livello_senza_barriere.svg"
+    },
+    {
+      "name": "Croce di Sant'Andrea (passaggio a livello a binario unico)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_croce_di_S.Andrea.svg",
+      "file": "Italian_traffic_signs_-_croce_di_S.Andrea.svg"
+    },
+    {
+      "name": "Attraversamento pedonale (segnale di pericolo)",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_pericoloso.svg",
+      "file": "Italian_traffic_signs_-_attraversamento_pericoloso.svg"
+    },
+    {
+      "name": "Bambini",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_bambini.svg",
+      "file": "Italian_traffic_signs_-_bambini.svg"
+    },
+    {
+      "name": "Attraversamento ciclabile (segnale di pericolo)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_ciclabile.svg",
+      "file": "Italian_traffic_signs_-_attraversamento_ciclabile.svg"
+    },
+    {
+      "name": "Discesa pericolosa",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_discesa_pericolosa.svg",
+      "file": "Italian_traffic_signs_-_discesa_pericolosa.svg"
+    },
+    {
+      "name": "Salita ripida",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_salita_ripida.svg",
+      "file": "Italian_traffic_signs_-_salita_ripida.svg"
+    },
+    {
+      "name": "Strada sdrucciolevole",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_sdrucciolevole.svg",
+      "file": "Italian_traffic_signs_-_strada_sdrucciolevole.svg"
+    },
+    {
+      "name": "Caduta massi da destra",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_caduta_massi_da_destra.svg",
+      "file": "Italian_traffic_signs_-_caduta_massi_da_destra.svg"
+    },
+    {
+      "name": "Animali domestici vaganti",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_animali_domestici_vaganti.svg",
+      "file": "Italian_traffic_signs_-_animali_domestici_vaganti.svg"
+    },
+    {
+      "name": "Animali selvatici vaganti",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_animali_selvatici_vaganti.svg",
+      "file": "Italian_traffic_signs_-_animali_selvatici_vaganti.svg"
+    },
+    {
+      "name": "Doppio senso di circolazione",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_doppio_senso_di_circolazione_(figura_II_26).svg",
+      "file": "Italian_traffic_signs_-_doppio_senso_di_circolazione_(figura_II_26).svg"
+    },
+    {
+      "name": "Semaforo (segnale di pericolo)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_semaforo_verticale.svg",
+      "file": "Italian_traffic_signs_-_semaforo_verticale.svg"
+    },
+    {
+      "name": "Lavori",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_lavori.svg",
+      "file": "Italian_traffic_signs_-_lavori.svg"
+    },
+    {
+      "name": "Ponte mobile",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_ponte_mobile.svg",
+      "file": "Italian_traffic_signs_-_ponte_mobile.svg"
+    },
+    {
+      "name": "Sbocco su molo o su argine",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_sbocco_su_molo.svg",
+      "file": "Italian_traffic_signs_-_sbocco_su_molo.svg"
+    },
+    {
+      "name": "Banchina pericolosa",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_banchina_pericolosa.svg",
+      "file": "Italian_traffic_signs_-_banchina_pericolosa.svg"
+    },
+    {
+      "name": "Materiale instabile sulla strada",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_materiale_instabile.svg",
+      "file": "Italian_traffic_signs_-_materiale_instabile.svg"
+    },
+    {
+      "name": "Forte vento laterale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_forte_vento_laterale.svg",
+      "file": "Italian_traffic_signs_-_forte_vento_laterale.svg"
+    },
+    {
+      "name": "Aeromobili",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_aeromobili.svg",
+      "file": "Italian_traffic_signs_-_aeromobili.svg"
+    },
+    {
+      "name": "Altri pericoli",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_altri_pericoli.svg",
+      "file": "Italian_traffic_signs_-_altri_pericoli.svg"
+    },
+    {
+      "name": "Mezzi di lavoro in azione",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Earthshaker13",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Segnale_stradale_italiano_-_mezzi_di_lavoro_in_azione_(figura_II_388).svg",
+      "file": "Segnale_stradale_italiano_-_mezzi_di_lavoro_in_azione_(figura_II_388).svg"
+    },
+    {
+      "name": "Circolazione rotatoria (segnale di pericolo)",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_circolazione_rotatoria.svg",
+      "file": "Italian_traffic_signs_-_circolazione_rotatoria.svg"
+    },
+    {
+      "name": "Pericolo di incendio",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_pericolo_di_incendio.svg",
+      "file": "Italian_traffic_signs_-_pericolo_di_incendio.svg"
+    },
+    {
+      "name": "Dare precedenza",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dare_precedenza.svg",
+      "file": "Italian_traffic_signs_-_dare_precedenza.svg"
+    },
+    {
+      "name": "Fermarsi e dare precedenza (STOP)",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fermarsi_e_dare_precedenza_-_stop.svg",
+      "file": "Italian_traffic_signs_-_fermarsi_e_dare_precedenza_-_stop.svg"
+    },
+    {
+      "name": "Intersezione con diritto di precedenza",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_intersezione_con_diritto_di_precedenza.svg",
+      "file": "Italian_traffic_signs_-_intersezione_con_diritto_di_precedenza.svg"
+    },
+    {
+      "name": "Intersezione con precedenza a destra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_intersezione_con_precedenza_a_destra.svg",
+      "file": "Italian_traffic_signs_-_intersezione_con_precedenza_a_destra.svg"
+    },
+    {
+      "name": "Confluenza da destra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_confluenza_dx.svg",
+      "file": "Italian_traffic_signs_-_confluenza_dx.svg"
+    },
+    {
+      "name": "Confluenza da sinistra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_confluenza_sx.svg",
+      "file": "Italian_traffic_signs_-_confluenza_sx.svg"
+    },
+    {
+      "name": "Diritto di precedenza",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_diritto_di_precedenza.svg",
+      "file": "Italian_traffic_signs_-_diritto_di_precedenza.svg"
+    },
+    {
+      "name": "Fine del diritto di precedenza",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_del_diritto_di_precedenza.svg",
+      "file": "Italian_traffic_signs_-_fine_del_diritto_di_precedenza.svg"
+    },
+    {
+      "name": "Dare precedenza nei sensi unici alternati",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dare_precedenza_nei_sensi_unici_alternati.svg",
+      "file": "Italian_traffic_signs_-_dare_precedenza_nei_sensi_unici_alternati.svg"
+    },
+    {
+      "name": "Diritto di precedenza nei sensi unici alternati",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_diritto_di_precedenza_nei_sensi_unici_alternati.svg",
+      "file": "Italian_traffic_signs_-_diritto_di_precedenza_nei_sensi_unici_alternati.svg"
+    },
+    {
+      "name": "Preavviso di dare precedenza",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_preavviso_di_dare_precedenza_(figura_II_38).svg",
+      "file": "Italian_traffic_signs_-_preavviso_di_dare_precedenza_(figura_II_38).svg"
+    },
+    {
+      "name": "Preavviso di fermarsi e dare precedenza (STOP)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_preavviso_di_fermarsi_e_dare_precedenza_(figura_II_39).svg",
+      "file": "Italian_traffic_signs_-_preavviso_di_fermarsi_e_dare_precedenza_(figura_II_39).svg"
+    },
+    {
+      "name": "Divieto di transito",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito.svg"
+    },
+    {
+      "name": "Senso vietato",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_senso_vietato.svg",
+      "file": "Italian_traffic_signs_-_senso_vietato.svg"
+    },
+    {
+      "name": "Divieto di sorpasso",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sorpasso.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_sorpasso.svg"
+    },
+    {
+      "name": "Fine del divieto di sorpasso",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_del_divieto_di_sorpasso.svg",
+      "file": "Italian_traffic_signs_-_fine_del_divieto_di_sorpasso.svg"
+    },
+    {
+      "name": "Divieto di sorpasso per i veicoli di massa a pieno carico superiore a 3,5 t",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sorpasso_per_veicoli_oltre_3,5t.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_sorpasso_per_veicoli_oltre_3,5t.svg"
+    },
+    {
+      "name": "Limite massimo di velocità (50 km/h)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocit%C3%A0_50.svg",
+      "file": "Italian_traffic_signs_-_limite_di_velocità_50.svg"
+    },
+    {
+      "name": "Fine del limite massimo di velocità (50 km/h)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_limite_di_velocit%C3%A0_50.svg",
+      "file": "Italian_traffic_signs_-_fine_limite_di_velocità_50.svg"
+    },
+    {
+      "name": "Divieto di sosta",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sosta.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_sosta.svg"
+    },
+    {
+      "name": "Divieto di fermata",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_fermata.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_fermata.svg"
+    },
+    {
+      "name": "Transito vietato a tutti gli autoveicoli",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_a_tutti_gli_autoveicoli.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito_a_tutti_gli_autoveicoli.svg"
+    },
+    {
+      "name": "Transito vietato ai motocicli",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_motocicli.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito_motocicli.svg"
+    },
+    {
+      "name": "Transito vietato ai velocipedi",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_velocipedi_(figura_II_55).svg",
+      "file": "Italian_traffic_signs_-_transito_vietato_ai_velocipedi_(figura_II_55).svg"
+    },
+    {
+      "name": "Transito vietato ai pedoni",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_pedoni.svg",
+      "file": "Italian_traffic_signs_-_transito_vietato_ai_pedoni.svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli di massa a pieno carico superiore a 3,5 t (autocarri)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_da_trasporto.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_da_trasporto.svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli a motore trainanti un rimorchio",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_a_motore_con_rimorchio.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_a_motore_con_rimorchio.svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli aventi massa superiore a 7 t (valore d'esempio)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_una_massa_superiore_a_..._tonnellate_(figura_II_68).svg",
+      "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_una_massa_superiore_a_..._tonnellate_(figura_II_68).svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli aventi larghezza superiore a 2,30 m (valore d'esempio)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_larghezza_superiore_a_..._metri_(figura_II_65).svg",
+      "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_larghezza_superiore_a_..._metri_(figura_II_65).svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli aventi altezza superiore a 3,50 m (valore d'esempio)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_altezza_superiore_a_..._metri_(figura_II_66).svg",
+      "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_altezza_superiore_a_..._metri_(figura_II_66).svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli o complessi di veicoli aventi lunghezza superiore a 10 m (valore d'esempio)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_lunghi.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_lunghi.svg"
+    },
+    {
+      "name": "Divieto di segnalazioni acustiche",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_segnalazioni_acustiche.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_segnalazioni_acustiche.svg"
+    },
+    {
+      "name": "Distanziamento minimo obbligatorio (70 m, valore d'esempio)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_distanziamento_minimo_obbligatorio.svg",
+      "file": "Italian_traffic_signs_-_distanziamento_minimo_obbligatorio.svg"
+    },
+    {
+      "name": "Via libera (fine di tutte le prescrizioni)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_via_libera.svg",
+      "file": "Italian_traffic_signs_-_via_libera.svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli che trasportano esplosivi o prodotti facilmente infiammabili",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_con_esplosivi_od_infiammabili.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_con_esplosivi_od_infiammabili.svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli che trasportano prodotti suscettibili di contaminare l'acqua",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_agli_inquinanti_idrici.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito_agli_inquinanti_idrici.svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli a trazione animale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_alla_trazione_animale.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito_alla_trazione_animale.svg"
+    },
+    {
+      "name": "Transito vietato ai veicoli a braccia",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_a_veicoli_a_braccia.svg",
+      "file": "Italian_traffic_signs_-_divieto_di_transito_a_veicoli_a_braccia.svg"
+    },
+    {
+      "name": "Dogana (obbligo di fermarsi al posto di confine)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dogana.svg",
+      "file": "Italian_traffic_signs_-_dogana.svg"
+    },
+    {
+      "name": "Alt - Polizia",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_posto_di_blocco.svg",
+      "file": "Italian_traffic_signs_-_posto_di_blocco.svg"
+    },
+    {
+      "name": "Direzione obbligatoria diritto",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_dritto.svg",
+      "file": "Italian_traffic_signs_-_direzione_obbligatoria_dritto.svg"
+    },
+    {
+      "name": "Direzione obbligatoria a destra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_destra.svg",
+      "file": "Italian_traffic_signs_-_direzione_obbligatoria_a_destra.svg"
+    },
+    {
+      "name": "Direzione obbligatoria a sinistra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_sinistra.svg",
+      "file": "Italian_traffic_signs_-_direzione_obbligatoria_a_sinistra.svg"
+    },
+    {
+      "name": "Preavviso di direzione obbligatoria a destra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_preavviso_di_direzione_obbligatoria_a_destra.svg",
+      "file": "Italian_traffic_signs_-_preavviso_di_direzione_obbligatoria_a_destra.svg"
+    },
+    {
+      "name": "Direzioni consentite diritto e destra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzioni_consentite_a_dritto_ed_a_destra.svg",
+      "file": "Italian_traffic_signs_-_direzioni_consentite_a_dritto_ed_a_destra.svg"
+    },
+    {
+      "name": "Direzioni consentite destra e sinistra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzioni_consentite_a_destra_ed_a_sinistra.svg",
+      "file": "Italian_traffic_signs_-_direzioni_consentite_a_destra_ed_a_sinistra.svg"
+    },
+    {
+      "name": "Passaggio obbligatorio a destra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_obbligatorio_a_destra.svg",
+      "file": "Italian_traffic_signs_-_passaggio_obbligatorio_a_destra.svg"
+    },
+    {
+      "name": "Passaggio obbligatorio a sinistra",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_obbligatorio_a_sinistra.svg",
+      "file": "Italian_traffic_signs_-_passaggio_obbligatorio_a_sinistra.svg"
+    },
+    {
+      "name": "Passaggi consentiti",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggi_consentiti.svg",
+      "file": "Italian_traffic_signs_-_passaggi_consentiti.svg"
+    },
+    {
+      "name": "Rotatoria (segnale di obbligo)",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rotatoria.svg",
+      "file": "Italian_traffic_signs_-_rotatoria.svg"
+    },
+    {
+      "name": "Limite minimo di velocità (30 km/h)",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_minimo_di_velocit%C3%A0_(figura_II_85).svg",
+      "file": "Italian_traffic_signs_-_limite_minimo_di_velocità_(figura_II_85).svg"
+    },
+    {
+      "name": "Fine del limite minimo di velocità (30 km/h)",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_limite_minimo_di_velocit%C3%A0_30.svg",
+      "file": "Italian_traffic_signs_-_fine_limite_minimo_di_velocità_30.svg"
+    },
+    {
+      "name": "Catene per neve obbligatorie",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_catene_da_neve_obbligatorie.svg",
+      "file": "Italian_traffic_signs_-_catene_da_neve_obbligatorie.svg"
+    },
+    {
+      "name": "Percorso pedonale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_percorso_pedonale.svg",
+      "file": "Italian_traffic_signs_-_percorso_pedonale.svg"
+    },
+    {
+      "name": "Pista ciclabile",
+      "license": "CC BY-SA 4.0",
+      "licenseText": "CC BY-SA 4.0",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_pista_ciclabile.svg",
+      "file": "Italian_traffic_signs_-_pista_ciclabile.svg"
+    },
+    {
+      "name": "Pista ciclabile contigua al marciapiede",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_pista_ciclabile_contigua_al_marciapiede.svg",
+      "file": "Italian_traffic_signs_-_pista_ciclabile_contigua_al_marciapiede.svg"
+    },
+    {
+      "name": "Percorso pedonale e ciclabile",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_percorso_pedonale_e_ciclabile_(figura_II_92-b).svg",
+      "file": "Italian_traffic_signs_-_percorso_pedonale_e_ciclabile_(figura_II_92-b).svg"
+    },
+    {
+      "name": "Percorso riservato ai quadrupedi da soma o da sella",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_percorso_riservato_ai_quadrupedi.svg",
+      "file": "Italian_traffic_signs_-_percorso_riservato_ai_quadrupedi.svg"
+    },
+    {
+      "name": "Fine della pista ciclabile",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_pista_ciclabile.svg",
+      "file": "Italian_traffic_signs_-_fine_pista_ciclabile.svg"
+    },
+    {
+      "name": "Fine del percorso pedonale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_percorso_pedonale.svg",
+      "file": "Italian_traffic_signs_-_fine_percorso_pedonale.svg"
+    },
+    {
+      "name": "Autostrada (inizio)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_autostrada_(figura_II_345).svg",
+      "file": "Italian_traffic_signs_-_inizio_autostrada_(figura_II_345).svg"
+    },
+    {
+      "name": "Fine autostrada",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Gigillo83 ( talk",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_autostrada_(figura_II_346).svg",
+      "file": "Italian_traffic_signs_-_fine_autostrada_(figura_II_346).svg"
+    },
+    {
+      "name": "Strada extraurbana principale (inizio)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_strada_extraurbana_principale_(figura_II_345).svg",
+      "file": "Italian_traffic_signs_-_inizio_strada_extraurbana_principale_(figura_II_345).svg"
+    },
+    {
+      "name": "Fine strada extraurbana principale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Cold Shine",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_strada_extraurbana_principale_(figura_II_346).svg",
+      "file": "Italian_traffic_signs_-_fine_strada_extraurbana_principale_(figura_II_346).svg"
+    },
+    {
+      "name": "Senso unico parallelo",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_senso_unico_(a_destra).svg",
+      "file": "Italian_traffic_signs_-_senso_unico_(a_destra).svg"
+    },
+    {
+      "name": "Senso unico frontale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_senso_unico_frontale.svg",
+      "file": "Italian_traffic_signs_-_senso_unico_frontale.svg"
+    },
+    {
+      "name": "Strada senza uscita",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_senza_uscita.svg",
+      "file": "Italian_traffic_signs_-_strada_senza_uscita.svg"
+    },
+    {
+      "name": "Attraversamento pedonale (segnale di indicazione)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_pedonale.svg",
+      "file": "Italian_traffic_signs_-_attraversamento_pedonale.svg"
+    },
+    {
+      "name": "Parcheggio",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_parcheggio_(figura_II_76).svg",
+      "file": "Italian_traffic_signs_-_parcheggio_(figura_II_76).svg"
+    },
+    {
+      "name": "Ospedale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_ospedale.svg",
+      "file": "Italian_traffic_signs_-_ospedale.svg"
+    },
+    {
+      "name": "Pronto soccorso",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_pronto_soccorso_(figura_II_353).svg",
+      "file": "Italian_traffic_signs_-_pronto_soccorso_(figura_II_353).svg"
+    },
+    {
+      "name": "Zona a traffico limitato",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_zona_traffico_limitato_(figura_II_322-a).svg",
+      "file": "Italian_traffic_signs_-_zona_traffico_limitato_(figura_II_322-a).svg"
+    },
+    {
+      "name": "Area pedonale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "This vector image includes elements that have been taken or adapted from this file:",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_area_pedonale_(figura_II_320).svg",
+      "file": "Italian_traffic_signs_-_area_pedonale_(figura_II_320).svg"
+    },
+    {
+      "name": "Inizio centro abitato",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero delle Infrastrutture e dei Trasporti Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_centro_abitato_(figura_II_273).svg",
+      "file": "Italian_traffic_signs_-_inizio_centro_abitato_(figura_II_273).svg"
+    },
+    {
+      "name": "Fine centro abitato",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_centro_abitato_(figura_II_274).svg",
+      "file": "Italian_traffic_signs_-_fine_centro_abitato_(figura_II_274).svg"
+    },
+    {
+      "name": "Galleria (versione su fondo verde per autostrada)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_galleria.svg",
+      "file": "Italian_traffic_signs_-_galleria.svg"
+    },
+    {
+      "name": "Strada riservata ai veicoli a motore",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_riservata_ai_veicoli_a_motore.svg",
+      "file": "Italian_traffic_signs_-_strada_riservata_ai_veicoli_a_motore.svg"
+    },
+    {
+      "name": "Sottopassaggio pedonale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_sottopassaggio_pedonale.svg",
+      "file": "Italian_traffic_signs_-_sottopassaggio_pedonale.svg"
+    },
+    {
+      "name": "Velocità consigliata (50 km/h)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_velocit%C3%A0_consigliata_50.svg",
+      "file": "Italian_traffic_signs_-_velocità_consigliata_50.svg"
+    },
+    {
+      "name": "Zona residenziale",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "F l a n k e r",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_zona_residenziale.svg",
+      "file": "Italian_traffic_signs_-_zona_residenziale.svg"
+    },
+    {
+      "name": "Zona a velocità limitata (zona 30)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_zona_a_velocit%C3%A0_limitata_(figura_II_323-a).svg",
+      "file": "Italian_traffic_signs_-_zona_a_velocità_limitata_(figura_II_323-a).svg"
+    },
+    {
+      "name": "Uso corsie",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_uso_corsie_(figura_II_337).svg",
+      "file": "Italian_traffic_signs_-_uso_corsie_(figura_II_337).svg"
+    },
+    {
+      "name": "Passo carrabile",
+      "license": "CC BY 3.0",
+      "licenseText": "CC BY 3.0",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passo_carrabile.svg",
+      "file": "Italian_traffic_signs_-_passo_carrabile.svg"
+    },
+    {
+      "name": "Sosta consentita a particolari categorie",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_sosta_consentita_a_particolari_categorie_(figura_II_79-a).svg",
+      "file": "Italian_traffic_signs_-_sosta_consentita_a_particolari_categorie_(figura_II_79-a).svg"
+    },
+    {
+      "name": "Area di servizio",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_area_di_servizio.svg",
+      "file": "Italian_traffic_signs_-_area_di_servizio.svg"
+    },
+    {
+      "name": "Rifornimento",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rifornimento.svg",
+      "file": "Italian_traffic_signs_-_rifornimento.svg"
+    },
+    {
+      "name": "Telefono",
+      "license": "CC BY-SA 3.0",
+      "licenseText": "CC BY-SA 3.0",
+      "author": "Gigillo83",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_telefono.svg",
+      "file": "Italian_traffic_signs_-_telefono.svg"
+    },
+    {
+      "name": "SOS (colonnina di soccorso)",
+      "license": "Public domain",
+      "licenseText": "Pubblico dominio (Public domain)",
+      "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_SOS_(figura_II_305).svg",
+      "file": "Italian_traffic_signs_-_SOS_(figura_II_305).svg"
+    }
+  ]
+}

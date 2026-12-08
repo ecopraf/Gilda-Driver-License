@@ -1,0 +1,81 @@
+{
+  "id": "L17",
+  "order": 17,
+  "part": 3,
+  "topic": "precedenza",
+  "title": "Norme sulla precedenza",
+  "subtitle": "La regola della destra, le eccezioni e il buon senso che viene prima di tutto.",
+  "minutes": 13,
+  "level": 2,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "precedenza a destra",
+    "incrocio",
+    "precedenza",
+    "veicoli di emergenza",
+    "pedoni",
+    "passo carrabile"
+  ],
+  "objectives": [
+    "Applicare la regola della precedenza a destra.",
+    "Riconoscere le eccezioni e i casi in cui la precedenza è segnalata.",
+    "Sapere quando la precedenza spetta a pedoni e mezzi di soccorso."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "La regola generale",
+      "html": "<p>Negli incroci non regolati da segnali, semafori o agenti, si deve dare la precedenza ai veicoli che provengono da <strong>destra</strong>. È la cosiddetta «precedenza a destra».</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Come si applica",
+      "html": "<p>Arrivi a un incrocio senza segnaletica. Rallenti, guardi a destra e a sinistra. Se un veicolo arriva da destra, gli cedi il passo. Se arriva da sinistra, hai la precedenza tu, ma devi comunque accertarti che ti stia dando la precedenza: la prudenza non si delega.</p><p>La regola vale anche se l’altro veicolo è più lento, più piccolo o più lontano, purché arrivi da destra e la sua traiettoria incroci la tua. Non conta chi arriva prima: conta da dove arriva.</p><p>Le eccezioni sono date da segnali, semafori o agenti. Lo STOP, il dare precedenza, il diritto di precedenza e le rotatorie con segnaletica modificano la regola generale.</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Precedenze speciali",
+      "html": "<ul><li><strong>Pedoni</strong>: hanno la precedenza sugli attraversamenti pedonali e quando stanno per attraversare.</li><li><strong>Veicoli di emergenza</strong> con sirena e lampeggiante: vanno lasciati passare, spostandosi se necessario.</li><li><strong>Veicoli che escono da un passo carrabile, da un cortile o da un’area privata</strong>: devono dare la precedenza a chi circola sulla strada.</li><li><strong>Tram</strong>: hanno la precedenza rispetto agli altri veicoli, salvo diversa segnalazione.</li><li><strong>Rotatorie</strong>: con il segnale di dare precedenza all’ingresso, ha la precedenza chi è già nell’anello.</li></ul>"
+    },
+    {
+      "id": "s4",
+      "kind": "figure",
+      "diagram": "incrocio-destra",
+      "caption": "A arriva dal basso, B da destra: A deve dare la precedenza a B."
+    },
+    {
+      "id": "s5",
+      "kind": "example",
+      "title": "Quattro auto all’incrocio",
+      "html": "<p>Quattro auto arrivano quasi insieme a un incrocio non regolato. Ognuna deve dare la precedenza a quella alla propria destra. In pratica si crea una catena: A cede a B, B cede a C, C cede a D, D cede ad A. Per uscirne, basta un gesto o un rallentamento: la precedenza è una regola, ma la collaborazione evita i blocchi.</p>"
+    },
+    {
+      "id": "s6",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Passa prima chi arriva prima»: <strong>falso</strong>. Conta la posizione, non l’ordine di arrivo.</li><li>«La precedenza è a sinistra»: <strong>falso</strong>. È a destra, salvo segnali.</li><li>«Chi esce da un passo carrabile ha la precedenza»: <strong>falso</strong>. Deve cederla.</li><li>«L’ambulanza deve rispettare le precedenze come tutti»: <strong>falso</strong>. Con sirena e lampeggiante va lasciata passare.</li></ul>"
+    },
+    {
+      "id": "s7",
+      "kind": "trick",
+      "title": "Destra prima di tutto",
+      "html": "<p>Se non vedi segnali, semafori o agenti, guarda a <strong>destra</strong>. Se c’è qualcuno, lascialo passare. Poi guarda a sinistra. La destra è la regola; la sinistra è la verifica.</p>"
+    },
+    {
+      "id": "s8",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Senza segnalazioni, precedenza a chi viene da destra.</li><li>Segnali, semafori e agenti possono modificare la regola.</li><li>Pedoni, mezzi di soccorso e tram hanno precedenze specifiche.</li><li>Chi esce da un’area privata deve dare la precedenza.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-PRE-01",
+    "Q-PRE-02",
+    "Q-PRE-03",
+    "Q-PRE-04",
+    "Q-PRE-05"
+  ]
+}

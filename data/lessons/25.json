@@ -1,0 +1,76 @@
+{
+  "id": "L25",
+  "order": 25,
+  "part": 4,
+  "topic": "ambiente",
+  "title": "Ambiente, consumi e responsabilità",
+  "subtitle": "Guidare bene conviene anche al pianeta, e a chi condivide la strada con te.",
+  "minutes": 11,
+  "level": 2,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "ambiente",
+    "consumi",
+    "eco-driving",
+    "emissioni",
+    "pneumatici",
+    "rifiuti",
+    "utenti deboli"
+  ],
+  "objectives": [
+    "Adottare uno stile di guida che riduce consumi ed emissioni.",
+    "Sapere cosa controllare per consumare meno.",
+    "Comportarti in modo responsabile verso ambiente e altri utenti."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "La strada è un bene comune",
+      "html": "<p>Ogni scelta alla guida ha un effetto su consumi, emissioni, rumore e sicurezza degli altri. Guidare in modo responsabile non significa andare piano: significa guidare in modo fluido, prevedibile e rispettoso.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Eco-guida: cosa fare",
+      "html": "<ul><li>Accelera gradualmente e mantieni una velocità costante.</li><li>Cambia marcia senza far salire troppo i giri.</li><li>Mantieni la pressione dei pneumatici corretta: consuma meno e consuma meno anche il pneumatico.</li><li>Evita carichi inutili e portapacchi vuoti che aumentano la resistenza.</li><li>Spegni il motore durante le soste prolungate, se il veicolo lo prevede.</li><li>Prevedi il traffico: accelerare e frenare di continuo consuma di più.</li><li>Usa il climatizzatore con moderazione.</li><li>Condividi l’auto quando puoi e usa i mezzi pubblici per i tragitti brevi.</li></ul>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Manutenzione e rifiuti",
+      "html": "<p>La manutenzione regolare riduce consumi ed emissioni: filtri, candele, olio, freni e pneumatici. L’olio esausto, le batterie e i pneumatici non vanno mai gettati nell’ambiente: vanno portati nei centri di raccolta autorizzati. Anche un lavaggio con prodotti non adatti può inquinare le acque.</p><p>Il rumore è una forma di inquinamento: evitare clacson inutili, stereo a volume alto e motori troppo rumorosi è parte del rispetto per chi vive e cammina sulla strada.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Tragitto casa-scuola",
+      "html": "<p>Un tragitto di 3 km in città: a piedi o in bici è spesso più veloce che in auto, e non produce emissioni. Se devi usare l’auto, parti con calma, evita di scaldare il motore da fermo e mantieni un’andatura regolare. Non serve correre tra un semaforo e l’altro: consumi e freni di più per guadagnare pochi secondi.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«La pressione dei pneumatici non incide sui consumi»: <strong>falso</strong>. Una pressione bassa aumenta la resistenza e i consumi.</li><li>«Tenere il motore acceso da fermo non consuma»: <strong>falso</strong>. Consuma e inquina.</li><li>«L’olio esausto si può buttare nel lavandino»: <strong>falso</strong>. Va smaltito correttamente.</li><li>«L’eco-guida è solo una questione di ambiente, non di sicurezza»: <strong>falso</strong>. Una guida fluida è anche più sicura.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "Fluido, leggero, curato",
+      "html": "<p><strong>Fluido</strong> nelle accelerazioni e nelle frenate, <strong>leggero</strong> nei carichi inutili, <strong>curato</strong> nella manutenzione. Tre parole che riducono consumi, emissioni e stress.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Guida fluida, marce adeguate, pressione corretta, carichi ridotti.</li><li>Manutenzione regolare e smaltimento corretto dei rifiuti.</li><li>Rumore e clacson: rispetta chi vive e cammina sulla strada.</li><li>Condividi l’auto e usa i mezzi pubblici quando puoi.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-AMB-01",
+    "Q-AMB-02",
+    "Q-AMB-03",
+    "Q-AMB-04",
+    "Q-AMB-05"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "L03",
+  "order": 3,
+  "part": 1,
+  "topic": "precedenza-segnali",
+  "title": "Segnali di precedenza",
+  "subtitle": "Stop, dare precedenza, diritto di precedenza: chi passa e chi aspetta.",
+  "minutes": 12,
+  "level": 1,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "stop",
+    "dare precedenza",
+    "diritto di precedenza",
+    "intersezione",
+    "passaggio a livello"
+  ],
+  "objectives": [
+    "Riconoscere i segnali di precedenza dalla forma.",
+    "Distinguere l’obbligo di arresto dall’obbligo di cedere il passo.",
+    "Capire quando hai il diritto di precedenza e quando invece devi cederlo."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Le forme che contano",
+      "html": "<p>I segnali di precedenza hanno forme particolari proprio per essere riconoscibili da lontano, anche di notte o con la neve. Sono pochi, ma decidono chi passa per primo a un incrocio.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "I quattro segnali fondamentali",
+      "html": "<ul><li><strong>STOP</strong>: ottagono rosso con scritta bianca. Impone di <strong>fermarsi completamente</strong> in corrispondenza della linea di arresto (o del bordo della carreggiata) e di dare la precedenza a chi arriva sulle strade che si incrociano. Non basta rallentare: bisogna fermarsi.</li><li><strong>Dare precedenza</strong>: triangolo con la punta rivolta verso il basso. Impone di rallentare e, se necessario, fermarsi per lasciar passare chi ha la precedenza. Non impone l’arresto se la strada è libera.</li><li><strong>Diritto di precedenza</strong>: rombo giallo con bordo bianco. Indica che percorri una strada con diritto di precedenza: agli incroci successivi hai la precedenza, salvo diversa segnalazione.</li><li><strong>Fine del diritto di precedenza</strong>: rombo giallo barrato. Da quel punto non hai più la precedenza garantita: valgono le regole generali o i segnali successivi.</li></ul><p>Altri segnali utili: <strong>intersezione con precedenza a destra</strong> (triangolo con una croce), <strong>precedenza nei sensi unici alternati</strong> (freccia rossa e freccia nera), <strong>distanza dal passaggio a livello</strong> (pannelli con barre oblique).</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Stop e dare precedenza non sono uguali",
+      "html": "<p>Con il <strong>dare precedenza</strong> puoi passare senza fermarti se non arriva nessuno. Con lo <strong>STOP</strong> devi fermarti sempre, anche se la strada sembra libera. È una differenza che all’esame viene chiesta spesso.</p><p>Fermarsi «in corrispondenza del segnale» non basta: bisogna fermarsi alla linea di arresto, se c’è, oppure nel punto da cui si ha la migliore visibilità senza invadere l’incrocio.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "All’incrocio con lo STOP",
+      "html": "<p>Arrivi a un incrocio con lo STOP. Ti fermi completamente, guardi a destra e a sinistra, controlli anche i ciclisti e i pedoni. Solo quando hai la certezza che la strada è libera riparti. Se un’auto arriva da sinistra e ha la precedenza, la lasci passare: non importa che tu sia arrivata prima, lo STOP ti obbliga a cedere il passo.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Con lo STOP basta rallentare se non arriva nessuno»: <strong>falso</strong>. Bisogna arrestarsi.</li><li>«Il dare precedenza obbliga sempre a fermarsi»: <strong>falso</strong>. Obbliga a cedere il passo, fermandosi solo se serve.</li><li>«Il rombo giallo è un segnale di pericolo»: <strong>falso</strong>. Indica il diritto di precedenza.</li><li>«Il fine del diritto di precedenza significa che devo fermarmi»: <strong>falso</strong>. Significa che da lì valgono le regole generali.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "Le forme parlano",
+      "html": "<p><strong>Ottagono = STOP</strong>: è l’unico segnale a otto lati, non si può confondere. <strong>Triangolo rovesciato = cedi il passo</strong>, perché la punta «cede» verso il basso. <strong>Rombo = hai la precedenza</strong>, il diamante è il premio.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>STOP: arresto completo e precedenza a chi arriva.</li><li>Dare precedenza: rallenta e cedi il passo, fermandoti se necessario.</li><li>Rombo giallo: diritto di precedenza; rombo barrato: fine.</li><li>La forma del segnale è la prima cosa da guardare.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-PSE-01",
+    "Q-PSE-02",
+    "Q-PSE-03",
+    "Q-PSE-04",
+    "Q-PSE-05"
+  ]
+}

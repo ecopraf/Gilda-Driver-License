@@ -1,0 +1,26 @@
+<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/2000/svg" style="background:#eef2f9;border-radius:12px">
+  <rect width="640" height="360" fill="#eef2f9"/>
+  <defs>
+    <marker id="arrow-4f46e5" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4f46e5"/></marker>
+    <marker id="arrow-e11d48" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#e11d48"/></marker>
+    <marker id="arrow-0e7490" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0e7490"/></marker>
+  </defs>
+    <rect x="0" y="0" width="640" height="360" fill="#eef2f9"/>
+    <rect x="0" y="250" width="640" height="110" fill="#4a5568"/>
+    <rect x="0" y="238" width="640" height="14" fill="#cbd5e1"/>
+    <line x1="0" y1="252" x2="640" y2="252" stroke="#ffffff" stroke-width="3"/>
+    <rect x="120" y="206" width="10" height="46" fill="#64748b"/>
+    <circle cx="125" cy="200" r="12" fill="#1d4ed8"/>
+    <text x="125" y="205" font-family="Manrope, Inter, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">P</text>
+    <text x="125" y="178" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">fermata bus</text>
+    <g fill="#ffffff"><rect x="430" y="250" width="12" height="38"/><rect x="452" y="250" width="12" height="38"/><rect x="474" y="250" width="12" height="38"/><rect x="496" y="250" width="12" height="38"/></g>
+    <text x="470" y="232" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">attraversamento</text>
+    <line x1="125" y1="300" x2="430" y2="300" stroke="#e11d48" stroke-width="2"/>
+    <line x1="125" y1="292" x2="125" y2="308" stroke="#e11d48" stroke-width="2"/>
+    <line x1="430" y1="292" x2="430" y2="308" stroke="#e11d48" stroke-width="2"/>
+    <text x="277" y="292" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="700" fill="#e11d48" text-anchor="middle">distanza minima</text>
+    <text x="320" y="62" font-family="Manrope, Inter, sans-serif" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">Dove non puoi fermarti né sostare</text>
+    <text x="320" y="88" font-family="Manrope, Inter, sans-serif" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">Incoroci, attraversamenti, curve e dossi: almeno 5 metri prima.</text>
+    <text x="320" y="108" font-family="Manrope, Inter, sans-serif" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">Fermate dei mezzi pubblici: la sosta è vietata a meno di 15 metri.</text>
+    <text x="320" y="340" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Non creare pericolo o intralcio: la sosta deve lasciare libero il passaggio.</text>
+  </svg>

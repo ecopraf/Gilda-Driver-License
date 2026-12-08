@@ -1,0 +1,76 @@
+{
+  "id": "L21",
+  "order": 21,
+  "part": 4,
+  "topic": "equipaggiamento",
+  "title": "Equipaggiamento e stabilità",
+  "subtitle": "Pneumatici, triangolo, giubbotto: ciò che deve esserci e ciò che va controllato.",
+  "minutes": 12,
+  "level": 2,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "pneumatici",
+    "battistrada",
+    "triangolo",
+    "giubbotto retroriflettente",
+    "estintore",
+    "pressione",
+    "aquaplaning"
+  ],
+  "objectives": [
+    "Conoscere l’equipaggiamento obbligatorio.",
+    "Controllare pneumatici e stabilità del veicolo.",
+    "Capire cosa fare in caso di aquaplaning."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "La sicurezza comincia dal veicolo",
+      "html": "<p>Anche la guida più attenta non basta se l’auto non è in ordine. Pneumatici lisci, freni stanchi o carico mal distribuito riducono il controllo proprio quando serve.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Cosa deve esserci",
+      "html": "<ul><li><strong>Triangolo di emergenza</strong>: obbligatorio per i veicoli a motore. Serve a segnalare un veicolo fermo.</li><li><strong>Giubbotto retroriflettente</strong>: obbligatorio da indossare quando si scende fuori dal veicolo di notte o con scarsa visibilità.</li><li><strong>Ruota di scorta</strong> (o kit di riparazione) e attrezzi per il cambio ruota.</li><li><strong>Pneumatici</strong> in buono stato, con battistrada di almeno <strong>1,6 mm</strong>.</li><li><strong>Luci</strong> funzionanti, tergicristalli efficienti, liquido lavavetri.</li></ul><p>L’estintore non è obbligatorio per le autovetture private, ma è consigliato. La cassetta di primo soccorso è consigliata, anche se non obbligatoria per la patente B. Le catene da neve o gli pneumatici invernali servono quando richiesti dalla segnaletica o dalle condizioni.</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Pneumatici e stabilità",
+      "html": "<p>La pressione va controllata a freddo, seguendo i valori indicati dal costruttore. Una pressione troppo bassa aumenta il consumo, consuma i bordi del battistrada e peggiora la tenuta; troppo alta riduce l’impronta a terra.</p><p>Il battistrada sotto 1,6 mm non smaltisce l’acqua: aumenta il rischio di <strong>aquaplaning</strong>, cioè il galleggiamento del pneumatico sull’acqua. In quel caso non frenare bruscamente e non sterzare con violenza: solleva il piede dall’acceleratore e mantieni il volante fermo finché le ruote riprendono aderenza.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Prima di un viaggio",
+      "html": "<p>Prima di partire controlli pressione e battistrada, luci, livello dell’olio e del liquido lavavetri. Verifichi che triangolo e giubbotto siano a bordo. Sistemi i bagagli in modo uniforme e fissi gli oggetti pesanti. Se il viaggio è lungo, fai una pausa ogni due ore: la stanchezza è un guasto invisibile.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Il battistrada minimo è 1 mm»: <strong>falso</strong>. È 1,6 mm.</li><li>«L’estintore è obbligatorio su tutte le auto private»: <strong>falso</strong>. È consigliato, non obbligatorio per le autovetture.</li><li>«Il giubbotto retroriflettente serve solo a chi guida di notte in città»: <strong>falso</strong>. Va indossato quando si scende fuori dal veicolo in condizioni di scarsa visibilità.</li><li>«Con l’aquaplaning bisogna frenare forte»: <strong>falso</strong>. Si solleva l’acceleratore e si mantiene il volante fermo.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "1,6 mm e due oggetti",
+      "html": "<p>Ricorda: <strong>1,6 mm</strong> di battistrada, <strong>triangolo</strong> e <strong>giubbotto</strong> a bordo. Poi pressione, luci, freni. Se il battistrada è liscio, l’acqua diventa una pista di pattinaggio.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Battistrada minimo 1,6 mm; pressione controllata a freddo.</li><li>Triangolo e giubbotto retroriflettente obbligatori.</li><li>Estintore e cassetta di primo soccorso consigliati, non obbligatori per le auto private.</li><li>Aquaplaning: niente frenate brusche, volante fermo, piede leggero.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-EQU-01",
+    "Q-EQU-02",
+    "Q-EQU-03",
+    "Q-EQU-04",
+    "Q-EQU-05"
+  ]
+}

@@ -1,0 +1,1751 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "categories": [
+    {
+      "id": "pericolo",
+      "label": "Segnali di pericolo"
+    },
+    {
+      "id": "precedenza",
+      "label": "Segnali di precedenza"
+    },
+    {
+      "id": "divieto",
+      "label": "Segnali di divieto"
+    },
+    {
+      "id": "obbligo",
+      "label": "Segnali di obbligo"
+    },
+    {
+      "id": "indicazione",
+      "label": "Segnali di indicazione"
+    },
+    {
+      "id": "pannelli",
+      "label": "Pannelli integrativi"
+    },
+    {
+      "id": "complementari",
+      "label": "Segnali complementari"
+    },
+    {
+      "id": "temporanei",
+      "label": "Segnali temporanei e cantieri"
+    },
+    {
+      "id": "orizzontale",
+      "label": "Segnaletica orizzontale"
+    },
+    {
+      "id": "luminosi",
+      "label": "Segnali luminosi"
+    }
+  ],
+  "signs": [
+    {
+      "code": null,
+      "keywords": [
+        "curva",
+        "destra",
+        "pericolo",
+        "triangolo"
+      ],
+      "lesson": "L02",
+      "id": "curva-destra",
+      "category": "pericolo",
+      "name": "Curva a destra",
+      "shape": "danger",
+      "symbol": "curveRight",
+      "meaning": "Avvisa che la strada curva verso destra.",
+      "behavior": "Rallenta prima della curva e mantieni la corsia.",
+      "limits": "Di norma 150 m prima del punto pericoloso fuori dai centri abitati.",
+      "example": "In extraurbana vedi il triangolo: riduci la velocità prima di entrare, non dentro la curva.",
+      "mistakes": [
+        "Pensare che indichi un divieto: è un avviso di pericolo.",
+        "Frenare solo dentro la curva, rischiando di allargarsi."
+      ],
+      "officialImage": "assets/images/official/4.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "curva",
+        "sinistra"
+      ],
+      "lesson": "L02",
+      "id": "curva-sinistra",
+      "category": "pericolo",
+      "name": "Curva a sinistra",
+      "shape": "danger",
+      "symbol": "curveLeft",
+      "meaning": "Avvisa che la strada curva verso sinistra.",
+      "behavior": "Rallenta e resta nella tua corsia.",
+      "limits": "Di norma 150 m prima fuori dai centri abitati.",
+      "example": "Su una strada di montagna la curva è stretta: entra piano e guarda l’uscita.",
+      "mistakes": [
+        "Confondere il senso della curva.",
+        "Sorpassare in curva: è vietato."
+      ],
+      "officialImage": "assets/images/official/5.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "doppia curva",
+        "tornante"
+      ],
+      "lesson": "L02",
+      "id": "doppia-curva",
+      "category": "pericolo",
+      "name": "Doppia curva",
+      "shape": "danger",
+      "symbol": "doubleCurve",
+      "meaning": "Avvisa due curve vicine; la prima è nel senso indicato.",
+      "behavior": "Rallenta e non sorpassare.",
+      "limits": "150 m prima fuori dai centri abitati.",
+      "example": "Curva a destra e poi a sinistra: preparati a correggere lo sterzo due volte.",
+      "mistakes": [
+        "Invertire l’ordine delle curve.",
+        "Considerarlo un divieto di transito."
+      ],
+      "officialImage": "assets/images/official/6.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "dosso",
+        "salita",
+        "visibilità"
+      ],
+      "lesson": "L02",
+      "id": "dosso",
+      "category": "pericolo",
+      "name": "Dosso",
+      "shape": "danger",
+      "symbol": "bump",
+      "meaning": "Avvisa una salita che può nascondere la visuale.",
+      "behavior": "Rallenta e non sorpassare: non vedi oltre.",
+      "limits": "150 m prima fuori dai centri abitati.",
+      "example": "Dietro il dosso può esserci una coda: arriva a velocità tale da poterti fermare.",
+      "mistakes": [
+        "Sorpassare sul dosso.",
+        "Pensare che sia una cunetta."
+      ],
+      "officialImage": "assets/images/official/2.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "cunetta",
+        "avvallamento"
+      ],
+      "lesson": "L02",
+      "id": "cunetta",
+      "category": "pericolo",
+      "name": "Cunetta",
+      "shape": "danger",
+      "symbol": "dip",
+      "meaning": "Avvisa un avvallamento della strada.",
+      "behavior": "Riduci la velocità per non perdere aderenza.",
+      "limits": "150 m prima fuori dai centri abitati.",
+      "example": "Con la pioggia la cunetta può raccogliere acqua: attraversala piano.",
+      "mistakes": [
+        "Confonderla con un dosso.",
+        "Mantenere velocità alta."
+      ],
+      "officialImage": "assets/images/official/3.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "strettoia",
+        "restringimento"
+      ],
+      "lesson": "L02",
+      "id": "strettoia",
+      "category": "pericolo",
+      "name": "Strettoia",
+      "shape": "danger",
+      "symbol": "narrowBoth",
+      "meaning": "Avvisa che la carreggiata si restringe.",
+      "behavior": "Rallenta e, se serve, lascia passare chi ha la precedenza.",
+      "limits": "150 m prima fuori dai centri abitati.",
+      "example": "In un ponte stretto due auto non passano insieme: rispetta l’eventuale senso unico alternato.",
+      "mistakes": [
+        "Accelerare per passare prima.",
+        "Ignorare il restringimento."
+      ],
+      "officialImage": "assets/images/official/19.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "sdrucciolevole",
+        "scivoloso",
+        "pioggia"
+      ],
+      "lesson": "L02",
+      "id": "sdrucciolevole",
+      "category": "pericolo",
+      "name": "Strada sdrucciolevole",
+      "shape": "danger",
+      "symbol": "slippery",
+      "meaning": "Avvisa un tratto con aderenza ridotta.",
+      "behavior": "Riduci la velocità ed evita frenate e sterzate brusche.",
+      "limits": "150 m prima fuori dai centri abitati.",
+      "example": "Con pioggia o foglie bagnate lo spazio di frenata aumenta.",
+      "mistakes": [
+        "Frenare bruscamente sul tratto scivoloso.",
+        "Pensare che valga solo con la pioggia."
+      ],
+      "officialImage": "assets/images/official/24.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "bambini",
+        "scuola"
+      ],
+      "lesson": "L02",
+      "id": "bambini",
+      "category": "pericolo",
+      "name": "Bambini",
+      "shape": "danger",
+      "symbol": "children",
+      "meaning": "Avvisa la possibile presenza di bambini.",
+      "behavior": "Rallenta molto e preparati a fermarti.",
+      "limits": "Spesso vicino a scuole e parchi.",
+      "example": "Un bambino può sbucare tra le auto parcheggiate.",
+      "mistakes": [
+        "Mantenere la velocità perché non vedi bambini.",
+        "Confonderlo con l’attraversamento pedonale."
+      ],
+      "officialImage": "assets/images/official/25.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "pedoni",
+        "attraversamento"
+      ],
+      "lesson": "L02",
+      "id": "pedoni",
+      "category": "pericolo",
+      "name": "Attraversamento pedonale (pericolo)",
+      "shape": "danger",
+      "symbol": "pedestrian",
+      "meaning": "Avvisa un attraversamento pedonale più avanti.",
+      "behavior": "Rallenta e dai precedenza ai pedoni.",
+      "limits": "150 m prima fuori dai centri abitati.",
+      "example": "In prossimità delle strisce, un pedone può iniziare a attraversare.",
+      "mistakes": [
+        "Confonderlo con il segnale di divieto di transito ai pedoni.",
+        "Non rallentare."
+      ],
+      "officialImage": "assets/images/official/15.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "bici",
+        "ciclisti",
+        "pista"
+      ],
+      "lesson": "L02",
+      "id": "ciclisti",
+      "category": "pericolo",
+      "name": "Attraversamento ciclisti",
+      "shape": "danger",
+      "symbol": "bikes",
+      "meaning": "Avvisa un possibile attraversamento di ciclisti.",
+      "behavior": "Rallenta e lascia spazio laterale.",
+      "limits": "150 m prima fuori dai centri abitati.",
+      "example": "Una pista ciclabile attraversa la strada: controlla entrambi i lati.",
+      "mistakes": [
+        "Sottovalutare la velocità di una bici.",
+        "Sorpassare in prossimità dell’attraversamento."
+      ],
+      "officialImage": "assets/images/official/16.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "animali",
+        "bestiame"
+      ],
+      "lesson": "L02",
+      "id": "animali",
+      "category": "pericolo",
+      "name": "Animali",
+      "shape": "danger",
+      "symbol": "animals",
+      "meaning": "Avvisa la possibile presenza di animali.",
+      "behavior": "Rallenta e non usare il clacson in modo brusco.",
+      "limits": "Frequente in zone rurali.",
+      "example": "Una mucca può attraversare la strada all’improvviso.",
+      "mistakes": [
+        "Accelerare per superare l’animale.",
+        "Pensare che riguardi solo cani e gatti."
+      ],
+      "officialImage": "assets/images/official/26.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "lavori",
+        "cantiere"
+      ],
+      "lesson": "L10",
+      "id": "lavori",
+      "category": "pericolo",
+      "name": "Lavori",
+      "shape": "danger",
+      "symbol": "roadworks",
+      "meaning": "Avvisa un cantiere o lavori sulla carreggiata.",
+      "behavior": "Rallenta, aumenta la distanza e segui le deviazioni.",
+      "limits": "Può essere temporaneo (fondo giallo).",
+      "example": "Operai e mezzi possono essere presenti sulla strada.",
+      "mistakes": [
+        "Ignorare il segnale se non si vedono operai.",
+        "Spostare coni e barriere."
+      ],
+      "officialImage": "assets/images/official/275.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "treno",
+        "binari",
+        "passaggio a livello"
+      ],
+      "lesson": "L02",
+      "id": "passaggio-livello",
+      "category": "pericolo",
+      "name": "Passaggio a livello",
+      "shape": "danger",
+      "symbol": "levelCrossing",
+      "meaning": "Avvisa un incrocio con la ferrovia.",
+      "behavior": "Rallenta e non impegnare i binari se non hai spazio oltre.",
+      "limits": "Con o senza barriere; rispetta luci e segnali.",
+      "example": "Se la coda si ferma oltre i binari, non entrare.",
+      "mistakes": [
+        "Fermarsi sopra i binari.",
+        "Ignorare le barriere abbassate."
+      ],
+      "officialImage": "assets/images/official/8.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "massi",
+        "frana"
+      ],
+      "lesson": "L02",
+      "id": "caduta-massi",
+      "category": "pericolo",
+      "name": "Caduta massi",
+      "shape": "danger",
+      "symbol": "fallingRocks",
+      "meaning": "Avvisa il rischio di caduta sassi.",
+      "behavior": "Rallenta e non fermarti sotto versanti instabili.",
+      "limits": "150 m prima fuori dai centri abitati.",
+      "example": "Dopo forti piogge il rischio aumenta.",
+      "mistakes": [
+        "Sostare ai piedi di una parete rocciosa.",
+        "Mantenere velocità alta."
+      ],
+      "officialImage": "assets/images/official/32.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "vento",
+        "raffica"
+      ],
+      "lesson": "L02",
+      "id": "vento-laterale",
+      "category": "pericolo",
+      "name": "Vento laterale",
+      "shape": "danger",
+      "symbol": "wind",
+      "meaning": "Avvisa forti raffiche di vento laterale.",
+      "behavior": "Riduci la velocità e mantieni saldamente il volante.",
+      "limits": "Tipico su ponti e tratti esposti.",
+      "example": "Un’auto alta può essere spostata lateralmente.",
+      "mistakes": [
+        "Sottovalutare le raffiche.",
+        "Sorpassare mezzi alti in zona ventosa."
+      ],
+      "officialImage": "assets/images/official/37.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "stop",
+        "fermarsi",
+        "precedenza"
+      ],
+      "lesson": "L03",
+      "id": "stop",
+      "category": "precedenza",
+      "name": "STOP",
+      "shape": "stop",
+      "symbol": "text",
+      "meaning": "Impone l’arresto completo e di dare la precedenza.",
+      "behavior": "Fermati alla linea di arresto e riparti solo quando la strada è libera.",
+      "limits": "Obbligo di arresto sempre, anche se non arriva nessuno.",
+      "example": "All’incrocio ti fermi, guardi a destra e a sinistra, poi parti.",
+      "mistakes": [
+        "Rallentare senza fermarsi.",
+        "Fermarsi dopo la linea, invadendo l’incrocio."
+      ],
+      "officialImage": "assets/images/official/41.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "dare precedenza",
+        "cedi il passo"
+      ],
+      "lesson": "L03",
+      "id": "dare-precedenza",
+      "category": "precedenza",
+      "name": "Dare precedenza",
+      "shape": "giveway",
+      "symbol": "text",
+      "meaning": "Impone di cedere il passo a chi ha la precedenza.",
+      "behavior": "Rallenta e fermati se necessario.",
+      "limits": "Non impone l’arresto se la strada è libera.",
+      "example": "All’ingresso di una rotatoria lasci passare chi è già dentro.",
+      "mistakes": [
+        "Fermarsi sempre come allo STOP.",
+        "Entrare senza guardare."
+      ],
+      "officialImage": "assets/images/official/40.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "rombo",
+        "precedenza"
+      ],
+      "lesson": "L03",
+      "id": "diritto-precedenza",
+      "category": "precedenza",
+      "name": "Diritto di precedenza",
+      "shape": "priority",
+      "symbol": "text",
+      "meaning": "Indica una strada con diritto di precedenza.",
+      "behavior": "Agli incroci successivi hai la precedenza, salvo diversa segnalazione.",
+      "limits": "Non vale dopo il segnale di fine.",
+      "example": "Su una strada principale hai la precedenza sulle laterali.",
+      "mistakes": [
+        "Pensare che dia precedenza assoluta.",
+        "Ignorare lo STOP successivo."
+      ],
+      "officialImage": "assets/images/official/52.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "fine precedenza"
+      ],
+      "lesson": "L03",
+      "id": "fine-diritto",
+      "category": "precedenza",
+      "name": "Fine del diritto di precedenza",
+      "shape": "priority-end",
+      "symbol": "text",
+      "meaning": "Indica che il diritto di precedenza è terminato.",
+      "behavior": "Da quel punto valgono le regole generali o i segnali successivi.",
+      "limits": "Il rombo è barrato.",
+      "example": "Dopo il segnale devi rispettare la precedenza a destra.",
+      "mistakes": [
+        "Continuare a rivendicare la precedenza.",
+        "Confonderlo con un divieto."
+      ],
+      "officialImage": "assets/images/official/46.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "incrocio",
+        "destra"
+      ],
+      "lesson": "L17",
+      "id": "intersezione-destra",
+      "category": "precedenza",
+      "name": "Intersezione con precedenza a destra",
+      "shape": "danger",
+      "symbol": "crossroad",
+      "meaning": "Avvisa un incrocio in cui vale la precedenza a destra.",
+      "behavior": "Rallenta e cedi il passo a chi viene da destra.",
+      "limits": "Il segnale è di pericolo, ma richiama una regola di precedenza.",
+      "example": "Arrivi all’incrocio e vedi un’auto a destra: la lasci passare.",
+      "mistakes": [
+        "Pensare di avere la precedenza.",
+        "Confonderlo con un incrocio con STOP."
+      ],
+      "officialImage": "assets/images/official/44.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "senso vietato",
+        "contromano",
+        "no entry"
+      ],
+      "lesson": "L04",
+      "id": "senso-vietato",
+      "category": "divieto",
+      "name": "Senso vietato",
+      "shape": "no-entry",
+      "symbol": "text",
+      "meaning": "Vieta l’accesso in quel senso di marcia.",
+      "behavior": "Non entrare: è l’uscita di una strada a senso unico o un accesso vietato.",
+      "limits": "Vale per tutti i veicoli, salvo diversa indicazione.",
+      "example": "Lo trovi all’uscita di una strada a senso unico: entrando andresti contromano.",
+      "mistakes": [
+        "Confonderlo con il divieto di transito.",
+        "Entrare pensando che sia a senso unico alternato."
+      ],
+      "officialImage": "assets/images/official/55.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "divieto transito",
+        "chiuso"
+      ],
+      "lesson": "L04",
+      "id": "divieto-transito",
+      "category": "divieto",
+      "name": "Divieto di transito",
+      "shape": "prohibition",
+      "symbol": "car",
+      "meaning": "Vieta il transito a tutti i veicoli o alla categoria indicata.",
+      "behavior": "Non proseguire in quel tratto.",
+      "limits": "Vale fino al prossimo incrocio o al segnale di fine, salvo pannelli.",
+      "example": "Una strada chiusa ai veicoli: devi scegliere un altro percorso.",
+      "mistakes": [
+        "Pensare che valga solo per le auto se il simbolo è generico.",
+        "Ignorare i pannelli sotto il segnale."
+      ],
+      "officialImage": "assets/images/official/54.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "sorpasso",
+        "divieto"
+      ],
+      "lesson": "L15",
+      "id": "divieto-sorpasso",
+      "category": "divieto",
+      "name": "Divieto di sorpasso",
+      "shape": "prohibition",
+      "symbol": "overtaking",
+      "meaning": "Vieta di superare i veicoli a motore.",
+      "behavior": "Resta dietro e aspetta la fine del divieto.",
+      "limits": "Vale fino al segnale di fine o al prossimo incrocio.",
+      "example": "In un tratto con poca visibilità non puoi superare il camion che ti precede.",
+      "mistakes": [
+        "Sorpassare comunque se la strada sembra libera.",
+        "Pensare che valga solo per i camion."
+      ],
+      "officialImage": "assets/images/official/56.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "divieto sosta",
+        "parcheggio"
+      ],
+      "lesson": "L05",
+      "id": "divieto-sosta",
+      "category": "divieto",
+      "name": "Divieto di sosta",
+      "shape": "no-parking",
+      "symbol": "text",
+      "meaning": "Vieta di lasciare il veicolo in sosta.",
+      "behavior": "Puoi fermarti brevemente, ma non sostare.",
+      "limits": "Vale nel tratto indicato, salvo pannelli.",
+      "example": "Puoi far scendere un passeggero, ma non lasciare l’auto.",
+      "mistakes": [
+        "Pensare che vieti anche la fermata.",
+        "Parcheggiare con le luci di emergenza."
+      ],
+      "officialImage": "assets/images/official/84.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "divieto fermata"
+      ],
+      "lesson": "L05",
+      "id": "divieto-fermata",
+      "category": "divieto",
+      "name": "Divieto di fermata",
+      "shape": "no-stopping",
+      "symbol": "text",
+      "meaning": "Vieta sia la fermata sia la sosta.",
+      "behavior": "Non fermarti nemmeno per far salire o scendere qualcuno.",
+      "limits": "La X rossa distingue questo segnale dal divieto di sosta.",
+      "example": "Davanti a un passo carrabile non puoi fermarti neppure un attimo.",
+      "mistakes": [
+        "Fermarsi «solo un minuto».",
+        "Confonderlo con il divieto di sosta."
+      ],
+      "officialImage": "assets/images/official/85.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "limite",
+        "50",
+        "velocità"
+      ],
+      "lesson": "L13",
+      "id": "limite-50",
+      "category": "divieto",
+      "name": "Limite di velocità 50 km/h",
+      "shape": "prohibition",
+      "symbol": "speed",
+      "value": 50,
+      "meaning": "Indica la velocità massima consentita: 50 km/h.",
+      "behavior": "Non superare i 50 km/h.",
+      "limits": "Vale fino al segnale di fine o a un nuovo limite.",
+      "example": "In un tratto urbano con scuole il limite può essere abbassato a 50 o meno.",
+      "mistakes": [
+        "Considerarlo una velocità consigliata.",
+        "Superarlo durante un sorpasso."
+      ],
+      "officialImage": "assets/images/signs/limite-50.svg"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "limite",
+        "30",
+        "zona 30"
+      ],
+      "lesson": "L13",
+      "id": "limite-30",
+      "category": "divieto",
+      "name": "Limite di velocità 30 km/h",
+      "shape": "prohibition",
+      "symbol": "speed",
+      "value": 30,
+      "meaning": "Indica la velocità massima consentita: 30 km/h.",
+      "behavior": "Riduci a 30 km/h o meno.",
+      "limits": "Tipico nelle zone residenziali o vicino alle scuole.",
+      "example": "In una zona 30 i pedoni hanno più spazio e tempo.",
+      "mistakes": [
+        "Mantenere i 50 km/h urbani.",
+        "Pensare che sia un limite minimo."
+      ],
+      "officialImage": "assets/images/signs/limite-30.svg"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "limite",
+        "90"
+      ],
+      "lesson": "L13",
+      "id": "limite-90",
+      "category": "divieto",
+      "name": "Limite di velocità 90 km/h",
+      "shape": "prohibition",
+      "symbol": "speed",
+      "value": 90,
+      "meaning": "Indica la velocità massima consentita: 90 km/h.",
+      "behavior": "Non superare i 90 km/h.",
+      "limits": "Può essere inferiore al limite ordinario della strada.",
+      "example": "Su un’extraurbana con curve il limite scende a 90.",
+      "mistakes": [
+        "Ignorare il cartello perché il limite ordinario è più alto.",
+        "Superarlo in discesa."
+      ],
+      "officialImage": "assets/images/signs/limite-90.svg"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "clacson",
+        "rumore"
+      ],
+      "lesson": "L20",
+      "id": "divieto-clacson",
+      "category": "divieto",
+      "name": "Divieto di segnalazioni acustiche",
+      "shape": "prohibition",
+      "symbol": "horn",
+      "meaning": "Vieta l’uso del clacson.",
+      "behavior": "Non usare il clacson, salvo pericolo immediato.",
+      "limits": "Tipico vicino a ospedali e zone residenziali.",
+      "example": "In città non usi il clacson per far spostare chi ti precede.",
+      "mistakes": [
+        "Usarlo per protestare.",
+        "Pensare che valga solo di notte."
+      ],
+      "officialImage": "assets/images/official/59.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "bici",
+        "divieto"
+      ],
+      "lesson": "L04",
+      "id": "divieto-bici",
+      "category": "divieto",
+      "name": "Divieto di transito ai velocipedi",
+      "shape": "prohibition",
+      "symbol": "bike",
+      "meaning": "Vieta il transito alle biciclette.",
+      "behavior": "I ciclisti devono seguire un percorso alternativo.",
+      "limits": "Vale per i velocipedi, non per tutti i veicoli.",
+      "example": "In una galleria vietata alle bici, il ciclista deve deviare.",
+      "mistakes": [
+        "Pensare che valga per tutti i veicoli.",
+        "Ignorare il divieto con la bici."
+      ],
+      "officialImage": "assets/images/official/63.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "pedoni",
+        "divieto"
+      ],
+      "lesson": "L04",
+      "id": "divieto-pedoni",
+      "category": "divieto",
+      "name": "Divieto di transito ai pedoni",
+      "shape": "prohibition",
+      "symbol": "person",
+      "meaning": "Vieta il transito ai pedoni.",
+      "behavior": "I pedoni non devono passare in quel tratto.",
+      "limits": "Tipico su strade veloci o in galleria.",
+      "example": "In autostrada i pedoni non possono circolare.",
+      "mistakes": [
+        "Pensare che i pedoni possano sempre passare.",
+        "Confonderlo con il percorso pedonale."
+      ],
+      "officialImage": "assets/images/official/62.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "camion",
+        "mezzi pesanti"
+      ],
+      "lesson": "L04",
+      "id": "divieto-mezzi-pesanti",
+      "category": "divieto",
+      "name": "Divieto di transito ai mezzi pesanti",
+      "shape": "prohibition",
+      "symbol": "truck",
+      "meaning": "Vieta il transito ai veicoli pesanti.",
+      "behavior": "I mezzi oltre la massa indicata devono deviare.",
+      "limits": "Può essere accompagnato da un limite di massa.",
+      "example": "Un camion non può entrare nel centro storico.",
+      "mistakes": [
+        "Pensare che valga per tutti i veicoli.",
+        "Ignorare il pannello con la massa."
+      ],
+      "officialImage": "assets/images/official/68.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "altezza",
+        "ponte"
+      ],
+      "lesson": "L19",
+      "id": "limite-altezza",
+      "category": "divieto",
+      "name": "Limite di altezza",
+      "shape": "prohibition",
+      "symbol": "text",
+      "text": [
+        "3,5 m"
+      ],
+      "textSize": 18,
+      "meaning": "Vieta il transito ai veicoli più alti del valore indicato.",
+      "behavior": "Verifica l’altezza del tuo veicolo prima di passare.",
+      "limits": "Il valore è indicato nel segnale.",
+      "example": "Un furgone alto 3,8 m non può passare sotto un ponte con limite 3,5 m.",
+      "mistakes": [
+        "Sottovalutare il carico sul tetto.",
+        "Pensare che il limite riguardi la larghezza."
+      ],
+      "officialImage": "assets/images/official/76.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "obbligo",
+        "dritto"
+      ],
+      "lesson": "L06",
+      "id": "direzione-dritto",
+      "category": "obbligo",
+      "name": "Direzione obbligatoria: dritto",
+      "shape": "obligation",
+      "symbol": "arrowStraight",
+      "meaning": "Impone di proseguire dritto.",
+      "behavior": "Non svoltare a destra o a sinistra.",
+      "limits": "Vale fino al segnale di fine o all’incrocio successivo.",
+      "example": "In una corsia con freccia dritto puoi solo andare avanti.",
+      "mistakes": [
+        "Svoltare lo stesso.",
+        "Confonderlo con un’indicazione."
+      ],
+      "officialImage": "assets/images/official/93.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "obbligo",
+        "destra"
+      ],
+      "lesson": "L06",
+      "id": "direzione-destra",
+      "category": "obbligo",
+      "name": "Direzione obbligatoria: destra",
+      "shape": "obligation",
+      "symbol": "arrowRight",
+      "meaning": "Impone di svoltare a destra.",
+      "behavior": "Segnala e svolta a destra.",
+      "limits": "Vale per quel punto della viabilità.",
+      "example": "Un’isola di traffico ti obbliga a girare a destra.",
+      "mistakes": [
+        "Andare dritto ignorando il segnale.",
+        "Svoltare a sinistra."
+      ],
+      "officialImage": "assets/images/official/95.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "obbligo",
+        "sinistra"
+      ],
+      "lesson": "L06",
+      "id": "direzione-sinistra",
+      "category": "obbligo",
+      "name": "Direzione obbligatoria: sinistra",
+      "shape": "obligation",
+      "symbol": "arrowLeft",
+      "meaning": "Impone di svoltare a sinistra.",
+      "behavior": "Segnala e svolta a sinistra.",
+      "limits": "Vale per quel punto della viabilità.",
+      "example": "All’uscita di un’area di servizio puoi solo girare a sinistra.",
+      "mistakes": [
+        "Andare dritto.",
+        "Svoltare a destra."
+      ],
+      "officialImage": "assets/images/official/94.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "rotatoria",
+        "obbligo"
+      ],
+      "lesson": "L18",
+      "id": "rotatoria-obbligo",
+      "category": "obbligo",
+      "name": "Rotatoria",
+      "shape": "obligation",
+      "symbol": "roundaboutMandatory",
+      "meaning": "Impone di percorrere la rotatoria nel senso indicato.",
+      "behavior": "Entra nell’anello e percorrilo in senso antiorario.",
+      "limits": "Non dà la precedenza: all’ingresso vale la segnaletica.",
+      "example": "All’ingresso di una rotatoria segui le frecce circolari.",
+      "mistakes": [
+        "Percorrerla in senso orario.",
+        "Pensare che dia la precedenza."
+      ],
+      "officialImage": "assets/images/official/104.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "tenere destra",
+        "isola"
+      ],
+      "lesson": "L06",
+      "id": "tenere-destra",
+      "category": "obbligo",
+      "name": "Tenere la destra",
+      "shape": "obligation",
+      "symbol": "keepRight",
+      "meaning": "Impone di passare a destra di un ostacolo o di un’isola.",
+      "behavior": "Spostati a destra e prosegui.",
+      "limits": "Vale per il punto indicato.",
+      "example": "Un’isola di traffico va lasciata sulla sinistra: passi a destra.",
+      "mistakes": [
+        "Passare a sinistra.",
+        "Ignorare l’ostacolo."
+      ],
+      "officialImage": "assets/images/official/102.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "velocità minima"
+      ],
+      "lesson": "L06",
+      "id": "velocita-minima",
+      "category": "obbligo",
+      "name": "Velocità minima 30 km/h",
+      "shape": "obligation",
+      "symbol": "minSpeed",
+      "value": 30,
+      "meaning": "Impone di non scendere sotto i 30 km/h.",
+      "behavior": "Mantieni una velocità almeno pari a 30 km/h, salvo condizioni che impongano di rallentare.",
+      "limits": "Non è un limite massimo.",
+      "example": "In una corsia riservata ai veicoli lenti puoi trovare una velocità minima.",
+      "mistakes": [
+        "Pensare che sia un limite massimo.",
+        "Rallentare senza motivo sotto il minimo."
+      ],
+      "officialImage": "assets/images/official/105.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "pista ciclabile",
+        "bici"
+      ],
+      "lesson": "L06",
+      "id": "pista-ciclabile",
+      "category": "obbligo",
+      "name": "Pista ciclabile",
+      "shape": "obligation",
+      "symbol": "bike",
+      "meaning": "Indica un percorso riservato ai ciclisti.",
+      "behavior": "I ciclisti devono usarla; gli altri veicoli non devono occuparla.",
+      "limits": "Può essere esclusiva o promiscua, secondo la segnaletica.",
+      "example": "Un’auto non può parcheggiare sulla pista ciclabile.",
+      "mistakes": [
+        "Pensare che sia un semplice consiglio.",
+        "Occuparla con l’auto."
+      ],
+      "officialImage": "assets/images/official/110.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "pedoni",
+        "percorso"
+      ],
+      "lesson": "L06",
+      "id": "percorso-pedonale",
+      "category": "obbligo",
+      "name": "Percorso pedonale",
+      "shape": "obligation",
+      "symbol": "person",
+      "meaning": "Indica un percorso riservato ai pedoni.",
+      "behavior": "I pedoni devono usarlo; i veicoli non devono occuparlo.",
+      "limits": "Può essere separato dalla carreggiata.",
+      "example": "In un parco o lungo un viale, i pedoni seguono il percorso indicato.",
+      "mistakes": [
+        "Percorrerlo in auto.",
+        "Confonderlo con un attraversamento."
+      ],
+      "officialImage": "assets/images/official/108.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "catene",
+        "neve",
+        "inverno"
+      ],
+      "lesson": "L21",
+      "id": "catene-neve",
+      "category": "obbligo",
+      "name": "Catene per neve obbligatorie",
+      "shape": "obligation",
+      "symbol": "snow",
+      "meaning": "Impone l’uso di catene o pneumatici invernali idonei.",
+      "behavior": "Monta le catene o assicurati di avere pneumatici adatti prima di proseguire.",
+      "limits": "Obbligo legato alle condizioni della strada.",
+      "example": "In montagna, con neve, il segnale impone le catene.",
+      "mistakes": [
+        "Proseguire senza catene.",
+        "Pensare che gli pneumatici estivi siano sufficienti."
+      ],
+      "officialImage": "assets/images/official/107.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "parcheggio",
+        "sosta",
+        "P"
+      ],
+      "lesson": "L05",
+      "id": "parcheggio",
+      "category": "indicazione",
+      "name": "Parcheggio",
+      "shape": "parking",
+      "symbol": "text",
+      "meaning": "Indica un’area di parcheggio.",
+      "behavior": "Puoi sostare nell’area indicata, rispettando le regole locali.",
+      "limits": "Può essere gratuito o a pagamento, secondo le strisce e i pannelli.",
+      "example": "Il segnale blu con la P indica il parcheggio più vicino.",
+      "mistakes": [
+        "Pensare che sia sempre gratuito.",
+        "Sostare fuori dagli spazi delimitati."
+      ],
+      "officialImage": "assets/images/official/86.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "ospedale",
+        "pronto soccorso",
+        "H"
+      ],
+      "lesson": "L09",
+      "id": "ospedale",
+      "category": "indicazione",
+      "name": "Ospedale",
+      "shape": "indication",
+      "symbol": "hospital",
+      "meaning": "Indica la presenza di un ospedale o un pronto soccorso.",
+      "behavior": "Prosegui nella direzione indicata; evita rumori inutili.",
+      "limits": "Spesso accompagnato dal divieto di segnalazioni acustiche.",
+      "example": "Segui il cartello con la H per raggiungere il pronto soccorso.",
+      "mistakes": [
+        "Confonderlo con un’area di servizio.",
+        "Usare il clacson nelle vicinanze."
+      ],
+      "officialImage": "assets/images/official/214.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "autostrada",
+        "A1",
+        "verde"
+      ],
+      "lesson": "L09",
+      "id": "autostrada",
+      "category": "indicazione",
+      "name": "Autostrada",
+      "shape": "motorway",
+      "symbol": "text",
+      "text": [
+        "A1",
+        "Autostrada"
+      ],
+      "textSize": 17,
+      "meaning": "Indica l’inizio o l’itinerario di un’autostrada.",
+      "behavior": "Prosegui secondo le indicazioni; in autostrada valgono regole specifiche.",
+      "limits": "Limite ordinario 130 km/h per le auto, salvo segnaletica.",
+      "example": "Il cartello verde con A1 conferma che sei in autostrada.",
+      "mistakes": [
+        "Confonderlo con una strada extraurbana (blu).",
+        "Pensare che il limite sia sempre 130."
+      ],
+      "officialImage": "assets/images/official/200.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "senso unico",
+        "freccia"
+      ],
+      "lesson": "L09",
+      "id": "una-direzione",
+      "category": "indicazione",
+      "name": "Senso unico",
+      "shape": "indication",
+      "symbol": "oneWay",
+      "meaning": "Indica che la strada è a senso unico.",
+      "behavior": "Prosegui nel senso indicato dalla freccia.",
+      "limits": "Vale per tutto il tratto indicato.",
+      "example": "La freccia bianca su fondo blu ti dice che non arriverà traffico opposto.",
+      "mistakes": [
+        "Entrare contromano.",
+        "Pensare che sia un obbligo di svolta."
+      ],
+      "officialImage": "assets/images/official/152.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "senza uscita",
+        "vicolo cieco"
+      ],
+      "lesson": "L09",
+      "id": "strada-senza-uscita",
+      "category": "indicazione",
+      "name": "Strada senza uscita",
+      "shape": "indication",
+      "symbol": "deadEnd",
+      "meaning": "Indica che la strada non prosegue oltre.",
+      "behavior": "Puoi entrare solo se devi raggiungere un luogo lungo la strada.",
+      "limits": "Non è un divieto di transito.",
+      "example": "Un vicolo chiuso: entri solo se abiti lì o devi andare in un’attività.",
+      "mistakes": [
+        "Pensare che sia vietata.",
+        "Aspettarti una via d’uscita dall’altro lato."
+      ],
+      "officialImage": "assets/images/official/224.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "attraversamento",
+        "pedoni"
+      ],
+      "lesson": "L09",
+      "id": "attraversamento-ind",
+      "category": "indicazione",
+      "name": "Attraversamento pedonale (indicazione)",
+      "shape": "indication",
+      "symbol": "crosswalk",
+      "meaning": "Indica un attraversamento pedonale.",
+      "behavior": "Rallenta e lascia passare i pedoni.",
+      "limits": "Può essere accompagnato da strisce bianche.",
+      "example": "Il cartello blu segnala l’attraversamento più avanti.",
+      "mistakes": [
+        "Confonderlo con un divieto per i pedoni.",
+        "Non rallentare."
+      ],
+      "officialImage": "assets/images/official/218.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "carburante",
+        "benzina",
+        "distributore"
+      ],
+      "lesson": "L09",
+      "id": "distributore",
+      "category": "indicazione",
+      "name": "Distributore di carburante",
+      "shape": "indication",
+      "symbol": "fuel",
+      "meaning": "Indica un distributore di carburante.",
+      "behavior": "Prosegui nella direzione indicata per rifornirti.",
+      "limits": "Può indicare la distanza dal distributore.",
+      "example": "In autostrada il cartello indica il prossimo distributore.",
+      "mistakes": [
+        "Pensare che indichi un’officina.",
+        "Ignorare la distanza indicata."
+      ],
+      "officialImage": "assets/images/official/254.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "area servizio",
+        "autostrada"
+      ],
+      "lesson": "L09",
+      "id": "area-servizio",
+      "category": "indicazione",
+      "name": "Area di servizio",
+      "shape": "motorway",
+      "symbol": "text",
+      "text": [
+        "Area di",
+        "servizio"
+      ],
+      "textSize": 16,
+      "meaning": "Indica un’area di servizio autostradale.",
+      "behavior": "Segui l’uscita indicata per fermarti.",
+      "limits": "Può indicare la distanza.",
+      "example": "Dopo molti chilometri, l’area di servizio è il punto per una pausa.",
+      "mistakes": [
+        "Confonderla con un’uscita.",
+        "Fermarsi in corsia di emergenza invece che nell’area."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "uscita",
+        "autostrada"
+      ],
+      "lesson": "L09",
+      "id": "uscita",
+      "category": "indicazione",
+      "name": "Uscita autostradale",
+      "shape": "motorway",
+      "symbol": "text",
+      "text": [
+        "Uscita 12"
+      ],
+      "textSize": 16,
+      "meaning": "Indica un’uscita dall’autostrada.",
+      "behavior": "Spostati a destra con anticipo e segnala.",
+      "limits": "Il preavviso indica la distanza dall’uscita.",
+      "example": "Il cartello «Uscita 12 · 500 m» ti avvisa di prepararti.",
+      "mistakes": [
+        "Tagliare all’ultimo momento.",
+        "Frenare in corsia di sorpasso."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "centro abitato",
+        "paese",
+        "50"
+      ],
+      "lesson": "L01",
+      "id": "centro-abitato",
+      "category": "indicazione",
+      "name": "Inizio centro abitato",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "Nome del",
+        "comune"
+      ],
+      "textSize": 17,
+      "meaning": "Indica l’inizio di un centro abitato.",
+      "behavior": "Da qui valgono i limiti e le regole urbane, di norma 50 km/h.",
+      "limits": "Il limite può essere inferiore se segnalato.",
+      "example": "Entrando in paese, il limite scende a 50 km/h.",
+      "mistakes": [
+        "Mantenere il limite extraurbano.",
+        "Pensare che il segnale sia solo informativo."
+      ],
+      "officialImage": "assets/images/official/207.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "lavori",
+        "cantiere",
+        "giallo"
+      ],
+      "lesson": "L10",
+      "id": "lavori-temp",
+      "category": "temporanei",
+      "name": "Lavori in corso",
+      "shape": "temporary",
+      "symbol": "roadworks",
+      "meaning": "Avvisa lavori sulla carreggiata.",
+      "behavior": "Rallenta, aumenta la distanza e segui le indicazioni del cantiere.",
+      "limits": "Segnale temporaneo: prevale su quello permanente finché il cantiere è attivo.",
+      "example": "Coni e operai delimitano la zona di lavoro.",
+      "mistakes": [
+        "Ignorare il segnale se non si vedono operai.",
+        "Superare la coda nella corsia chiusa."
+      ],
+      "officialImage": "assets/images/official/275.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "strettoia",
+        "cantiere"
+      ],
+      "lesson": "L10",
+      "id": "strettoia-temp",
+      "category": "temporanei",
+      "name": "Strettoia temporanea",
+      "shape": "temporary",
+      "symbol": "narrowBoth",
+      "meaning": "Avvisa un restringimento temporaneo della carreggiata.",
+      "behavior": "Rallenta e rispetta l’eventuale senso unico alternato.",
+      "limits": "Vale per la durata del cantiere.",
+      "example": "Una corsia è chiusa per lavori: il traffico passa a senso alternato.",
+      "mistakes": [
+        "Accelerare per passare prima.",
+        "Non rispettare il semaforo di cantiere."
+      ],
+      "officialImage": "assets/images/official/19.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "deviazione",
+        "cantiere"
+      ],
+      "lesson": "L10",
+      "id": "deviazione",
+      "category": "temporanei",
+      "name": "Deviazione",
+      "shape": "temporary",
+      "symbol": "text",
+      "text": [
+        "Deviazione"
+      ],
+      "textSize": 13,
+      "meaning": "Indica un percorso alternativo per lavori.",
+      "behavior": "Segui la deviazione indicata.",
+      "limits": "Vale finché il cantiere è attivo.",
+      "example": "La strada è chiusa: il cartello giallo indica come aggirare il cantiere.",
+      "mistakes": [
+        "Ignorare la deviazione.",
+        "Tornare indietro contromano."
+      ],
+      "officialImage": "assets/images/official/282.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "cantiere mobile",
+        "manutenzione"
+      ],
+      "lesson": "L10",
+      "id": "cantiere-mobile",
+      "category": "temporanei",
+      "name": "Cantiere mobile",
+      "shape": "temporary",
+      "symbol": "text",
+      "text": [
+        "Cantiere",
+        "mobile"
+      ],
+      "textSize": 14,
+      "meaning": "Avvisa un cantiere che si sposta lentamente.",
+      "behavior": "Rallenta e mantieni la distanza dai mezzi operativi.",
+      "limits": "Tipico per manutenzione di strade.",
+      "example": "Un mezzo rallenta per lavori: non sorpassare se non è sicuro.",
+      "mistakes": [
+        "Sorpassare il mezzo di lavoro.",
+        "Mantenere la velocità normale."
+      ],
+      "officialImage": "assets/images/official/280.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "pannello",
+        "distanza",
+        "100 m"
+      ],
+      "lesson": "L11",
+      "id": "pannello-distanza",
+      "category": "pannelli",
+      "name": "Pannello di distanza",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "100 m"
+      ],
+      "textSize": 20,
+      "meaning": "Indica a quanti metri inizia la prescrizione del segnale sopra.",
+      "behavior": "Preparati: il divieto o l’obbligo inizia tra 100 metri.",
+      "limits": "Il valore è espresso in metri.",
+      "example": "«Divieto di sosta» + «100 m» significa che il divieto inizia 100 m più avanti.",
+      "mistakes": [
+        "Pensare che indichi l’estensione.",
+        "Ignorare il pannello e applicare subito il divieto."
+      ],
+      "officialImage": "assets/images/official/121.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "pannello",
+        "estensione"
+      ],
+      "lesson": "L11",
+      "id": "pannello-estensione",
+      "category": "pannelli",
+      "name": "Pannello di estensione",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "per 200 m"
+      ],
+      "textSize": 17,
+      "meaning": "Indica per quanti metri continua la prescrizione.",
+      "behavior": "Rispetta il divieto o l’obbligo per tutto il tratto indicato.",
+      "limits": "Il valore è espresso in metri.",
+      "example": "«Divieto di sorpasso» + «per 200 m» vale per i prossimi 200 metri.",
+      "mistakes": [
+        "Confonderlo con la distanza dall’inizio.",
+        "Interrompere il divieto prima del termine."
+      ],
+      "officialImage": "assets/images/official/122.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "pannello",
+        "inizio"
+      ],
+      "lesson": "L11",
+      "id": "pannello-inizio",
+      "category": "pannelli",
+      "name": "Pannello di inizio",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "inizio"
+      ],
+      "textSize": 18,
+      "meaning": "Indica l’inizio di una zona o di una prescrizione.",
+      "behavior": "Da quel punto la regola è attiva.",
+      "limits": "Spesso usato per le zone a sosta regolamentata.",
+      "example": "«Zona rimozione» + «inizio» segna dove comincia la zona.",
+      "mistakes": [
+        "Pensare che indichi la fine.",
+        "Ignorare il punto di partenza."
+      ],
+      "officialImage": "assets/images/official/128.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "pannello",
+        "fine"
+      ],
+      "lesson": "L11",
+      "id": "pannello-fine",
+      "category": "pannelli",
+      "name": "Pannello di fine",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "fine"
+      ],
+      "textSize": 18,
+      "meaning": "Indica la fine di una zona o di una prescrizione.",
+      "behavior": "Da quel punto la regola non è più attiva.",
+      "limits": "Chiude la prescrizione indicata.",
+      "example": "«Zona rimozione» + «fine» segna il termine della zona.",
+      "mistakes": [
+        "Pensare che il divieto continui.",
+        "Confonderlo con il segnale di fine divieto."
+      ],
+      "officialImage": "assets/images/official/130.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "pannello",
+        "continuazione"
+      ],
+      "lesson": "L11",
+      "id": "pannello-continuazione",
+      "category": "pannelli",
+      "name": "Pannello di continuazione",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "continua"
+      ],
+      "textSize": 17,
+      "meaning": "Indica che la prescrizione prosegue dopo l’incrocio.",
+      "behavior": "Anche dopo l’intersezione il divieto o l’obbligo resta valido.",
+      "limits": "Serve a evitare che il divieto decada all’incrocio.",
+      "example": "Dopo l’incrocio il divieto di sosta continua: il pannello lo specifica.",
+      "mistakes": [
+        "Pensare che il divieto finisca all’incrocio.",
+        "Ignorare il pannello."
+      ],
+      "officialImage": "assets/images/official/129.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "rimozione",
+        "carro attrezzi"
+      ],
+      "lesson": "L05",
+      "id": "zona-rimozione",
+      "category": "complementari",
+      "name": "Zona rimozione",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "Zona",
+        "rimozione"
+      ],
+      "textSize": 15,
+      "meaning": "Avverte che i veicoli in sosta vietata possono essere rimossi.",
+      "behavior": "Non sostare nelle aree vietate: rischi la rimozione forzata.",
+      "limits": "Vale nella zona indicata.",
+      "example": "In una zona rimozione, l’auto in divieto può essere portata via.",
+      "mistakes": [
+        "Pensare che sia solo un avviso senza conseguenze.",
+        "Sostare «per poco»."
+      ],
+      "officialImage": "assets/images/official/141.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "sosta",
+        "disco orario",
+        "tempo"
+      ],
+      "lesson": "L05",
+      "id": "sosta-tempo",
+      "category": "complementari",
+      "name": "Sosta a tempo",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "Sosta",
+        "1 ora"
+      ],
+      "textSize": 16,
+      "meaning": "Indica la durata massima consentita per la sosta.",
+      "behavior": "Esponi il disco orario e rispetta il tempo indicato.",
+      "limits": "Il tempo massimo è quello riportato.",
+      "example": "Con «Sosta 1 ora» devi lasciare l’auto per non più di un’ora.",
+      "mistakes": [
+        "Pensare che il tempo sia minimo.",
+        "Non esporre il disco orario."
+      ],
+      "officialImage": "assets/images/official/92.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "residenti",
+        "eccezione"
+      ],
+      "lesson": "L11",
+      "id": "eccetto-residenti",
+      "category": "complementari",
+      "name": "Eccetto residenti",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "Eccetto",
+        "residenti"
+      ],
+      "textSize": 15,
+      "meaning": "Limita un divieto ai non residenti.",
+      "behavior": "Se sei residente puoi accedere o sostare, secondo le regole locali; altrimenti no.",
+      "limits": "L’eccezione vale solo per i residenti indicati.",
+      "example": "Un divieto di transito con «eccetto residenti» non vale per chi abita lì.",
+      "mistakes": [
+        "Pensare che valga per tutti.",
+        "Entrare senza essere residente."
+      ],
+      "officialImage": "assets/images/official/127.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "elettrico",
+        "eccezione"
+      ],
+      "lesson": "L11",
+      "id": "eccetto-elettrici",
+      "category": "complementari",
+      "name": "Eccetto veicoli elettrici",
+      "shape": "plate",
+      "symbol": "text",
+      "text": [
+        "Eccetto",
+        "elettrici"
+      ],
+      "textSize": 14,
+      "meaning": "Esclude i veicoli elettrici da un divieto.",
+      "behavior": "Se guidi un veicolo elettrico puoi accedere o sostare, secondo le regole locali.",
+      "limits": "L’eccezione riguarda solo i veicoli elettrici.",
+      "example": "In una zona a traffico limitato, il pannello può ammettere le auto elettriche.",
+      "mistakes": [
+        "Pensare che valga per le ibride non plug-in.",
+        "Ignorare le altre condizioni del divieto."
+      ],
+      "officialImage": "assets/images/official/127.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "linea continua",
+        "striscia",
+        "sorpasso"
+      ],
+      "lesson": "L07",
+      "id": "linea-continua",
+      "category": "orizzontale",
+      "name": "Linea continua",
+      "shape": "horizontal",
+      "symbol": "continuous",
+      "meaning": "Linea bianca continua che non può essere attraversata.",
+      "behavior": "Resta nella tua corsia e non sorpassare.",
+      "limits": "Può separare sensi di marcia o delimitare una corsia.",
+      "example": "Al centro di una strada di montagna, la linea continua vieta il sorpasso.",
+      "mistakes": [
+        "Attraversarla per sorpassare.",
+        "Pensare che sia solo un suggerimento."
+      ],
+      "officialImage": "assets/images/official/567.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "linea tratteggiata",
+        "sorpasso"
+      ],
+      "lesson": "L07",
+      "id": "linea-tratteggiata",
+      "category": "orizzontale",
+      "name": "Linea tratteggiata",
+      "shape": "horizontal",
+      "symbol": "dashed",
+      "meaning": "Linea bianca discontinua che può essere attraversata.",
+      "behavior": "Puoi attraversarla se la manovra è sicura.",
+      "limits": "Non obbliga a sorpassare: consente la manovra.",
+      "example": "In un rettilineo con linea tratteggiata puoi superare, se c’è visibilità.",
+      "mistakes": [
+        "Pensare che il sorpasso sia obbligatorio.",
+        "Attraversarla senza controllare."
+      ],
+      "officialImage": "assets/images/official/502.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "strisce",
+        "pedoni",
+        "zebra"
+      ],
+      "lesson": "L07",
+      "id": "strisce-pedonali",
+      "category": "orizzontale",
+      "name": "Attraversamento pedonale",
+      "shape": "horizontal",
+      "symbol": "stripes",
+      "meaning": "Strisce bianche che indicano l’attraversamento dei pedoni.",
+      "behavior": "Dai precedenza ai pedoni e non fermarti sopra le strisce.",
+      "limits": "La sosta e la fermata sopra le strisce sono vietate.",
+      "example": "Se un pedone è sulle strisce, ti fermi e lo lasci passare.",
+      "mistakes": [
+        "Parcheggiare sulle strisce.",
+        "Superare un veicolo fermo davanti alle strisce."
+      ],
+      "officialImage": "assets/images/official/517.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "linea arresto",
+        "stop",
+        "semaforo"
+      ],
+      "lesson": "L07",
+      "id": "linea-arresto",
+      "category": "orizzontale",
+      "name": "Linea di arresto",
+      "shape": "horizontal",
+      "symbol": "stopLine",
+      "meaning": "Striscia trasversale presso STOP o semaforo.",
+      "behavior": "Fermati prima della linea, senza superarla.",
+      "limits": "Indica il punto di arresto.",
+      "example": "Con il rosso ti fermi prima della linea di arresto.",
+      "mistakes": [
+        "Fermarsi oltre la linea.",
+        "Occupare l’attraversamento pedonale."
+      ],
+      "officialImage": "assets/images/official/563.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "strisce blu",
+        "parcheggio",
+        "pagamento"
+      ],
+      "lesson": "L07",
+      "id": "stalli-blu",
+      "category": "orizzontale",
+      "name": "Stalli di sosta a pagamento",
+      "shape": "horizontal",
+      "symbol": "parkingBays",
+      "meaning": "Strisce blu che delimitano parcheggi a pagamento.",
+      "behavior": "Sosta solo pagando e rispettando gli orari indicati.",
+      "limits": "Le regole sono indicate dalla segnaletica e dal gestore.",
+      "example": "Parcheggi nelle strisce blu e paghi alla colonnina o con l’app.",
+      "mistakes": [
+        "Parcheggiare gratis nelle strisce blu.",
+        "Occupare due stalli."
+      ],
+      "fill": "#1d4ed8"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "freccia",
+        "corsia",
+        "direzione"
+      ],
+      "lesson": "L07",
+      "id": "freccia-dritto",
+      "category": "orizzontale",
+      "name": "Freccia direzionale",
+      "shape": "horizontal",
+      "symbol": "arrowStraight",
+      "meaning": "Indica la direzione consentita nella corsia.",
+      "behavior": "Segui la direzione della freccia.",
+      "limits": "Vale per la corsia in cui ti trovi.",
+      "example": "In una corsia con freccia dritto non puoi svoltare.",
+      "mistakes": [
+        "Svoltare dalla corsia sbagliata.",
+        "Cambiare corsia all’ultimo momento."
+      ],
+      "officialImage": "assets/images/official/547.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "semaforo",
+        "rosso",
+        "verde",
+        "giallo"
+      ],
+      "lesson": "L08",
+      "id": "semaforo-veicolare",
+      "category": "luminosi",
+      "name": "Semaforo veicolare",
+      "shape": "traffic-light",
+      "symbol": "text",
+      "meaning": "Regola il traffico con luci rossa, gialla e verde.",
+      "behavior": "Rosso: fermati. Giallo: fermati se sicuro. Verde: prosegui con prudenza.",
+      "limits": "Prevale sui segnali verticali e sulla segnaletica orizzontale.",
+      "example": "Con il rosso ti fermi prima della linea; con il verde controlli pedoni e incrocio.",
+      "mistakes": [
+        "Accelerare con il giallo.",
+        "Entrare nell’incrocio bloccato con il verde."
+      ],
+      "officialImage": "assets/images/official/154.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "semaforo pedonale",
+        "pedoni"
+      ],
+      "lesson": "L08",
+      "id": "semaforo-pedonale",
+      "category": "luminosi",
+      "name": "Semaforo pedonale",
+      "shape": "traffic-light",
+      "symbol": "text",
+      "meaning": "Regola l’attraversamento dei pedoni.",
+      "behavior": "I pedoni attraversano con il verde pedonale; i veicoli rispettano il loro semaforo.",
+      "limits": "Può essere a chiamata o sincronizzato con il semaforo veicolare.",
+      "example": "Il pedone aspetta il verde pedonale prima di attraversare.",
+      "mistakes": [
+        "Attraversare con il rosso pedonale.",
+        "I veicoli passare con il rosso."
+      ],
+      "officialImage": "assets/images/official/157.png"
+    }
+  ]
+}

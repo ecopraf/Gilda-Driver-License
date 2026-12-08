@@ -1,0 +1,147 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  recordAnswer, recordSession, masteryOf, accuracyOf, overallAccuracy, lessonsDone, completion,
+  readiness, levelInfo, weakTopics, recommendedLesson, dailyProgress, examStats, bestExam,
+  totalAnswered, touchDay, MASTERY
+} from '../assets/js/core/stats.js';
+import { defaultState } from '../assets/js/core/storage.js';
+import { dayKey } from '../assets/js/core/date.js';
+
+const lessons = Array.from({ length: 10 }, (_, i) => ({
+  id: `L${i + 1}`, topic: `topic-${i}`, topicLabel: `Argomento ${i}`, order: i + 1
+}));
+
+function question(id, topic, answer = true) {
+  return { id, topic, answer, difficulty: 'easy' };
+}
+
+test('recordAnswer aggiorna domanda, argomento, attività e streak', () => {
+  const state = defaultState();
+  const q = question('Q1', 'alfa');
+  recordAnswer(state, q, true, new Date(2026, 0, 10, 12).getTime());
+  recordAnswer(state, q, false, new Date(2026, 0, 10, 12).getTime());
+  assert.equal(state.questionStats.Q1.seen, 2);
+  assert.equal(state.questionStats.Q1.correct, 1);
+  assert.equal(state.questionStats.Q1.wrong, 1);
+  assert.equal(state.questionStats.Q1.lastCorrect, false);
+  assert.equal(state.topicStats.alfa.seen, 2);
+  assert.equal(state.topicStats.alfa.correct, 1);
+  assert.equal(state.activity['2026-01-10'].questions, 2);
+  assert.equal(state.streak.current, 1);
+  assert.equal(state.streak.lastDay, '2026-01-10');
+  assert.equal(totalAnswered(state), 2);
+  assert.equal(overallAccuracy(state), 0.5);
+});
+
+test('lo streak aumenta nei giorni consecutivi e riparte dopo un giorno saltato', () => {
+  const state = defaultState();
+  touchDay(state, new Date(2026, 0, 10, 9).getTime());
+  touchDay(state, new Date(2026, 0, 11, 9).getTime());
+  touchDay(state, new Date(2026, 0, 12, 9).getTime());
+  assert.equal(state.streak.current, 3);
+  assert.equal(state.streak.best, 3);
+  touchDay(state, new Date(2026, 0, 15, 9).getTime());
+  assert.equal(state.streak.current, 1);
+  assert.equal(state.streak.best, 3);
+});
+
+test('masteryOf distingue i livelli', () => {
+  assert.equal(masteryOf({ seen: 0 }).id, 'new');
+  assert.equal(masteryOf({ seen: 2, correct: 2 }).id, 'learning');
+  assert.equal(masteryOf({ seen: 10, correct: 5 }).id, 'review');
+  assert.equal(masteryOf({ seen: 10, correct: 7 }).id, 'good');
+  assert.equal(masteryOf({ seen: 10, correct: 9 }).id, 'excellent');
+  assert.equal(accuracyOf({ seen: 4, correct: 3 }), 0.75);
+  assert.equal(accuracyOf({ seen: 0, correct: 0 }), null);
+});
+
+test('completion e lessonsDone contano i moduli completati', () => {
+  const state = defaultState();
+  state.lessons.L1 = { status: 'done' };
+  state.lessons.L2 = { status: 'started' };
+  assert.equal(lessonsDone(state, lessons), 1);
+  assert.equal(completion(state, lessons), 0.1);
+});
+
+test('readiness combina moduli, precisione ed esame', () => {
+  const state = defaultState();
+  for (const lesson of lessons.slice(0, 5)) state.lessons[lesson.id] = { status: 'done' };
+  for (let i = 0; i < 20; i++) state.questionStats[`Q${i}`] = { seen: 1, correct: 1, wrong: 0 };
+  for (let i = 20; i < 30; i++) state.questionStats[`Q${i}`] = { seen: 1, correct: 0, wrong: 1 };
+  const ready = readiness(state, lessons);
+  assert.equal(ready.lessonPart, 50);
+  assert.equal(ready.accuracyPart, 67);
+  assert.equal(ready.examPart, 0);
+  assert.equal(ready.score, 47);
+
+  state.sessions.push({ type: 'exam', total: 30, correct: 30, wrong: 0, passed: true, at: new Date().toISOString() });
+  const withExam = readiness(state, lessons);
+  assert.equal(withExam.examPart, 100);
+  assert.ok(withExam.score > ready.score);
+});
+
+test('levelInfo cresce con corso e precisione', () => {
+  const state = defaultState();
+  assert.equal(levelInfo(state, lessons).level, 1);
+  for (let i = 0; i < 30; i++) state.questionStats[`Q${i}`] = { seen: 1, correct: 1, wrong: 0 };
+  assert.equal(levelInfo(state, lessons).level, 2);
+  for (const lesson of lessons.slice(0, 7)) state.lessons[lesson.id] = { status: 'done' };
+  assert.equal(levelInfo(state, lessons).level, 3);
+  for (const lesson of lessons) state.lessons[lesson.id] = { status: 'done' };
+  state.sessions.push({ type: 'exam', total: 30, correct: 28, wrong: 2, passed: true, at: new Date().toISOString() });
+  assert.equal(levelInfo(state, lessons).level, 4);
+});
+
+test('weakTopics ordina per precisione più bassa', () => {
+  const state = defaultState();
+  state.topicStats = {
+    'topic-0': { seen: 10, correct: 9, wrong: 1 },
+    'topic-1': { seen: 10, correct: 4, wrong: 6 },
+    'topic-2': { seen: 10, correct: 6, wrong: 4 },
+    'topic-3': { seen: 1, correct: 0, wrong: 1 }
+  };
+  const topics = lessons.map((lesson) => ({ id: lesson.topic, label: lesson.topicLabel }));
+  const weak = weakTopics(state, topics, 3);
+  assert.deepEqual(weak.map((topic) => topic.id), ['topic-1', 'topic-2', 'topic-0']);
+});
+
+test('recommendedLesson riprende una lezione iniziata', () => {
+  const state = defaultState();
+  state.lessons.L3 = { status: 'started' };
+  const rec = recommendedLesson(state, lessons);
+  assert.equal(rec.lesson.id, 'L3');
+});
+
+test('dailyProgress calcola il rapporto giornaliero', () => {
+  const state = defaultState();
+  state.activity[dayKey()] = { questions: 4, lessons: 1, minutes: 10 };
+  const daily = dailyProgress(state, 10);
+  assert.equal(daily.done, 4);
+  assert.equal(daily.goal, 10);
+  assert.equal(daily.ratio, 0.4);
+});
+
+test('bestExam e examStats riassumono lo storico', () => {
+  const state = defaultState();
+  state.sessions.push(
+    { type: 'exam', total: 30, correct: 24, wrong: 6, passed: false, at: new Date().toISOString() },
+    { type: 'exam', total: 30, correct: 29, wrong: 1, passed: true, at: new Date().toISOString() },
+    { type: 'quiz', total: 5, correct: 5, wrong: 0, at: new Date().toISOString() }
+  );
+  const best = bestExam(state);
+  assert.equal(best.correct, 29);
+  assert.deepEqual(examStats(state), { total: 2, passed: 1, failed: 1 });
+});
+
+test('recordSession mantiene lo storico entro il limite', () => {
+  const state = defaultState();
+  for (let i = 0; i < 260; i++) recordSession(state, { id: `s${i}`, type: 'quiz', total: 5, correct: 5 });
+  assert.equal(state.sessions.length, 250);
+  assert.equal(state.sessions[0].id, 's10');
+});
+
+test('le etichette dei livelli di padronanza sono definite', () => {
+  assert.equal(MASTERY.new.label, 'Da iniziare');
+  assert.equal(MASTERY.excellent.label, 'Ottima preparazione');
+});
