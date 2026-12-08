@@ -5,5 +5,3 @@ node_modules/
 .vercel/
 .agent_tmp/
 
-# Archivio locale delle figure del listato: non versionare
-reference/question-images/

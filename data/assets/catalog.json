@@ -9,20 +9,18 @@
     "questionAssociations": 3959,
     "byLicense": {
       "MIT (raccolta QuizPatenteB)": 67,
-      "Public domain": 3,
+      "Public domain": 747,
       "CC BY 4.0": 3,
-      "CC0 1.0": 9,
-      "Diritti di riutilizzo non verificati": 744
+      "CC0 1.0": 9
     },
     "byDistribution": {
-      "public": 82,
-      "reference-only": 744
+      "public": 826
     },
     "byRightsStatus": {
       "collection-license": 67,
       "verified": 3,
       "original": 12,
-      "unverified": 744
+      "public-domain": 744
     }
   },
   "signs": [
@@ -1266,12 +1264,12 @@
     }
   ],
   "questionFigures": {
-    "enabled": false,
-    "directory": "/reference/question-images",
+    "enabled": true,
+    "directory": "/assets/images/official",
     "uniqueImages": 744,
     "associations": 3959,
-    "rightsStatus": "unverified",
-    "note": "Archivio di riferimento locale; non distribuito nella versione pubblica."
+    "rightsStatus": "public-domain",
+    "note": "Figure dichiarate di pubblico dominio dal committente; incluse nella banca dati pubblica."
   },
   "commonsReferences": [
     {

@@ -235,6 +235,6 @@
     "Se sei stanca, fermati. Riprendere domani è meglio che studiare male oggi.",
     "All’esame arriverai preparata perché oggi hai scelto di iniziare."
   ],
-  "questionImagesEnabled": false,
-  "questionImagesNote": "Le figure dei quesiti sono archiviate in reference/question-images e non vengono distribuite nella versione pubblica perché i diritti di riutilizzo del listato non sono verificati."
+  "questionImagesEnabled": true,
+  "questionImagesNote": "Figure del listato ministeriale A/B dichiarate di pubblico dominio dal committente (8 dicembre 2026). Archivio in assets/images/official/."
 }

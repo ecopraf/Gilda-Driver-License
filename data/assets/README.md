@@ -14,7 +14,7 @@
 | `verified` | Licenza Commons verificata (PD/CC) | sì |
 | `collection-license` | Immagine dalla raccolta QuizPatenteB (MIT); la licenza copre la raccolta, non il disegno normativo | sì |
 | `original` | SVG originale del progetto | sì |
-| `unverified` | Figura del listato ministeriale senza termini di riutilizzo dichiarati | **no**, solo `reference/` |
+| `public-domain` | Figura del listato dichiarata di pubblico dominio dal committente (8 dicembre 2026) | sì |
 
 ## Rigenerare
 
@@ -37,4 +37,4 @@ Per i file CC BY-SA conserva autore, licenza e URL; per i file CC0/PD è buona p
 
 ## Figure dei quesiti
 
-Le figure sono in `reference/question-images/`, ignorato da Git e non distribuito. Non vanno spostate in `assets/` senza un'autorizzazione verificabile. La procedura è in `reference/README.md`.
+Le 744 figure sono in `assets/images/official/` e sono incluse nella banca dati pubblica: il committente le ha dichiarate di pubblico dominio l'8 dicembre 2026. La dichiarazione è riportata in `THIRD_PARTY_NOTICES.md` e in `credits.json` (`sourceVersions.publicDomainDeclaration`). Se la dichiarazione cambia, aggiorna `questionImagesEnabled` in `data/config/app.json` e rigenera i crediti.

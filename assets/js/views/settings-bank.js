@@ -45,7 +45,7 @@ export function bankSection() {
         </div>
         <div class="provenance__row">
           <div class="stat__icon stat__icon--accent">${icon('shield', 18)}</div>
-          <div style="flex:1"><b>Listato ufficiale A/B · ${info.counts.official} attive</b><span>${info.official ? `Versione ${escapeHtml(info.official.sourceVersion)} · aggiornato al ${formatDate(info.official.updatedAt)} · ${info.official.count} domande in archivio, ${info.official.activeCount} senza figura nella versione pubblica. Le figure sono in un archivio di riferimento locale, non distribuito perché i diritti non sono verificati.` : 'Listato ufficiale non disponibile.'}${imported ? ` In più, listato importato il ${formatDateTime(imported.importedAt)} (${imported.count} domande).` : ''}</span></div>
+          <div style="flex:1"><b>Listato ufficiale A/B · ${info.counts.official} attive</b><span>${info.official ? `Versione ${escapeHtml(info.official.sourceVersion)} · aggiornato al ${formatDate(info.official.updatedAt)} · ${info.official.count} domande, ${info.official.activeCount} attive. Figure dichiarate di pubblico dominio dal committente (8 dicembre 2026).` : 'Listato ufficiale non disponibile.'}${imported ? ` In più, listato importato il ${formatDateTime(imported.importedAt)} (${imported.count} domande).` : ''}</span></div>
         </div>
         <div class="provenance__row">
           <div class="stat__icon stat__icon--warn">${icon('upload', 18)}</div>

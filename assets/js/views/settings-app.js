@@ -57,6 +57,6 @@ export function infoSection() {
       </div>
       <div class="divider"></div>
       <div class="notice">${icon('alert', 16)}<span>Questa app è uno strumento di studio indipendente, non un prodotto ufficiale. Include il listato ministeriale A/B aggiornato al 17/09/2026, ma non sostituisce il manuale di scuola guida. In caso di dubbi normativi, prevale la fonte ufficiale.</span></div>
-      <p class="tiny muted" style="margin-top:10px">Le immagini dei segnali provengono dal listato ministeriale, dalla raccolta QuizPatenteB (MIT) e da Wikimedia Commons; dove un’immagine non è disponibile, l’app usa uno schema originale. Le figure dei quesiti restano in un archivio di riferimento locale e non vengono distribuite nella versione pubblica. I progressi sono salvati solo nel browser: cancellando i dati del sito si perdono, salvo backup esportato.</p>
+      <p class="tiny muted" style="margin-top:10px">Le immagini dei segnali provengono dal listato ministeriale, dalla raccolta QuizPatenteB (MIT) e da Wikimedia Commons; dove un’immagine non è disponibile, l’app usa uno schema originale. Le figure dei quesiti sono incluse nella banca dati e dichiarate di pubblico dominio dal committente (8 dicembre 2026). I progressi sono salvati solo nel browser: cancellando i dati del sito si perdono, salvo backup esportato.</p>
     </div>`);
 }

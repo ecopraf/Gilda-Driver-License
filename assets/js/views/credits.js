@@ -10,7 +10,6 @@ function sourceLabel(source = '') {
 }
 
 function licenseBadge(license = '') {
-  if (license.includes('non verificat')) return 'badge--warn';
   if (license.includes('Public domain') || license.includes('CC0')) return 'badge--success';
   return '';
 }
@@ -27,7 +26,7 @@ export async function render() {
       <section class="card">
         <span class="eyebrow">${icon('signs', 14)} Crediti immagini</span>
         <h1 style="margin:6px 0 8px">Da dove arrivano le figure.</h1>
-        <p class="lead" style="margin:0">Ogni immagine ha una fonte e una licenza. Le figure dei quesiti sono conservate in un archivio di riferimento locale e non vengono distribuite nella versione pubblica, perché i diritti del listato non sono verificati.</p>
+        <p class="lead" style="margin:0">Ogni immagine ha una fonte e una licenza. Le figure dei quesiti sono incluse nella banca dati: il committente le ha dichiarate di pubblico dominio l’8 dicembre 2026.</p>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px">
           <a class="btn btn--ghost btn--sm" href="/data/assets/credits.json" download>${icon('download', 15)} Scarica credits.json</a>
           <a class="btn btn--ghost btn--sm" href="/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">${icon('book-open', 15)} Note legali</a>
@@ -49,7 +48,7 @@ export async function render() {
             <tbody>${byLicense.map(([license, count]) => `<tr><td><span class="badge ${licenseBadge(license)}">${escapeHtml(license)}</span></td><td class="num">${count}</td></tr>`).join('')}</tbody>
           </table>
         </div>
-        <div class="notice" style="margin-top:14px">${icon('alert', 16)}<span><strong>Figure dei quesiti:</strong> ${summary.questionFigures || 0} immagini uniche per ${summary.questionAssociations || 0} domande. Sono in <code>reference/question-images/</code>, escluse dal deploy. Per pubblicarle serve un'autorizzazione o una licenza verificabile.</span></div>
+        <div class="notice" style="margin-top:14px">${icon('alert', 16)}<span><strong>Figure dei quesiti:</strong> ${summary.questionFigures || 0} immagini uniche per ${summary.questionAssociations || 0} domande. Sono in <code>assets/images/official/</code> e incluse nel deploy. Licenza: <strong>Public domain</strong>, su dichiarazione del committente (8 dicembre 2026).</span></div>
       </section>
 
       <section class="card">

@@ -12,9 +12,10 @@
 - Fonte: Portale dell’Automobilista — listati quiz patenti A/B
 - URL: https://www.ilportaledellautomobilista.it/web/portale-automobilista/listati-quiz-patenti
 - Versione del PDF: aggiornamento 17/09/2026
-- Uso: domande e risposte Vero/Falso in `data/quizzes/official.json`; le figure dei quesiti sono ritagliate dal PDF e conservate **solo** in `reference/question-images/` come archivio di riferimento locale.
-- Stato dei diritti delle figure: **non verificato**. Il Portale non dichiara termini di riutilizzo. `reference/` è escluso dal deploy (`.vercelignore`), `reference/question-images/` è ignorato da Git e la configurazione pubblica esclude le domande con figura.
-- Nota: prima di pubblicare le figure serve un'autorizzazione o una licenza verificabile. La semplice visibilità pubblica non è un'autorizzazione.
+- Uso: domande e risposte Vero/Falso in `data/quizzes/official.json`; le **744 figure uniche** (3.959 associazioni) sono ritagliate dal PDF e incluse in `assets/images/official/`.
+- Stato dei diritti delle figure: **pubblico dominio**, su dichiarazione del committente dell'**8 dicembre 2026**.
+- Documentazione della dichiarazione: questo file, `data/assets/credits.json` (`sourceVersions.publicDomainDeclaration`) e la pagina **Crediti immagini** dell'app.
+- Nota: la dichiarazione riguarda le figure; il testo delle domande resta attribuito alla fonte ministeriale. Conservare questa documentazione insieme al repository.
 
 ## Wikimedia Commons — catalogo dei segnali
 
@@ -30,6 +31,18 @@
 - Licenza: **pubblico dominio**
 - Fonte: https://commons.wikimedia.org/wiki/Category:SVG_road_signs_in_Italy
 - Uso: immagini vettoriali dei segnali di limite di velocità in `assets/images/signs/`.
+
+## Dichiarazione di pubblico dominio — figure dei quesiti
+
+Il committente del progetto **Gilda Drive License** ha dichiarato in data **8 dicembre 2026** che le figure dei quesiti del listato A/B sono di **pubblico dominio** e possono essere incluse nell'app e nel repository.
+
+- Autore/fonte: Ministero delle Infrastrutture e dei Trasporti — listato A/B, aggiornamento 17/09/2026.
+- Dichiarante: committente del progetto.
+- Data: 8 dicembre 2026.
+- Ambito: 744 immagini uniche in `assets/images/official/`, associate a 3.959 domande.
+- Licenza indicata: **Public domain** (Public Domain Mark 1.0).
+
+Questa dichiarazione è la base per l'uso delle figure nella versione pubblica dell'app. Se vengono aggiunte nuove figure, la dichiarazione va estesa o sostituita con una licenza verificabile.
 
 ## Patente Sprint — mappa delle licenze
 
