@@ -13,7 +13,7 @@
 - URL: https://www.ilportaledellautomobilista.it/web/portale-automobilista/listati-quiz-patenti
 - Versione del PDF: aggiornamento 17/09/2026
 - Uso: domande e risposte Vero/Falso in `data/quizzes/official.json`; le figure dei quesiti sono ritagliate dal PDF e conservate **solo** in `reference/question-images/` come archivio di riferimento locale.
-- Stato dei diritti delle figure: **non verificato**. Il Portale non dichiara termini di riutilizzo. `reference/` è escluso dal deploy (`.vercelignore`) e la configurazione pubblica esclude le domande con figura.
+- Stato dei diritti delle figure: **non verificato**. Il Portale non dichiara termini di riutilizzo. `reference/` è escluso dal deploy (`.vercelignore`), `reference/question-images/` è ignorato da Git e la configurazione pubblica esclude le domande con figura.
 - Nota: prima di pubblicare le figure serve un'autorizzazione o una licenza verificabile. La semplice visibilità pubblica non è un'autorizzazione.
 
 ## Wikimedia Commons — catalogo dei segnali
