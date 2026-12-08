@@ -1,0 +1,33 @@
+<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/2000/svg" style="background:#eef2f9;border-radius:12px">
+  <rect width="640" height="360" fill="#eef2f9"/>
+  <defs>
+    <marker id="arrow-4f46e5" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4f46e5"/></marker>
+    <marker id="arrow-e11d48" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#e11d48"/></marker>
+    <marker id="arrow-0e7490" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0e7490"/></marker>
+  </defs>
+    <rect x="0" y="110" width="640" height="150" fill="#4a5568"/>
+    <rect x="0" y="108" width="640" height="3" fill="#ffffff"/>
+    <rect x="0" y="259" width="640" height="3" fill="#ffffff"/>
+    <line x1="0" y1="185" x2="640" y2="185" stroke="#ffffff" stroke-width="3" stroke-dasharray="24 16"/>
+    
+  <g transform="translate(200 148) rotate(90) scale(1)">
+    <rect x="-16" y="-30" width="32" height="60" rx="9" fill="#0e7490"/>
+    <rect x="-11" y="-21" width="22" height="15" rx="4" fill="#e0e7ff"/>
+    <rect x="-11" y="6" width="22" height="10" rx="4" fill="#c7d2fe"/>
+    <rect x="-18" y="-18" width="3" height="12" rx="1.5" fill="#f59e0b"/>
+    <rect x="15" y="-18" width="3" height="12" rx="1.5" fill="#f59e0b"/>
+  </g>
+    
+  <g transform="translate(360 222) rotate(90) scale(1)">
+    <rect x="-16" y="-30" width="32" height="60" rx="9" fill="#4f46e5"/>
+    <rect x="-11" y="-21" width="22" height="15" rx="4" fill="#e0e7ff"/>
+    <rect x="-11" y="6" width="22" height="10" rx="4" fill="#c7d2fe"/>
+    <rect x="-18" y="-18" width="3" height="12" rx="1.5" fill="#f59e0b"/>
+    <rect x="15" y="-18" width="3" height="12" rx="1.5" fill="#f59e0b"/>
+  </g>
+    <path d="M250 140 C360 120 460 140 540 160" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"  marker-end="url(#arrow-e11d48)"/>
+    <text x="470" y="108" font-family="Manrope, Inter, sans-serif" font-size="12" font-weight="700" fill="#e11d48" text-anchor="middle">sorpasso a sinistra</text>
+    <text x="320" y="305" font-family="Manrope, Inter, sans-serif" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">Segnala, controlla specchietti e angolo cieco, poi supera senza superare i limiti.</text>
+    <text x="320" y="325" font-family="Manrope, Inter, sans-serif" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">Rientra solo quando vedi l’auto superata nello specchietto retrovisore.</text>
+    <text x="320" y="44" font-family="Manrope, Inter, sans-serif" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">Il sorpasso si fa a sinistra</text>
+  </svg>

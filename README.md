@@ -8,11 +8,17 @@ La banca dati unisce due fonti, sempre indicate nell’interfaccia:
 
 | Fonte | Domande | Etichetta | Spiegazioni |
 |---|---:|---|---|
-| Listato ufficiale A/B, aggiornato al 17/09/2026 | 7.011 domande uniche (da 7.020 righe; 9 duplicati esatti) | **Ministeriale** | Non presenti nel listato: l’app mostra la risposta corretta e collega il modulo da ripassare |
+| Listato ufficiale A/B, aggiornato al 17/09/2026 | 3.052 attive nella versione pubblica; 7.011 in archivio | **Ministeriale** | Non presenti nel listato: l’app mostra la risposta corretta e collega il modulo da ripassare |
 | Domande didattiche originali | 250 (10 per argomento) | **Didattica originale** | Spiegazione completa e motivo per cui l’alternativa è errata |
 | Eventuale listato importato dall’utente | variabile | **Ministeriale** o **Importata** | In base ai campi del file |
 
-Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **17/09/2026**. Le immagini delle domande sono ritagliate dal PDF ufficiale, riga per riga; le immagini dei segnali dell’enciclopedia provengono dal listato e dalla raccolta [Ed0ardo/QuizPatenteB](https://github.com/Ed0ardo/QuizPatenteB) (licenza MIT). I tre limiti di velocità 30, 50 e 90 km/h usano SVG vettoriali di Wikimedia Commons in pubblico dominio, più fedeli ai cartelli reali. I dettagli sono in `THIRD_PARTY_NOTICES.md`.
+Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **17/09/2026**.
+
+### Diritti delle figure dei quesiti
+
+Il Portale non dichiara termini di riutilizzo per le figure. Le **744 immagini uniche** (3.959 associazioni) sono quindi conservate in `reference/question-images/`, un archivio di riferimento **locale**, ignorato da Git e **escluso dal deploy** tramite `.vercelignore`. Nella versione pubblica `questionImagesEnabled` è `false`: le domande che dipendono da una figura non entrano nei quiz, così non viene chiesto di rispondere senza l’immagine. Per abilitarle in locale vedi `reference/README.md`; per pubblicarle serve un’autorizzazione o una licenza verificabile.
+
+Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla raccolta [Ed0ardo/QuizPatenteB](https://github.com/Ed0ardo/QuizPatenteB) (licenza MIT). I tre limiti di velocità 30, 50 e 90 km/h usano SVG vettoriali di Wikimedia Commons in pubblico dominio. Il catalogo completo, con fonte, autore e licenza, è in `data/assets/credits.json` ed è consultabile in **Impostazioni → Crediti immagini e licenze**. I dettagli sono in `THIRD_PARTY_NOTICES.md`.
 
 > Questa app è uno strumento di studio indipendente, non un prodotto ufficiale. Non sostituisce il manuale di scuola guida. In caso di dubbi normativi prevale la fonte ufficiale.
 
@@ -21,11 +27,12 @@ Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Minist
 - **Dashboard**: saluto, preparazione complessiva, lezioni completate, quiz svolti, precisione, ultimo esame, argomenti deboli, piano di studio giornaliero e accesso rapido.
 - **Impara**: 25 moduli con introduzione, regole spiegate, concetti chiave, esempi, schemi, errori tipici, trucchi, riepilogo e mini quiz. Ogni modulo di segnaletica mostra una sezione **“Riconosci i segnali sulla strada”** con immagini reali e schede apribili. Ripresa dal punto interrotto, preferiti, ricerca e avanzamento.
 - **Ripassa**: 73 segnali in 10 categorie, con immagine (70 segnali: 67 dal listato e 3 SVG Wikimedia) o schema originale dove l’immagine non è disponibile, significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca.
-- **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste e adattivi. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione; per le domande ufficiali, collegamento al modulo da ripassare.
+- **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste e adattivi. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione; per le domande ufficiali, collegamento al modulo da ripassare. Nella versione pubblica le domande con figura sono escluse per diritti non verificati; in locale si possono riabilitare.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, spiegazioni e ripasso mirato delle domande sbagliate.
 - **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito, argomenti forti e deboli, livello di preparazione, lezioni consigliate, storico esami e classificazione per argomento.
 - **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA e fonti.
-- **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, delle immagini e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop.
+- **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 73 segnali e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
+- **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, degli schemi e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop.
 
 ## Contenuti
 
@@ -34,12 +41,15 @@ Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Minist
 | Moduli del corso | 25 |
 | Sezioni per modulo | 7–9 |
 | Mini quiz per modulo | 5 domande |
-| Domande totali in banca dati | 7.261 |
-| Domande del listato ufficiale | 7.011 |
+| Domande totali in archivio | 7.261 |
+| Domande attive nella versione pubblica | 3.302 (3.052 ufficiali + 250 originali) |
+| Domande del listato ufficiale in archivio | 7.011 |
 | Domande didattiche originali | 250 |
-| Domande ufficiali con immagine | 3.959 |
+| Figure di quesiti in archivio di riferimento | 744 file, 3.959 associazioni |
+| Asset catalogati | 826 |
 | Segnali stradali | 73 |
 | Segnali con immagine | 70 (67 dal listato + 3 SVG Wikimedia) |
+| Schemi didattici originali | 9 SVG CC0 |
 | Categorie di segnali | 10 |
 | Simulazioni d’esame | illimitate, generate casualmente |
 
@@ -60,8 +70,9 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   │   ├── base.css           # token, reset, layout
 │   │   ├── components.css     # componenti condivisi
 │   │   └── views.css          # lettore, segnali, quiz, esame, grafici
-│   ├── images/official/       # 744 immagini delle domande + 67 dei segnali
+│   ├── images/official/       # 67 immagini dei segnali
 │   ├── images/signs/          # 3 SVG Wikimedia per i limiti di velocità
+│   ├── images/diagrams/       # 9 schemi originali CC0
 │   └── js/
 │       ├── core/              # logica pura e testabile
 │       │   ├── date.js, format.js, rng.js
@@ -83,14 +94,18 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │       ├── sign-visual.js     # immagine ufficiale o fallback SVG
 │       ├── main.js            # bootstrap
 │       └── views/             # dashboard, learn, lesson, signs, practice,
-│                              # quiz, exam, progress, settings
+│                              # quiz, exam, progress, settings, credits
 ├── data/
 │   ├── config/app.json        # argomenti, parti, regole d’esame
 │   ├── lessons/               # 25 moduli + index.json
 │   ├── quizzes/
 │   │   ├── bank.json          # 250 domande originali
 │   │   └── official.json      # 7.011 domande ufficiali + metadati
-│   └── signs/signs.json       # 73 segnali e 10 categorie
+│   ├── signs/signs.json       # 73 segnali e 10 categorie
+│   └── assets/                # credits.json, catalog.json, mappa Commons
+├── reference/                 # archivio locale figure quiz, escluso dal deploy
+│   ├── question-images/       # 744 figure, diritti non verificati
+│   └── README.md              # procedura di abilitazione/pubblicazione
 ├── icons/                     # icone PWA e favicon
 ├── tests/                     # test con node:test
 └── tools/                     # generatori di contenuti e service worker
@@ -104,7 +119,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 - **Routing hash**: funziona su qualsiasi hosting statico e offline, senza regole di rewrite.
 - **Timer**: basato su timestamp di inizio, non su un contatore incrementale; sopravvive a reload e schede in background.
 - **Service worker**: precache completo, network-first per le navigazioni, stale-while-revalidate per i dati, cache-first per gli asset.
-- **Immagini**: ogni segnale usa `officialImage` se disponibile, altrimenti uno SVG originale coerente. Le domande ufficiali mostrano il riquadro estratto dal PDF del listato.
+- **Immagini**: ogni segnale usa `officialImage` se disponibile, altrimenti uno SVG originale coerente. Le figure dei quesiti restano nell’archivio `reference/` e sono escluse dal deploy pubblico; la configurazione filtra le domande con figura.
 
 ## Avvio locale
 
@@ -135,9 +150,10 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - salvataggio, normalizzazione, export/import e reset dei progressi;
 - validazione e merge dei listati importati;
 - integrità della banca ufficiale: 25 argomenti, ID unici, risposte Vero/Falso, immagini esistenti, nessun duplicato testo+immagine;
-- integrità dei contenuti: 25 moduli, 250 domande originali, 73 segnali, collegamenti tra mini quiz e banca dati, asset del manifest, precache del service worker.
+- integrità dei contenuti: 25 moduli, 250 domande originali, 73 segnali, collegamenti tra mini quiz e banca dati, asset del manifest, precache del service worker;
+- catalogo asset: 826 record, percorsi esistenti, 744 figure solo in `reference/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`, `.vercelignore`.
 
-Risultato attuale: **67 test superati, 0 falliti**.
+Risultato attuale: **71 test superati, 0 falliti**.
 
 ## Deploy su Vercel
 
@@ -156,7 +172,7 @@ In alternativa, importa il repository su Vercel e lascia vuoto il comando di bui
 - `Content-Type` corretto per il manifest;
 - header di sicurezza di base.
 
-Dopo il deploy, il service worker si registra automaticamente. Per installare su iPhone: Safari → Condividi → **Aggiungi alla schermata Home**.
+Il file `.vercelignore` esclude `reference/`, `tools/`, `tests/` e `AGENTS.md`; `reference/question-images/` è anche in `.gitignore`, quindi le figure dei quesiti non vengono pubblicate né versionate. Su un clone pulito l’app funziona con le 3.052 domande ufficiali senza figura; l’archivio locale resta sul computer di chi lo ha scaricato. Dopo il deploy, il service worker si registra automaticamente. Per installare su iPhone: Safari → Condividi → **Aggiungi alla schermata Home**.
 
 ## Aggiornare o importare la banca dati
 

@@ -53,9 +53,10 @@ export function infoSection() {
         <a class="link-arrow small" href="https://www.portaleautomobilista.it/" target="_blank" rel="noopener">Portale dell’Automobilista ${icon('arrow-right', 13)}</a>
         <a class="link-arrow small" href="https://www.normattiva.it/" target="_blank" rel="noopener">Normattiva · Codice della Strada ${icon('arrow-right', 13)}</a>
         <a class="link-arrow small" href="https://www.mit.gov.it/" target="_blank" rel="noopener">Ministero delle Infrastrutture e dei Trasporti ${icon('arrow-right', 13)}</a>
+        <a class="link-arrow small" href="#/crediti">Crediti immagini e licenze ${icon('arrow-right', 13)}</a>
       </div>
       <div class="divider"></div>
       <div class="notice">${icon('alert', 16)}<span>Questa app è uno strumento di studio indipendente, non un prodotto ufficiale. Include il listato ministeriale A/B aggiornato al 17/09/2026, ma non sostituisce il manuale di scuola guida. In caso di dubbi normativi, prevale la fonte ufficiale.</span></div>
-      <p class="tiny muted" style="margin-top:10px">Le immagini dei segnali provengono dal listato ministeriale e dalla raccolta QuizPatenteB (MIT); dove un’immagine non è disponibile, l’app usa uno schema originale. I progressi sono salvati solo nel browser: cancellando i dati del sito si perdono, salvo backup esportato.</p>
+      <p class="tiny muted" style="margin-top:10px">Le immagini dei segnali provengono dal listato ministeriale, dalla raccolta QuizPatenteB (MIT) e da Wikimedia Commons; dove un’immagine non è disponibile, l’app usa uno schema originale. Le figure dei quesiti restano in un archivio di riferimento locale e non vengono distribuite nella versione pubblica. I progressi sono salvati solo nel browser: cancellando i dati del sito si perdono, salvo backup esportato.</p>
     </div>`);
 }

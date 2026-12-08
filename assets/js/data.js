@@ -19,6 +19,7 @@ export const data = {
   officialMeta: null,
   importedRecord: null,
   bankMeta: null,
+  assetCatalog: null,
   sourceCounts: { original: 0, official: 0, imported: 0 }
 };
 
@@ -66,12 +67,13 @@ function countSources(questions) {
 }
 
 export async function loadData() {
-  const [config, index, bank, officialBank, signData] = await Promise.all([
+  const [config, index, bank, officialBank, signData, assetCatalog] = await Promise.all([
     fetchJSON('/data/config/app.json'),
     fetchJSON('/data/lessons/index.json'),
     fetchJSON('/data/quizzes/bank.json'),
     fetchJSON('/data/quizzes/official.json'),
-    fetchJSON('/data/signs/signs.json')
+    fetchJSON('/data/signs/signs.json'),
+    fetchJSON('/data/assets/catalog.json')
   ]);
 
   const lessons = await Promise.all((index.files || []).map((file) => fetchJSON(`/data/lessons/${file}`)));
@@ -83,6 +85,12 @@ export async function loadData() {
   data.lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
   const officialQuestions = officialBank.questions || [];
   const originalQuestions = bank.questions || [];
+  const questionImagesEnabled = config.questionImagesEnabled !== false;
+  const publicQuestions = (questions) => questionImagesEnabled
+    ? questions
+    : questions.filter((question) => !question.image);
+  const activeOfficial = publicQuestions(officialQuestions);
+  const activeOriginal = publicQuestions(originalQuestions);
   data.officialQuestions = officialQuestions;
   data.officialMeta = {
     source: officialBank.source || 'official',
@@ -91,22 +99,27 @@ export async function loadData() {
     downloadedAt: officialBank.downloadedAt || null,
     sourceUrl: officialBank.sourceUrl || null,
     count: officialQuestions.length,
+    activeCount: activeOfficial.length,
+    imagesEnabled: questionImagesEnabled,
     title: officialBank.title || 'Listato ufficiale patente A/B',
     notice: officialBank.notice || ''
   };
-  data.builtinQuestions = [...officialQuestions, ...originalQuestions];
+  data.builtinQuestions = [...activeOfficial, ...activeOriginal];
   data.bankMeta = {
     source: 'official+original',
     sourceVersion: `${data.officialMeta.sourceVersion} · ${bank.sourceVersion || config.version}`,
     updatedAt: data.officialMeta.updatedAt || bank.updatedAt || config.contentUpdated,
     count: data.builtinQuestions.length,
-    officialCount: officialQuestions.length,
-    originalCount: originalQuestions.length,
+    officialCount: activeOfficial.length,
+    archiveOfficialCount: officialQuestions.length,
+    originalCount: activeOriginal.length,
+    imagesEnabled: questionImagesEnabled,
     title: 'Listato ufficiale + didattica originale'
   };
   data.signs = signData.signs || [];
   data.signById = new Map(data.signs.map((sign) => [sign.id, sign]));
   data.signCategories = signData.categories || [];
+  data.assetCatalog = assetCatalog;
 
   await refreshImported();
 
@@ -124,6 +137,9 @@ export async function refreshImported() {
   data.importedRecord = record || null;
   const importedQuestions = record?.questions || [];
   const merged = mergeBanks(data.builtinQuestions, importedQuestions);
+  if (data.config?.questionImagesEnabled === false) {
+    merged.questions = merged.questions.filter((question) => !question.image);
+  }
   data.questions = merged.questions;
   data.questionsById = new Map(data.questions.map((question) => [question.id, question]));
   data.sourceCounts = countSources(data.questions);

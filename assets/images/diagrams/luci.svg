@@ -1,0 +1,20 @@
+<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/2000/svg" style="background:#eef2f9;border-radius:12px">
+  <rect width="640" height="360" fill="#eef2f9"/>
+  <defs>
+    <marker id="arrow-4f46e5" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4f46e5"/></marker>
+    <marker id="arrow-e11d48" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#e11d48"/></marker>
+    <marker id="arrow-0e7490" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0e7490"/></marker>
+  </defs>
+    <text x="320" y="34" font-family="Manrope, Inter, sans-serif" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">Quando accendere i fari</text>
+    <g transform="translate(190 190)">
+      <path d="M-80 0 L-60 -46 L60 -46 L80 0 Z" fill="#4f46e5"/>
+      <rect x="-44" y="-40" width="54" height="24" rx="5" fill="#c7d2fe"/>
+      <circle cx="-62" cy="4" r="17" fill="#1f2937"/><circle cx="62" cy="4" r="17" fill="#1f2937"/>
+      <rect x="78" y="-30" width="10" height="16" rx="4" fill="#fde68a"/>
+    </g>
+    <path d="M280 168 L520 128 L520 168 Z" fill="#fde68a" opacity=".55"/>
+    <path d="M280 182 L560 200 L560 250 Z" fill="#fbbf24" opacity=".35"/>
+    <text x="430" y="120" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">abbaglianti: solo strada libera</text>
+    <text x="440" y="268" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">anabbaglianti: sempre fuori città, in galleria, con pioggia o nebbia</text>
+    <text x="320" y="320" font-family="Manrope, Inter, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">I fendinebbia posteriori si usano solo quando la visibilità è inferiore a 50 m.</text>
+  </svg>

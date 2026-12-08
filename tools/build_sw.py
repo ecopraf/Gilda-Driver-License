@@ -3,8 +3,8 @@ root = pathlib.Path(__file__).resolve().parent.parent
 patterns = [
     "index.html", "manifest.json",
     "assets/css/*.css", "assets/js/*.js", "assets/js/core/*.js", "assets/js/views/*.js",
-    "icons/*.png", "icons/*.svg", "assets/images/official/*.png", "assets/images/official/*.jpg", "assets/images/signs/*.svg",
-    "data/config/app.json", "data/lessons/*.json", "data/quizzes/*.json", "data/signs/*.json",
+    "icons/*.png", "icons/*.svg", "assets/images/official/*.png", "assets/images/official/*.jpg", "assets/images/signs/*.svg", "assets/images/diagrams/*.svg",
+    "data/config/app.json", "data/lessons/*.json", "data/quizzes/*.json", "data/signs/*.json", "data/assets/*.json",
 ]
 files = []
 for pattern in patterns:
@@ -15,7 +15,8 @@ h = hashlib.sha1()
 for rel, f in zip(rels, files):
     h.update(rel.encode())
     h.update(f.read_bytes())
-version = "1.1.0-" + h.hexdigest()[:10]
+base_version = json.loads((root / "package.json").read_text()).get("version", "1.0.0")
+version = base_version + "-" + h.hexdigest()[:10]
 urls = ["/"] + ["/" + rel for rel in rels if rel != "index.html"]
 core = json.dumps(urls, ensure_ascii=False, indent=2)
 sw = f"""/* Generato da tools/build_sw.py — non modificare a mano */

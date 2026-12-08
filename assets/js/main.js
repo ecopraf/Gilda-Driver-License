@@ -13,6 +13,7 @@ import { render as quizView } from './views/quiz.js';
 import { render as examView } from './views/exam.js';
 import { render as progressView } from './views/progress.js';
 import { render as settingsView } from './views/settings.js';
+import { render as creditsView } from './views/credits.js';
 
 function fallbackView({ path }) {
   return {
@@ -98,7 +99,8 @@ async function boot() {
       { path: '/esame/run', render: examView },
       { path: '/esame/esito/:id', render: examView },
       { path: '/progressi', render: progressView },
-      { path: '/impostazioni', render: settingsView }
+      { path: '/impostazioni', render: settingsView },
+      { path: '/crediti', render: creditsView }
     ],
     fallback: fallbackView,
     onError: errorView,

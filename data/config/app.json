@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "contentUpdated": "2026-12-08",
   "exam": {
     "questions": 30,
@@ -234,5 +234,7 @@
     "La sicurezza non è una formalità: è la tua libertà di muoverti.",
     "Se sei stanca, fermati. Riprendere domani è meglio che studiare male oggi.",
     "All’esame arriverai preparata perché oggi hai scelto di iniziare."
-  ]
+  ],
+  "questionImagesEnabled": false,
+  "questionImagesNote": "Le figure dei quesiti sono archiviate in reference/question-images e non vengono distribuite nella versione pubblica perché i diritti di riutilizzo del listato non sono verificati."
 }

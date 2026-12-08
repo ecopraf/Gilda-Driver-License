@@ -1,0 +1,33 @@
+<svg viewBox="0 0 640 360" role="img" xmlns="http://www.w3.org/2000/svg" style="background:#eef2f9;border-radius:12px">
+  <rect width="640" height="360" fill="#eef2f9"/>
+  <defs>
+    <marker id="arrow-4f46e5" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4f46e5"/></marker>
+    <marker id="arrow-e11d48" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#e11d48"/></marker>
+    <marker id="arrow-0e7490" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0e7490"/></marker>
+  </defs>
+    <rect x="0" y="120" width="640" height="120" fill="#4a5568"/>
+    <line x1="0" y1="180" x2="640" y2="180" stroke="#ffffff" stroke-width="3" stroke-dasharray="20 14"/>
+    
+  <g transform="translate(150 180) rotate(90) scale(1)">
+    <rect x="-16" y="-30" width="32" height="60" rx="9" fill="#4f46e5"/>
+    <rect x="-11" y="-21" width="22" height="15" rx="4" fill="#e0e7ff"/>
+    <rect x="-11" y="6" width="22" height="10" rx="4" fill="#c7d2fe"/>
+    <rect x="-18" y="-18" width="3" height="12" rx="1.5" fill="#f59e0b"/>
+    <rect x="15" y="-18" width="3" height="12" rx="1.5" fill="#f59e0b"/>
+  </g>
+    
+  <g transform="translate(470 180) rotate(90) scale(1)">
+    <rect x="-16" y="-30" width="32" height="60" rx="9" fill="#0e7490"/>
+    <rect x="-11" y="-21" width="22" height="15" rx="4" fill="#e0e7ff"/>
+    <rect x="-11" y="6" width="22" height="10" rx="4" fill="#c7d2fe"/>
+    <rect x="-18" y="-18" width="3" height="12" rx="1.5" fill="#f59e0b"/>
+    <rect x="15" y="-18" width="3" height="12" rx="1.5" fill="#f59e0b"/>
+  </g>
+    <line x1="190" y1="96" x2="430" y2="96" stroke="#e11d48" stroke-width="2.5"/>
+    <line x1="190" y1="88" x2="190" y2="104" stroke="#e11d48" stroke-width="2.5"/>
+    <line x1="430" y1="88" x2="430" y2="104" stroke="#e11d48" stroke-width="2.5"/>
+    <text x="310" y="84" font-family="Manrope, Inter, sans-serif" font-size="12" font-weight="700" fill="#e11d48" text-anchor="middle">spazio di reazione + spazio di frenata</text>
+    <text x="320" y="300" font-family="Manrope, Inter, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">La distanza di sicurezza non è un numero fisso: cresce con la velocità,</text>
+    <text x="320" y="320" font-family="Manrope, Inter, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">con il fondo bagnato, con il carico e con la stanchezza del conducente.</text>
+    <text x="320" y="278" font-family="Manrope, Inter, sans-serif" font-size="16" font-weight="700" fill="#334155" text-anchor="middle">Almeno 1 secondo di spazio libero davanti a te</text>
+  </svg>
