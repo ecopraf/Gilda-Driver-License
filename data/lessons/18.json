@@ -1,0 +1,82 @@
+{
+  "id": "L18",
+  "order": 18,
+  "part": 3,
+  "topic": "incroci",
+  "title": "Incroci e rotatorie",
+  "subtitle": "Arrivare, guardare, scegliere la corsia: l’incrocio non si improvvisa.",
+  "minutes": 13,
+  "level": 2,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "incrocio",
+    "rotatoria",
+    "precedenza",
+    "corsia",
+    "uscita",
+    "indicatore"
+  ],
+  "objectives": [
+    "Affrontare un incrocio con il giusto approccio.",
+    "Percorrere una rotatoria nel modo corretto.",
+    "Scegliere la corsia e segnalare l’uscita."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "L’incrocio è il punto più delicato",
+      "html": "<p>Agli incroci si concentrano veicoli, pedoni, ciclisti e manovre diverse. Arrivare troppo veloce o nella corsia sbagliata riduce i tempi di reazione e aumenta il rischio.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Come ci si avvicina",
+      "html": "<ul><li>Rallenta prima dell’incrocio, non dentro.</li><li>Guarda la segnaletica, il semaforo e gli agenti.</li><li>Controlla pedoni e ciclisti, anche quelli che arrivano dal lato opposto.</li><li>Scegli la corsia giusta con anticipo e segnala la svolta.</li><li>Non entrare se l’incrocio è bloccato: rischi di fermarti dentro.</li><li>Dai precedenza a chi ha la precedenza, ma evita comunque il pericolo.</li></ul><p>Se svolti a destra, avvicinati al margine destro. Se svolti a sinistra, posizionati verso il centro o nella corsia di sinistra, rispettando la segnaletica. Se vai dritto, mantieni la corsia.</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "La rotatoria",
+      "html": "<p>La rotatoria è un incrocio circolare a senso unico, che si percorre di norma in senso <strong>antiorario</strong>. All’ingresso:</p><ul><li>Se c’è il segnale di <strong>dare precedenza</strong>, lascia passare chi è già nell’anello.</li><li>Se non ci sono segnali, vale la regola generale della precedenza a destra.</li><li>Entra a velocità ridotta e scegli la corsia in base all’uscita.</li><li>Segnala con l’indicatore destro prima di uscire.</li><li>Non cambiare corsia all’ultimo momento e non tagliare l’isola centrale.</li></ul><p>Non serve segnalare a sinistra all’ingresso: la rotatoria si percorre in un solo senso. L’indicatore destro è importante per avvisare della tua uscita.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "figure",
+      "diagram": "rotatoria",
+      "caption": "Chi è già nella rotatoria ha la precedenza quando all’ingresso c’è il segnale di dare precedenza.",
+      "html": ""
+    },
+    {
+      "id": "s5",
+      "kind": "example",
+      "title": "Terza uscita",
+      "html": "<p>Devi prendere la terza uscita di una rotatoria a due corsie. Se la segnaletica lo consente, entra nella corsia più interna, percorri l’anello e, prima della terza uscita, controlla lo specchietto destro e spostati nella corsia esterna. Segnali a destra e esci. Se sbagli uscita, non fermarti e non tornare indietro: fai il giro successivo.</p>"
+    },
+    {
+      "id": "s6",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Chi entra in rotatoria ha la precedenza»: <strong>falso</strong>. Con il dare precedenza, passa prima chi è già dentro.</li><li>«Si percorre in senso orario»: <strong>falso</strong>. In Italia si percorre in senso antiorario.</li><li>«Devo segnalare a sinistra per entrare»: <strong>falso</strong>. Serve l’indicatore destro per uscire.</li><li>«Posso fermarmi dentro la rotatoria per orientarmi»: <strong>falso</strong>. È pericoloso e intralcia.</li></ul>"
+    },
+    {
+      "id": "s7",
+      "kind": "trick",
+      "title": "Guarda dentro, esci a destra",
+      "html": "<p>Prima di entrare guarda <strong>dentro</strong> l’anello, non solo a sinistra. Dentro hai la precedenza se c’è il segnale di dare precedenza. Poi pensa all’uscita: <strong>freccia destra</strong> prima di lasciare l’anello.</p>"
+    },
+    {
+      "id": "s8",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Rallenta prima dell’incrocio e scegli la corsia con anticipo.</li><li>Non bloccare l’incrocio se non hai spazio oltre.</li><li>In rotatoria dà precedenza chi entra, se c’è il segnale; altrimenti vale la destra.</li><li>Percorri in senso antiorario e segnala l’uscita a destra.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-INC-01",
+    "Q-INC-02",
+    "Q-INC-03",
+    "Q-INC-04",
+    "Q-INC-05"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "version": "1.1.0",
+  "contentUpdated": "2026-12-08",
+  "exam": {
+    "questions": 30,
+    "minutes": 20,
+    "maxErrors": 3
+  },
+  "parts": [
+    {
+      "id": 1,
+      "title": "Fondamenti e segnaletica essenziale"
+    },
+    {
+      "id": 2,
+      "title": "Segnaletica e contesto stradale"
+    },
+    {
+      "id": 3,
+      "title": "Norme di circolazione"
+    },
+    {
+      "id": 4,
+      "title": "Sicurezza, persone e responsabilità"
+    }
+  ],
+  "topics": [
+    {
+      "id": "strade",
+      "label": "Definizioni stradali e classificazione delle strade",
+      "short": "Strade e definizioni",
+      "icon": "road",
+      "part": 1
+    },
+    {
+      "id": "pericolo",
+      "label": "Segnali di pericolo",
+      "short": "Segnali di pericolo",
+      "icon": "alert",
+      "part": 1
+    },
+    {
+      "id": "precedenza-segnali",
+      "label": "Segnali di precedenza",
+      "short": "Segnali di precedenza",
+      "icon": "signs",
+      "part": 1
+    },
+    {
+      "id": "divieto",
+      "label": "Segnali di divieto",
+      "short": "Segnali di divieto",
+      "icon": "x",
+      "part": 1
+    },
+    {
+      "id": "sosta",
+      "label": "Fermata, sosta e arresto",
+      "short": "Fermata e sosta",
+      "icon": "clock",
+      "part": 1
+    },
+    {
+      "id": "obbligo",
+      "label": "Segnali di obbligo",
+      "short": "Segnali di obbligo",
+      "icon": "arrow-right",
+      "part": 1
+    },
+    {
+      "id": "orizzontale",
+      "label": "Segnaletica orizzontale",
+      "short": "Segnaletica orizzontale",
+      "icon": "layers",
+      "part": 2
+    },
+    {
+      "id": "semafori",
+      "label": "Semafori e segnali luminosi",
+      "short": "Semafori",
+      "icon": "eye",
+      "part": 2
+    },
+    {
+      "id": "indicazione",
+      "label": "Segnali di indicazione",
+      "short": "Segnali di indicazione",
+      "icon": "list",
+      "part": 2
+    },
+    {
+      "id": "cantieri",
+      "label": "Segnali temporanei e cantieri stradali",
+      "short": "Cantieri e segnaletica temporanea",
+      "icon": "alert",
+      "part": 2
+    },
+    {
+      "id": "pannelli",
+      "label": "Pannelli integrativi",
+      "short": "Pannelli integrativi",
+      "icon": "layers",
+      "part": 2
+    },
+    {
+      "id": "norme",
+      "label": "Norme generali di circolazione",
+      "short": "Norme generali",
+      "icon": "book",
+      "part": 3
+    },
+    {
+      "id": "velocita",
+      "label": "Limiti di velocità",
+      "short": "Velocità",
+      "icon": "chart",
+      "part": 3
+    },
+    {
+      "id": "distanza",
+      "label": "Distanza di sicurezza",
+      "short": "Distanza di sicurezza",
+      "icon": "road",
+      "part": 3
+    },
+    {
+      "id": "sorpasso",
+      "label": "Sorpasso",
+      "short": "Sorpasso",
+      "icon": "arrow-right",
+      "part": 3
+    },
+    {
+      "id": "direzione",
+      "label": "Cambio di direzione e di corsia",
+      "short": "Cambio direzione",
+      "icon": "refresh",
+      "part": 3
+    },
+    {
+      "id": "precedenza",
+      "label": "Norme sulla precedenza",
+      "short": "Precedenza",
+      "icon": "target",
+      "part": 3
+    },
+    {
+      "id": "incroci",
+      "label": "Incroci e rotatorie",
+      "short": "Incroci e rotatorie",
+      "icon": "plus",
+      "part": 3
+    },
+    {
+      "id": "ingombro",
+      "label": "Ingombro della carreggiata e trasporto",
+      "short": "Carico e ingombro",
+      "icon": "car",
+      "part": 3
+    },
+    {
+      "id": "luci",
+      "label": "Luci e dispositivi acustici",
+      "short": "Luci e clacson",
+      "icon": "sun",
+      "part": 4
+    },
+    {
+      "id": "equipaggiamento",
+      "label": "Equipaggiamento e stabilità del veicolo",
+      "short": "Equipaggiamento",
+      "icon": "settings",
+      "part": 4
+    },
+    {
+      "id": "sicurezza",
+      "label": "Cinture di sicurezza, seggiolini e casco",
+      "short": "Cinture e sicurezza",
+      "icon": "shield",
+      "part": 4
+    },
+    {
+      "id": "documenti",
+      "label": "Patente, documenti e caratteristiche dei veicoli",
+      "short": "Patente e documenti",
+      "icon": "book-open",
+      "part": 4
+    },
+    {
+      "id": "guida-sicura",
+      "label": "Guida sicura, alcol, sostanze e primo soccorso",
+      "short": "Guida sicura",
+      "icon": "shield",
+      "part": 4
+    },
+    {
+      "id": "ambiente",
+      "label": "Ambiente, consumi e responsabilità del conducente",
+      "short": "Ambiente e consumi",
+      "icon": "sparkles",
+      "part": 4
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "name": "Principiante",
+      "description": "Lezioni brevi, quiz da 5 e spiegazioni dettagliate."
+    },
+    {
+      "id": 2,
+      "name": "Intermedio",
+      "description": "Domande più articolate e situazioni pratiche."
+    },
+    {
+      "id": 3,
+      "name": "Avanzato",
+      "description": "Domande simili a quelle dell’esame ufficiale."
+    },
+    {
+      "id": 4,
+      "name": "Preparazione all’esame",
+      "description": "Simulazioni complete e valutazione delle performance."
+    }
+  ],
+  "motivational": [
+    "Non serve sapere tutto oggi: serve capire una regola in più rispetto a ieri.",
+    "La teoria si impara meglio sbagliando e leggendo il perché.",
+    "Meglio dieci minuti concentrati che un’ora con il telefono in mano.",
+    "Ogni domanda sbagliata è una domanda che non sbaglierai all’esame.",
+    "La patente non si conquista con la fretta, ma con la costanza.",
+    "Rileggi la regola, poi raccontala con parole tue: se ci riesci, l’hai capita.",
+    "Anche oggi un piccolo passo: una lezione, un quiz, un errore in meno.",
+    "La sicurezza non è una formalità: è la tua libertà di muoverti.",
+    "Se sei stanca, fermati. Riprendere domani è meglio che studiare male oggi.",
+    "All’esame arriverai preparata perché oggi hai scelto di iniziare."
+  ]
+}

@@ -1,0 +1,202 @@
+import { getImportedBank } from './db.js';
+import { mergeBanks } from './core/import.js';
+import { normalizeText } from './core/format.js';
+
+export const data = {
+  loaded: false,
+  config: null,
+  parts: [],
+  topics: [],
+  lessons: [],
+  lessonById: new Map(),
+  signs: [],
+  signById: new Map(),
+  signCategories: [],
+  questions: [],
+  builtinQuestions: [],
+  officialQuestions: [],
+  examQuestions: [],
+  officialMeta: null,
+  importedRecord: null,
+  bankMeta: null,
+  sourceCounts: { original: 0, official: 0, imported: 0 }
+};
+
+async function fetchJSON(url) {
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`Impossibile caricare ${url} (${response.status})`);
+  return response.json();
+}
+
+function titleCase(value) {
+  return String(value || '')
+    .replace(/[-_]/g, ' ')
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function buildTopics(configTopics, questions) {
+  const map = new Map();
+  for (const topic of configTopics) {
+    map.set(topic.id, { ...topic, dynamic: false });
+  }
+  for (const question of questions) {
+    if (!map.has(question.topic)) {
+      map.set(question.topic, {
+        id: question.topic,
+        label: question.topicLabel || titleCase(question.topic),
+        short: question.topicLabel || titleCase(question.topic),
+        icon: 'book',
+        part: 0,
+        dynamic: true
+      });
+    }
+  }
+  return [...map.values()];
+}
+
+function countSources(questions) {
+  const counts = { original: 0, official: 0, imported: 0 };
+  for (const question of questions) {
+    const source = String(question.source || 'original');
+    if (['official', 'ministeriale', 'ufficiale'].includes(source)) counts.official += 1;
+    else if (source === 'imported') counts.imported += 1;
+    else counts.original += 1;
+  }
+  return counts;
+}
+
+export async function loadData() {
+  const [config, index, bank, officialBank, signData] = await Promise.all([
+    fetchJSON('/data/config/app.json'),
+    fetchJSON('/data/lessons/index.json'),
+    fetchJSON('/data/quizzes/bank.json'),
+    fetchJSON('/data/quizzes/official.json'),
+    fetchJSON('/data/signs/signs.json')
+  ]);
+
+  const lessons = await Promise.all((index.files || []).map((file) => fetchJSON(`/data/lessons/${file}`)));
+  lessons.sort((a, b) => a.order - b.order);
+
+  data.config = config;
+  data.parts = config.parts || [];
+  data.lessons = lessons;
+  data.lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
+  const officialQuestions = officialBank.questions || [];
+  const originalQuestions = bank.questions || [];
+  data.officialQuestions = officialQuestions;
+  data.officialMeta = {
+    source: officialBank.source || 'official',
+    sourceVersion: officialBank.sourceVersion || 'listato-ufficiale',
+    updatedAt: officialBank.updatedAt || config.contentUpdated,
+    downloadedAt: officialBank.downloadedAt || null,
+    sourceUrl: officialBank.sourceUrl || null,
+    count: officialQuestions.length,
+    title: officialBank.title || 'Listato ufficiale patente A/B',
+    notice: officialBank.notice || ''
+  };
+  data.builtinQuestions = [...officialQuestions, ...originalQuestions];
+  data.bankMeta = {
+    source: 'official+original',
+    sourceVersion: `${data.officialMeta.sourceVersion} · ${bank.sourceVersion || config.version}`,
+    updatedAt: data.officialMeta.updatedAt || bank.updatedAt || config.contentUpdated,
+    count: data.builtinQuestions.length,
+    officialCount: officialQuestions.length,
+    originalCount: originalQuestions.length,
+    title: 'Listato ufficiale + didattica originale'
+  };
+  data.signs = signData.signs || [];
+  data.signById = new Map(data.signs.map((sign) => [sign.id, sign]));
+  data.signCategories = signData.categories || [];
+
+  await refreshImported();
+
+  for (const lesson of data.lessons) {
+    const topic = config.topics.find((item) => item.id === lesson.topic);
+    lesson.topicLabel = topic?.label || lesson.topic;
+  }
+
+  data.loaded = true;
+  return data;
+}
+
+export async function refreshImported() {
+  const record = await getImportedBank();
+  data.importedRecord = record || null;
+  const importedQuestions = record?.questions || [];
+  const merged = mergeBanks(data.builtinQuestions, importedQuestions);
+  data.questions = merged.questions;
+  data.questionsById = new Map(data.questions.map((question) => [question.id, question]));
+  data.sourceCounts = countSources(data.questions);
+  data.examQuestions = data.questions.filter((question) => ['official', 'ministeriale', 'ufficiale'].includes(String(question.source || '')));
+  if (!data.examQuestions.length) data.examQuestions = data.questions.slice();
+  data.topics = buildTopics(data.config?.topics || [], data.questions);
+  return merged;
+}
+
+export function topicById(id) {
+  return data.topics.find((topic) => topic.id === id) || null;
+}
+
+export function topicLabel(id) {
+  return topicById(id)?.short || topicById(id)?.label || titleCase(id);
+}
+
+export function lessonByTopic(topicId) {
+  return data.lessons.find((lesson) => lesson.topic === topicId) || null;
+}
+
+export function lessonsByPart(partId) {
+  return data.lessons.filter((lesson) => lesson.part === partId);
+}
+
+export function questionsByTopic(topicId) {
+  return data.questions.filter((question) => question.topic === topicId);
+}
+
+export function getQuestion(id) {
+  return data.questionsById?.get(id) || null;
+}
+
+export function searchLessons(query) {
+  const needle = normalizeText(query);
+  if (!needle) return data.lessons;
+  return data.lessons.filter((lesson) => {
+    const haystack = normalizeText([lesson.title, lesson.subtitle, lesson.topicLabel, ...(lesson.keywords || [])].join(' '));
+    return needle.split(' ').every((word) => haystack.includes(word));
+  });
+}
+
+export function searchSigns(query, category = null) {
+  const needle = normalizeText(query);
+  let list = category ? data.signs.filter((sign) => sign.category === category) : data.signs;
+  if (!needle) return list;
+  return list.filter((sign) => {
+    const haystack = normalizeText([sign.name, sign.meaning, sign.behavior, sign.categoryLabel, ...(sign.keywords || [])].join(' '));
+    return needle.split(' ').every((word) => haystack.includes(word));
+  });
+}
+
+export function signCategoryLabel(id) {
+  return data.signCategories.find((category) => category.id === id)?.label || id;
+}
+
+export function bankInfo() {
+  return {
+    builtin: data.bankMeta,
+    official: data.officialMeta,
+    original: {
+      count: data.bankMeta?.originalCount || 0,
+      sourceVersion: data.bankMeta?.sourceVersion || ''
+    },
+    imported: data.importedRecord
+      ? {
+          count: data.importedRecord.questions?.length || 0,
+          source: data.importedRecord.meta?.source || 'imported',
+          sourceVersion: data.importedRecord.meta?.sourceVersion || 'importata',
+          importedAt: data.importedRecord.importedAt
+        }
+      : null,
+    counts: data.sourceCounts,
+    total: data.questions.length
+  };
+}

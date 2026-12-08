@@ -1,0 +1,75 @@
+{
+  "id": "L11",
+  "order": 11,
+  "part": 2,
+  "topic": "pannelli",
+  "title": "Pannelli integrativi",
+  "subtitle": "Il cartello dice cosa. Il pannello sotto dice dove, quando e per chi.",
+  "minutes": 10,
+  "level": 2,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "pannello integrativo",
+    "distanza",
+    "estensione",
+    "eccetto",
+    "disco orario",
+    "zona rimozione"
+  ],
+  "objectives": [
+    "Sapere a cosa serve un pannello integrativo.",
+    "Riconoscere i pannelli di distanza, estensione ed eccezione.",
+    "Capire come il pannello modifica il segnale principale."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Il dettaglio che cambia tutto",
+      "html": "<p>I pannelli integrativi sono rettangoli bianchi con simboli o scritte nere, collocati sotto un segnale. Non hanno significato da soli: completano il segnale sopra.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "I tipi principali",
+      "html": "<ul><li><strong>Distanza</strong>: indica a quanti metri inizia la prescrizione («per 200 m», «a 100 m»).</li><li><strong>Estensione</strong>: indica per quanto continua la prescrizione.</li><li><strong>Inizio</strong> e <strong>fine</strong>: delimitano l’inizio o la fine di un divieto, di una zona o di un’area.</li><li><strong>Continuazione</strong>: segnala che il divieto o l’obbligo prosegue anche dopo l’incrocio.</li><li><strong>Eccezione</strong>: «eccetto residenti», «eccetto veicoli elettrici», «eccetto disabili». Il divieto non vale per le categorie indicate.</li><li><strong>Direzione</strong>: frecce che indicano il lato o la direzione a cui si riferisce il segnale.</li><li><strong>Sosta a tempo</strong>: disco orario o tempo massimo consentito.</li><li><strong>Zona rimozione</strong>: indica che i veicoli in sosta vietata possono essere rimossi.</li></ul>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Come si legge",
+      "html": "<p>Prima leggi il segnale principale, poi il pannello. «Divieto di sosta» + «eccetto residenti» significa che i residenti possono sostare. «Divieto di transito» + «per 200 m» significa che il divieto vale per i prossimi 200 metri.</p><p>Se il pannello non c’è, vale il significato standard del segnale. Non inventare eccezioni che non sono scritte.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Divieto con eccezione",
+      "html": "<p>Vedi un divieto di transito con il pannello «eccetto residenti». Tu non sei residente: non puoi passare, anche se conosci qualcuno che abita lì. Se invece sei residente e hai il permesso previsto, puoi passare. Il pannello non annulla il divieto: lo limita a chi non rientra nell’eccezione.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Il pannello ha significato da solo»: <strong>falso</strong>. Completa il segnale sopra.</li><li>«Eccetto residenti vale per tutti quelli che conoscono un residente»: <strong>falso</strong>. Vale per i residenti indicati.</li><li>«Per 200 m significa che il divieto inizia tra 200 m»: <strong>falso</strong>. Indica l’estensione del divieto.</li><li>«Il disco orario è un consiglio»: <strong>falso</strong>. È un obbligo con tempo massimo.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "Leggi sempre sotto",
+      "html": "<p>Il cartello è la frase, il pannello è la parentesi. Se non leggi la parentesi, la frase può voler dire il contrario. Prima il segnale, poi il pannello, poi la decisione.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Il pannello integrativo completa il segnale principale.</li><li>Può indicare distanza, estensione, inizio/fine, continuazione, eccezioni, direzione, sosta a tempo.</li><li>«Eccetto» limita il divieto alle categorie indicate.</li><li>Senza pannello vale il significato standard.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-PAN-01",
+    "Q-PAN-02",
+    "Q-PAN-03",
+    "Q-PAN-04",
+    "Q-PAN-05"
+  ]
+}

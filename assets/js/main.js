@@ -1,0 +1,126 @@
+import { loadData, data, bankInfo } from './data.js';
+import { store, markOpen } from './store.js';
+import { createRouter } from './router.js';
+import { initChrome, setPath, setPage, refreshChrome, onboarding } from './chrome.js';
+import { el, escapeHtml, setDocumentTitle, toast } from './ui.js';
+import { icon } from './icons.js';
+import { render as dashboardView } from './views/dashboard.js';
+import { render as learnView } from './views/learn.js';
+import { render as lessonView } from './views/lesson.js';
+import { render as signsView } from './views/signs.js';
+import { render as practiceView } from './views/practice.js';
+import { render as quizView } from './views/quiz.js';
+import { render as examView } from './views/exam.js';
+import { render as progressView } from './views/progress.js';
+import { render as settingsView } from './views/settings.js';
+
+function fallbackView({ path }) {
+  return {
+    node: el(`
+      <div class="stack">
+        <div class="card center" style="padding:40px 20px">
+          <div style="display:grid;place-items:center;gap:10px">
+            ${icon('alert', 36)}
+            <h1>Pagina non trovata</h1>
+            <p class="muted">Il collegamento <code>${escapeHtml(path)}</code> non esiste in questa versione.</p>
+            <a class="btn btn--primary" href="#/">Torna alla dashboard</a>
+          </div>
+        </div>
+      </div>`),
+    title: 'Pagina non trovata',
+    subtitle: 'Gilda Drive License'
+  };
+}
+
+function errorView(error) {
+  return {
+    node: el(`
+      <div class="stack">
+        <div class="card center" style="padding:36px 20px">
+          ${icon('alert', 36)}
+          <h1>Qualcosa non ha funzionato</h1>
+          <p class="muted">Ricarica la pagina. Se il problema continua, controlla la connessione o svuota la cache del sito.</p>
+          <pre class="small" style="text-align:left;overflow:auto;max-width:100%;background:var(--surface-2);padding:12px;border-radius:10px">${escapeHtml(error?.message || error)}</pre>
+          <button class="btn btn--primary" onclick="location.reload()">Ricarica</button>
+        </div>
+      </div>`),
+    title: 'Errore',
+    subtitle: 'Gilda Drive License'
+  };
+}
+
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  const register = async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('/service-worker.js');
+      registration.addEventListener('updatefound', () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+            toast('Nuova versione disponibile: ricarica per aggiornare.', { type: 'warn', duration: 6000 });
+          }
+        });
+      });
+    } catch (error) {
+      console.warn('Service worker non registrato', error);
+    }
+  };
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register, { once: true });
+}
+
+async function boot() {
+  try {
+    await loadData();
+  } catch (error) {
+    console.error(error);
+    document.getElementById('view').replaceChildren(errorView(error).node);
+    return;
+  }
+
+  markOpen();
+  initChrome();
+
+  let firstRender = true;
+  const router = createRouter({
+    routes: [
+      { path: '/', render: dashboardView },
+      { path: '/dashboard', render: dashboardView },
+      { path: '/impara', render: learnView },
+      { path: '/lezione/:id', render: lessonView },
+      { path: '/ripassa', render: signsView },
+      { path: '/allenati', render: practiceView },
+      { path: '/quiz/avvia/:mode', render: quizView },
+      { path: '/quiz', render: practiceView },
+      { path: '/esame', render: examView },
+      { path: '/esame/run', render: examView },
+      { path: '/esame/esito/:id', render: examView },
+      { path: '/progressi', render: progressView },
+      { path: '/impostazioni', render: settingsView }
+    ],
+    fallback: fallbackView,
+    onError: errorView,
+    onRender(result, { path }) {
+      setPath(path);
+      setPage({ title: result.title, subtitle: result.subtitle });
+      setDocumentTitle(result.title);
+      refreshChrome();
+      if (result.focus !== false) {
+        document.getElementById('view').focus({ preventScroll: true });
+      }
+      if (firstRender) {
+        firstRender = false;
+        onboarding();
+      }
+    }
+  });
+
+  registerServiceWorker();
+  store.subscribe(() => refreshChrome());
+
+  window.__GDL__ = { store, data, router, bankInfo };
+}
+
+boot();

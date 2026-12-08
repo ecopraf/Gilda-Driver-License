@@ -1,0 +1,76 @@
+{
+  "id": "L07",
+  "order": 7,
+  "part": 2,
+  "topic": "orizzontale",
+  "title": "La segnaletica dipinta sull’asfalto",
+  "subtitle": "Strisce continue, tratteggiate, frecce e attraversamenti: leggere la strada prima ancora dei cartelli.",
+  "minutes": 13,
+  "level": 1,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "striscia continua",
+    "striscia tratteggiata",
+    "stop line",
+    "attraversamento pedonale",
+    "frecce direzionali",
+    "strisce blu",
+    "strisce gialle"
+  ],
+  "objectives": [
+    "Distinguere linee continue e tratteggiate.",
+    "Riconoscere attraversamenti, stop line e frecce direzionali.",
+    "Capire la gerarchia tra segnaletica orizzontale e verticale."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Anche l’asfalto parla",
+      "html": "<p>La segnaletica orizzontale è l’insieme delle strisce, delle frecce e delle scritte dipinte sulla carreggiata. Non è un disegno decorativo: ha lo stesso valore di un segnale verticale, ma con una priorità inferiore in caso di conflitto.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Le linee",
+      "html": "<ul><li><strong>Linea continua</strong>: non si può attraversare né oltrepassare. Serve a separare sensi di marcia o a vietare il sorpasso in punti pericolosi.</li><li><strong>Linea tratteggiata</strong>: si può attraversare, ma solo quando è sicuro e senza creare pericolo. Di norma consente il sorpasso.</li><li><strong>Doppia linea continua</strong>: vietato attraversarla in entrambi i sensi.</li><li><strong>Linea mista</strong>: vale la linea più vicina al tuo senso di marcia. Se è continua, non puoi superarla.</li><li><strong>Linea di arresto</strong>: la striscia trasversale presso lo STOP o il semaforo. Devi fermarti prima di quella linea.</li><li><strong>Attraversamento pedonale</strong>: le strisce bianche parallele. Non puoi fermarti o sostare sopra, e devi dare precedenza ai pedoni che stanno attraversando.</li><li><strong>Frecce direzionali</strong>: indicano la direzione consentita nella corsia. Se sei in una corsia con freccia a sinistra, non puoi andare dritto.</li></ul>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "I colori",
+      "html": "<ul><li><strong>Bianco</strong>: segnaletica ordinaria di carreggiata.</li><li><strong>Giallo</strong>: segnaletica temporanea di cantiere oppure corsie riservate ai mezzi pubblici, a seconda del contesto.</li><li><strong>Blu</strong>: delimitazione degli spazi di parcheggio a pagamento.</li><li><strong>Strisce bianche</strong> negli spazi di parcheggio: sosta libera, salvo diverse indicazioni.</li></ul><p>La gerarchia delle segnalazioni è: <strong>agenti del traffico</strong>, poi <strong>semafori</strong>, poi <strong>segnali verticali</strong>, infine <strong>segnaletica orizzontale</strong>. Se un cartello dice una cosa e la striscia un’altra, vince il cartello.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Sorpasso con linea continua",
+      "html": "<p>Sei dietro a un’auto lenta. La linea al centro è continua: non puoi sorpassare, nemmeno se la strada sembra libera. Devi aspettare che la linea diventi tratteggiata e che ci siano visibilità e spazio sufficienti. Se la linea è mista e la parte continua è quella vicina a te, il sorpasso resta vietato.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«La linea continua si può attraversare se non arriva nessuno»: <strong>falso</strong>. È vietato.</li><li>«La linea tratteggiata obbliga a sorpassare»: <strong>falso</strong>. Consente il sorpasso, non lo impone.</li><li>«La segnaletica orizzontale prevale sui cartelli»: <strong>falso</strong>. I segnali verticali hanno priorità superiore.</li><li>«Posso fermarmi sulle strisce pedonali se è un attimo»: <strong>falso</strong>. È vietato.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "Tratteggio = posso, continuo = no",
+      "html": "<p>Immagina la linea continua come un muro: non la scavalchi. La linea tratteggiata è una porta: puoi passare, ma solo se è sicuro. Le strisce pedonali sono un ponte per i pedoni: tu non ci parcheggi sopra.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Continua = non attraversare; tratteggiata = attraversabile se sicuro.</li><li>Fermati prima della linea di arresto.</li><li>Attraversamenti pedonali: precedenza ai pedoni e divieto di sosta.</li><li>Gerarchia: agenti > semafori > segnali verticali > segnaletica orizzontale.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-ORI-01",
+    "Q-ORI-02",
+    "Q-ORI-03",
+    "Q-ORI-04",
+    "Q-ORI-05"
+  ]
+}

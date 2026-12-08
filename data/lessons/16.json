@@ -1,0 +1,75 @@
+{
+  "id": "L16",
+  "order": 16,
+  "part": 3,
+  "topic": "direzione",
+  "title": "Cambiare direzione e corsia",
+  "subtitle": "La freccia non dà la precedenza: serve a dire agli altri cosa stai per fare.",
+  "minutes": 12,
+  "level": 2,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "cambio di direzione",
+    "cambio di corsia",
+    "indicatore",
+    "svolta",
+    "inversione",
+    "angolo cieco"
+  ],
+  "objectives": [
+    "Eseguire una svolta in sicurezza.",
+    "Cambiare corsia senza sorprendere gli altri.",
+    "Sapere quando l’inversione di marcia è vietata."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Prima guarda, poi muoviti",
+      "html": "<p>Ogni cambio di direzione o di corsia inizia con uno sguardo, non con la freccia. Devi sapere chi hai accanto, dietro e nell’angolo cieco prima di spostare il veicolo.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "La sequenza corretta",
+      "html": "<ol><li><strong>Specchietti</strong>: retrovisore interno, specchietto laterale dal lato in cui vuoi spostarti.</li><li><strong>Angolo cieco</strong>: gira la testa, perché gli specchietti non coprono tutto.</li><li><strong>Indicatore</strong>: segnala con anticipo, senza lasciarlo acceso dopo la manovra.</li><li><strong>Posizione</strong>: avvicinati al margine destro per svoltare a destra, al centro o alla corsia di sinistra per svoltare a sinistra.</li><li><strong>Manovra</strong>: esegui con gradualità, senza tagliare la strada a chi arriva.</li><li><strong>Controllo</strong>: verifica che l’indicatore si sia spento e che la traiettoria sia sicura.</li></ol><p>Per cambiare corsia si sposta il veicolo <strong>una corsia alla volta</strong>. Non si attraversano più corsie in diagonale. L’inversione di marcia è consentita solo dove non è vietata, con visibilità sufficiente e senza creare pericolo o intralcio.</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "La freccia non è una priorità",
+      "html": "<p>Segnalare non significa avere il diritto di passare. Se metti la freccia per cambiare corsia ma un veicolo è già nella corsia accanto, devi aspettare. Se svolti a sinistra, devi dare precedenza ai veicoli che arrivano in senso opposto e ai pedoni che attraversano.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Svolta a sinistra",
+      "html": "<p>Vuoi svoltare a sinistra a un incrocio. Ti avvicini al centro della carreggiata, segnali con anticipo e ti fermi se arriva un veicolo in senso opposto. Prima di completare la svolta controlli anche il passaggio pedonale. Se un pedone sta attraversando, aspetti: la sua precedenza viene prima della tua fretta.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Con la freccia ho la precedenza»: <strong>falso</strong>. La freccia segnala, non dà priorità.</li><li>«Posso cambiare due corsie insieme»: <strong>falso</strong>. Si cambia una corsia alla volta.</li><li>«Posso invertire il senso di marcia in curva se non arriva nessuno»: <strong>falso</strong>. È vietato in curva, sui dossi e dove la visibilità è limitata.</li><li>«La svolta a destra si fa dalla corsia di sinistra»: <strong>falso</strong>. Bisogna posizionarsi correttamente.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "S.F.S.M.",
+      "html": "<p><strong>S</strong>pecchio, <strong>F</strong>reccia, <strong>S</strong>palla (angolo cieco), <strong>M</strong>anovra. Quattro gesti nell’ordine giusto. Se salti la spalla, l’angolo cieco può nascondere una bici o una moto.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Prima controlla, poi segnala, poi manovra.</li><li>La freccia non dà la precedenza.</li><li>Si cambia una corsia alla volta.</li><li>Inversione di marcia solo se consentita, sicura e senza intralcio.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-DIR-01",
+    "Q-DIR-02",
+    "Q-DIR-03",
+    "Q-DIR-04",
+    "Q-DIR-05"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "L24",
+  "order": 24,
+  "part": 4,
+  "topic": "guida-sicura",
+  "title": "Guida sicura, alcol e primo soccorso",
+  "subtitle": "Le decisioni che contano prima di partire, e cosa fare quando qualcosa va storto.",
+  "minutes": 15,
+  "level": 3,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "alcol",
+    "tasso alcolemico",
+    "stupefacenti",
+    "primo soccorso",
+    "112",
+    "PAS",
+    "stanchezza",
+    "telefono"
+  ],
+  "objectives": [
+    "Conoscere i limiti di alcol e le regole su sostanze stupefacenti.",
+    "Riconoscere i segnali di stanchezza e distrazione.",
+    "Applicare le prime azioni di soccorso."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "La guida è una responsabilità",
+      "html": "<p>Alcol, droghe, stanchezza e distrazione riducono la capacità di reagire. Non esiste una «guida sicura» quando il corpo e la mente non sono in condizione di guidare. La scelta giusta si fa <strong>prima</strong> di salire in auto.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Alcol: i limiti",
+      "html": "<p>Il limite generale è <strong>0,5 g/l</strong> di alcol nel sangue. Per <strong>neopatentati</strong> (primi tre anni), <strong>under 21</strong> e conducenti professionali il limite è <strong>zero</strong>. Anche una sola birra può far superare lo zero.</p><ul><li>Tra 0,5 e 0,8 g/l: sanzione amministrativa, sospensione della patente e decurtazione di punti.</li><li>Tra 0,8 e 1,5 g/l: illecito penale, con sanzioni più gravi.</li><li>Oltre 1,5 g/l: sanzioni aggravate, con possibilità di arresto e confisca del veicolo nei casi previsti.</li></ul><p>Il nuovo Codice della Strada entrato in vigore nel dicembre 2024 ha rafforzato i controlli e le sanzioni. Per i trasgressori recidivi è previsto l’<strong>alcolock</strong>, un dispositivo che impedisce l’avvio del veicolo se rileva alcol.</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Sostanze stupefacenti e farmaci",
+      "html": "<p>Guidare sotto l’effetto di sostanze stupefacenti è vietato e sanzionato penalmente. La riforma del 2024 ha reso punibile la guida <strong>dopo l’assunzione</strong> di sostanze, con accertamenti specifici. Anche alcuni farmaci (antistaminici, sedativi, alcuni antidolorifici) possono ridurre i riflessi: leggi il foglietto illustrativo e chiedi al medico.</p><p>Caffè, doccia fredda e aria aperta <strong>non</strong> eliminano l’alcol. Solo il tempo lo fa, e non in modo prevedibile. Se hai bevuto, non guidare.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Primo soccorso: P-A-S",
+      "html": "<ol><li><strong>Proteggere</strong>: metti in sicurezza te stessa e il luogo. Luci di emergenza, triangolo, giubbotto. Non diventare la seconda vittima.</li><li><strong>Avvisare</strong>: chiama il <strong>112</strong> e fornisci posizione, numero di feriti, condizioni e pericoli.</li><li><strong>Soccorrere</strong>: presta le prime cure secondo le tue capacità. Non spostare i feriti se non c’è pericolo imminente. Non togliere il casco a un motociclista, salvo necessità assoluta.</li></ol><p>Per un’emorragia, comprimi la ferita con un panno pulito. Per una persona incosciente che respira, valuta la posizione laterale di sicurezza. Non dare da bere a un ferito. Se non respira e sei formata, inizia la rianimazione e segui le istruzioni del 112.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "example",
+      "title": "Serata con gli amici",
+      "html": "<p>Hai bevuto due bicchieri di vino e ti senti «normale». Non è una prova sufficiente: il tasso alcolemico può essere sopra il limite e i riflessi sono già rallentati. Se sei neopatentata, il limite è zero. La soluzione è organizzarsi prima: guidatore sobrio, taxi, mezzi pubblici o passaggio da chi non ha bevuto.</p>"
+    },
+    {
+      "id": "s6",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Il limite di 0,5 vale per tutti»: <strong>falso</strong>. Per neopatentati e under 21 è zero.</li><li>«Con un caffè forte si smaltisce l’alcol»: <strong>falso</strong>. Serve solo tempo.</li><li>«Se un ferito è cosciente posso dargli da bere»: <strong>falso</strong>. Non va dato da bere.</li><li>«Bisogna sempre togliere il casco a un motociclista incidentato»: <strong>falso</strong>. Solo se indispensabile e con cautela.</li></ul>"
+    },
+    {
+      "id": "s7",
+      "kind": "trick",
+      "title": "Zero è la scelta semplice",
+      "html": "<p>Se guidi, non bevi. Se bevi, non guidi. Per il primo soccorso ricorda <strong>P-A-S</strong>: Proteggere, Avvisare, Soccorrere. E il numero è <strong>112</strong>.</p>"
+    },
+    {
+      "id": "s8",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Limite generale 0,5 g/l; zero per neopatentati, under 21 e professionali.</li><li>Sostanze stupefacenti: guida vietata, sanzioni penali.</li><li>Primo soccorso: proteggere, avvisare il 112, soccorrere.</li><li>Non spostare i feriti se non c’è pericolo; non togliere il casco se non necessario.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-GUI-01",
+    "Q-GUI-02",
+    "Q-GUI-03",
+    "Q-GUI-04",
+    "Q-GUI-05"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "L04",
+  "order": 4,
+  "part": 1,
+  "topic": "divieto",
+  "title": "Segnali di divieto",
+  "subtitle": "Il cerchio rosso dice no. Ma a cosa, e fino a quando?",
+  "minutes": 14,
+  "level": 1,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "divieto di transito",
+    "senso vietato",
+    "divieto di sosta",
+    "divieto di sorpasso",
+    "limite di velocità",
+    "pannello integrativo"
+  ],
+  "objectives": [
+    "Riconoscere i segnali di divieto e la loro validità.",
+    "Distinguere divieto di transito e senso vietato.",
+    "Capire come i pannelli integrativi modificano un divieto."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Il cerchio rosso",
+      "html": "<p>I segnali di divieto sono cerchi con il bordo rosso e il fondo bianco. Il simbolo dentro dice <strong>cosa è vietato</strong>. Sono ordini: non sono consigli e non si possono ignorare.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Le famiglie di divieti",
+      "html": "<ul><li><strong>Divieto di transito</strong>: vieta il passaggio a tutti i veicoli, o alla categoria indicata dal simbolo.</li><li><strong>Senso vietato</strong>: cerchio rosso con una barra bianca orizzontale. Vieta l’accesso in quel senso di marcia: è il segnale che vedi all’uscita di una strada a senso unico.</li><li><strong>Divieto di sorpasso</strong>: vieta di superare i veicoli a motore, salvo quelli a due ruote senza carrozzetta.</li><li><strong>Divieto di sosta</strong> e <strong>divieto di fermata</strong>: vietano la sosta (ma consentono la fermata) oppure sia la fermata sia la sosta.</li><li><strong>Limite di velocità</strong>: il numero nel cerchio è il massimo consentito, non un obiettivo da raggiungere.</li><li><strong>Divieto di segnalazioni acustiche</strong>: vieta l’uso del clacson, salvo pericolo immediato.</li><li><strong>Limiti di massa, altezza, larghezza, lunghezza</strong>: vietano il transito ai veicoli che superano il valore indicato.</li><li><strong>Distanza minima obbligatoria</strong>: impone di mantenere almeno la distanza indicata dal veicolo che precede.</li></ul>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Fino a quando vale un divieto?",
+      "html": "<p>Un divieto vale dal segnale fino al prossimo incrocio, salvo che un pannello integrativo indichi una distanza («per 200 m») o che un altro segnale lo revochi. Il <strong>fine divieto</strong> è un cerchio bianco con una barra nera obliqua.</p><p>I pannelli integrativi possono limitare il divieto a certe categorie («eccetto residenti»), a certi orari o a certi giorni. Non sono decorazioni: cambiano il significato del segnale.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Divieto di sosta, non di fermata",
+      "html": "<p>Vedi il cerchio blu con bordo rosso e una sola barra diagonale rossa: è il <strong>divieto di sosta</strong>. Puoi fermarti il tempo necessario a far salire o scendere qualcuno, restando al volante e senza intralciare, ma non puoi lasciare l’auto parcheggiata. Se il segnale ha una <strong>X</strong> rossa (due barre), è divieto di fermata: non puoi nemmeno sostare un attimo.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Divieto di sosta vieta anche la fermata»: <strong>falso</strong>. La fermata breve è consentita, salvo diversa indicazione.</li><li>«Senso vietato e divieto di transito sono la stessa cosa»: <strong>falso</strong>. Il primo vieta l’accesso in un senso, il secondo vieta il transito a certe categorie o a tutti.</li><li>«Il limite di velocità è la velocità consigliata»: <strong>falso</strong>. È il massimo consentito.</li><li>«Un divieto vale per sempre»: <strong>falso</strong>. Vale fino al prossimo incrocio o al segnale di fine, salvo pannelli.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "Rosso = stop, numero = limite",
+      "html": "<p>Il bordo rosso è un muro: non passare. Se dentro c’è un <strong>numero</strong>, quel numero è un tetto massimo. Se dentro c’è un <strong>simbolo</strong>, è vietata quella categoria o quel comportamento. Se sotto c’è un <strong>pannello</strong>, leggilo sempre: può cambiare tutto.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Cerchio con bordo rosso = divieto.</li><li>Sosta vietata ≠ fermata vietata: la X indica il divieto di fermata.</li><li>I divieti valgono fino al prossimo incrocio o al segnale di fine.</li><li>I pannelli integrativi possono limitare il divieto a orari, categorie o distanze.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-DIV-01",
+    "Q-DIV-02",
+    "Q-DIV-03",
+    "Q-DIV-04",
+    "Q-DIV-05"
+  ]
+}

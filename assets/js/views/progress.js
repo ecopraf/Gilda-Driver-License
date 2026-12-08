@@ -1,0 +1,255 @@
+import { data, topicLabel } from '../data.js';
+import { store } from '../store.js';
+import { icon } from '../icons.js';
+import { el, escapeHtml, ring, progressBar, masteryBadge, emptyState } from '../ui.js';
+import {
+  readiness, levelInfo, lessonsDone, completion, overallAccuracy, totalAnswered,
+  topicBreakdown, weakTopics, suggestedReview, sessionTrend, examStats, bestExam, MASTERY
+} from '../core/stats.js';
+import { formatDate, formatDateTime } from '../core/date.js';
+import { formatElapsed, pct } from '../core/format.js';
+
+function lineChart(sessions) {
+  if (sessions.length < 2) {
+    return emptyState({
+      iconName: 'chart',
+      title: 'Il grafico arriva con il secondo quiz',
+      text: 'Completa almeno due sessioni per vedere l’evoluzione della precisione nel tempo.'
+    });
+  }
+  const width = 640;
+  const height = 230;
+  const pad = { top: 18, right: 18, bottom: 34, left: 38 };
+  const innerW = width - pad.left - pad.right;
+  const innerH = height - pad.top - pad.bottom;
+  const x = (i) => pad.left + (sessions.length === 1 ? innerW / 2 : (i / (sessions.length - 1)) * innerW);
+  const y = (ratio) => pad.top + (1 - ratio) * innerH;
+  const points = sessions.map((session, i) => `${x(i).toFixed(1)},${y(session.ratio).toFixed(1)}`);
+  const line = points.join(' ');
+  const area = `${pad.left},${pad.top + innerH} ${line} ${pad.left + innerW},${pad.top + innerH}`;
+  const gridLines = [0, 0.25, 0.5, 0.75, 1].map((value) => `
+    <line class="chart__grid" x1="${pad.left}" y1="${y(value)}" x2="${pad.left + innerW}" y2="${y(value)}"/>
+    <text class="chart__label" x="${pad.left - 8}" y="${y(value) + 3}" text-anchor="end">${Math.round(value * 100)}%</text>`).join('');
+
+  return `
+    <svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Evoluzione della precisione nelle ultime sessioni">
+      <defs>
+        <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4f46e5" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      ${gridLines}
+      <polygon class="chart__area" points="${area}"/>
+      <polyline class="chart__line" points="${line}"/>
+      ${sessions.map((session, i) => `
+        <circle class="chart__dot" cx="${x(i)}" cy="${y(session.ratio)}" r="4">
+          <title>${formatDate(session.at)}: ${session.correct}/${session.total} (${Math.round(session.ratio * 100)}%)</title>
+        </circle>`).join('')}
+      ${sessions.map((session, i) => {
+        if (sessions.length > 8 && i % 2 !== 0) return '';
+        return `<text class="chart__label" x="${x(i)}" y="${height - 12}" text-anchor="middle">${new Date(session.at).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })}</text>`;
+      }).join('')}
+    </svg>`;
+}
+
+export async function render() {
+  const state = store.state;
+  const ready = readiness(state, data.lessons);
+  const level = levelInfo(state, data.lessons);
+  const done = lessonsDone(state, data.lessons);
+  const comp = completion(state, data.lessons);
+  const accuracy = overallAccuracy(state);
+  const answered = totalAnswered(state);
+  const topics = topicBreakdown(state, data.topics);
+  const weak = weakTopics(state, data.topics, 5);
+  const review = suggestedReview(state, data.lessons, 3);
+  const exams = examStats(state);
+  const best = bestExam(state);
+  const trend = sessionTrend(state, 12);
+  const examList = state.sessions.filter((session) => session.type === 'exam').slice(-12).reverse();
+  const quizList = state.sessions.filter((session) => session.type === 'quiz').length;
+
+  const topicTable = topics.map((topic) => `
+    <tr>
+      <td><strong>${escapeHtml(topic.short || topic.label)}</strong></td>
+      <td class="num">${topic.seen}</td>
+      <td class="num">${topic.accuracy == null ? '—' : pct(topic.accuracy)}</td>
+      <td>${masteryBadge(topic.mastery)}</td>
+      <td><a class="btn btn--sm btn--soft" href="#/quiz/avvia/argomento?topic=${encodeURIComponent(topic.id)}">${topic.seen ? 'Allena' : 'Inizia'}</a></td>
+    </tr>`).join('');
+
+  const node = el(`
+    <div class="stack stack--lg">
+      <section class="card progress-hero">
+        ${ring({ value: ready.score / 100, size: 132, stroke: 11, label: `${ready.score}%`, sub: 'pronta', light: true })}
+        <div>
+          <span class="eyebrow">${icon('chart', 14)} I miei progressi</span>
+          <h1 style="margin:6px 0 8px">${escapeHtml(level.name)}</h1>
+          <p class="lead" style="margin-bottom:12px">${escapeHtml(level.description)} ${escapeHtml(level.next)}</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <span class="badge badge--primary">${done}/${data.lessons.length} moduli</span>
+            <span class="badge">${quizList} quiz</span>
+            <span class="badge">${exams.total} simulazioni</span>
+            <span class="badge">${answered} domande svolte</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid--4">
+        <div class="card card--pad-sm"><div class="stat"><div class="stat__icon">${icon('book', 20)}</div><div><div class="stat__value">${pct(comp)}</div><div class="stat__label">Corso completato</div><div class="stat__hint">${done} moduli su ${data.lessons.length}</div></div></div></div>
+        <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--success">${icon('check', 20)}</div><div><div class="stat__value">${accuracy == null ? '—' : pct(accuracy)}</div><div class="stat__label">Precisione</div><div class="stat__hint">${answered} risposte</div></div></div></div>
+        <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--warn">${icon('alert', 20)}</div><div><div class="stat__value">${Object.values(state.questionStats).filter((stat) => stat.lastCorrect === false).length}</div><div class="stat__label">Errori da rivedere</div><div class="stat__hint">Ultima risposta sbagliata</div></div></div></div>
+        <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--accent">${icon('award', 20)}</div><div><div class="stat__value">${best ? `${best.correct}/${best.total}` : '—'}</div><div class="stat__label">Miglior esame</div><div class="stat__hint">${best?.passed ? 'Superato' : 'Nessun esame superato'}</div></div></div></div>
+      </div>
+
+      <div class="grid grid--2" style="align-items:start">
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <div class="card__title">Evoluzione dei risultati</div>
+              <div class="card__sub">Ultime ${trend.length} sessioni · percentuale di risposte corrette</div>
+            </div>
+            ${icon('chart', 20)}
+          </div>
+          ${lineChart(trend)}
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <div class="card__title">Come funziona il punteggio di preparazione</div>
+              <div class="card__sub">Un indicatore, non un voto</div>
+            </div>
+            ${icon('info', 20)}
+          </div>
+          <div class="stack--sm" style="display:grid;gap:12px">
+            <div>
+              <div class="row row--between"><span class="small">Moduli completati</span><span class="small"><strong>${ready.lessonPart}%</strong> · peso 40%</span></div>
+              ${progressBar(ready.lessonPart / 100, { size: 'sm' })}
+            </div>
+            <div>
+              <div class="row row--between"><span class="small">Precisione nei quiz</span><span class="small"><strong>${ready.accuracyPart}%</strong> · peso 40%</span></div>
+              ${progressBar(ready.accuracyPart / 100, { size: 'sm' })}
+            </div>
+            <div>
+              <div class="row row--between"><span class="small">Miglior simulazione</span><span class="small"><strong>${ready.examPart}%</strong> · peso 20%</span></div>
+              ${progressBar(ready.examPart / 100, { size: 'sm' })}
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <span class="badge">${exams.passed} esami superati</span>
+            <span class="badge">${exams.failed} non superati</span>
+            <span class="badge">${state.streak.current} ${Number(state.streak.current) === 1 ? 'giorno' : 'giorni'} di fila</span>
+          </div>
+        </div>
+      </div>
+
+      ${weak.length ? `
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <div class="card__title">Le tue lacune specifiche</div>
+              <div class="card__sub">Argomenti con la precisione più bassa</div>
+            </div>
+            <span class="badge badge--danger">${weak.length}</span>
+          </div>
+          <div class="stack--sm" style="display:grid;gap:10px">
+            ${weak.map((topic) => `
+              <div class="row" style="gap:12px;flex-wrap:wrap">
+                <div style="flex:1;min-width:180px">
+                  <div class="small" style="font-weight:750">${escapeHtml(topic.short || topic.label)}</div>
+                  <div class="tiny muted">${topic.wrong} errori su ${topic.seen} domande · ${escapeHtml(topic.mastery.hint)}</div>
+                </div>
+                <div style="width:120px">${progressBar(topic.accuracy ?? 0, { tone: 'danger' })}</div>
+                <span class="badge badge--danger">${pct(topic.accuracy)}</span>
+                <a class="btn btn--sm btn--soft" href="#/quiz/avvia/argomento?topic=${encodeURIComponent(topic.id)}">Rinforza</a>
+              </div>`).join('')}
+          </div>
+        </div>` : ''}
+
+      <div class="grid grid--2" style="align-items:start">
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <div class="card__title">Lezioni consigliate</div>
+              <div class="card__sub">In base agli argomenti più deboli</div>
+            </div>
+            ${icon('book', 20)}
+          </div>
+          ${review.length ? `
+            <div class="stack--sm" style="display:grid;gap:8px">
+              ${review.map((lesson) => `
+                <a class="today__task" href="#/lezione/${lesson.id}" style="text-decoration:none;color:inherit">
+                  ${icon('book-open', 18)}
+                  <div><b>${escapeHtml(lesson.title)}</b><span>${escapeHtml(lesson.topicLabel || topicLabel(lesson.topic))} · ${lesson.minutes} min</span></div>
+                  <div class="spacer"></div>
+                  ${icon('chevron-right', 16)}
+                </a>`).join('')}
+            </div>` : emptyState({ iconName: 'check', title: 'Nessuna lezione urgente', text: 'Hai completato il corso e non hai lacune evidenti. Continua con le simulazioni.' })}
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <div class="card__title">Storico simulazioni</div>
+              <div class="card__sub">${examList.length ? 'Dalla più recente' : 'Nessuna prova ancora'}</div>
+            </div>
+            ${icon('award', 20)}
+          </div>
+          ${examList.length ? `
+            <div class="table-wrap" style="border:0">
+              <table class="table" style="min-width:0">
+                <thead><tr><th>Data</th><th>Esito</th><th>Errori</th><th>Tempo</th></tr></thead>
+                <tbody>
+                  ${examList.map((exam) => `
+                    <tr>
+                      <td>${formatDate(exam.at)}</td>
+                      <td><span class="badge ${exam.passed ? 'badge--success' : 'badge--danger'}">${exam.correct}/${exam.total}</span></td>
+                      <td class="num">${exam.wrong}</td>
+                      <td class="num">${formatElapsed(exam.durationMs)}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>` : emptyState({ iconName: 'award', title: 'Nessuna simulazione', text: 'Il simulatore è pronto quando lo sei tu.', action: '<a class="btn btn--primary btn--sm" href="#/esame">Vai all’esame</a>' })}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <div class="card__title">Tutti gli argomenti</div>
+            <div class="card__sub">${topics.filter((topic) => topic.seen).length} argomenti già iniziati su ${topics.length}</div>
+          </div>
+          <a class="link-arrow small" href="#/allenati">Allenati ${icon('arrow-right', 14)}</a>
+        </div>
+        <div class="table-wrap" style="border:0">
+          <table class="table" style="min-width:520px">
+            <thead><tr><th>Argomento</th><th>Domande</th><th>Precisione</th><th>Livello</th><th></th></tr></thead>
+            <tbody>${topicTable}</tbody>
+          </table>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px">
+          ${Object.values(MASTERY).map((mastery) => `<span class="row" style="gap:5px">${masteryBadge(mastery)}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="card card--flat" style="background:var(--surface-2)">
+        <div class="row row--between" style="flex-wrap:wrap;gap:10px">
+          <div class="row" style="gap:10px">
+            ${icon('shield', 18)}
+            <p class="tiny muted" style="margin:0">Progressi salvati solo su questo dispositivo. Esporta un backup dalle impostazioni.</p>
+          </div>
+          <a class="btn btn--sm btn--outline" href="#/impostazioni">${icon('download', 15)} Backup e dati</a>
+        </div>
+      </div>
+    </div>`);
+
+  return {
+    node,
+    title: 'I miei progressi',
+    subtitle: `${level.name} · ${ready.score}% di preparazione`,
+    cleanup: null
+  };
+}

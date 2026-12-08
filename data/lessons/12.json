@@ -1,0 +1,76 @@
+{
+  "id": "L12",
+  "order": 12,
+  "part": 3,
+  "topic": "norme",
+  "title": "Le regole d’oro della circolazione",
+  "subtitle": "Prudenza, diligenza e rispetto: la cornice dentro cui vivono tutte le altre regole.",
+  "minutes": 12,
+  "level": 2,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "prudenza",
+    "diligenza",
+    "norme generali",
+    "incidente",
+    "pedoni",
+    "utenti deboli",
+    "telefono"
+  ],
+  "objectives": [
+    "Capire il principio di prudenza e diligenza.",
+    "Sapere cosa fare in caso di incidente.",
+    "Riconoscere i comportamenti vietati anche senza un cartello specifico."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "La regola che contiene tutte le altre",
+      "html": "<p>Il Codice della Strada non prevede ogni singola situazione. Per questo esiste una regola generale: chi guida deve comportarsi in modo da <strong>non creare pericolo</strong> e da <strong>non intralciare</strong> la circolazione, adattando la velocità e la condotta alle condizioni della strada, del traffico e del veicolo.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Cosa significa concretamente",
+      "html": "<ul><li>Circolare sulla parte destra della carreggiata, usando le corsie secondo le regole.</li><li>Rispettare la segnaletica e gli ordini degli agenti.</li><li>Mantenere il controllo del veicolo in ogni momento.</li><li>Non usare il telefono o altri dispositivi che distolgono l’attenzione.</li><li>Dare precedenza ai pedoni, ai ciclisti e agli utenti più vulnerabili, anche quando hai formalmente ragione.</li><li>Non lasciare il veicolo in una posizione che crei pericolo o intralcio.</li><li>In caso di incidente, fermarsi, prestare soccorso e segnalare la situazione.</li></ul><p>La <strong>prudenza</strong> non è una virtù facoltativa: è un obbligo giuridico. Se un incidente è evitabile con una condotta diligente, non basta avere la precedenza per essere senza responsabilità.</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "In caso di incidente",
+      "html": "<ul><li><strong>Fermarsi</strong> e mettere in sicurezza il luogo: luci di emergenza, triangolo, giubbotto.</li><li><strong>Chiamare il 112</strong> se ci sono feriti o pericoli.</li><li><strong>Prestare soccorso</strong> secondo le proprie possibilità, senza spostare i feriti se non c’è pericolo imminente.</li><li><strong>Scambiare i dati</strong> con gli altri coinvolti: nomi, targhe, assicurazione.</li><li><strong>Compilare la constatazione amichevole</strong> se le parti sono d’accordo.</li><li>Non allontanarsi: la fuga è un reato.</li></ul>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Hai ragione, ma eviti lo stesso",
+      "html": "<p>Sei in un incrocio con precedenza a destra e arrivi da sinistra. Un’auto sbuca veloce da destra senza rispettare nulla. Formalmente la precedenza è tua? No: in quell’incrocio la precedenza è di chi viene da destra. Anche se fosse tua, la prudenza ti impone di rallentare e evitare l’urto. La precedenza non è un diritto a scontrarsi.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Se ho la precedenza non devo rallentare»: <strong>falso</strong>. La prudenza resta obbligatoria.</li><li>«Posso usare il telefono in coda»: <strong>falso</strong>. È vietato anche con il traffico fermo, salvo dispositivi a viva voce.</li><li>«In caso di incidente posso andarmene se non ho colpa»: <strong>falso</strong>. Bisogna fermarsi e prestare soccorso.</li><li>«Il marciapiede è una scorciatoia quando c’è coda»: <strong>falso</strong>. È vietato.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "Non creare pericolo, non intralciare",
+      "html": "<p>Se hai un dubbio su una situazione che non conosci, chiediti: <strong>sto creando pericolo?</strong> <strong>Sto bloccando qualcuno?</strong> Se la risposta è sì, cambia comportamento. Questa regola copre tutto ciò che i cartelli non dicono.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Prudenza e diligenza sono obblighi, non consigli.</li><li>Adatta velocità e condotta a strada, traffico e condizioni.</li><li>In caso di incidente: fermati, soccorri, segnala, scambia i dati.</li><li>La precedenza non elimina l’obbligo di evitare il pericolo.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-NOR-01",
+    "Q-NOR-02",
+    "Q-NOR-03",
+    "Q-NOR-04",
+    "Q-NOR-05"
+  ]
+}

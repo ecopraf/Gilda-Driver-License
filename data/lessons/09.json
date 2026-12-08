@@ -1,0 +1,76 @@
+{
+  "id": "L09",
+  "order": 9,
+  "part": 2,
+  "topic": "indicazione",
+  "title": "Segnali di indicazione",
+  "subtitle": "Blu, verde, bianco, marrone: il colore ti dice dove sei e dove stai andando.",
+  "minutes": 10,
+  "level": 1,
+  "updatedAt": "2026-12-08",
+  "keywords": [
+    "segnali di indicazione",
+    "autostrada",
+    "extraurbana",
+    "centro abitato",
+    "preavviso",
+    "servizi",
+    "turismo"
+  ],
+  "objectives": [
+    "Riconoscere i segnali di indicazione dal colore.",
+    "Distinguere preavviso, direzione e conferma.",
+    "Capire che un’indicazione non è un obbligo."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Le informazioni utili",
+      "html": "<p>I segnali di indicazione non impongono comportamenti: <strong>informano</strong>. Ti dicono dove sei, quale strada stai percorrendo, dove porta un’uscita, quali servizi trovi. Ma il loro colore ha un significato preciso.</p>"
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Il codice dei colori",
+      "html": "<ul><li><strong>Verde</strong>: autostrade e raccordi autostradali.</li><li><strong>Blu</strong>: strade extraurbane e itinerari principali non autostradali.</li><li><strong>Bianco</strong>: strade urbane e indicazioni locali.</li><li><strong>Marrone</strong>: indicazioni turistiche e culturali.</li><li><strong>Giallo</strong>: segnaletica temporanea di cantiere.</li></ul><p>I segnali di indicazione comprendono: <strong>preavvisi</strong> (ti avvisano di un’uscita o di una svolta più avanti), <strong>direzioni</strong> (indicano la strada da prendere), <strong>conferme</strong> (confermano che sei sulla strada giusta), <strong>località</strong> (nome del luogo), <strong>servizi</strong> (area di servizio, ospedale, parcheggio), <strong>identificazione delle strade</strong> (sigle come A1, SS16, SP1).</p>"
+    },
+    {
+      "id": "s3",
+      "kind": "key",
+      "title": "Indicazione non è obbligo",
+      "html": "<p>Un cartello blu con «Roma» non ti obbliga ad andare a Roma: ti dice che quella direzione porta a Roma. L’obbligo arriva solo se c’è un segnale di obbligo (cerchio blu con freccia) o un divieto.</p><p>Attenzione ai <strong>preavvisi</strong>: sono utili per scegliere la corsia giusta in tempo. Se devi uscire, non tagliare all’ultimo momento l’altra corsia.</p>"
+    },
+    {
+      "id": "s4",
+      "kind": "example",
+      "title": "Uscita autostradale",
+      "html": "<p>Sei in autostrada e vedi un cartello verde con «Uscita 12 · Bologna Centro» e la distanza «500 m». È un preavviso: ti avvisa che l’uscita arriva tra mezzo chilometro. Inizia a spostarti a destra con anticipo, segnalando, senza frenare bruscamente in corsia di sorpasso.</p>"
+    },
+    {
+      "id": "s5",
+      "kind": "errors",
+      "title": "Dove si sbaglia di più",
+      "html": "<ul><li>«Il verde indica una strada extraurbana»: <strong>falso</strong>. Il verde indica l’autostrada.</li><li>«Il blu indica l’autostrada»: <strong>falso</strong>. Il blu indica strade extraurbane e itinerari principali.</li><li>«Un cartello di direzione obbliga a seguire quella strada»: <strong>falso</strong>. Informa soltanto.</li><li>«Il marrone indica un cantiere»: <strong>falso</strong>. Indica indicazioni turistiche.</li></ul>"
+    },
+    {
+      "id": "s6",
+      "kind": "trick",
+      "title": "Verde autostrada, blu strada, bianco città",
+      "html": "<p>Pensa a un semaforo: <strong>verde</strong> = autostrada (veloce), <strong>blu</strong> = strada extraurbana, <strong>bianco</strong> = città. Il <strong>marrone</strong> è la valigia del turista, il <strong>giallo</strong> è il cantiere.</p>"
+    },
+    {
+      "id": "s7",
+      "kind": "summary",
+      "title": "In sintesi",
+      "html": "<ul><li>Verde = autostrada; blu = extraurbana; bianco = urbana; marrone = turismo; giallo = temporaneo.</li><li>Preavviso, direzione, conferma, località, servizi, identificazione.</li><li>Le indicazioni informano, non obbligano.</li><li>Usa i preavvisi per scegliere la corsia con anticipo.</li></ul>"
+    }
+  ],
+  "miniQuiz": [
+    "Q-IND-01",
+    "Q-IND-02",
+    "Q-IND-03",
+    "Q-IND-04",
+    "Q-IND-05"
+  ]
+}
