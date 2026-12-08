@@ -155,22 +155,27 @@ Risultato attuale: **71 test superati, 0 falliti**.
 
 ## Pubblicazione su GitHub Pages
 
-L'app usa percorsi relativi, quindi funziona anche in una sottocartella GitHub Pages:
+L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
 
 ```text
 https://ecopraf.github.io/Gilda-Driver-License/
 ```
 
-Configurazione:
+Il repository include il workflow `.github/workflows/pages.yml`.
+
+Configurazione consigliata:
 
 1. GitHub → repository → **Settings → Pages**;
-2. **Source**: *Deploy from a branch*;
-3. **Branch**: `main`, cartella `/ (root)`;
-4. salva e attendi la pubblicazione.
+2. **Source**: *GitHub Actions*;
+3. apri **Actions → Deploy GitHub Pages → Run workflow** (oppure fai un push su `main`).
 
-Non serve build: `index.html`, `assets/`, `data/`, `icons/`, `manifest.json` e `service-worker.js` sono già nella radice. Il file `.nojekyll` evita l'elaborazione Jekyll.
+Il workflow prepara una cartella `dist`, carica l'artefatto e pubblica il sito. Non serve build: `index.html`, `assets/`, `data/`, `icons/`, `manifest.json` e `service-worker.js` sono già pronti. `.nojekyll` evita l'elaborazione Jekyll.
+
+Se GitHub Pages non è disponibile per il repository privato, rendi il repository pubblico (le figure sono dichiarate di pubblico dominio) oppure usa un piano GitHub che includa Pages per repository privati.
 
 Il service worker usa lo scope della propria posizione, quindi cache e modalità offline funzionano anche sotto `/Gilda-Driver-License/`.
+
+Per ottenere l'URL senza trattini `https://ecopraf.github.io/GildaDriverLicense/` bisogna rinominare il repository in `GildaDriverLicense`.
 
 ## Deploy su Vercel
 
