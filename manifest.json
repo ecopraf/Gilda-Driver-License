@@ -4,8 +4,8 @@
   "description": "Manuale, segnali, quiz e simulatore d’esame per la patente B italiana. Funziona anche offline.",
   "lang": "it",
   "dir": "ltr",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -20,19 +20,19 @@
   ],
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-maskable-512.png",
+      "src": "./icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -42,19 +42,19 @@
     {
       "name": "Allenati",
       "short_name": "Quiz",
-      "url": "/#/allenati",
+      "url": "./#/allenati",
       "description": "Quiz e ripasso degli errori"
     },
     {
       "name": "Simulazione d’esame",
       "short_name": "Esame",
-      "url": "/#/esame",
+      "url": "./#/esame",
       "description": "30 domande in 20 minuti"
     },
     {
       "name": "Ripassa i segnali",
       "short_name": "Segnali",
-      "url": "/#/ripassa",
+      "url": "./#/ripassa",
       "description": "Enciclopedia dei segnali"
     }
   ]

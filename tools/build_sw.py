@@ -17,7 +17,7 @@ for rel, f in zip(rels, files):
     h.update(f.read_bytes())
 base_version = json.loads((root / "package.json").read_text()).get("version", "1.0.0")
 version = base_version + "-" + h.hexdigest()[:10]
-urls = ["/"] + ["/" + rel for rel in rels if rel != "index.html"]
+urls = ["./"] + [rel for rel in rels if rel != "index.html"]
 core = json.dumps(urls, ensure_ascii=False, indent=2)
 sw = f"""/* Generato da tools/build_sw.py — non modificare a mano */
 const VERSION = {json.dumps(version)};
@@ -29,8 +29,9 @@ self.addEventListener('install', (event) => {{
     const cache = await caches.open(CACHE);
     await Promise.all(CORE.map(async (url) => {{
       try {{
-        const response = await fetch(url, {{ cache: 'reload' }});
-        if (response && response.ok) await cache.put(url, response.clone());
+        const target = new URL(url, self.registration.scope).href;
+        const response = await fetch(target, {{ cache: 'reload' }});
+        if (response && response.ok) await cache.put(target, response.clone());
       }} catch (error) {{
         /* una risorsa mancante non deve bloccare l'installazione */
       }}
@@ -74,7 +75,7 @@ async function networkFirst(request) {{
     return response;
   }} catch (error) {{
     const cache = await caches.open(CACHE);
-    return (await cache.match(request)) || (await cache.match('/index.html')) || (await cache.match('/')) ||
+    return (await cache.match(request)) || (await cache.match(new URL('index.html', self.registration.scope).href)) || (await cache.match(new URL('./', self.registration.scope).href)) ||
       new Response('Sei offline e la pagina non è in cache.', {{ status: 503, headers: {{ 'Content-Type': 'text/plain; charset=utf-8' }} }});
   }}
 }}
@@ -98,7 +99,8 @@ self.addEventListener('fetch', (event) => {{
     event.respondWith(networkFirst(request));
     return;
   }}
-  if (url.pathname.startsWith('/data/')) {{
+  const dataPrefix = new URL('data/', self.registration.scope).pathname;
+  if (url.pathname.startsWith(dataPrefix)) {{
     event.respondWith(staleWhileRevalidate(request));
     return;
   }}

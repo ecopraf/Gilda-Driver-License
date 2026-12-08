@@ -29,7 +29,7 @@ test('le figure dei quesiti sono pubbliche e di pubblico dominio', () => {
     assert.equal(figure.distribution, 'public');
     assert.equal(figure.rightsStatus, 'public-domain');
     assert.equal(figure.license, 'Public domain');
-    assert.ok(figure.path.startsWith('/assets/images/official/'));
+    assert.ok(figure.path.startsWith('assets/images/official/'));
     assert.ok(existsSync(join(root, figure.path.replace(/^\//, ''))), `file mancante: ${figure.path}`);
   }
   assert.ok(credits.assets.every((asset) => asset.distribution === 'public'));
@@ -50,7 +50,7 @@ test('catalogo segnali coerente con signs.json e crediti', () => {
   assert.equal(catalog.questionFigures.uniqueImages, 744);
   assert.equal(catalog.questionFigures.associations, 3959);
   assert.equal(catalog.questionFigures.enabled, true);
-  assert.equal(catalog.questionFigures.directory, '/assets/images/official');
+  assert.equal(catalog.questionFigures.directory, 'assets/images/official');
   assert.equal(catalog.questionFigures.rightsStatus, 'public-domain');
 });
 
@@ -59,6 +59,6 @@ test('la configurazione pubblica include le figure di pubblico dominio', () => {
   assert.equal(config.questionImagesEnabled, true);
   const official = read('data/quizzes/official.json');
   for (const question of official.questions) {
-    if (question.image) assert.ok(question.image.startsWith('/assets/images/official/'));
+    if (question.image) assert.ok(question.image.startsWith('assets/images/official/'));
   }
 });

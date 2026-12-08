@@ -73,7 +73,7 @@ function renderSidebar() {
   const daily = dailyProgress(store.state, store.state.settings.dailyGoal);
   sidebar.innerHTML = `
     <a class="brand" href="#/" aria-label="Gilda Drive License, home">
-      <img class="brand__mark" src="/icons/icon.svg" alt="" width="42" height="42">
+      <img class="brand__mark" src="./icons/icon.svg" alt="" width="42" height="42">
       <span class="brand__name">Gilda Drive<span class="brand__tag">Patente B · teoria</span></span>
     </a>
     <nav class="nav" aria-label="Sezioni dell’app">

@@ -66,7 +66,7 @@
         "Pensare che indichi un divieto: è un avviso di pericolo.",
         "Frenare solo dentro la curva, rischiando di allargarsi."
       ],
-      "officialImage": "/assets/images/official/4.png"
+      "officialImage": "assets/images/official/4.png"
     },
     {
       "code": null,
@@ -88,7 +88,7 @@
         "Confondere il senso della curva.",
         "Sorpassare in curva: è vietato."
       ],
-      "officialImage": "/assets/images/official/5.png"
+      "officialImage": "assets/images/official/5.png"
     },
     {
       "code": null,
@@ -110,7 +110,7 @@
         "Invertire l’ordine delle curve.",
         "Considerarlo un divieto di transito."
       ],
-      "officialImage": "/assets/images/official/6.png"
+      "officialImage": "assets/images/official/6.png"
     },
     {
       "code": null,
@@ -133,7 +133,7 @@
         "Sorpassare sul dosso.",
         "Pensare che sia una cunetta."
       ],
-      "officialImage": "/assets/images/official/2.png"
+      "officialImage": "assets/images/official/2.png"
     },
     {
       "code": null,
@@ -155,7 +155,7 @@
         "Confonderla con un dosso.",
         "Mantenere velocità alta."
       ],
-      "officialImage": "/assets/images/official/3.png"
+      "officialImage": "assets/images/official/3.png"
     },
     {
       "code": null,
@@ -177,7 +177,7 @@
         "Accelerare per passare prima.",
         "Ignorare il restringimento."
       ],
-      "officialImage": "/assets/images/official/19.png"
+      "officialImage": "assets/images/official/19.png"
     },
     {
       "code": null,
@@ -200,7 +200,7 @@
         "Frenare bruscamente sul tratto scivoloso.",
         "Pensare che valga solo con la pioggia."
       ],
-      "officialImage": "/assets/images/official/24.png"
+      "officialImage": "assets/images/official/24.png"
     },
     {
       "code": null,
@@ -222,7 +222,7 @@
         "Mantenere la velocità perché non vedi bambini.",
         "Confonderlo con l’attraversamento pedonale."
       ],
-      "officialImage": "/assets/images/official/25.png"
+      "officialImage": "assets/images/official/25.png"
     },
     {
       "code": null,
@@ -244,7 +244,7 @@
         "Confonderlo con il segnale di divieto di transito ai pedoni.",
         "Non rallentare."
       ],
-      "officialImage": "/assets/images/official/15.png"
+      "officialImage": "assets/images/official/15.png"
     },
     {
       "code": null,
@@ -267,7 +267,7 @@
         "Sottovalutare la velocità di una bici.",
         "Sorpassare in prossimità dell’attraversamento."
       ],
-      "officialImage": "/assets/images/official/16.png"
+      "officialImage": "assets/images/official/16.png"
     },
     {
       "code": null,
@@ -289,7 +289,7 @@
         "Accelerare per superare l’animale.",
         "Pensare che riguardi solo cani e gatti."
       ],
-      "officialImage": "/assets/images/official/26.png"
+      "officialImage": "assets/images/official/26.png"
     },
     {
       "code": null,
@@ -311,7 +311,7 @@
         "Ignorare il segnale se non si vedono operai.",
         "Spostare coni e barriere."
       ],
-      "officialImage": "/assets/images/official/275.png"
+      "officialImage": "assets/images/official/275.png"
     },
     {
       "code": null,
@@ -334,7 +334,7 @@
         "Fermarsi sopra i binari.",
         "Ignorare le barriere abbassate."
       ],
-      "officialImage": "/assets/images/official/8.png"
+      "officialImage": "assets/images/official/8.png"
     },
     {
       "code": null,
@@ -356,7 +356,7 @@
         "Sostare ai piedi di una parete rocciosa.",
         "Mantenere velocità alta."
       ],
-      "officialImage": "/assets/images/official/32.png"
+      "officialImage": "assets/images/official/32.png"
     },
     {
       "code": null,
@@ -378,7 +378,7 @@
         "Sottovalutare le raffiche.",
         "Sorpassare mezzi alti in zona ventosa."
       ],
-      "officialImage": "/assets/images/official/37.png"
+      "officialImage": "assets/images/official/37.png"
     },
     {
       "code": null,
@@ -401,7 +401,7 @@
         "Rallentare senza fermarsi.",
         "Fermarsi dopo la linea, invadendo l’incrocio."
       ],
-      "officialImage": "/assets/images/official/41.png"
+      "officialImage": "assets/images/official/41.png"
     },
     {
       "code": null,
@@ -423,7 +423,7 @@
         "Fermarsi sempre come allo STOP.",
         "Entrare senza guardare."
       ],
-      "officialImage": "/assets/images/official/40.png"
+      "officialImage": "assets/images/official/40.png"
     },
     {
       "code": null,
@@ -445,7 +445,7 @@
         "Pensare che dia precedenza assoluta.",
         "Ignorare lo STOP successivo."
       ],
-      "officialImage": "/assets/images/official/52.png"
+      "officialImage": "assets/images/official/52.png"
     },
     {
       "code": null,
@@ -466,7 +466,7 @@
         "Continuare a rivendicare la precedenza.",
         "Confonderlo con un divieto."
       ],
-      "officialImage": "/assets/images/official/46.png"
+      "officialImage": "assets/images/official/46.png"
     },
     {
       "code": null,
@@ -488,7 +488,7 @@
         "Pensare di avere la precedenza.",
         "Confonderlo con un incrocio con STOP."
       ],
-      "officialImage": "/assets/images/official/44.png"
+      "officialImage": "assets/images/official/44.png"
     },
     {
       "code": null,
@@ -511,7 +511,7 @@
         "Confonderlo con il divieto di transito.",
         "Entrare pensando che sia a senso unico alternato."
       ],
-      "officialImage": "/assets/images/official/55.png"
+      "officialImage": "assets/images/official/55.png"
     },
     {
       "code": null,
@@ -533,7 +533,7 @@
         "Pensare che valga solo per le auto se il simbolo è generico.",
         "Ignorare i pannelli sotto il segnale."
       ],
-      "officialImage": "/assets/images/official/54.png"
+      "officialImage": "assets/images/official/54.png"
     },
     {
       "code": null,
@@ -555,7 +555,7 @@
         "Sorpassare comunque se la strada sembra libera.",
         "Pensare che valga solo per i camion."
       ],
-      "officialImage": "/assets/images/official/56.png"
+      "officialImage": "assets/images/official/56.png"
     },
     {
       "code": null,
@@ -577,7 +577,7 @@
         "Pensare che vieti anche la fermata.",
         "Parcheggiare con le luci di emergenza."
       ],
-      "officialImage": "/assets/images/official/84.png"
+      "officialImage": "assets/images/official/84.png"
     },
     {
       "code": null,
@@ -598,7 +598,7 @@
         "Fermarsi «solo un minuto».",
         "Confonderlo con il divieto di sosta."
       ],
-      "officialImage": "/assets/images/official/85.png"
+      "officialImage": "assets/images/official/85.png"
     },
     {
       "code": null,
@@ -622,7 +622,7 @@
         "Considerarlo una velocità consigliata.",
         "Superarlo durante un sorpasso."
       ],
-      "officialImage": "/assets/images/signs/limite-50.svg"
+      "officialImage": "assets/images/signs/limite-50.svg"
     },
     {
       "code": null,
@@ -646,7 +646,7 @@
         "Mantenere i 50 km/h urbani.",
         "Pensare che sia un limite minimo."
       ],
-      "officialImage": "/assets/images/signs/limite-30.svg"
+      "officialImage": "assets/images/signs/limite-30.svg"
     },
     {
       "code": null,
@@ -669,7 +669,7 @@
         "Ignorare il cartello perché il limite ordinario è più alto.",
         "Superarlo in discesa."
       ],
-      "officialImage": "/assets/images/signs/limite-90.svg"
+      "officialImage": "assets/images/signs/limite-90.svg"
     },
     {
       "code": null,
@@ -691,7 +691,7 @@
         "Usarlo per protestare.",
         "Pensare che valga solo di notte."
       ],
-      "officialImage": "/assets/images/official/59.png"
+      "officialImage": "assets/images/official/59.png"
     },
     {
       "code": null,
@@ -713,7 +713,7 @@
         "Pensare che valga per tutti i veicoli.",
         "Ignorare il divieto con la bici."
       ],
-      "officialImage": "/assets/images/official/63.png"
+      "officialImage": "assets/images/official/63.png"
     },
     {
       "code": null,
@@ -735,7 +735,7 @@
         "Pensare che i pedoni possano sempre passare.",
         "Confonderlo con il percorso pedonale."
       ],
-      "officialImage": "/assets/images/official/62.png"
+      "officialImage": "assets/images/official/62.png"
     },
     {
       "code": null,
@@ -757,7 +757,7 @@
         "Pensare che valga per tutti i veicoli.",
         "Ignorare il pannello con la massa."
       ],
-      "officialImage": "/assets/images/official/68.png"
+      "officialImage": "assets/images/official/68.png"
     },
     {
       "code": null,
@@ -783,7 +783,7 @@
         "Sottovalutare il carico sul tetto.",
         "Pensare che il limite riguardi la larghezza."
       ],
-      "officialImage": "/assets/images/official/76.png"
+      "officialImage": "assets/images/official/76.png"
     },
     {
       "code": null,
@@ -805,7 +805,7 @@
         "Svoltare lo stesso.",
         "Confonderlo con un’indicazione."
       ],
-      "officialImage": "/assets/images/official/93.png"
+      "officialImage": "assets/images/official/93.png"
     },
     {
       "code": null,
@@ -827,7 +827,7 @@
         "Andare dritto ignorando il segnale.",
         "Svoltare a sinistra."
       ],
-      "officialImage": "/assets/images/official/95.png"
+      "officialImage": "assets/images/official/95.png"
     },
     {
       "code": null,
@@ -849,7 +849,7 @@
         "Andare dritto.",
         "Svoltare a destra."
       ],
-      "officialImage": "/assets/images/official/94.png"
+      "officialImage": "assets/images/official/94.png"
     },
     {
       "code": null,
@@ -871,7 +871,7 @@
         "Percorrerla in senso orario.",
         "Pensare che dia la precedenza."
       ],
-      "officialImage": "/assets/images/official/104.png"
+      "officialImage": "assets/images/official/104.png"
     },
     {
       "code": null,
@@ -893,7 +893,7 @@
         "Passare a sinistra.",
         "Ignorare l’ostacolo."
       ],
-      "officialImage": "/assets/images/official/102.png"
+      "officialImage": "assets/images/official/102.png"
     },
     {
       "code": null,
@@ -915,7 +915,7 @@
         "Pensare che sia un limite massimo.",
         "Rallentare senza motivo sotto il minimo."
       ],
-      "officialImage": "/assets/images/official/105.png"
+      "officialImage": "assets/images/official/105.png"
     },
     {
       "code": null,
@@ -937,7 +937,7 @@
         "Pensare che sia un semplice consiglio.",
         "Occuparla con l’auto."
       ],
-      "officialImage": "/assets/images/official/110.png"
+      "officialImage": "assets/images/official/110.png"
     },
     {
       "code": null,
@@ -959,7 +959,7 @@
         "Percorrerlo in auto.",
         "Confonderlo con un attraversamento."
       ],
-      "officialImage": "/assets/images/official/108.png"
+      "officialImage": "assets/images/official/108.png"
     },
     {
       "code": null,
@@ -982,7 +982,7 @@
         "Proseguire senza catene.",
         "Pensare che gli pneumatici estivi siano sufficienti."
       ],
-      "officialImage": "/assets/images/official/107.png"
+      "officialImage": "assets/images/official/107.png"
     },
     {
       "code": null,
@@ -1005,7 +1005,7 @@
         "Pensare che sia sempre gratuito.",
         "Sostare fuori dagli spazi delimitati."
       ],
-      "officialImage": "/assets/images/official/86.png"
+      "officialImage": "assets/images/official/86.png"
     },
     {
       "code": null,
@@ -1028,7 +1028,7 @@
         "Confonderlo con un’area di servizio.",
         "Usare il clacson nelle vicinanze."
       ],
-      "officialImage": "/assets/images/official/214.png"
+      "officialImage": "assets/images/official/214.png"
     },
     {
       "code": null,
@@ -1056,7 +1056,7 @@
         "Confonderlo con una strada extraurbana (blu).",
         "Pensare che il limite sia sempre 130."
       ],
-      "officialImage": "/assets/images/official/200.png"
+      "officialImage": "assets/images/official/200.png"
     },
     {
       "code": null,
@@ -1078,7 +1078,7 @@
         "Entrare contromano.",
         "Pensare che sia un obbligo di svolta."
       ],
-      "officialImage": "/assets/images/official/152.png"
+      "officialImage": "assets/images/official/152.png"
     },
     {
       "code": null,
@@ -1100,7 +1100,7 @@
         "Pensare che sia vietata.",
         "Aspettarti una via d’uscita dall’altro lato."
       ],
-      "officialImage": "/assets/images/official/224.png"
+      "officialImage": "assets/images/official/224.png"
     },
     {
       "code": null,
@@ -1122,7 +1122,7 @@
         "Confonderlo con un divieto per i pedoni.",
         "Non rallentare."
       ],
-      "officialImage": "/assets/images/official/218.png"
+      "officialImage": "assets/images/official/218.png"
     },
     {
       "code": null,
@@ -1145,7 +1145,7 @@
         "Pensare che indichi un’officina.",
         "Ignorare la distanza indicata."
       ],
-      "officialImage": "/assets/images/official/254.png"
+      "officialImage": "assets/images/official/254.png"
     },
     {
       "code": null,
@@ -1224,7 +1224,7 @@
         "Mantenere il limite extraurbano.",
         "Pensare che il segnale sia solo informativo."
       ],
-      "officialImage": "/assets/images/official/207.png"
+      "officialImage": "assets/images/official/207.png"
     },
     {
       "code": null,
@@ -1247,7 +1247,7 @@
         "Ignorare il segnale se non si vedono operai.",
         "Superare la coda nella corsia chiusa."
       ],
-      "officialImage": "/assets/images/official/275.png"
+      "officialImage": "assets/images/official/275.png"
     },
     {
       "code": null,
@@ -1269,7 +1269,7 @@
         "Accelerare per passare prima.",
         "Non rispettare il semaforo di cantiere."
       ],
-      "officialImage": "/assets/images/official/19.png"
+      "officialImage": "assets/images/official/19.png"
     },
     {
       "code": null,
@@ -1295,7 +1295,7 @@
         "Ignorare la deviazione.",
         "Tornare indietro contromano."
       ],
-      "officialImage": "/assets/images/official/282.png"
+      "officialImage": "assets/images/official/282.png"
     },
     {
       "code": null,
@@ -1322,7 +1322,7 @@
         "Sorpassare il mezzo di lavoro.",
         "Mantenere la velocità normale."
       ],
-      "officialImage": "/assets/images/official/280.png"
+      "officialImage": "assets/images/official/280.png"
     },
     {
       "code": null,
@@ -1349,7 +1349,7 @@
         "Pensare che indichi l’estensione.",
         "Ignorare il pannello e applicare subito il divieto."
       ],
-      "officialImage": "/assets/images/official/121.png"
+      "officialImage": "assets/images/official/121.png"
     },
     {
       "code": null,
@@ -1375,7 +1375,7 @@
         "Confonderlo con la distanza dall’inizio.",
         "Interrompere il divieto prima del termine."
       ],
-      "officialImage": "/assets/images/official/122.png"
+      "officialImage": "assets/images/official/122.png"
     },
     {
       "code": null,
@@ -1401,7 +1401,7 @@
         "Pensare che indichi la fine.",
         "Ignorare il punto di partenza."
       ],
-      "officialImage": "/assets/images/official/128.png"
+      "officialImage": "assets/images/official/128.png"
     },
     {
       "code": null,
@@ -1427,7 +1427,7 @@
         "Pensare che il divieto continui.",
         "Confonderlo con il segnale di fine divieto."
       ],
-      "officialImage": "/assets/images/official/130.png"
+      "officialImage": "assets/images/official/130.png"
     },
     {
       "code": null,
@@ -1453,7 +1453,7 @@
         "Pensare che il divieto finisca all’incrocio.",
         "Ignorare il pannello."
       ],
-      "officialImage": "/assets/images/official/129.png"
+      "officialImage": "assets/images/official/129.png"
     },
     {
       "code": null,
@@ -1480,7 +1480,7 @@
         "Pensare che sia solo un avviso senza conseguenze.",
         "Sostare «per poco»."
       ],
-      "officialImage": "/assets/images/official/141.png"
+      "officialImage": "assets/images/official/141.png"
     },
     {
       "code": null,
@@ -1508,7 +1508,7 @@
         "Pensare che il tempo sia minimo.",
         "Non esporre il disco orario."
       ],
-      "officialImage": "/assets/images/official/92.png"
+      "officialImage": "assets/images/official/92.png"
     },
     {
       "code": null,
@@ -1535,7 +1535,7 @@
         "Pensare che valga per tutti.",
         "Entrare senza essere residente."
       ],
-      "officialImage": "/assets/images/official/127.png"
+      "officialImage": "assets/images/official/127.png"
     },
     {
       "code": null,
@@ -1562,7 +1562,7 @@
         "Pensare che valga per le ibride non plug-in.",
         "Ignorare le altre condizioni del divieto."
       ],
-      "officialImage": "/assets/images/official/127.png"
+      "officialImage": "assets/images/official/127.png"
     },
     {
       "code": null,
@@ -1585,7 +1585,7 @@
         "Attraversarla per sorpassare.",
         "Pensare che sia solo un suggerimento."
       ],
-      "officialImage": "/assets/images/official/567.png"
+      "officialImage": "assets/images/official/567.png"
     },
     {
       "code": null,
@@ -1607,7 +1607,7 @@
         "Pensare che il sorpasso sia obbligatorio.",
         "Attraversarla senza controllare."
       ],
-      "officialImage": "/assets/images/official/502.png"
+      "officialImage": "assets/images/official/502.png"
     },
     {
       "code": null,
@@ -1630,7 +1630,7 @@
         "Parcheggiare sulle strisce.",
         "Superare un veicolo fermo davanti alle strisce."
       ],
-      "officialImage": "/assets/images/official/517.png"
+      "officialImage": "assets/images/official/517.png"
     },
     {
       "code": null,
@@ -1653,7 +1653,7 @@
         "Fermarsi oltre la linea.",
         "Occupare l’attraversamento pedonale."
       ],
-      "officialImage": "/assets/images/official/563.png"
+      "officialImage": "assets/images/official/563.png"
     },
     {
       "code": null,
@@ -1699,7 +1699,7 @@
         "Svoltare dalla corsia sbagliata.",
         "Cambiare corsia all’ultimo momento."
       ],
-      "officialImage": "/assets/images/official/547.png"
+      "officialImage": "assets/images/official/547.png"
     },
     {
       "code": null,
@@ -1723,7 +1723,7 @@
         "Accelerare con il giallo.",
         "Entrare nell’incrocio bloccato con il verde."
       ],
-      "officialImage": "/assets/images/official/154.png"
+      "officialImage": "assets/images/official/154.png"
     },
     {
       "code": null,
@@ -1745,7 +1745,7 @@
         "Attraversare con il rosso pedonale.",
         "I veicoli passare con il rosso."
       ],
-      "officialImage": "/assets/images/official/157.png"
+      "officialImage": "assets/images/official/157.png"
     }
   ]
 }

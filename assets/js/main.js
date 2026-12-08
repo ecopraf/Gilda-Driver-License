@@ -54,7 +54,7 @@ function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   const register = async () => {
     try {
-      const registration = await navigator.serviceWorker.register('/service-worker.js');
+      const registration = await navigator.serviceWorker.register('./service-worker.js');
       registration.addEventListener('updatefound', () => {
         const worker = registration.installing;
         if (!worker) return;

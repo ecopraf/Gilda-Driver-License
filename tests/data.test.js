@@ -87,7 +87,7 @@ test('la banca ufficiale contiene il listato A/B aggiornato', () => {
     topics.add(question.topic);
     if (question.image) {
       withImage += 1;
-      assert.ok(question.image.startsWith('/assets/images/official/'), `${question.id}: figura fuori archivio ${question.image}`);
+      assert.ok(question.image.startsWith('assets/images/official/'), `${question.id}: figura fuori archivio ${question.image}`);
       assert.ok(fs.existsSync(path.join(root, question.image.replace(/^\//, ''))), `${question.id}: immagine mancante ${question.image}`);
     }
     if (question.lessonId) {
@@ -164,9 +164,11 @@ test('l’enciclopedia contiene segnali completi per tutte le categorie', () => 
 test('il manifest PWA punta a icone esistenti', () => {
   assert.equal(manifest.name, 'Gilda Drive License');
   assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
   assert.ok(manifest.icons.length >= 3);
   for (const icon of manifest.icons) {
-    assert.ok(fs.existsSync(path.join(root, icon.src.replace(/^\//, ''))), `icona mancante: ${icon.src}`);
+    assert.ok(fs.existsSync(path.join(root, icon.src.replace(/^\.?\//, ''))), `icona mancante: ${icon.src}`);
   }
 });
 
@@ -177,15 +179,15 @@ test('il service worker precarica risorse esistenti', () => {
   const urls = JSON.parse(match[1]);
   assert.ok(urls.length >= 55, `solo ${urls.length} risorse`);
   for (const url of urls) {
-    const rel = url === '/' ? 'index.html' : url.replace(/^\//, '');
+    const rel = url === './' ? 'index.html' : url.replace(/^\.?\//, '');
     assert.ok(fs.existsSync(path.join(root, rel)), `risorsa mancante: ${url}`);
   }
   for (const lesson of index.files) {
-    assert.ok(urls.includes(`/data/lessons/${lesson}`), `lezione non in cache: ${lesson}`);
+    assert.ok(urls.includes(`data/lessons/${lesson}`), `lezione non in cache: ${lesson}`);
   }
   const jsFiles = fs.readdirSync(path.join(root, 'assets/js'), { recursive: true })
     .filter((file) => String(file).endsWith('.js'))
-    .map((file) => `/assets/js/${String(file).replaceAll('\\', '/')}`);
+    .map((file) => `assets/js/${String(file).replaceAll('\\', '/')}`);
   for (const file of jsFiles) {
     assert.ok(urls.includes(file), `modulo JS non in cache: ${file}`);
   }
@@ -193,10 +195,10 @@ test('il service worker precarica risorse esistenti', () => {
 
 test('index.html carica gli asset esistenti', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const refs = [...html.matchAll(/(?:href|src)="(\/[^"]+)"/g)].map((match) => match[1]);
+  const refs = [...html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)].map((match) => match[1]);
   for (const ref of refs) {
-    if (ref.startsWith('/#')) continue;
-    assert.ok(fs.existsSync(path.join(root, ref.replace(/^\//, ''))), `asset mancante: ${ref}`);
+    if (ref.startsWith('./#')) continue;
+    assert.ok(fs.existsSync(path.join(root, ref.replace(/^\.?\//, ''))), `asset mancante: ${ref}`);
   }
 });
 

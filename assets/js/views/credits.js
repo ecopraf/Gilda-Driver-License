@@ -28,7 +28,7 @@ export async function render() {
         <h1 style="margin:6px 0 8px">Da dove arrivano le figure.</h1>
         <p class="lead" style="margin:0">Ogni immagine ha una fonte e una licenza. Le figure dei quesiti sono incluse nella banca dati: il committente le ha dichiarate di pubblico dominio l’8 dicembre 2026.</p>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px">
-          <a class="btn btn--ghost btn--sm" href="/data/assets/credits.json" download>${icon('download', 15)} Scarica credits.json</a>
+          <a class="btn btn--ghost btn--sm" href="./data/assets/credits.json" download>${icon('download', 15)} Scarica credits.json</a>
           <a class="btn btn--ghost btn--sm" href="/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">${icon('book-open', 15)} Note legali</a>
         </div>
       </section>

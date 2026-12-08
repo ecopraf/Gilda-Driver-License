@@ -153,6 +153,25 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 
 Risultato attuale: **71 test superati, 0 falliti**.
 
+## Pubblicazione su GitHub Pages
+
+L'app usa percorsi relativi, quindi funziona anche in una sottocartella GitHub Pages:
+
+```text
+https://ecopraf.github.io/Gilda-Driver-License/
+```
+
+Configurazione:
+
+1. GitHub → repository → **Settings → Pages**;
+2. **Source**: *Deploy from a branch*;
+3. **Branch**: `main`, cartella `/ (root)`;
+4. salva e attendi la pubblicazione.
+
+Non serve build: `index.html`, `assets/`, `data/`, `icons/`, `manifest.json` e `service-worker.js` sono già nella radice. Il file `.nojekyll` evita l'elaborazione Jekyll.
+
+Il service worker usa lo scope della propria posizione, quindi cache e modalità offline funzionano anche sotto `/Gilda-Driver-License/`.
+
 ## Deploy su Vercel
 
 Il progetto è un sito statico puro: non serve una build.

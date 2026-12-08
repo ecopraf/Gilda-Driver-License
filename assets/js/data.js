@@ -68,15 +68,15 @@ function countSources(questions) {
 
 export async function loadData() {
   const [config, index, bank, officialBank, signData, assetCatalog] = await Promise.all([
-    fetchJSON('/data/config/app.json'),
-    fetchJSON('/data/lessons/index.json'),
-    fetchJSON('/data/quizzes/bank.json'),
-    fetchJSON('/data/quizzes/official.json'),
-    fetchJSON('/data/signs/signs.json'),
-    fetchJSON('/data/assets/catalog.json')
+    fetchJSON('./data/config/app.json'),
+    fetchJSON('./data/lessons/index.json'),
+    fetchJSON('./data/quizzes/bank.json'),
+    fetchJSON('./data/quizzes/official.json'),
+    fetchJSON('./data/signs/signs.json'),
+    fetchJSON('./data/assets/catalog.json')
   ]);
 
-  const lessons = await Promise.all((index.files || []).map((file) => fetchJSON(`/data/lessons/${file}`)));
+  const lessons = await Promise.all((index.files || []).map((file) => fetchJSON(`./data/lessons/${file}`)));
   lessons.sort((a, b) => a.order - b.order);
 
   data.config = config;
