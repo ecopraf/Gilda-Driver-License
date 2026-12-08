@@ -12,7 +12,7 @@ La banca dati unisce due fonti, sempre indicate nell’interfaccia:
 | Domande didattiche originali | 250 (10 per argomento) | **Didattica originale** | Spiegazione completa e motivo per cui l’alternativa è errata |
 | Eventuale listato importato dall’utente | variabile | **Ministeriale** o **Importata** | In base ai campi del file |
 
-Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **17/09/2026**. Le immagini delle domande sono ritagliate dal PDF ufficiale, riga per riga; le immagini dei segnali dell’enciclopedia provengono dal listato e dalla raccolta [Ed0ardo/QuizPatenteB](https://github.com/Ed0ardo/QuizPatenteB) (licenza MIT). I dettagli sono in `THIRD_PARTY_NOTICES.md`.
+Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **17/09/2026**. Le immagini delle domande sono ritagliate dal PDF ufficiale, riga per riga; le immagini dei segnali dell’enciclopedia provengono dal listato e dalla raccolta [Ed0ardo/QuizPatenteB](https://github.com/Ed0ardo/QuizPatenteB) (licenza MIT). I tre limiti di velocità 30, 50 e 90 km/h usano SVG vettoriali di Wikimedia Commons in pubblico dominio, più fedeli ai cartelli reali. I dettagli sono in `THIRD_PARTY_NOTICES.md`.
 
 > Questa app è uno strumento di studio indipendente, non un prodotto ufficiale. Non sostituisce il manuale di scuola guida. In caso di dubbi normativi prevale la fonte ufficiale.
 
@@ -20,7 +20,7 @@ Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Minist
 
 - **Dashboard**: saluto, preparazione complessiva, lezioni completate, quiz svolti, precisione, ultimo esame, argomenti deboli, piano di studio giornaliero e accesso rapido.
 - **Impara**: 25 moduli con introduzione, regole spiegate, concetti chiave, esempi, schemi, errori tipici, trucchi, riepilogo e mini quiz. Ogni modulo di segnaletica mostra una sezione **“Riconosci i segnali sulla strada”** con immagini reali e schede apribili. Ripresa dal punto interrotto, preferiti, ricerca e avanzamento.
-- **Ripassa**: 73 segnali in 10 categorie, con immagine ufficiale (67 segnali) o schema originale dove l’immagine non è disponibile, significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca.
+- **Ripassa**: 73 segnali in 10 categorie, con immagine (70 segnali: 67 dal listato e 3 SVG Wikimedia) o schema originale dove l’immagine non è disponibile, significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca.
 - **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste e adattivi. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione; per le domande ufficiali, collegamento al modulo da ripassare.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, spiegazioni e ripasso mirato delle domande sbagliate.
 - **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito, argomenti forti e deboli, livello di preparazione, lezioni consigliate, storico esami e classificazione per argomento.
@@ -39,7 +39,7 @@ Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Minist
 | Domande didattiche originali | 250 |
 | Domande ufficiali con immagine | 3.959 |
 | Segnali stradali | 73 |
-| Segnali con immagine ufficiale | 67 |
+| Segnali con immagine | 70 (67 dal listato + 3 SVG Wikimedia) |
 | Categorie di segnali | 10 |
 | Simulazioni d’esame | illimitate, generate casualmente |
 
@@ -61,6 +61,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   │   ├── components.css     # componenti condivisi
 │   │   └── views.css          # lettore, segnali, quiz, esame, grafici
 │   ├── images/official/       # 744 immagini delle domande + 67 dei segnali
+│   ├── images/signs/          # 3 SVG Wikimedia per i limiti di velocità
 │   └── js/
 │       ├── core/              # logica pura e testabile
 │       │   ├── date.js, format.js, rng.js

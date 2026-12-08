@@ -621,7 +621,8 @@
       "mistakes": [
         "Considerarlo una velocità consigliata.",
         "Superarlo durante un sorpasso."
-      ]
+      ],
+      "officialImage": "/assets/images/signs/limite-50.svg"
     },
     {
       "code": null,
@@ -644,7 +645,8 @@
       "mistakes": [
         "Mantenere i 50 km/h urbani.",
         "Pensare che sia un limite minimo."
-      ]
+      ],
+      "officialImage": "/assets/images/signs/limite-30.svg"
     },
     {
       "code": null,
@@ -666,7 +668,8 @@
       "mistakes": [
         "Ignorare il cartello perché il limite ordinario è più alto.",
         "Superarlo in discesa."
-      ]
+      ],
+      "officialImage": "/assets/images/signs/limite-90.svg"
     },
     {
       "code": null,
@@ -1672,7 +1675,8 @@
       "mistakes": [
         "Parcheggiare gratis nelle strisce blu.",
         "Occupare due stalli."
-      ]
+      ],
+      "fill": "#1d4ed8"
     },
     {
       "code": null,

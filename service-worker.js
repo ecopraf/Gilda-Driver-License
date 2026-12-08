@@ -1,5 +1,5 @@
 /* Generato da tools/build_sw.py — non modificare a mano */
-const VERSION = "1.1.0-ff16ddd0c1";
+const VERSION = "1.1.0-0148523eda";
 const CACHE = `gdl-${VERSION}`;
 const CORE = [
   "/",
@@ -814,6 +814,9 @@ const CORE = [
   "/assets/images/official/row-ff88f3047334bae9.jpg",
   "/assets/images/official/row-ff92ce61072d8e0e.jpg",
   "/assets/images/official/row-fffbe54f43bedc00.jpg",
+  "/assets/images/signs/limite-30.svg",
+  "/assets/images/signs/limite-50.svg",
+  "/assets/images/signs/limite-90.svg",
   "/assets/js/chrome.js",
   "/assets/js/core/date.js",
   "/assets/js/core/exam.js",

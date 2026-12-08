@@ -60,7 +60,7 @@ function shape(sign) {
     case 'plate':
       return `<rect x="2" y="18" width="96" height="64" rx="6" fill="#ffffff" stroke="#111827" stroke-width="3"/>${wrap()}`;
     case 'horizontal':
-      return `<rect x="0" y="0" width="100" height="100" fill="#3f3f46"/>${wrap()}`;
+      return `<rect x="0" y="0" width="100" height="100" fill="${sign.fill || '#3f3f46'}"/>${wrap()}`;
     case 'traffic-light':
       return `<rect x="27" y="3" width="46" height="94" rx="9" fill="#111827"/><circle cx="50" cy="23" r="10" fill="#ef4444"/><circle cx="50" cy="50" r="10" fill="#facc15"/><circle cx="50" cy="77" r="10" fill="#22c55e"/>`;
     case 'parking':

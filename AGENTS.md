@@ -22,7 +22,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `assets/js/data.js` — loads `data/config/app.json`, lesson index and modules, signs, the original bank and `data/quizzes/official.json`; builds search indexes and the official exam pool.
 - `assets/js/store.js` — state mutations; always go through it rather than writing `localStorage` directly.
 - `assets/js/ui.js` — DOM helpers, modals, toasts, `ring`, `progressBar`, `sourceBadge`, `setDocumentTitle`.
-- `assets/js/signs-render.js` + `signs-symbols.js` — original schematic SVG fallback for road signs. `sign-visual.js` prefers `sign.officialImage` and falls back to `signSVG(sign, { size })`.
+- `assets/js/signs-render.js` + `signs-symbols.js` — original schematic SVG fallback for road signs. `sign-visual.js` prefers `sign.officialImage` and falls back to `signSVG(sign, { size })`. `assets/images/signs/` holds three public-domain Wikimedia SVG speed limits (30/50/90) used through `officialImage`.
 - `assets/js/icons.js` / `diagrams.js` — UI icons and lesson diagrams.
 - `tools/` — content generators and `build_sw.py`. Generated `service-worker.js` must not be hand-edited.
 
@@ -33,7 +33,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - Every question needs `id`, `topic`, `difficulty`, `question`, `answer` (boolean), `explanation`, `source`, `sourceVersion`. `whyWrong` is strongly recommended.
 - Official/imported questions must keep their original wording and be marked with `source: "official"`; the UI shows a “Ministeriale” badge. Do not invent an answer or alter the official answer.
 - Lessons live in `data/lessons/NN.json` with `id`, `number`, `title`, `subtitle`, `topic`, `topicLabel`, `minutes`, `level`, `updated`, `objectives`, `sections`, `miniQuiz`, `summary`. `data/lessons/index.json` must list every module.
-- Signs live in `data/signs/signs.json` with `id`, `name`, `category`, `shape`, `symbol`, optional `text`/`value`, `officialImage`, `meaning`, `behavior`, `limits`, `example`, `mistakes`, `lesson`. Lesson views also add `EXTRA_LESSON_SIGNS` for cross-topic references.
+- Signs live in `data/signs/signs.json` with `id`, `name`, `category`, `shape`, `symbol`, optional `text`/`value`, `officialImage`, `meaning`, `behavior`, `limits`, `example`, `mistakes`, `lesson`. Lesson views also add `EXTRA_LESSON_SIGNS` for cross-topic references. Wikimedia SVG replacements must be public domain or compatible and credited in `THIRD_PARTY_NOTICES.md`.
 - Keep the 25-topic / 4-part structure in `data/config/app.json` aligned with lesson topics and question topics.
 
 ## Tests and invariants

@@ -3,7 +3,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 patterns = [
     "index.html", "manifest.json",
     "assets/css/*.css", "assets/js/*.js", "assets/js/core/*.js", "assets/js/views/*.js",
-    "icons/*.png", "icons/*.svg", "assets/images/official/*.png", "assets/images/official/*.jpg",
+    "icons/*.png", "icons/*.svg", "assets/images/official/*.png", "assets/images/official/*.jpg", "assets/images/signs/*.svg",
     "data/config/app.json", "data/lessons/*.json", "data/quizzes/*.json", "data/signs/*.json",
 ]
 files = []
