@@ -34,3 +34,10 @@ dei diritti (o una licenza compatibile). In quel caso:
 
 Non è sufficiente che un'immagine sia pubblicamente visibile: serve una licenza
 o un'autorizzazione esplicita.
+
+## Nota sulla cronologia Git
+
+Le figure erano incluse nella versione 1.1.0 e restano nei commit precedenti a
+`3e0f1e8`. Se il repository è pubblico, usa un repository privato oppure riscrivi
+la cronologia prima di pubblicarlo: `.gitignore` impedisce solo l'aggiunta di
+nuovi file, non rimuove i blob già presenti nella storia.

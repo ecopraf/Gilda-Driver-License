@@ -172,7 +172,7 @@ In alternativa, importa il repository su Vercel e lascia vuoto il comando di bui
 - `Content-Type` corretto per il manifest;
 - header di sicurezza di base.
 
-Il file `.vercelignore` esclude `reference/`, `tools/`, `tests/` e `AGENTS.md`; `reference/question-images/` è anche in `.gitignore`, quindi le figure dei quesiti non vengono pubblicate né versionate. Su un clone pulito l’app funziona con le 3.052 domande ufficiali senza figura; l’archivio locale resta sul computer di chi lo ha scaricato. Dopo il deploy, il service worker si registra automaticamente. Per installare su iPhone: Safari → Condividi → **Aggiungi alla schermata Home**.
+Il file `.vercelignore` esclude `reference/`, `tools/`, `tests/` e `AGENTS.md`; `reference/question-images/` è anche in `.gitignore`, quindi le figure dei quesiti non vengono pubblicate né versionate. Su un clone pulito l’app funziona con le 3.052 domande ufficiali senza figura; l’archivio locale resta sul computer di chi lo ha scaricato. Le figure erano incluse nella versione 1.1.0: se il repository è pubblico, usa un repository privato o riscrivi la cronologia prima di pubblicarlo. Dopo il deploy, il service worker si registra automaticamente. Per installare su iPhone: Safari → Condividi → **Aggiungi alla schermata Home**.
 
 ## Aggiornare o importare la banca dati
 
