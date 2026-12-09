@@ -80,7 +80,7 @@ La 1.9.0 introduce l’**apprendimento consapevole**. Ogni domanda conserva ora 
 
 Il catalogo è stato esteso a **271 voci**. Le immagini delle voci principali sono state scaricate da **Wikimedia Commons** (in prevalenza CC BY-SA 3.0 e pubblico dominio) e sono tracciate in `data/assets/sign-map.json`; tutte le **28 spie del cruscotto** hanno ora un SVG tecnico dedicato in `assets/images/spie-cruscotto/`, con crediti in `data/assets/credits-dashboard-icons.json`. Restano 5 simboli con schema SVG originale. Le spie sono spiegate con colore, comportamento, esempi ed errori tipici.
 
-I contenuti normativi sono verificati all’**8 dicembre 2026**; il listato ufficiale è aggiornato al **17 settembre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
+I contenuti normativi sono verificati all’**8 dicembre 2026**; il listato ufficiale è aggiornato al **21 settembre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
 
 ## Architettura
 
