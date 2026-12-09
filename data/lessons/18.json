@@ -14,12 +14,16 @@
     "precedenza",
     "corsia",
     "uscita",
-    "indicatore"
+    "indicatore",
+    "incrocio a raso",
+    "incrocio a livelli",
+    "immissione"
   ],
   "objectives": [
     "Affrontare un incrocio con il giusto approccio.",
     "Percorrere una rotatoria nel modo corretto.",
-    "Scegliere la corsia e segnalare l’uscita."
+    "Scegliere la corsia e segnalare l’uscita.",
+    "Riconoscere incroci a raso e a livelli e gestire le immissioni."
   ],
   "sections": [
     {
@@ -52,6 +56,12 @@
       "kind": "example",
       "title": "Terza uscita",
       "html": "<p>Devi prendere la terza uscita di una rotatoria a due corsie. Se la segnaletica lo consente, entra nella corsia più interna, percorri l’anello e, prima della terza uscita, controlla lo specchietto destro e spostati nella corsia esterna. Segnali a destra e esci. Se sbagli uscita, non fermarti e non tornare indietro: fai il giro successivo.</p>"
+    },
+    {
+      "id": "s9",
+      "kind": "concept",
+      "title": "Incroci a raso, a livelli e immissioni",
+      "html": "<p>Un <strong>incrocio a raso</strong> è un incrocio in cui le strade si intersecano allo stesso livello. Un <strong>incrocio a livelli</strong> usa svincoli, rampe o cavalcavia: le traiettorie non si incrociano direttamente. Quando ti immetti da una rampa o da una strada laterale, devi dare precedenza a chi già percorre la strada principale e usare la corsia di accelerazione, se c’è.</p><p>In una rotatoria a più corsie scegli la corsia in base all’uscita, cambia una corsia alla volta e segnala a destra prima di uscire. Non tagliare l’isola centrale e non fermarti dentro l’anello.</p>"
     },
     {
       "id": "s6",

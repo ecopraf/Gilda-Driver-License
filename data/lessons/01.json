@@ -14,12 +14,15 @@
     "banchina",
     "autostrada",
     "centro abitato",
-    "classificazione"
+    "classificazione",
+    "corsia di accelerazione",
+    "corsia di decelerazione"
   ],
   "objectives": [
     "Distinguere strada, carreggiata, corsia e banchina.",
     "Riconoscere i tipi di strada e i limiti ordinari di velocità.",
-    "Capire perché la corsia di emergenza non è una corsia di marcia."
+    "Capire perché la corsia di emergenza non è una corsia di marcia.",
+    "Distinguere le corsie di accelerazione, decelerazione ed emergenza."
   ],
   "sections": [
     {
@@ -57,6 +60,12 @@
       "kind": "example",
       "title": "Un caso concreto",
       "html": "<p>Sei in autostrada, in corsia di destra. Davanti a te un camion viaggia piano. Puoi spostarti nella corsia centrale, controllare specchietti e angolo cieco, superarlo e poi rientrare a destra. Non puoi invece infilarti nella <strong>corsia di emergenza</strong> per superare la coda: è riservata alle emergenze e ai soccorsi.</p><p>Se invece sei in una strada urbana e il traffico è bloccato, non puoi usare il marciapiede per aggirare le auto: il marciapiede è dei pedoni.</p>"
+    },
+    {
+      "id": "s10",
+      "kind": "concept",
+      "title": "Corsie di accelerazione e decelerazione",
+      "html": "<p>Non tutte le corsie servono per la marcia normale. La <strong>corsia di accelerazione</strong> è il tratto che permette di aumentare la velocità prima di immettersi in una strada a scorrimento veloce, come l’autostrada. La <strong>corsia di decelerazione</strong> è il tratto in cui si riduce la velocità dopo essere usciti. Non sono corsie di sorpasso: servono solo per la manovra di ingresso o di uscita.</p><p>La <strong>corsia di emergenza</strong> è diversa: è riservata alle soste di emergenza e ai mezzi di soccorso. Non si usa per superare la coda, per riposare o per telefonare. Se devi fermarti per un’emergenza, accendi le luci di emergenza, indossa il giubbotto e colloca il triangolo solo se puoi farlo in sicurezza.</p>"
     },
     {
       "id": "s7",

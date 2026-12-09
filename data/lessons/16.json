@@ -14,12 +14,15 @@
     "indicatore",
     "svolta",
     "inversione",
-    "angolo cieco"
+    "angolo cieco",
+    "corsia di accelerazione",
+    "corsia di decelerazione"
   ],
   "objectives": [
     "Eseguire una svolta in sicurezza.",
     "Cambiare corsia senza sorprendere gli altri.",
-    "Sapere quando l’inversione di marcia è vietata."
+    "Sapere quando l’inversione di marcia è vietata.",
+    "Usare correttamente le corsie di accelerazione e decelerazione."
   ],
   "sections": [
     {
@@ -45,6 +48,12 @@
       "kind": "example",
       "title": "Svolta a sinistra",
       "html": "<p>Vuoi svoltare a sinistra a un incrocio. Ti avvicini al centro della carreggiata, segnali con anticipo e ti fermi se arriva un veicolo in senso opposto. Prima di completare la svolta controlli anche il passaggio pedonale. Se un pedone sta attraversando, aspetti: la sua precedenza viene prima della tua fretta.</p>"
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Entrare e uscire da una strada veloce",
+      "html": "<p>In autostrada e sulle strade extraurbane principali, l’ingresso e l’uscita hanno corsie dedicate. Per entrare, usa la <strong>corsia di accelerazione</strong> per raggiungere una velocità simile a quella del traffico, controlla specchietti e angolo cieco, segnala e immettiti senza costringere gli altri a frenare. Per uscire, segnala con anticipo e spostati nella <strong>corsia di decelerazione</strong> quando inizia: non frenare bruscamente nella corsia di marcia.</p><p>Se la corsia di accelerazione è corta, non entrare a velocità troppo bassa: adatta la manovra al traffico e, se necessario, aspetta uno spazio sicuro.</p>"
     },
     {
       "id": "s5",

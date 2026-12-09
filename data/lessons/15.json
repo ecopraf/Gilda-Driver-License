@@ -15,12 +15,17 @@
     "curva",
     "dosso",
     "incrocio",
-    "specchietti"
+    "specchietti",
+    "bicicletta",
+    "motociclo",
+    "tram",
+    "veicolo fermo"
   ],
   "objectives": [
     "Sapere da che lato si sorpassa e con quali eccezioni.",
     "Riconoscere i luoghi in cui il sorpasso è vietato.",
-    "Eseguire un sorpasso in sicurezza e rientrare correttamente."
+    "Eseguire un sorpasso in sicurezza e rientrare correttamente.",
+    "Sorpassare in sicurezza veicoli a due ruote e rispettare i tram."
   ],
   "sections": [
     {
@@ -52,6 +57,12 @@
       "kind": "example",
       "title": "Il rientro",
       "html": "<p>Hai superato un camion. Non rientrare appena la tua auto supera la sua cabina: aspetta di vedere il camion nello specchietto retrovisore e di avere spazio davanti a te. Segnala il rientro, spostati gradualmente e mantieni la velocità. Chi ti segue non deve frenare bruscamente per colpa tua.</p>"
+    },
+    {
+      "id": "s9",
+      "kind": "concept",
+      "title": "Due ruote, tram e veicoli fermi",
+      "html": "<p>Quando superi una bicicletta o un motociclo, lascia una distanza laterale adeguata e non rientrare subito: il veicolo a due ruote può essere instabile. Non sorpassare un veicolo che si è fermato per far attraversare i pedoni. In una colonna, il semplice avanzare più velocemente in un’altra corsia non è un sorpasso: è un cambio di corsia e va fatto solo se la manovra è sicura.</p><p>Se sulla strada c’è un tram, non tagliare i binari e non fermarti sopra di essi. Il sorpasso a destra resta un’eccezione: è consentito quando il veicolo davanti ha segnalato la svolta a sinistra e ha lasciato spazio sufficiente. Non è un permesso per passare a destra in curva, in corsia di emergenza o dove la visibilità è limitata.</p>"
     },
     {
       "id": "s6",

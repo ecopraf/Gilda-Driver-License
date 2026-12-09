@@ -15,12 +15,15 @@
     "lavori",
     "cono",
     "barriera",
-    "deviazione"
+    "deviazione",
+    "moviere",
+    "delineatore"
   ],
   "objectives": [
     "Riconoscere la segnaletica temporanea.",
     "Capire perché prevale su quella permanente.",
-    "Comportarti in modo sicuro in un cantiere."
+    "Comportarti in modo sicuro in un cantiere.",
+    "Rispettare movieri, coni e barriere del cantiere."
   ],
   "sections": [
     {
@@ -46,6 +49,12 @@
       "kind": "example",
       "title": "Corsia chiusa in autostrada",
       "html": "<p>Vedi il segnale giallo «lavori» e più avanti i coni che chiudono la corsia di destra. Inizi a spostarti a sinistra con anticipo, dopo aver controllato specchietti e angolo cieco. Rispetti il limite temporaneo di 60 km/h e non ti infili all’ultimo momento tra i coni. Se il cantiere è lungo, mantieni la distanza: gli operai possono attraversare.</p>"
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Movieri, coni e barriere",
+      "html": "<p>Nei cantieri puoi trovare <strong>movieri</strong> che regolano il traffico con segnali manuali, oltre a coni, delineatori, barriere e luci gialle lampeggianti. Le indicazioni dei movieri vanno rispettate: servono a proteggere operai e conducenti. Non spostare coni o barriere e non superare la coda usando la corsia chiusa.</p>"
     },
     {
       "id": "s5",

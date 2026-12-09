@@ -1,9 +1,9 @@
 {
   "title": "Banca dati didattica originale",
   "source": "original",
-  "sourceVersion": "2026.1",
+  "sourceVersion": "2026.2",
   "updatedAt": "2026-12-08",
-  "notice": "Domande didattiche originali, non ministeriali. Servono a comprendere le regole; il listato ufficiale A/B è incluso separatamente in official.json.",
+  "notice": "Domande didattiche originali, non ministeriali. Servono a comprendere le regole; il listato ufficiale A/B è incluso separatamente in official.json. Aggiornamento 1.6: approfondimenti su corsie, sorpasso, incroci, carico, ABS/ESP, seggiolini, rimorchio, distrazione e cantieri.",
   "questions": [
     {
       "id": "Q-STR-01",
@@ -3254,6 +3254,431 @@
       "source": "original",
       "sourceVersion": "2026.1",
       "tags": []
+    },
+    {
+      "id": "Q-STR-11",
+      "topic": "strade",
+      "difficulty": "easy",
+      "question": "La corsia di accelerazione serve a raggiungere una velocità adeguata prima di immettersi nella corsia di marcia.",
+      "image": null,
+      "answer": true,
+      "explanation": "La corsia di accelerazione è il tratto dedicato all’ingresso in una strada a scorrimento veloce: permette di avvicinare la propria velocità a quella del traffico prima di immettersi.",
+      "whyWrong": "Se fosse falsa, si confonderebbe la corsia di accelerazione con una corsia di sorpasso o con la corsia di emergenza.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L01"
+    },
+    {
+      "id": "Q-PER-11",
+      "topic": "pericolo",
+      "difficulty": "easy",
+      "question": "Il segnale di attraversamento pedonale avvisa che i pedoni possono attraversare la carreggiata.",
+      "image": null,
+      "answer": true,
+      "explanation": "Il segnale di pericolo “attraversamento pedonale” preannuncia un punto in cui i pedoni possono attraversare; bisogna rallentare e dare loro precedenza quando attraversano.",
+      "whyWrong": "Se fosse falsa, si negherebbe la funzione di avviso del segnale e il dovere di moderare la velocità.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L02"
+    },
+    {
+      "id": "Q-PSE-11",
+      "topic": "precedenza-segnali",
+      "difficulty": "medium",
+      "question": "Il segnale di fine del diritto di precedenza avvisa che il diritto sta per terminare, ma non impone di fermarsi.",
+      "image": null,
+      "answer": true,
+      "explanation": "Il rombo giallo barrato indica la fine del diritto di precedenza. Non è un segnale di STOP: obbliga comunque a rispettare le regole dell’incrocio che si incontra.",
+      "whyWrong": "Se fosse falsa, si trasformerebbe un avviso di fine diritto in un obbligo di arresto, che non è previsto dal segnale.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L03"
+    },
+    {
+      "id": "Q-DIV-11",
+      "topic": "divieto",
+      "difficulty": "medium",
+      "question": "Il divieto di transito vieta il passaggio anche ai pedoni.",
+      "image": null,
+      "answer": false,
+      "explanation": "Il segnale di divieto di transito riguarda i veicoli. I pedoni possono passare, salvo che un altro segnale o una specifica prescrizione lo vietino.",
+      "whyWrong": "Se fosse vera, si estenderebbe ai pedoni un divieto previsto per i veicoli, ignorando i segnali specifici per i pedoni.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L04"
+    },
+    {
+      "id": "Q-SOS-11",
+      "topic": "sosta",
+      "difficulty": "easy",
+      "question": "In autostrada si può sostare sulla corsia di emergenza per riposare.",
+      "image": null,
+      "answer": false,
+      "explanation": "La corsia di emergenza è riservata alle soste di emergenza e ai soccorsi. Non è un’area di sosta e non si può usare per riposare.",
+      "whyWrong": "Se fosse vera, si autorizzerebbe una sosta non consentita in un punto pericoloso e riservato alle emergenze.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L05"
+    },
+    {
+      "id": "Q-OBB-11",
+      "topic": "obbligo",
+      "difficulty": "easy",
+      "question": "Il segnale di direzione obbligatoria è un cerchio blu con una freccia bianca.",
+      "image": null,
+      "answer": true,
+      "explanation": "I segnali di obbligo hanno forma circolare, fondo blu e simbolo bianco. La freccia indica la direzione che il conducente deve seguire.",
+      "whyWrong": "Se fosse falsa, si confonderebbe un obbligo con un segnale di divieto o di indicazione.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L06"
+    },
+    {
+      "id": "Q-ORI-11",
+      "topic": "orizzontale",
+      "difficulty": "easy",
+      "question": "Le strisce pedonali sono formate da bande bianche che delimitano l’area di attraversamento.",
+      "image": null,
+      "answer": true,
+      "explanation": "Le strisce pedonali sono una segnaletica orizzontale bianca che individua l’attraversamento e richiede ai conducenti di dare precedenza ai pedoni.",
+      "whyWrong": "Se fosse falsa, si negherebbe la funzione delle strisce, che non sono un’area di sosta ma un attraversamento.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L07"
+    },
+    {
+      "id": "Q-SEM-11",
+      "topic": "semafori",
+      "difficulty": "easy",
+      "question": "Il semaforo pedonale con luce rossa vieta ai pedoni di iniziare l’attraversamento.",
+      "image": null,
+      "answer": true,
+      "explanation": "La luce rossa del semaforo pedonale impone ai pedoni di fermarsi e di non iniziare l’attraversamento.",
+      "whyWrong": "Se fosse falsa, si autorizzerebbe un attraversamento con il rosso, in contrasto con la funzione del semaforo.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L08"
+    },
+    {
+      "id": "Q-IND-11",
+      "topic": "indicazione",
+      "difficulty": "medium",
+      "question": "I segnali di identificazione della strada possono riportare sigle come A1, SS16 o SP1.",
+      "image": null,
+      "answer": true,
+      "explanation": "Le sigle identificano il tipo di strada: A per autostrada, SS per strada statale, SP per strada provinciale. Sono informazioni utili per orientarsi.",
+      "whyWrong": "Se fosse falsa, si negherebbe la funzione dei segnali di identificazione, che servono proprio a riconoscere la strada.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L09"
+    },
+    {
+      "id": "Q-CAN-11",
+      "topic": "cantieri",
+      "difficulty": "medium",
+      "question": "Nei cantieri le indicazioni dei movieri vanno rispettate.",
+      "image": null,
+      "answer": true,
+      "explanation": "I movieri regolano il traffico in situazioni temporanee e le loro indicazioni servono a proteggere operai e conducenti. Vanno seguite con prudenza.",
+      "whyWrong": "Se fosse falsa, si ignorerebbe un’indicazione operativa che può essere essenziale per la sicurezza del cantiere.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L10"
+    },
+    {
+      "id": "Q-PAN-11",
+      "topic": "pannelli",
+      "difficulty": "medium",
+      "question": "Un pannello integrativo con freccia indica la direzione o il lato a cui si riferisce il segnale.",
+      "image": null,
+      "answer": true,
+      "explanation": "La freccia del pannello chiarisce a quale direzione, corsia o lato si applica il segnale principale. Il pannello va sempre letto insieme al segnale.",
+      "whyWrong": "Se fosse falsa, si perderebbe il collegamento tra il pannello e il segnale a cui si riferisce.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L11"
+    },
+    {
+      "id": "Q-NOR-11",
+      "topic": "norme",
+      "difficulty": "medium",
+      "question": "Dopo un incidente con soli danni alle cose è consentito allontanarsi senza fermarsi.",
+      "image": null,
+      "answer": false,
+      "explanation": "Anche in caso di soli danni alle cose il conducente deve fermarsi, fornire i propri dati e scambiare le informazioni necessarie con l’altro conducente.",
+      "whyWrong": "Se fosse vera, si autorizzerebbe la fuga dopo un incidente, che è contraria agli obblighi del conducente.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L12"
+    },
+    {
+      "id": "Q-VEL-11",
+      "topic": "velocita",
+      "difficulty": "medium",
+      "question": "In galleria il limite di velocità può essere inferiore a quello ordinario della strada.",
+      "image": null,
+      "answer": true,
+      "explanation": "La segnaletica può imporre in galleria un limite più basso per motivi di sicurezza. Vale sempre il limite indicato dal cartello.",
+      "whyWrong": "Se fosse falsa, si ignorerebbe la possibilità che la segnaletica riduca il limite ordinario.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L13"
+    },
+    {
+      "id": "Q-DIS-11",
+      "topic": "distanza",
+      "difficulty": "medium",
+      "question": "La distanza di sicurezza va aumentata anche in galleria e con fondo bagnato.",
+      "image": null,
+      "answer": true,
+      "explanation": "In galleria la visibilità è limitata e con fondo bagnato lo spazio di frenata aumenta: in entrambi i casi serve più distanza dal veicolo che precede.",
+      "whyWrong": "Se fosse falsa, si ridurrebbe il margine di sicurezza proprio nelle condizioni in cui serve maggiore spazio.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L14"
+    },
+    {
+      "id": "Q-SOR-11",
+      "topic": "sorpasso",
+      "difficulty": "medium",
+      "question": "Quando si sorpassa una bicicletta o un motociclo bisogna lasciare una distanza laterale adeguata.",
+      "image": null,
+      "answer": true,
+      "explanation": "Biciclette e motocicli possono essere instabili e occupano poco spazio: il sorpasso va fatto solo con visibilità e con una distanza laterale sufficiente.",
+      "whyWrong": "Se fosse falsa, si autorizzerebbe un sorpasso troppo ravvicinato, pericoloso per gli utenti a due ruote.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L15"
+    },
+    {
+      "id": "Q-DIR-11",
+      "topic": "direzione",
+      "difficulty": "easy",
+      "question": "La corsia di decelerazione serve a ridurre la velocità dopo essere usciti dalla carreggiata principale.",
+      "image": null,
+      "answer": true,
+      "explanation": "La corsia di decelerazione è il tratto dedicato a rallentare dopo l’uscita, senza frenare bruscamente nella corsia di marcia.",
+      "whyWrong": "Se fosse falsa, si confonderebbe la corsia di decelerazione con una corsia di sorpasso o con la corsia di emergenza.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L16"
+    },
+    {
+      "id": "Q-PRE-11",
+      "topic": "precedenza",
+      "difficulty": "medium",
+      "question": "In un incrocio regolato da semaforo verde la precedenza a destra prevale sul semaforo.",
+      "image": null,
+      "answer": false,
+      "explanation": "Il semaforo verde regola il passaggio e prevale sulla regola generale della precedenza a destra. Bisogna comunque lasciare libero l’incrocio e rispettare pedoni e altre prescrizioni.",
+      "whyWrong": "Se fosse vera, si ignorerebbe la funzione del semaforo, che è proprio quella di regolare l’incrocio.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L17"
+    },
+    {
+      "id": "Q-INC-11",
+      "topic": "incroci",
+      "difficulty": "medium",
+      "question": "Un incrocio a raso è un incrocio in cui le strade si intersecano allo stesso livello.",
+      "image": null,
+      "answer": true,
+      "explanation": "Nell’incrocio a raso le traiettorie si incrociano direttamente allo stesso livello. Nell’incrocio a livelli, invece, si usano svincoli, rampe o cavalcavia.",
+      "whyWrong": "Se fosse falsa, si confonderebbe l’incrocio a raso con un incrocio a livelli o con uno svincolo.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L18"
+    },
+    {
+      "id": "Q-ING-11",
+      "topic": "ingombro",
+      "difficulty": "medium",
+      "question": "Le barre portatutto devono essere usate rispettando la portata massima indicata dal costruttore.",
+      "image": null,
+      "answer": true,
+      "explanation": "Le barre portatutto hanno una portata massima: superarla può compromettere stabilità, frenata e tenuta del tetto. Il carico va fissato e distribuito correttamente.",
+      "whyWrong": "Se fosse falsa, si potrebbe caricare il tetto oltre i limiti del veicolo, con grave rischio per la stabilità.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L19"
+    },
+    {
+      "id": "Q-LUC-11",
+      "topic": "luci",
+      "difficulty": "medium",
+      "question": "Le luci di posizione rendono visibile il veicolo, ma da sole non bastano per circolare di notte fuori dai centri abitati.",
+      "image": null,
+      "answer": true,
+      "explanation": "Le luci di posizione segnalano la presenza del veicolo, ma per circolare di notte fuori dai centri abitati servono gli anabbaglianti o le luci previste per la marcia.",
+      "whyWrong": "Se fosse falsa, si penserebbe che le sole luci di posizione siano sufficienti per la guida notturna, riducendo la visibilità della strada.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L20"
+    },
+    {
+      "id": "Q-EQU-11",
+      "topic": "equipaggiamento",
+      "difficulty": "medium",
+      "question": "L’ABS impedisce il bloccaggio delle ruote in frenata, ma non riduce da solo lo spazio di arresto.",
+      "image": null,
+      "answer": true,
+      "explanation": "L’ABS evita che le ruote si blocchino e aiuta a mantenere il controllo dello sterzo. Lo spazio di arresto dipende anche da velocità, fondo, pneumatici e tempo di reazione.",
+      "whyWrong": "Se fosse falsa, si attribuirebbe all’ABS una capacità di ridurre lo spazio di frenata che da solo non ha.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L21"
+    },
+    {
+      "id": "Q-SIC-11",
+      "topic": "sicurezza",
+      "difficulty": "medium",
+      "question": "I seggiolini per bambini si scelgono in base a peso e altezza, oltre che all’omologazione.",
+      "image": null,
+      "answer": true,
+      "explanation": "Il seggiolino deve essere omologato e adatto al peso e all’altezza del bambino. I gruppi tradizionali aiutano a orientarsi, ma non basta guardare solo l’età.",
+      "whyWrong": "Se fosse falsa, si sceglierebbe il seggiolino solo in base all’età, trascurando peso, altezza e omologazione.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L22"
+    },
+    {
+      "id": "Q-DOC-11",
+      "topic": "documenti",
+      "difficulty": "medium",
+      "question": "Con la patente B si può trainare un rimorchio di massa massima fino a 750 kg.",
+      "image": null,
+      "answer": true,
+      "explanation": "La patente B consente di trainare un rimorchio leggero, di massa massima fino a 750 kg. Oltre questo limite servono B96 o BE, con le condizioni previste.",
+      "whyWrong": "Se fosse falsa, si negherebbe il limite del rimorchio leggero previsto per la patente B.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L23"
+    },
+    {
+      "id": "Q-GUI-11",
+      "topic": "guida-sicura",
+      "difficulty": "hard",
+      "question": "Allontanarsi dopo un incidente con feriti senza prestare soccorso può configurare il reato di omissione di soccorso.",
+      "image": null,
+      "answer": true,
+      "explanation": "Dopo un incidente con feriti il conducente deve fermarsi, chiamare il 112 e prestare assistenza secondo le proprie capacità. La fuga può configurare il reato di omissione di soccorso.",
+      "whyWrong": "Se fosse falsa, si autorizzerebbe la fuga dopo un incidente con feriti, che è un comportamento penalmente rilevante.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L24"
+    },
+    {
+      "id": "Q-AMB-11",
+      "topic": "ambiente",
+      "difficulty": "easy",
+      "question": "Un portapacchi vuoto può aumentare la resistenza aerodinamica e i consumi.",
+      "image": null,
+      "answer": true,
+      "explanation": "Le barre e i portapacchi vuoti aumentano la resistenza dell’aria. Toglierli quando non servono riduce i consumi, soprattutto nei viaggi a velocità sostenuta.",
+      "whyWrong": "Se fosse falsa, si trascinerebbe inutilmente un accessorio che peggiora l’aerodinamica e i consumi.",
+      "source": "original",
+      "sourceVersion": "2026.2",
+      "tags": [
+        "v1.6",
+        "approfondimento"
+      ],
+      "lessonId": "L25"
     }
   ]
 }

@@ -14,12 +14,17 @@
     "estensione",
     "eccetto",
     "disco orario",
-    "zona rimozione"
+    "zona rimozione",
+    "sagoma",
+    "freccia",
+    "ghiaccio",
+    "neve"
   ],
   "objectives": [
     "Sapere a cosa serve un pannello integrativo.",
     "Riconoscere i pannelli di distanza, estensione ed eccezione.",
-    "Capire come il pannello modifica il segnale principale."
+    "Capire come il pannello modifica il segnale principale.",
+    "Leggere pannelli con freccia, sagoma e simboli meteo."
   ],
   "sections": [
     {
@@ -45,6 +50,12 @@
       "kind": "example",
       "title": "Divieto con eccezione",
       "html": "<p>Vedi un divieto di transito con il pannello «eccetto residenti». Tu non sei residente: non puoi passare, anche se conosci qualcuno che abita lì. Se invece sei residente e hai il permesso previsto, puoi passare. Il pannello non annulla il divieto: lo limita a chi non rientra nell’eccezione.</p>"
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Pannelli con freccia, sagoma e ghiaccio",
+      "html": "<p>Alcuni pannelli integrativi non si limitano a scrivere un numero: una <strong>freccia</strong> indica la direzione o il lato a cui si riferisce il segnale; una <strong>sagoma</strong> può indicare il tipo di veicolo o la categoria interessata; i simboli di <strong>ghiaccio</strong> o <strong>neve</strong> segnalano condizioni particolari. Il pannello va sempre letto insieme al segnale sopra: da solo non ha significato.</p>"
     },
     {
       "id": "s5",

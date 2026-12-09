@@ -15,12 +15,17 @@
     "giubbotto retroriflettente",
     "estintore",
     "pressione",
-    "aquaplaning"
+    "aquaplaning",
+    "ABS",
+    "ESP",
+    "catene",
+    "pneumatici invernali"
   ],
   "objectives": [
     "Conoscere l’equipaggiamento obbligatorio.",
     "Controllare pneumatici e stabilità del veicolo.",
-    "Capire cosa fare in caso di aquaplaning."
+    "Capire cosa fare in caso di aquaplaning.",
+    "Conoscere ABS, ESP, catene e pneumatici invernali."
   ],
   "sections": [
     {
@@ -46,6 +51,12 @@
       "kind": "example",
       "title": "Prima di un viaggio",
       "html": "<p>Prima di partire controlli pressione e battistrada, luci, livello dell’olio e del liquido lavavetri. Verifichi che triangolo e giubbotto siano a bordo. Sistemi i bagagli in modo uniforme e fissi gli oggetti pesanti. Se il viaggio è lungo, fai una pausa ogni due ore: la stanchezza è un guasto invisibile.</p>"
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "ABS, ESP e pneumatici invernali",
+      "html": "<p>L’<strong>ABS</strong> impedisce il bloccaggio delle ruote in frenata e ti aiuta a mantenere il controllo dello sterzo. Non riduce da solo lo spazio di arresto: lo spazio dipende da velocità, fondo e pneumatici. L’<strong>ESP</strong>, o controllo di stabilità, interviene quando il veicolo tende a sbandare o a perdere aderenza.</p><p>Con neve o ghiaccio usa pneumatici invernali o catene quando richiesto. Le catene vanno montate sulle ruote motrici, seguendo le istruzioni del costruttore. Anche ABS ed ESP non possono annullare una velocità troppo alta o un fondo scivoloso.</p>"
     },
     {
       "id": "s5",

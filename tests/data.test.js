@@ -57,15 +57,15 @@ test('i moduli coprono esattamente gli argomenti della configurazione', () => {
   assert.deepEqual(new Set(lessons.map((lesson) => lesson.topic)), configTopics);
 });
 
-test('la banca dati contiene 250 domande originali, 10 per argomento', () => {
-  assert.equal(bank.questions.length, 250);
+test('la banca dati contiene 275 domande originali, 11 per argomento', () => {
+  assert.equal(bank.questions.length, 275);
   assert.equal(bank.source, 'original');
   const counts = new Map();
   for (const question of bank.questions) {
     counts.set(question.topic, (counts.get(question.topic) || 0) + 1);
   }
   assert.equal(counts.size, 25);
-  for (const [topic, count] of counts) assert.equal(count, 10, topic);
+  for (const [topic, count] of counts) assert.equal(count, 11, topic);
 });
 
 test('la banca ufficiale contiene il listato A/B aggiornato', () => {

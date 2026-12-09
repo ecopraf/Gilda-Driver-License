@@ -16,12 +16,17 @@
     "assicurazione",
     "bollo",
     "neopatentati",
-    "validità"
+    "validità",
+    "rimorchio",
+    "B96",
+    "BE",
+    "750 kg"
   ],
   "objectives": [
     "Conoscere i requisiti e i limiti della patente B.",
     "Sapere quali documenti servono per circolare.",
-    "Ricordare revisione, punti e validità della patente."
+    "Ricordare revisione, punti e validità della patente.",
+    "Conoscere i limiti della patente B con il rimorchio."
   ],
   "sections": [
     {
@@ -53,6 +58,12 @@
       "kind": "example",
       "title": "Controllo su strada",
       "html": "<p>Una pattuglia ti ferma. Mostri patente e carta di circolazione. L’assicurazione risulta dai sistemi elettronici, ma è utile avere a portata di mano i dati della polizza. Se la revisione è scaduta, il veicolo non può circolare. Se la patente è scaduta, non puoi guidare nemmeno per pochi metri.</p>"
+    },
+    {
+      "id": "s9",
+      "kind": "concept",
+      "title": "Rimorchio e patente B",
+      "html": "<p>Con la patente B puoi trainare un rimorchio di massa massima fino a <strong>750 kg</strong>. Se il rimorchio supera 750 kg, non basta la patente B: serve il codice armonizzato <strong>B96</strong>, che consente un complesso fino a 4.250 kg, oppure la patente <strong>BE</strong>, che consente un rimorchio fino a 3.500 kg e un complesso superiore a 4.250 kg.</p><p>Controlla sempre la massa massima autorizzata del veicolo, del rimorchio e del complesso: non è la stessa cosa del peso effettivo. Un carico o un rimorchio troppo pesante cambia frenata, stabilità e consumi.</p>"
     },
     {
       "id": "s6",

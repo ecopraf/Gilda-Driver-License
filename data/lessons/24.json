@@ -16,12 +16,16 @@
     "112",
     "PAS",
     "stanchezza",
-    "telefono"
+    "telefono",
+    "cellulare",
+    "distrazione",
+    "omissione di soccorso"
   ],
   "objectives": [
     "Conoscere i limiti di alcol e le regole su sostanze stupefacenti.",
     "Riconoscere i segnali di stanchezza e distrazione.",
-    "Applicare le prime azioni di soccorso."
+    "Applicare le prime azioni di soccorso.",
+    "Riconoscere la distrazione alla guida e l’obbligo di soccorso."
   ],
   "sections": [
     {
@@ -53,6 +57,12 @@
       "kind": "example",
       "title": "Serata con gli amici",
       "html": "<p>Hai bevuto due bicchieri di vino e ti senti «normale». Non è una prova sufficiente: il tasso alcolemico può essere sopra il limite e i riflessi sono già rallentati. Se sei neopatentata, il limite è zero. La soluzione è organizzarsi prima: guidatore sobrio, taxi, mezzi pubblici o passaggio da chi non ha bevuto.</p>"
+    },
+    {
+      "id": "s9",
+      "kind": "concept",
+      "title": "Cellulare, distrazione e omissione di soccorso",
+      "html": "<p>Usare il telefono in mano durante la guida è vietato: distoglie lo sguardo, la mano e l’attenzione. Anche un auricolare o il vivavoce possono distrarre: la chiamata va fatta solo quando non riduce la concentrazione. Imposta il navigatore prima di partire e non inviare messaggi mentre guidi.</p><p>Dopo un incidente con feriti bisogna fermarsi, mettere in sicurezza il luogo, chiamare il 112 e prestare assistenza secondo le proprie capacità. Allontanarsi senza soccorrere può configurare il reato di <strong>omissione di soccorso</strong>.</p>"
     },
     {
       "id": "s6",

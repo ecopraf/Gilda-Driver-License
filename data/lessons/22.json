@@ -14,12 +14,17 @@
     "airbag",
     "casco",
     "bambini",
-    "poggiatesta"
+    "poggiatesta",
+    "gruppo 0",
+    "gruppo 1",
+    "gruppo 2",
+    "gruppo 3"
   ],
   "objectives": [
     "Sapere chi deve indossare la cintura.",
     "Scegliere e usare correttamente i sistemi per bambini.",
-    "Conoscere l’obbligo del casco."
+    "Conoscere l’obbligo del casco.",
+    "Scegliere il seggiolino in base a peso, altezza e omologazione."
   ],
   "sections": [
     {
@@ -51,6 +56,12 @@
       "kind": "example",
       "title": "Viaggio con una bambina",
       "html": "<p>Devi portare una bambina di 5 anni. Sistemi il suo seggiolino sul sedile posteriore, lo fissi con gli ancoraggi previsti e controlli che le cinture siano ben tese. La bambina viaggia nel seggiolino, non in braccio a qualcuno. Se il seggiolino fosse rivolto all’indietro davanti, disattiveresti l’airbag.</p>"
+    },
+    {
+      "id": "s9",
+      "kind": "concept",
+      "title": "I gruppi dei seggiolini",
+      "html": "<p>I seggiolini per bambini si scelgono in base a peso e altezza, non solo all’età. I gruppi tradizionali sono: <strong>gruppo 0</strong> fino a 10 kg, <strong>gruppo 0+</strong> fino a 13 kg, <strong>gruppo 1</strong> da 9 a 18 kg, <strong>gruppo 2</strong> da 15 a 25 kg, <strong>gruppo 3</strong> da 22 a 36 kg. Un seggiolino omologato e adatto al bambino è più importante del solo numero del gruppo.</p><p>La cintura di sicurezza è obbligatoria anche sui sedili posteriori. Se il seggiolino è rivolto all’indietro sul sedile anteriore, disattiva l’airbag frontale del passeggero.</p>"
     },
     {
       "id": "s6",
