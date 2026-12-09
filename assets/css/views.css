@@ -268,3 +268,14 @@
   .compare-grid{grid-template-columns:1fr}
   .compare-bar{bottom:8px}
 }
+
+/* scenari situazionali */
+.scenario-diagram{display:grid;place-items:center;margin:10px 0 16px;padding:10px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.scenario-diagram svg{max-height:230px;width:auto}
+.scenario-choices{display:grid;gap:10px;margin:16px 0}
+.scenario-choice{justify-content:flex-start;text-align:left;font-size:.92rem;font-weight:650;letter-spacing:0;padding:12px 14px;min-height:0}
+.scenario-choice .answer-btn__key{flex:0 0 auto}
+@media (max-width:560px){.scenario-diagram svg{max-height:180px}}
+.scenario-choice.is-dim{opacity:1;color:var(--text-soft);background:var(--surface-2);border-color:var(--line)}
+.feedback__why{color:var(--text-soft)}
+.feedback__why strong{color:var(--text)}

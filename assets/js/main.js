@@ -8,9 +8,11 @@ import { render as dashboardView } from './views/dashboard.js';
 import { render as learnView } from './views/learn.js';
 import { render as lessonView } from './views/lesson.js';
 import { render as signsView } from './views/signs.js';
+import { render as scenariosView } from './views/scenarios.js';
 import { render as practiceView } from './views/practice.js';
 import { render as quizView } from './views/quiz.js';
 import { render as examView } from './views/exam.js';
+import { render as customExamView } from './views/custom-exam.js';
 import { render as progressView } from './views/progress.js';
 import { render as settingsView } from './views/settings.js';
 import { render as creditsView } from './views/credits.js';
@@ -92,10 +94,13 @@ async function boot() {
       { path: '/impara', render: learnView },
       { path: '/lezione/:id', render: lessonView },
       { path: '/ripassa', render: signsView },
+      { path: '/scenari', render: scenariosView },
+      { path: '/scenari/avvia', render: scenariosView },
       { path: '/allenati', render: practiceView },
       { path: '/quiz/avvia/:mode', render: quizView },
       { path: '/quiz', render: practiceView },
       { path: '/esame', render: examView },
+      { path: '/esame/personalizzato', render: customExamView },
       { path: '/esame/run', render: examView },
       { path: '/esame/esito/:id', render: examView },
       { path: '/progressi', render: progressView },

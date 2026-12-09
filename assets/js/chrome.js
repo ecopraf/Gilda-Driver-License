@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: '#/', label: 'Dashboard', icon: 'home', match: ['/', 'dashboard'] },
   { href: '#/impara', label: 'Impara', icon: 'book', match: ['impara', 'lezione'] },
   { href: '#/ripassa', label: 'Ripassa', icon: 'signs', match: ['ripassa'] },
+  { href: '#/scenari', label: 'Scenari', icon: 'road', match: ['scenari'] },
   { href: '#/allenati', label: 'Allenati', icon: 'target', match: ['allenati', 'quiz'] },
   { href: '#/esame', label: 'Esame', icon: 'award', match: ['esame'] },
   { href: '#/progressi', label: 'I miei progressi', icon: 'chart', match: ['progressi'] },
@@ -19,6 +20,7 @@ const TABS = [
   { href: '#/', label: 'Home', icon: 'home', match: ['/'] },
   { href: '#/impara', label: 'Impara', icon: 'book', match: ['impara', 'lezione'] },
   { href: '#/ripassa', label: 'Segnali', icon: 'signs', match: ['ripassa'] },
+  { href: '#/scenari', label: 'Scenari', icon: 'road', match: ['scenari'] },
   { href: '#/allenati', label: 'Quiz', icon: 'target', match: ['allenati', 'quiz'] },
   { href: '#/esame', label: 'Esame', icon: 'award', match: ['esame'] }
 ];

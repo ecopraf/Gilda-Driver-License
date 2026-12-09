@@ -19,6 +19,23 @@ export function writeActive(record) {
   }
 }
 
+export function startCustomExam({ questions, durationMs, maxErrors = 3, title = 'Simulazione personalizzata', topics = [] }) {
+  const active = {
+    id: `custom_${Date.now().toString(36)}`,
+    custom: true,
+    title,
+    topics,
+    durationMs,
+    maxErrors,
+    startedAt: Date.now(),
+    answers: {},
+    index: 0,
+    questionIds: questions.map((question) => question.id)
+  };
+  writeActive(active);
+  return active;
+}
+
 export function clearActive() {
   try {
     sessionStorage.removeItem(ACTIVE_KEY);

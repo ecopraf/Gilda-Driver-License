@@ -8,6 +8,7 @@ import {
 } from '../core/stats.js';
 import { dayKey, formatDate, weekdayShort } from '../core/date.js';
 import { dueCount, nextDueAt, reviewLabel } from '../core/srs.js';
+import { recurringMistakes } from '../core/mistakes.js';
 import { formatElapsed, pct } from '../core/format.js';
 
 function greeting() {
@@ -62,6 +63,8 @@ export async function render() {
   const due = dueCount(state);
   const nextDue = nextDueAt(state);
   const info = data.sourceCounts;
+  const mistakeInsight = recurringMistakes(state, data.questionsById, data.topics, { limit: 3 });
+  const scenarioSessions = state.sessions.filter((session) => session.type === 'scenario').length;
 
   const stats = `
     <div class="grid grid--4">
@@ -186,6 +189,44 @@ export async function render() {
       </div>
     </div>`;
 
+  const scenarioCard = `
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <div class="card__title">Scenari di guida</div>
+          <div class="card__sub">La regola applicata a una situazione reale</div>
+        </div>
+        ${icon('road', 20)}
+      </div>
+      <p class="small muted" style="margin-bottom:10px">Leggi la scena, scegli cosa faresti e scopri subito il perché. Ogni scenario è collegato al modulo che spiega la regola.</p>
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:12px">
+        <span class="badge">${data.scenarios.length} scenari</span>
+        <span class="badge">${scenarioSessions} sessioni</span>
+      </div>
+      <a class="btn btn--primary btn--sm" href="#/scenari">${icon('play', 14)} Allenati con gli scenari</a>
+    </div>`;
+
+  const mistakesCard = `
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <div class="card__title">Errori ricorrenti</div>
+          <div class="card__sub">Le regole che continuano a sfuggirti</div>
+        </div>
+        ${icon('refresh', 20)}
+      </div>
+      ${mistakeInsight.hasData ? `
+        <p class="small muted" style="margin-bottom:10px">${mistakeInsight.topTopic ? `Il tema con più errori è <strong>${escapeHtml(mistakeInsight.topTopic.label)}</strong>: ${mistakeInsight.topTopic.wrong} errori su ${mistakeInsight.topTopic.seen} risposte.` : ''}</p>
+        ${mistakeInsight.questions.slice(0, 2).map((row) => `<div class="row" style="gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)">
+          <span class="badge badge--danger">${row.wrong}</span>
+          <span class="small" style="flex:1;min-width:0">${escapeHtml(row.question.question.length > 95 ? `${row.question.question.slice(0, 93)}…` : row.question.question)}</span>
+        </div>`).join('')}
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn btn--primary btn--sm" href="#/progressi">${icon('chart', 14)} Analizza gli errori</a>
+          <a class="btn btn--ghost btn--sm" href="#/quiz/avvia/errori">Ripassa</a>
+        </div>` : `<p class="small muted" style="margin-bottom:12px">Nessun errore ricorrente: continua con quiz e scenari per far emergere le regole meno stabili.</p><a class="btn btn--ghost btn--sm" href="#/allenati">${icon('target', 14)} Allenati</a>`}
+    </div>`;
+
   const examCard = `
     <div class="card">
       <div class="card__head">
@@ -220,6 +261,7 @@ export async function render() {
           <div class="row" style="gap:10px;flex-wrap:wrap">
             ${rec ? `<a class="btn btn--primary" href="#/lezione/${rec.lesson.id}">${icon('play', 17)} Continua: ${escapeHtml(rec.lesson.title.length > 32 ? rec.lesson.title.slice(0, 30) + '…' : rec.lesson.title)}</a>` : ''}
             <a class="btn btn--ghost" href="#/allenati">${icon('target', 17)} Allenati</a>
+            <a class="btn btn--ghost" href="#/scenari">${icon('road', 17)} Scenari</a>
             ${due ? `<span class="badge badge--warn">${icon('clock', 12)} ${due} da ripassare</span>` : ''}
           </div>
         </div>
@@ -240,6 +282,8 @@ export async function render() {
         ${topicsCard}
         <div class="stack">
           ${srsCard}
+          ${scenarioCard}
+          ${mistakesCard}
           ${continueCard}
           ${examCard}
         </div>

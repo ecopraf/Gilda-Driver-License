@@ -52,6 +52,12 @@
       "description": "30 domande in 20 minuti"
     },
     {
+      "name": "Scenari di guida",
+      "short_name": "Scenari",
+      "url": "./#/scenari",
+      "description": "Situazioni reali e scelte da fare"
+    },
+    {
       "name": "Ripassa i segnali",
       "short_name": "Segnali",
       "url": "./#/ripassa",

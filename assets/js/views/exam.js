@@ -11,6 +11,7 @@ import { renderRunner } from './exam-runner.js';
 function introView() {
   const state = store.state;
   const exams = state.sessions.filter((session) => session.type === 'exam');
+  const customExams = state.sessions.filter((session) => session.type === 'custom-exam');
   const passed = exams.filter((session) => session.passed).length;
   const best = exams.reduce((acc, exam) => {
     const ratio = exam.total ? exam.correct / exam.total : 0;
@@ -18,7 +19,7 @@ function introView() {
   }, null);
   const active = readActive();
   const activeQuestions = active ? (active.questionIds || []).map(questionFromId).filter(Boolean) : [];
-  const remaining = active ? new Countdown({ startedAt: active.startedAt }).remainingMs() : 0;
+  const remaining = active ? new Countdown({ durationMs: Number(active.durationMs) || 20 * 60 * 1000, startedAt: active.startedAt }).remainingMs() : 0;
 
   const node = el(`
     <div class="stack stack--lg">
@@ -91,6 +92,20 @@ function introView() {
           <div class="notice" style="margin-top:12px">${icon('shield', 16)}<span>Banca dati attuale: ${data.questions.length} domande, di cui ${data.sourceCounts.official} dal listato ufficiale e ${data.sourceCounts.original} didattiche originali. La simulazione usa solo domande ufficiali.</span></div>
         </div>
       </div>
+
+      <section class="card" style="background:linear-gradient(135deg,var(--primary-soft),transparent);border-color:color-mix(in srgb,var(--primary) 22%,var(--line))">
+        <div class="row" style="gap:14px;align-items:flex-start;flex-wrap:wrap">
+          <div class="stat__icon">${icon('settings', 20)}</div>
+          <div style="flex:1;min-width:220px">
+            <div class="card__title">Simulazione personalizzata</div>
+            <p class="small muted" style="margin:4px 0 10px">Scegli un argomento, il numero di domande e il tempo. Utile per allenarti su una regola specifica senza perdere il formato dell’esame.</p>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <a class="btn btn--primary" href="#/esame/personalizzato">${icon('target', 16)} Costruisci la prova</a>
+              ${customExams.length ? `<span class="badge">${customExams.length} ${customExams.length === 1 ? 'prova personalizzata' : 'prove personalizzate'} nello storico</span>` : ''}
+            </div>
+          </div>
+        </div>
+      </section>
     </div>`);
 
   return {
@@ -116,18 +131,22 @@ function resultView(id) {
   }
 
   const questions = snapshot.questions || [];
-  const evaluation = evaluateExam(questions, snapshot.answers || {});
+  const maxErrors = Number(snapshot.maxErrors) || 3;
+  const custom = Boolean(snapshot.custom);
+  const evaluation = evaluateExam(questions, snapshot.answers || {}, { maxErrors });
   const passed = evaluation.passed;
   const mistakes = evaluation.wrongList;
+  const passedLabel = custom ? 'Simulazione superata' : 'Esame superato';
+  const failedLabel = custom ? 'Simulazione non superata' : 'Esame non superato';
 
   const node = el(`
     <div class="stack stack--lg">
       <section class="result-hero ${passed ? 'result-hero--pass' : 'result-hero--fail'}">
-        <div class="result-hero__label">${passed ? 'Esame superato' : 'Esame non superato'}</div>
+        <div class="result-hero__label">${passed ? passedLabel : failedLabel}</div>
         <div class="result-hero__score">${evaluation.correct}/${evaluation.total}</div>
         <p>${passed
-          ? `Hai concluso la prova con ${evaluation.wrong} ${evaluation.wrong === 1 ? 'errore' : 'errori'}. Il limite è 3: puoi stare tranquilla.`
-          : `Hai concluso con ${evaluation.wrong} errori. Il limite è 3: ripassa gli errori e riprova.`}</p>
+          ? `Hai concluso la prova con ${evaluation.wrong} ${evaluation.wrong === 1 ? 'errore' : 'errori'}. Il limite è ${maxErrors}: puoi stare tranquilla.`
+          : `Hai concluso con ${evaluation.wrong} errori. Il limite è ${maxErrors}: ripassa gli errori e riprova.`}</p>
         <div class="result-stats">
           <div class="result-stat"><b>${evaluation.correct}</b><span>Corrette</span></div>
           <div class="result-stat"><b>${evaluation.wrong}</b><span>Errate</span></div>
@@ -147,14 +166,14 @@ function resultView(id) {
           </div>
           <div class="stack--sm" style="display:grid;gap:8px">
             ${mistakes.length ? `<button class="btn btn--primary btn--block" data-retry>${icon('refresh', 16)} Ripeti solo le ${mistakes.length} domande sbagliate</button>` : ''}
-            <a class="btn ${passed ? 'btn--primary' : 'btn--soft'} btn--block" href="#/esame">${icon('award', 16)} Nuova simulazione</a>
+            <a class="btn ${passed ? 'btn--primary' : 'btn--soft'} btn--block" href="${custom ? '#/esame/personalizzato' : '#/esame'}">${icon('award', 16)} ${custom ? 'Nuova simulazione personalizzata' : 'Nuova simulazione'}</a>
             <a class="btn btn--ghost btn--block" href="#/allenati">${icon('target', 16)} Allenamento mirato</a>
             <a class="btn btn--ghost btn--block" href="#/progressi">${icon('chart', 16)} Vedi i progressi</a>
           </div>
           <div class="divider"></div>
           <div class="row" style="gap:8px;flex-wrap:wrap">
             <span class="badge ${passed ? 'badge--success' : 'badge--danger'}">${pct(evaluation.percentage)} corrette</span>
-            <span class="badge">Soglia: max 3 errori</span>
+            <span class="badge">Soglia: max ${maxErrors} errori</span>
           </div>
         </div>
 
@@ -211,7 +230,7 @@ function resultView(id) {
 
   return {
     node,
-    title: passed ? 'Esame superato' : 'Esame non superato',
+    title: passed ? passedLabel : failedLabel,
     subtitle: `${evaluation.correct}/${evaluation.total} corrette · ${evaluation.wrong} errori`
   };
 }

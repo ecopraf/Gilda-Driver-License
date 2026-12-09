@@ -13,7 +13,7 @@ La suite `npm run test:e2e` usa Chromium headless con viewport mobile 390×844 e
 - barra superiore con indicatore **Offline**;
 - nessun errore JavaScript durante navigazione, quiz, esame e modalità offline;
 - assenza di overflow orizzontale sulle schermate principali;
-- accessibilità WCAG 2.1 A/AA senza violazioni gravi o critiche su 11 route, in tema chiaro e scuro.
+- accessibilità WCAG 2.1 A/AA senza violazioni gravi o critiche su 13 route, in tema chiaro e scuro.
 
 I progressi sono salvati in `localStorage`; questa verifica copre il comportamento del service worker e del layout mobile in un browser Chromium. **Non sostituisce un test su un iPhone o iPad fisico**, perché Safari iOS ha regole proprie su cache, storage e installazione.
 

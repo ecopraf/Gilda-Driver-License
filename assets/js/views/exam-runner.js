@@ -25,7 +25,9 @@ function runner(active) {
       startedAt: Date.now(),
       answers: {},
       index: 0,
-      questionIds: questions.map((question) => question.id)
+      questionIds: questions.map((question) => question.id),
+      durationMs: EXAM.durationMs,
+      maxErrors: EXAM.maxErrors
     };
     writeActive(active);
   }
@@ -39,19 +41,23 @@ function runner(active) {
 
   const answers = { ...active.answers };
   let index = Math.min(Math.max(0, Number(active.index) || 0), questions.length - 1);
-  const clock = new Countdown({ startedAt: active.startedAt });
+  const durationLimit = Number(active.durationMs) || EXAM.durationMs;
+  const maxErrors = Number(active.maxErrors) || EXAM.maxErrors;
+  const custom = Boolean(active.custom);
+  const examTitle = active.title || (custom ? 'Simulazione personalizzata' : 'Simulazione d’esame');
+  const clock = new Countdown({ durationMs: durationLimit, startedAt: active.startedAt });
   let submitted = false;
   let tickTimer = null;
 
   const node = el(`
     <div class="stack">
-      <h1 class="sr-only">Simulazione d’esame</h1>
+      <h1 class="sr-only">${escapeHtml(examTitle)}</h1>
       <div class="exam-bar">
-        <span class="badge badge--primary">Simulazione d’esame</span>
-        <span class="timer" id="exam-timer" role="timer">${icon('clock', 15)} <span>20:00</span></span>
+        <span class="badge badge--primary">${escapeHtml(examTitle)}</span>
+        <span class="timer" id="exam-timer" role="timer">${icon('clock', 15)} <span>${formatDuration(durationLimit)}</span></span>
         <span class="small muted" id="exam-position">Domanda 1 di ${questions.length}</span>
         <div class="spacer"></div>
-        <span class="badge badge--warn">Max 3 errori</span>
+        <span class="badge badge--warn">Max ${maxErrors} errori</span>
         <button class="btn btn--danger btn--sm" id="exam-submit" type="button">${icon('check', 15)} Consegna</button>
       </div>
       <div style="display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:20px;align-items:start" id="exam-layout">
@@ -163,12 +169,14 @@ function runner(active) {
     }
     submitted = true;
     clearInterval(tickTimer);
-    const durationMs = Math.min(EXAM.durationMs, clock.elapsedMs());
-    const evaluation = evaluateExam(questions, answers);
+    const durationMs = Math.min(durationLimit, clock.elapsedMs());
+    const evaluation = evaluateExam(questions, answers, { maxErrors });
     const at = new Date().toISOString();
     const sessionId = addSession({
-      type: 'exam',
-      mode: 'esame',
+      type: custom ? 'custom-exam' : 'exam',
+      mode: custom ? 'personalizzata' : 'esame',
+      custom,
+      maxErrors,
       at,
       total: questions.length,
       correct: evaluation.correct,
@@ -192,7 +200,11 @@ function runner(active) {
       correct: evaluation.correct,
       wrong: evaluation.wrong,
       unanswered: evaluation.unanswered,
-      passed: evaluation.passed
+      passed: evaluation.passed,
+      maxErrors,
+      custom,
+      title: examTitle,
+      durationLimitMs: durationLimit
     });
     clearActive();
     if (auto) toast('Tempo scaduto: prova consegnata automaticamente.', { type: 'warn', duration: 4200 });
@@ -254,7 +266,7 @@ function runner(active) {
 
   return {
     node,
-    title: 'Simulazione in corso',
+    title: custom ? 'Simulazione personalizzata in corso' : 'Simulazione in corso',
     subtitle: `${questions.length} domande · tempo rimasto`,
     cleanup() {
       clearInterval(tickTimer);

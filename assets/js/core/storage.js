@@ -25,6 +25,7 @@ export function defaultState(now = Date.now()) {
     settings: { theme: 'auto', dailyGoal: 10, motivational: true },
     lessons: {},
     questionStats: {},
+    scenarioStats: {},
     topicStats: {},
     sessions: [],
     activity: {},
@@ -100,7 +101,8 @@ function sanitizeSession(value) {
   const correct = Math.round(asNumber(entry.correct));
   return {
     id: asString(entry.id) || `s_${Math.random().toString(36).slice(2, 9)}`,
-    type: entry.type === 'exam' ? 'exam' : 'quiz',
+    type: ['exam', 'custom-exam', 'scenario'].includes(entry.type) ? entry.type : 'quiz',
+    custom: asBool(entry.custom),
     mode: asString(entry.mode, 'quiz'),
     at: asString(entry.at) || new Date().toISOString(),
     total,
@@ -132,6 +134,20 @@ export function normalizeState(raw, now = Date.now()) {
   const questionStats = {};
   for (const [id, value] of Object.entries(asObject(data.questionStats))) {
     if (id) questionStats[id] = sanitizeQuestionStat(value, now);
+  }
+
+  const scenarioStats = {};
+  for (const [id, value] of Object.entries(asObject(data.scenarioStats))) {
+    if (!id) continue;
+    const entry = asObject(value);
+    scenarioStats[id] = {
+      seen: Math.round(asNumber(entry.seen)),
+      correct: Math.round(asNumber(entry.correct)),
+      wrong: Math.round(asNumber(entry.wrong)),
+      lastSeen: asString(entry.lastSeen) || null,
+      lastCorrect: typeof entry.lastCorrect === 'boolean' ? entry.lastCorrect : null,
+      lastChoice: asString(entry.lastChoice) || null
+    };
   }
 
   const topicStats = {};
@@ -178,6 +194,7 @@ export function normalizeState(raw, now = Date.now()) {
     },
     lessons,
     questionStats,
+    scenarioStats,
     topicStats,
     sessions,
     activity,

@@ -7,6 +7,12 @@ export const EXAM = {
   maxErrors: 3
 };
 
+export const CUSTOM_EXAM = {
+  counts: [10, 20, 30],
+  minutes: [10, 15, 20, 30],
+  maxErrors: 3
+};
+
 export function buildExam(bank, { count = EXAM.questionCount, rng = Math.random } = {}) {
   const pool = uniqueById(bank);
   if (!pool.length) return [];
@@ -51,6 +57,19 @@ export function buildExam(bank, { count = EXAM.questionCount, rng = Math.random 
   }
 
   return shuffle(picked, rng).slice(0, count);
+}
+
+export function customExamPool(bank, { topics = [] } = {}) {
+  const pool = uniqueById(bank);
+  if (!topics.length) return pool;
+  const selected = new Set(topics);
+  return pool.filter((question) => selected.has(question.topic));
+}
+
+export function buildCustomExam(bank, { topics = [], count = 10, rng = Math.random } = {}) {
+  const pool = customExamPool(bank, { topics });
+  if (!pool.length) return [];
+  return buildExam(pool, { count: Math.min(count, pool.length), rng });
 }
 
 export function evaluateExam(questions, answers, { maxErrors = EXAM.maxErrors } = {}) {

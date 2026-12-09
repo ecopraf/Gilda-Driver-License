@@ -17,6 +17,9 @@ export const data = {
   officialQuestions: [],
   examQuestions: [],
   officialMeta: null,
+  scenarios: [],
+  scenarioById: new Map(),
+  scenarioMeta: null,
   importedRecord: null,
   bankMeta: null,
   assetCatalog: null,
@@ -67,13 +70,14 @@ function countSources(questions) {
 }
 
 export async function loadData() {
-  const [config, index, bank, officialBank, signData, assetCatalog] = await Promise.all([
+  const [config, index, bank, officialBank, signData, assetCatalog, scenarioData] = await Promise.all([
     fetchJSON('./data/config/app.json'),
     fetchJSON('./data/lessons/index.json'),
     fetchJSON('./data/quizzes/bank.json'),
     fetchJSON('./data/quizzes/official.json'),
     fetchJSON('./data/signs/signs.json'),
-    fetchJSON('./data/assets/catalog.json')
+    fetchJSON('./data/assets/catalog.json'),
+    fetchJSON('./data/scenarios/scenarios.json')
   ]);
 
   const lessons = await Promise.all((index.files || []).map((file) => fetchJSON(`./data/lessons/${file}`)));
@@ -120,6 +124,16 @@ export async function loadData() {
   data.signById = new Map(data.signs.map((sign) => [sign.id, sign]));
   data.signCategories = signData.categories || [];
   data.assetCatalog = assetCatalog;
+  data.scenarios = scenarioData.scenarios || [];
+  data.scenarioById = new Map(data.scenarios.map((scenario) => [scenario.id, scenario]));
+  data.scenarioMeta = {
+    version: scenarioData.version || config.version,
+    updatedAt: scenarioData.updatedAt || config.contentUpdated,
+    source: scenarioData.source || 'original',
+    title: scenarioData.title || 'Scenari di guida',
+    notice: scenarioData.notice || '',
+    count: data.scenarios.length
+  };
 
   await refreshImported();
 

@@ -1,7 +1,7 @@
 import { data, topicLabel } from '../data.js';
 import { store } from '../store.js';
 import { icon } from '../icons.js';
-import { el, escapeHtml, ring, progressBar, masteryBadge, emptyState } from '../ui.js';
+import { el, escapeHtml, ring, progressBar, masteryBadge, emptyState, sourceBadge } from '../ui.js';
 import {
   readiness, levelInfo, lessonsDone, completion, overallAccuracy, totalAnswered,
   topicBreakdown, weakTopics, suggestedReview, sessionTrend, examStats, bestExam, MASTERY
@@ -10,6 +10,7 @@ import { formatDate, formatDateTime } from '../core/date.js';
 import { formatElapsed, pct } from '../core/format.js';
 import { CONFIDENCE, dueCount, nextDueAt, reviewLabel, scheduledCount } from '../core/srs.js';
 import { FRAGILITY, confidenceStats, fragileCount, fragileQuestions } from '../core/insights.js';
+import { recurringMistakes } from '../core/mistakes.js';
 
 function lineChart(sessions) {
   if (sessions.length < 2) {
@@ -71,6 +72,8 @@ export async function render() {
   const trend = sessionTrend(state, 12);
   const examList = state.sessions.filter((session) => session.type === 'exam').slice(-12).reverse();
   const quizList = state.sessions.filter((session) => session.type === 'quiz').length;
+  const scenarioSessions = state.sessions.filter((session) => session.type === 'scenario').length;
+  const mistakes = recurringMistakes(state, data.questionsById, data.topics, { limit: 5 });
   const due = dueCount(state);
   const nextDue = nextDueAt(state);
   const scheduled = scheduledCount(state);
@@ -189,6 +192,50 @@ export async function render() {
       </div>
     </div>`;
 
+  const mistakeQuestions = mistakes.repeatedQuestions.length ? mistakes.repeatedQuestions.slice(0, 4) : mistakes.questions.slice(0, 4);
+  const mistakesCard = `
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <div class="card__title">Errori ricorrenti</div>
+          <div class="card__sub">Le domande che tornano e gli argomenti che pesano</div>
+        </div>
+        <span class="badge ${mistakes.repeatedCount ? 'badge--danger' : 'badge--success'}">${mistakes.repeatedCount ? `${mistakes.repeatedCount} domande ripetute` : 'Nessuna domanda ripetuta'}</span>
+      </div>
+      ${mistakes.hasData ? `
+        <p class="small muted" style="margin:0 0 12px">${mistakes.topTopic ? `Il pattern più frequente è <strong>${escapeHtml(mistakes.topTopic.label)}</strong>: ${mistakes.topTopic.wrong} errori su ${mistakes.topTopic.seen} risposte.` : ''} ${mistakes.repeatedCount ? 'Concentrati sulle domande che hai sbagliato più di una volta: sono le più preziose da rileggere.' : 'Gli errori sono distribuiti: continua con quiz misti per far emergere le regole meno stabili.'}</p>
+        <div class="grid grid--2" style="align-items:start">
+          <div>
+            <div class="card__title" style="font-size:.9rem;margin-bottom:8px">Domande che tornano</div>
+            <div class="stack--sm" style="display:grid;gap:8px">
+              ${mistakeQuestions.length ? mistakeQuestions.map((row) => `<div class="review-item">
+                <div class="review-item__q">${escapeHtml(row.question.question.length > 120 ? `${row.question.question.slice(0, 118)}…` : row.question.question)}</div>
+                <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">
+                  <span class="badge badge--danger">${row.wrong} ${row.wrong === 1 ? 'errore' : 'errori'}</span>
+                  <span class="badge">${pct(row.accuracy)} precisione</span>
+                  ${sourceBadge(row.question)}
+                </div>
+                <a class="btn btn--sm btn--soft" style="margin-top:8px" href="#/quiz/avvia/argomento?topic=${encodeURIComponent(row.question.topic)}">Rinforza ${escapeHtml(topicLabel(row.question.topic))}</a>
+              </div>`).join('') : '<p class="small muted">Nessuna domanda da mostrare.</p>'}
+            </div>
+          </div>
+          <div>
+            <div class="card__title" style="font-size:.9rem;margin-bottom:8px">Argomenti con più errori</div>
+            <div class="stack--sm" style="display:grid;gap:8px">
+              ${mistakes.topics.length ? mistakes.topics.map((topic) => `<div class="row" style="gap:10px;flex-wrap:wrap;padding:9px 11px;border-radius:10px;background:var(--surface-2)">
+                <div style="flex:1;min-width:140px"><div class="small" style="font-weight:750">${escapeHtml(topic.label)}</div><div class="tiny muted">${topic.wrong} errori su ${topic.seen} risposte</div></div>
+                <span class="badge ${topic.accuracy < 0.65 ? 'badge--danger' : 'badge--warn'}">${pct(topic.accuracy)}</span>
+                <a class="btn btn--sm btn--soft" href="#/quiz/avvia/argomento?topic=${encodeURIComponent(topic.id)}">Allena</a>
+              </div>`).join('') : '<p class="small muted">Nessun argomento con errori.</p>'}
+            </div>
+          </div>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px">
+          <a class="btn btn--primary btn--sm" href="#/quiz/avvia/errori">${icon('refresh', 14)} Ripassa gli errori</a>
+          <a class="btn btn--ghost btn--sm" href="#/quiz/avvia/intelligente">${icon('sparkles', 14)} Ripasso intelligente</a>
+        </div>` : emptyState({ iconName: 'check', title: 'Nessun errore ricorrente', text: 'Non hai ancora domande sbagliate più volte. Continua ad allenarti: qui vedrai i pattern che emergono.' })}
+    </div>`;
+
   const topicTable = topics.map((topic) => `
     <tr>
       <td><strong>${escapeHtml(topic.short || topic.label)}</strong></td>
@@ -209,6 +256,7 @@ export async function render() {
           <div class="row" style="gap:8px;flex-wrap:wrap">
             <span class="badge badge--primary">${done}/${data.lessons.length} moduli</span>
             <span class="badge">${quizList} quiz</span>
+            <span class="badge">${scenarioSessions} scenari</span>
             <span class="badge">${exams.total} simulazioni</span>
             <span class="badge">${answered} domande svolte</span>
           </div>
@@ -218,6 +266,7 @@ export async function render() {
       <div class="grid grid--4">
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon">${icon('book', 20)}</div><div><div class="stat__value">${pct(comp)}</div><div class="stat__label">Corso completato</div><div class="stat__hint">${done} moduli su ${data.lessons.length}</div></div></div></div>
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--success">${icon('check', 20)}</div><div><div class="stat__value">${accuracy == null ? '—' : pct(accuracy)}</div><div class="stat__label">Precisione</div><div class="stat__hint">${answered} risposte</div></div></div></div>
+        <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--accent">${icon('target', 20)}</div><div><div class="stat__value">${quizList}</div><div class="stat__label">Quiz completati</div><div class="stat__hint">${scenarioSessions} sessioni scenario</div></div></div></div>
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--warn">${icon('alert', 20)}</div><div><div class="stat__value">${Object.values(state.questionStats).filter((stat) => stat.lastCorrect === false).length}</div><div class="stat__label">Errori da rivedere</div><div class="stat__hint">Ultima risposta sbagliata</div></div></div></div>
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--accent">${icon('award', 20)}</div><div><div class="stat__value">${best ? `${best.correct}/${best.total}` : '—'}</div><div class="stat__label">Miglior esame</div><div class="stat__hint">${best?.passed ? 'Superato' : 'Nessun esame superato'}</div></div></div></div>
       </div>
@@ -278,6 +327,8 @@ export async function render() {
           </div>
         </div>
       </div>
+
+      ${mistakesCard}
 
       ${weak.length ? `
         <div class="card">

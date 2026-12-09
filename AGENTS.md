@@ -21,7 +21,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 
 ## Layout
 
-- `assets/js/core/` — pure logic: `storage`, `stats`, `quiz`, `srs`, `exam`, `import`, `rng`, `date`, `format`. Keep DOM out of this folder.
+- `assets/js/core/` — pure logic: `storage`, `stats`, `quiz`, `srs`, `exam`, `scenarios`, `mistakes`, `import`, `rng`, `date`, `format`. Keep DOM out of this folder.
 - `assets/js/views/` — one module per route/view. Views return `{ title, node }` and are registered in `assets/js/main.js`.
 - `assets/js/data.js` — loads `data/config/app.json`, lesson index and modules, signs, the original bank, `data/quizzes/official.json` and `data/assets/catalog.json`; supports filtering image questions when `questionImagesEnabled` is false (currently true); builds search indexes and the official exam pool.
 - `assets/js/store.js` — state mutations; always go through it rather than writing `localStorage` directly.
@@ -29,6 +29,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `assets/js/signs-render.js` + `signs-symbols.js` — original schematic SVG fallback for road signs. `sign-visual.js` prefers `sign.officialImage` and falls back to `signSVG(sign, { size })`. `assets/images/signs/` holds three public-domain Wikimedia SVG speed limits (30/50/90) used through `officialImage`.
 - `assets/js/core/sign-study.js` — pure sign-learning logic: token similarity, `similarSigns`, `buildVisualQuiz`. Keep DOM out of it; `views/signs.js` renders the comparison and visual quiz.
 - `assets/js/core/srs.js` — pure spaced-repetition scheduler. Every answered question gets `questionStats[id].srs` with `ease`, `intervalDays`, `repetitions`, `lapses`, `dueAt`, `state`, `confidence` and `lastConfidence`. Wrong answers return after 10 minutes; correct answers go 1 day → 3 days → growing intervals. The scheduler is persisted through `normalizeState`; old progress is migrated automatically. `views/quiz.js` and `views/lesson.js` pass the response time and a three-level explicit confidence after both correct and wrong answers. `applyConfidence` adjusts the already scheduled interval once, without recounting the answer; wrong answers stay on the 10-minute relearning step.
+- `assets/js/core/scenarios.js` — records scenario answers in `state.scenarioStats` and summarizes a five-scenario session. `core/mistakes.js` aggregates repeated wrong answers by topic for Dashboard/Progressi. `views/scenarios.js` is the runner and `views/custom-exam.js` builds personalized exams.
 - `assets/js/core/insights.js` — pure fragility model. `fragilityOf` scores a question from last error, accuracy, lapses, low confidence, slow correct answers and SRS interval; `fragileQuestions` ranks the fragile ones; `confidenceStats` aggregates rating counts. `quiz.js` uses it for the `fragili` and `intelligente` modes. Keep DOM out of this folder.
 - `assets/js/icons.js` / `diagrams.js` — UI icons and lesson diagrams. `tools/export_diagrams.mjs` writes the 9 diagrams to `assets/images/diagrams/`.
 - `tools/` — content generators, `build_sw.py`, `build_asset_catalog.py` (credits/catalog), `export_diagrams.mjs`, `verify_official_pdf.py` (compares every official text and answer with the ministerial A/B PDF) and `e2e.mjs` (Playwright/Chromium smoke, accessibility and offline suite). Generated `service-worker.js` must not be hand-edited.
@@ -57,8 +58,9 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `tests/exam.test.js` fixes the exam contract: 30 questions, 20 minutes, max 3 errors, 4 errors = fail, unanswered = wrong.
 - `tests/audit.test.js` enforces lesson sources/audit metadata and the fixes for daytime lights, roundabout reform status and the 4.25 t alternative-fuel exception.
 - `tests/sign-study.test.js` covers similar-sign ranking and visual-quiz generation (10 questions, 4 unique options, correct option present, small-pool fallback).
+- `data/scenarios/scenarios.json` contains 30 original scenarios covering all 25 topics; they are didactic, never labeled official. Each has a scene, three choices, one correct answer, an explanation and a `lessonId`. Custom exams use the official pool by default and can opt into original questions; they keep the 3-error threshold but are stored as `custom-exam`, not `exam`.
 - `tests/dashboard-icons.test.js` checks the 28 dashboard SVGs, their Commons mapping and attribution, and the `signs.json` → `credits.json` → `catalog.json` chain.
-- `tests/quality.test.js` checks the PWA manifest, `index.html` accessibility/PWA requirements, full service-worker precache coverage and static size budgets. `npm run test:e2e` runs axe on 11 routes in light and dark themes; serious/critical violations must stay at zero.
+- `tests/quality.test.js` checks the PWA manifest, `index.html` accessibility/PWA requirements, full service-worker precache coverage and static size budgets. `npm run test:e2e` runs axe on 13 routes in light and dark themes; serious/critical violations must stay at zero. New 2.0.0 suites: `tests/scenarios.test.js`, `tests/mistakes.test.js`, `tests/custom-exam.test.js`.
 - Do not weaken tests to make a change pass. Fix the logic or update the contract explicitly.
 
 ## Gotchas

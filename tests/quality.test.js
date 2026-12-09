@@ -50,7 +50,7 @@ test('il service worker precacha tutti i moduli, i CSS e i dati', () => {
   assert.ok(core.size > 1000, `precache troppo piccola: ${core.size}`);
   for (const file of listFiles('assets/js')) assert.ok(core.has(`assets/js/${file}`), `modulo non precachato: ${file}`);
   for (const file of listFiles('assets/css')) assert.ok(core.has(`assets/css/${file}`), `CSS non precachato: ${file}`);
-  for (const file of ['manifest.json', 'data/config/app.json', 'data/lessons/index.json', 'data/quizzes/official.json', 'data/signs/signs.json', 'icons/icon-192.png']) {
+  for (const file of ['manifest.json', 'data/config/app.json', 'data/lessons/index.json', 'data/quizzes/official.json', 'data/signs/signs.json', 'data/scenarios/scenarios.json', 'icons/icon-192.png']) {
     assert.ok(core.has(file), `risorsa non precachata: ${file}`);
   }
   assert.match(sw, /const VERSION = "/);

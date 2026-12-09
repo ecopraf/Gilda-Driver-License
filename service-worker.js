@@ -1,5 +1,5 @@
 /* Generato da tools/build_sw.py — non modificare a mano */
-const VERSION = "1.10.0-742988ae78";
+const VERSION = "2.0.0-41703caae5";
 const CACHE = `gdl-${VERSION}`;
 const CORE = [
   "./",
@@ -1077,8 +1077,10 @@ const CORE = [
   "assets/js/core/format.js",
   "assets/js/core/import.js",
   "assets/js/core/insights.js",
+  "assets/js/core/mistakes.js",
   "assets/js/core/quiz.js",
   "assets/js/core/rng.js",
+  "assets/js/core/scenarios.js",
   "assets/js/core/sign-study.js",
   "assets/js/core/srs.js",
   "assets/js/core/stats.js",
@@ -1095,6 +1097,7 @@ const CORE = [
   "assets/js/store.js",
   "assets/js/ui.js",
   "assets/js/views/credits.js",
+  "assets/js/views/custom-exam.js",
   "assets/js/views/dashboard.js",
   "assets/js/views/exam-runner.js",
   "assets/js/views/exam-session.js",
@@ -1104,6 +1107,7 @@ const CORE = [
   "assets/js/views/practice.js",
   "assets/js/views/progress.js",
   "assets/js/views/quiz.js",
+  "assets/js/views/scenarios.js",
   "assets/js/views/settings-app.js",
   "assets/js/views/settings-backup.js",
   "assets/js/views/settings-bank.js",
@@ -1145,6 +1149,7 @@ const CORE = [
   "data/lessons/index.json",
   "data/quizzes/bank.json",
   "data/quizzes/official.json",
+  "data/scenarios/scenarios.json",
   "data/signs/signs.json",
   "icons/apple-touch-icon.png",
   "icons/favicon.svg",

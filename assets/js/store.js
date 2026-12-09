@@ -1,5 +1,6 @@
 import { createStore } from './core/storage.js';
 import { recordAnswer, recordConfidence, recordLessonActivity, recordSession, touchDay } from './core/stats.js';
+import { recordScenarioAnswer } from './core/scenarios.js';
 import { makeId } from './core/format.js';
 
 export const store = createStore({ storage: window.localStorage });
@@ -17,7 +18,8 @@ export function rateQuestion(question, confidence) {
 }
 
 export function addSession(session) {
-  const id = session.id || makeId(session.type === 'exam' ? 'exam' : 'quiz');
+  const prefix = session.type === 'exam' ? 'exam' : session.type === 'custom-exam' ? 'custom' : session.type === 'scenario' ? 'scenario' : 'quiz';
+  const id = session.id || makeId(prefix);
   store.update((state) => recordSession(state, { ...session, id }));
   return id;
 }
@@ -35,6 +37,28 @@ export function saveQuizSession({ mode, questions, summary, durationMs, at = new
     durationMs,
     topics: questions.reduce((acc, question) => {
       acc[question.topic] = (acc[question.topic] || 0) + 1;
+      return acc;
+    }, {})
+  });
+}
+
+export function answerScenario(scenario, choiceId, isCorrect) {
+  store.update((state) => recordScenarioAnswer(state, scenario, choiceId, isCorrect, Date.now()));
+}
+
+export function saveScenarioSession({ scenarios, summary, durationMs, at = new Date().toISOString() }) {
+  return addSession({
+    type: 'scenario',
+    mode: 'scenario',
+    at,
+    total: summary.total,
+    correct: summary.correct,
+    wrong: summary.wrong,
+    unanswered: 0,
+    passed: null,
+    durationMs,
+    topics: scenarios.reduce((acc, scenario) => {
+      acc[scenario.topic] = (acc[scenario.topic] || 0) + 1;
       return acc;
     }, {})
   });

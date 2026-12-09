@@ -8,7 +8,7 @@ const root = process.cwd();
 const port = Number(process.env.E2E_PORT || 4173);
 const base = `http://127.0.0.1:${port}/`;
 const axeSource = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
-const routes = ['#/', '#/impara', '#/lezione/L01', '#/lezione/L23', '#/ripassa', '#/allenati', '#/esame', '#/progressi', '#/impostazioni', '#/crediti'];
+const routes = ['#/', '#/impara', '#/lezione/L01', '#/lezione/L23', '#/ripassa', '#/scenari', '#/scenari/avvia', '#/allenati', '#/esame', '#/esame/personalizzato', '#/progressi', '#/impostazioni', '#/crediti'];
 
 function findChromium() {
   const candidates = [
@@ -81,12 +81,13 @@ async function assertLayout(page, label) {
 }
 
 async function assertA11y(page, label) {
+  await page.waitForTimeout(400);
   await page.addScriptTag({ content: axeSource });
   const result = await page.evaluate(async () => {
     return axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
   });
   const serious = result.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact));
-  assert.equal(serious.length, 0, `${label}: ${serious.map((violation) => `${violation.id} (${violation.nodes.length})`).join(', ')}`);
+  assert.equal(serious.length, 0, `${label}: ${serious.map((violation) => `${violation.id} (${violation.nodes.length}) ${violation.nodes.map((node) => node.target.join(' ')).join(' | ')}`).join(', ')}`);
 }
 
 async function testRoutes(browser) {
@@ -223,6 +224,74 @@ async function testExam(browser) {
   console.log('✓ esame 30 domande, timer persistente, consegna, esito e salvataggio');
 }
 
+async function testScenarios(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await openApp(page, '#/scenari/avvia');
+  assert.equal(await page.locator('.scenario-choice').count(), 3, 'lo scenario non ha tre scelte');
+
+  for (let index = 0; index < 5; index += 1) {
+    await page.locator('.scenario-choice').first().click();
+    await page.waitForSelector('.feedback');
+    const feedback = await page.locator('.feedback').innerText();
+    assert.match(feedback, /Scelta (corretta|da rivedere)/);
+    assert.match(feedback, /La scelta corretta è/);
+    if (index === 0) await assertA11y(page, 'scenario con feedback');
+    await page.click('[data-next]');
+    await page.waitForTimeout(150);
+  }
+
+  await page.waitForTimeout(300);
+  const summary = await page.locator('#view').innerText();
+  assert.match(summary, /corrette su 5/);
+  assert.match(await page.locator('.topbar').innerText(), /Riepilogo scenari/);
+  const scenarioSessions = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('gdl.state.v1'));
+    return state.sessions.filter((session) => session.type === 'scenario').length;
+  });
+  assert.ok(scenarioSessions >= 1, 'sessione scenario non salvata');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ scenari: 5 situazioni, feedback, spiegazioni e salvataggio');
+}
+
+async function testCustomExam(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await openApp(page, '#/esame/personalizzato');
+  assert.equal(await page.locator('#custom-topic').count(), 1, 'manca il selettore argomento');
+  await page.click('[data-count="10"]');
+  await page.click('[data-minutes="10"]');
+  await page.click('#custom-start');
+  await page.waitForSelector('#exam-timer');
+  assert.equal(await page.locator('[data-jump]').count(), 10, 'la prova personalizzata non ha 10 domande');
+  assert.match(await page.locator('.exam-bar').innerText(), /Simulazione personalizzata/);
+  assert.match(await page.locator('#exam-timer span').innerText(), /^(09:\d{2}|10:00)$/);
+  await page.click('#exam-submit');
+  await page.waitForSelector('[data-ok]');
+  await page.click('[data-ok]');
+  await page.waitForFunction(() => location.hash.startsWith('#/esame/esito/'), null, { timeout: 10000 });
+  await page.waitForTimeout(400);
+  const result = await page.locator('#view').innerText();
+  assert.match(result, /SIMULAZIONE (SUPERATA|NON SUPERATA)/i);
+  assert.match(await page.locator('.topbar').innerText(), /Simulazione (superata|non superata)/i);
+  assert.match(result, /0\/10|\d+\/10/);
+  const customSessions = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('gdl.state.v1'));
+    return state.sessions.filter((session) => session.type === 'custom-exam').length;
+  });
+  assert.ok(customSessions >= 1, 'sessione personalizzata non salvata');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ esame personalizzato: argomenti, 10 domande, timer, esito e salvataggio');
+}
+
 async function testOffline(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'allow' });
   const page = await context.newPage();
@@ -299,6 +368,8 @@ try {
   await testDesktop(browser);
   await testQuiz(browser);
   await testExam(browser);
+  await testScenarios(browser);
+  await testCustomExam(browser);
   await testOffline(browser);
   await testPerformance(browser);
   console.log('\nE2E completato.');

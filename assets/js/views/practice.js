@@ -79,7 +79,17 @@ export async function render() {
       </div>
     </div>`;
 
-  const modeCards = MODE_CARDS.map((card) => {
+  const scenarioCard = `
+    <a class="mode-card" href="#/scenari">
+      <div class="mode-card__icon stat__icon--accent">${icon('road', 20)}</div>
+      <div style="min-width:0">
+        <b>Scenari di guida</b>
+        <span>Situazioni reali · ${data.scenarios.length} disponibili</span>
+      </div>
+      <div class="mode-card__go">${icon('chevron-right', 18)}</div>
+    </a>`;
+
+  const modeCards = scenarioCard + MODE_CARDS.map((card) => {
     const available = counts[card.mode] ?? availableFor(data.questions, state, card.mode);
     const disabled = (card.mode === 'programmato' && due === 0) || (card.mode === 'errori' && mistakes === 0) || (card.mode === 'nuove' && unseen === 0) || (card.mode === 'segnalibri' && flagged === 0) || (card.mode === 'fragili' && fragile === 0) || (card.mode === 'intelligente' && intelligent === 0);
     return `
