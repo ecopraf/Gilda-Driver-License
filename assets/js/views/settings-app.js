@@ -10,6 +10,7 @@ export function appSection() {
         ${icon('download', 20)}
       </div>
       <div class="stack--sm" style="display:grid;gap:10px">
+        <div class="row row--between"><span class="small">Versione app</span><span class="version-chip" title="Versione dell’app in esecuzione">v${escapeHtml(data.config?.version || '—')}</span></div>
         <div class="row row--between"><span class="small">Stato connessione</span><span class="badge ${navigator.onLine ? 'badge--success' : 'badge--warn'}" id="net-status">${navigator.onLine ? 'Online' : 'Offline'}</span></div>
         <div class="row row--between"><span class="small">Service worker</span><span class="badge">${'serviceWorker' in navigator && navigator.serviceWorker.controller ? 'Attivo' : 'In attesa'}</span></div>
         <div class="row row--between"><span class="small">Installazione</span><span class="badge">${window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone ? 'Installata' : 'Non installata'}</span></div>
@@ -45,7 +46,7 @@ export function infoSection() {
   return el(`
     <div class="card">
       <div class="card__head">
-        <div><div class="card__title">Informazioni e fonti</div><div class="card__sub">Versione ${escapeHtml(config?.version || '1.0.0')}</div></div>
+        <div><div class="card__title">Informazioni e fonti</div><div class="card__sub">Versione in esecuzione ${escapeHtml(config?.version || '1.0.0')}</div></div>
         ${icon('info', 20)}
       </div>
       <p class="small muted">Contenuti didattici aggiornati al <strong>${escapeHtml(config?.contentUpdated || '—')}</strong>. Listato ufficiale A/B: <strong>${escapeHtml(data.officialMeta?.sourceVersion || '—')}</strong>, aggiornato al <strong>${escapeHtml(data.officialMeta?.updatedAt || '—')}</strong>. Riferimenti: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.</p>

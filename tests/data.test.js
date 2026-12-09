@@ -249,6 +249,14 @@ test('il manifest PWA punta a icone esistenti', () => {
   }
 });
 
+test('la versione app è coerente tra package, configurazione e service worker', () => {
+  const pkg = readJSON('package.json');
+  const sw = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+  const swVersion = sw.match(/const VERSION = "([^"]+)"/)?.[1];
+  assert.equal(pkg.version, config.version);
+  assert.ok(swVersion?.startsWith(`${config.version}-`), `service worker: ${swVersion}`);
+});
+
 test('il service worker precarica risorse esistenti', () => {
   const sw = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
   const match = sw.match(/const CORE = (\[[\s\S]*?\]);/);

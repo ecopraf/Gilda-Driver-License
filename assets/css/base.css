@@ -125,6 +125,8 @@ strong{font-weight:750} code{background:var(--surface-2);padding:.12em .4em;bord
 .badge--official{background:#e8f1ff;color:#1553a8}
 [data-theme="dark"] .badge--official{background:rgba(56,132,255,.16);color:#8ab6ff}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface-2);font-size:.74rem;font-weight:700;color:var(--muted)}
+.version-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:.7rem;font-weight:800;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.version-chip b{color:var(--text-soft)}
 
 /* card e griglie */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:clamp(16px,2.2vw,24px);min-width:0}

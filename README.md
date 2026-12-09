@@ -33,19 +33,21 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 - **Quiz visivo**: dentro **Ripassa**, dieci segnali da riconoscere con quattro opzioni, feedback immediato, significato e comportamento. Il risultato viene registrato tra i quiz completati.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, **Risposta ufficiale** e modulo da ripassare per le domande ministeriali; ripasso mirato delle domande sbagliate.
 - **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, lezioni consigliate, storico esami e classificazione per argomento.
-- **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA e fonti.
+- **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA, versione in esecuzione e fonti.
 - **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 271 segnali e spie e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
 - **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, delle spie, degli schemi e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop.
 
 ## Contenuti
 
-### Aggiornamenti 1.6, 1.6.1 e 1.6.2
+### Aggiornamenti 1.6, 1.6.1, 1.6.2 e 1.6.3
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
 La 1.6.1 corregge tre punti normativi: il limite neopatentati di 105 kW per le M1 (tre anni, patenti dal 14/12/2024), la perdita totale dei punti (revisione della patente, non revoca automatica) e i divieti di fermata e sosta dell’art. 158 (5 metri solo per le intersezioni urbane; nessuna distanza generale di 5 metri dalle strisce; 15 metri per la sosta alle fermate bus non delimitate). Sono state aggiunte 8 sezioni su passaggi a livello, autostrada, agenti e segnali manuali, utenti vulnerabili, gallerie, guasti e meccanica, condizioni atmosferiche e responsabilità civile/penale/amministrativa. Le domande originali passano a 305, 12-13 per argomento.
 
 La 1.6.2 è un aggiornamento di precisione normativa e didattica: recepisce la sentenza della Corte costituzionale n. 10/2026 sull’art. 187 CdS (non basta una positività qualsiasi: serve una quantità di sostanza generalmente idonea ad alterare le capacità di guida in un arco temporale vicino alla guida), corregge la spiegazione di `Q-VEL-05` sui 105 kW per tre anni, precisa le condizioni della deroga a 4.250 kg nel modulo 23 e separa nell’interfaccia la **Risposta ufficiale** dalla spiegazione didattica. Chiarito anche che il simulatore riproduce formato e soglia, ma non il generatore ministeriale.
+
+La 1.6.3 rende visibile la versione in esecuzione nella barra superiore, nel footer della sidebar e nella testata di **Impostazioni**, oltre alla scheda **App e modalità offline**. Aggiunto un test che verifica la coerenza tra `package.json`, `data/config/app.json` e service worker.
 
 | Elemento | Quantità |
 |---|---:|
@@ -167,7 +169,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
 
-Risultato attuale: **86 test superati, 0 falliti**.
+Risultato attuale: **87 test superati, 0 falliti**.
 
 ## Pubblicazione su GitHub Pages
 

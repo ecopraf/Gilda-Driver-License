@@ -88,9 +88,10 @@ function renderSidebar() {
           <span>${daily.done}/${daily.goal} domande oggi · record ${store.state.streak.best}</span>
         </div>
       </div>
-      <div class="row">
+      <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
         <button class="btn btn--ghost btn--sm" data-theme-toggle type="button">${icon('sun', 15)} Tema</button>
         <a class="btn btn--ghost btn--sm" href="#/impostazioni">${icon('settings', 15)} Impostazioni</a>
+        <span class="version-chip" title="Versione dell’app in esecuzione">v${escapeHtml(data.config?.version || '—')}</span>
       </div>
     </div>`;
 }
@@ -115,6 +116,7 @@ function renderTopbar() {
       <div class="topbar__title">${escapeHtml(page.title || '')}</div>
     </div>
     <div class="topbar__spacer"></div>
+    <span class="version-chip" title="Versione dell’app in esecuzione">v${escapeHtml(data.config?.version || '—')}</span>
     ${offline ? `<span class="pill" title="Stai usando l’app senza connessione">${icon('wifi-off', 14)} Offline</span>` : ''}
     <div class="topbar__goal" title="Obiettivo giornaliero">
       ${icon('flame', 15)} <b>${daily.done}/${daily.goal}</b> oggi
