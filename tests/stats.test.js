@@ -74,11 +74,41 @@ test('readiness combina moduli, precisione ed esame', () => {
   assert.equal(ready.accuracyPart, 67);
   assert.equal(ready.examPart, 0);
   assert.equal(ready.score, 47);
+  assert.equal(ready.distinctQuestions, 30);
+  assert.equal(ready.reliability, 0);
 
   state.sessions.push({ type: 'exam', total: 30, correct: 30, wrong: 0, passed: true, at: new Date().toISOString() });
   const withExam = readiness(state, lessons);
   assert.equal(withExam.examPart, 100);
   assert.ok(withExam.score > ready.score);
+});
+
+test('readiness misura affidabilità, copertura e simulazioni recenti', () => {
+  const state = defaultState();
+  const now = Date.now();
+  for (const lesson of lessons.slice(0, 5)) state.lessons[lesson.id] = { status: 'done' };
+  for (let i = 0; i < 30; i++) {
+    state.questionStats[`Q${i}`] = { seen: 1, correct: 1, wrong: 0, lastSeen: new Date(now - 1000).toISOString() };
+  }
+  for (let i = 0; i < 5; i++) {
+    state.topicStats[`topic-${i}`] = { seen: 6, correct: 5, wrong: 1 };
+  }
+  state.sessions.push(
+    { type: 'exam', total: 30, correct: 27, wrong: 3, passed: true, at: new Date(now - 2000).toISOString() },
+    { type: 'exam', total: 30, correct: 24, wrong: 6, passed: false, at: new Date(now - 1000).toISOString() }
+  );
+  const ready = readiness(state, lessons, {
+    questionTotal: 100,
+    topics: Array.from({ length: 10 }, (_, i) => ({ id: `topic-${i}` })),
+    now
+  });
+  assert.equal(ready.distinctQuestions, 30);
+  assert.equal(ready.coverage, 30);
+  assert.equal(ready.topicCoverage, 50);
+  assert.equal(ready.recentExamPart, 85);
+  assert.equal(ready.recencyPart, 100);
+  assert.equal(ready.recentExams, 2);
+  assert.ok(ready.reliability > 0 && ready.reliability < 100);
 });
 
 test('levelInfo cresce con corso e precisione', () => {
