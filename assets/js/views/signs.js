@@ -46,9 +46,10 @@ export function openSign(id) {
 
 let drawGrid = () => {};
 
-export async function render() {
-  let query = '';
-  let category = null;
+export async function render({ query = {} } = {}) {
+  let searchText = '';
+  const requested = query.category || query.categoria;
+  let category = data.signCategories.some((item) => item.id === requested) ? requested : null;
   let onlyFavorites = false;
 
   const categories = [{ id: null, label: 'Tutti' }, ...data.signCategories];
@@ -59,8 +60,8 @@ export async function render() {
       <section class="card" style="display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:18px;align-items:center">
         <div>
           <span class="eyebrow">${icon('signs', 14)} Ripassa</span>
-          <h1 style="margin:6px 0 8px">L’enciclopedia dei segnali.</h1>
-          <p class="lead" style="margin:0">${data.signs.length} segnali spiegati con significato, comportamento, distanze, esempi e errori tipici. Cerca per nome o per situazione.</p>
+          <h1 style="margin:6px 0 8px">L’enciclopedia dei segnali e delle spie.</h1>
+          <p class="lead" style="margin:0">${data.signs.length} segnali e spie spiegati con significato, comportamento, distanze, esempi e errori tipici. Cerca per nome o per situazione.</p>
         </div>
         <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">
           <span class="badge badge--primary">${data.signCategories.length} categorie</span>
@@ -77,7 +78,7 @@ export async function render() {
           <button class="chip ${onlyFavorites ? 'is-active' : ''}" id="fav-filter" type="button">${icon('bookmark', 14)} Preferiti</button>
         </div>
         <div class="row row--wrap" id="sign-categories" style="gap:6px">
-          ${categories.map((item) => `<button class="chip ${item.id === null ? 'is-active' : ''}" data-cat="${item.id ?? ''}" type="button">${escapeHtml(item.label)}</button>`).join('')}
+          ${categories.map((item) => `<button class="chip ${item.id === category ? 'is-active' : ''}" data-cat="${item.id ?? ''}" type="button">${escapeHtml(item.label)}</button>`).join('')}
         </div>
       </div>
 
@@ -94,7 +95,7 @@ export async function render() {
   const search = node.querySelector('#sign-search');
 
   drawGrid = () => {
-    let signs = searchSigns(query, category);
+    let signs = searchSigns(searchText, category);
     if (onlyFavorites) signs = signs.filter((sign) => store.state.favorites.signs.includes(sign.id));
     count.textContent = `${signs.length} ${signs.length === 1 ? 'segnale' : 'segnali'}`;
     if (!signs.length) {
@@ -115,7 +116,7 @@ export async function render() {
   };
 
   search.addEventListener('input', debounce(() => {
-    query = search.value;
+    searchText = search.value;
     drawGrid();
   }, 120));
 
@@ -135,7 +136,7 @@ export async function render() {
 
   grid.addEventListener('click', (event) => {
     if (event.target.closest('[data-reset]')) {
-      query = '';
+      searchText = '';
       search.value = '';
       category = null;
       onlyFavorites = false;
@@ -153,7 +154,7 @@ export async function render() {
   return {
     node,
     title: 'Ripassa i segnali',
-    subtitle: `Enciclopedia · ${data.signs.length} segnali`,
+    subtitle: `Enciclopedia · ${data.signs.length} voci`,
     cleanup: null
   };
 }

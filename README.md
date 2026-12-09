@@ -28,12 +28,12 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 - **Dashboard**: saluto, preparazione complessiva, lezioni completate, quiz svolti, precisione, ultimo esame, argomenti deboli, piano di studio giornaliero e accesso rapido.
 - **Impara**: 25 moduli con introduzione, regole spiegate, concetti chiave, esempi, schemi, errori tipici, trucchi, riepilogo e mini quiz. Ogni modulo di segnaletica mostra una sezione **“Riconosci i segnali sulla strada”** con immagini reali e schede apribili. Ripresa dal punto interrotto, preferiti, ricerca e avanzamento.
-- **Ripassa**: 73 segnali in 10 categorie, con immagine (70 segnali: 67 dal listato e 3 SVG Wikimedia) o schema originale dove l’immagine non è disponibile, significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca.
+- **Ripassa**: 103 segnali e spie in 12 categorie, con immagine (70 segnali: 67 dal listato e 3 SVG Wikimedia) o schema originale dove l’immagine non è disponibile, significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca. Include la raccolta **Spie e simboli del cruscotto** e la categoria **Incroci e precedenze**.
 - **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste e adattivi. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione; per le domande ufficiali, collegamento al modulo da ripassare. Sono incluse anche le domande con figura.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, spiegazioni e ripasso mirato delle domande sbagliate.
 - **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito, argomenti forti e deboli, livello di preparazione, lezioni consigliate, storico esami e classificazione per argomento.
 - **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA e fonti.
-- **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 73 segnali e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
+- **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 103 segnali e spie e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
 - **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, degli schemi e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop.
 
 ## Contenuti
@@ -47,12 +47,15 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 | Domande del listato ufficiale | 7.011 |
 | Domande didattiche originali | 250 |
 | Figure dei quesiti incluse | 744 file, 3.959 associazioni |
-| Asset catalogati | 826 |
-| Segnali stradali | 73 |
-| Segnali con immagine | 70 (67 dal listato + 3 SVG Wikimedia) |
+| Asset catalogati | 856 |
+| Segnali e spie | 103 |
+| Voci con immagine | 70 (67 dal listato + 3 SVG Wikimedia) |
+| Voci con schema originale | 33 |
 | Schemi didattici originali | 9 SVG CC0 |
-| Categorie di segnali | 10 |
+| Categorie | 12 |
 | Simulazioni d’esame | illimitate, generate casualmente |
+
+La raccolta di segnali e spie è una **selezione didattica curata**, non l’elenco completo del catalogo ministeriale: le voci senza immagine ufficiale usano schemi SVG originali e sono indicate come tali. Le spie del cruscotto sono simboli standardizzati, spiegati con colore, comportamento e errori tipici.
 
 I contenuti normativi sono verificati all’**8 dicembre 2026**; il listato ufficiale è aggiornato al **17 settembre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
 
@@ -102,7 +105,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   ├── quizzes/
 │   │   ├── bank.json          # 250 domande originali
 │   │   └── official.json      # 7.011 domande ufficiali + metadati
-│   ├── signs/signs.json       # 73 segnali e 10 categorie
+│   ├── signs/signs.json       # 103 segnali e spie, 12 categorie
 │   └── assets/                # credits.json, catalog.json, mappa Commons
 ├── icons/                     # icone PWA e favicon
 ├── tests/                     # test con node:test
@@ -148,7 +151,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - salvataggio, normalizzazione, export/import e reset dei progressi;
 - validazione e merge dei listati importati;
 - integrità della banca ufficiale: 25 argomenti, ID unici, risposte Vero/Falso, immagini esistenti, nessun duplicato testo+immagine;
-- integrità dei contenuti: 25 moduli, 250 domande originali, 73 segnali, collegamenti tra mini quiz e banca dati, asset del manifest, precache del service worker;
+- integrità dei contenuti: 25 moduli, 250 domande originali, 103 segnali e spie, collegamenti tra mini quiz e banca dati, asset del manifest, precache del service worker;
 - catalogo asset: 826 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
 
 Risultato attuale: **71 test superati, 0 falliti**.

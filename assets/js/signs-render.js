@@ -53,6 +53,12 @@ function shape(sign) {
       return `<polygon points="50,3 97,50 50,97 3,50" fill="#ffffff"/><polygon points="50,11 89,50 50,89 11,50" fill="#fde047" stroke="#111827" stroke-width="2"/>`;
     case 'priority-end':
       return `<polygon points="50,3 97,50 50,97 3,50" fill="#ffffff"/><polygon points="50,11 89,50 50,89 11,50" fill="#fde047" stroke="#111827" stroke-width="2"/><path d="M18 82 L82 18" stroke="#111827" stroke-width="9" stroke-linecap="round"/>`;
+    case 'priority-alternating':
+      return `<circle cx="50" cy="50" r="43" fill="#ffffff" stroke="#e11d48" stroke-width="9"/>${wrap('transform="translate(50 50) scale(.72) translate(-50 -50)"')}`;
+    case 'giveway-end':
+      return `<polygon points="50,94 96,10 4,10" fill="#ffffff" stroke="#e11d48" stroke-width="11" stroke-linejoin="round"/><path d="M18 82 L82 18" stroke="#6b7280" stroke-width="9" stroke-linecap="round"/>`;
+    case 'warning-light':
+      return `<rect x="2" y="2" width="96" height="96" rx="22" fill="#111827"/><g color="${sign.lightColor || '#f59e0b'}" transform="translate(50 50) scale(.64) translate(-50 -50)">${content}</g>`;
     case 'indication':
       return `<rect x="5" y="5" width="90" height="90" rx="10" fill="#1d4ed8"/>${wrap('transform="translate(50 50) scale(.56) translate(-50 -50)"')}`;
     case 'motorway':

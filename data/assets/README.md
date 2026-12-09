@@ -2,7 +2,7 @@
 
 ## File
 
-- `credits.json` — inventario completo: 73 segnali, 9 schemi, 744 figure di quesiti (3.959 associazioni). Ogni record ha `id`, `name`, `path`, `category`, `source`, `author`, `license`, `licenseUrl`, `sourceUrl`, `acquiredAt`, `figureNumber`, `rightsStatus`, `distribution`.
+- `credits.json` — inventario completo: 103 segnali e spie, 9 schemi, 744 figure di quesiti (3.959 associazioni). Ogni record ha `id`, `name`, `path`, `category`, `source`, `author`, `license`, `licenseUrl`, `sourceUrl`, `acquiredAt`, `figureNumber`, `rightsStatus`, `distribution`.
 - `catalog.json` — indice leggero usato dall'app (`#/crediti`): segnali, schemi, riepilogo figure e 123 riferimenti Wikimedia Commons.
 - `commons-signs.json` — catalogo dei 123 segnali Wikimedia Commons ricavato dalla mappa dei crediti di [Patente Sprint](https://patentesprint.it/altro/crediti): nome, licenza, autore, URL Commons.
 - `sign-map.json` — corrispondenza tra 51 segnali dell'app e il file Commons più vicino.
