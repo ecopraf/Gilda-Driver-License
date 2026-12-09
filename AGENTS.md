@@ -31,10 +31,11 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `assets/js/icons.js` / `diagrams.js` — UI icons and lesson diagrams. `tools/export_diagrams.mjs` writes the 9 diagrams to `assets/images/diagrams/`.
 - `tools/` — content generators, `build_sw.py`, `build_asset_catalog.py` (credits/catalog), `export_diagrams.mjs`, `verify_official_pdf.py` (compares every official text and answer with the ministerial A/B PDF). Generated `service-worker.js` must not be hand-edited.
 - `data/assets/credits.json` is the source of truth for asset provenance and licences. There is no local-only reference directory: the 744 figures are public assets.
+- `docs/audit-manuale-tesan.md` records the audit of the external 2017 Autoscuola Tesan manual. It is a didactic comparison only, never a normative source. L23 now covers RCA massimale, the 6,450,000/1,300,000 minimums and the dematerialized certificate; keep the quiz nuance that the official list still asks to exhibit the insurance certificate.
 
 ## Content rules
 
-- The bundled bank has 7,011 **official** questions from the A/B list updated 21/09/2026 (`data/quizzes/official.json`, `source: "official"`) and 305 **original didactic** questions (`data/quizzes/bank.json`, `source: "original"`). All 7,316 are active. Never label the original ones as official.
+- The bundled bank has 7,011 **official** questions from the A/B list updated 30/10/2026 (`data/quizzes/official.json`, `source: "official"`) and 305 **original didactic** questions (`data/quizzes/bank.json`, `source: "original"`). All 7,316 are active. Never label the original ones as official.
 - Official questions have no ministerial explanation: keep the neutral explanation and `lessonId`, and never invent a per-question reason. The 305 original questions carry full explanations.
 - Every question needs `id`, `topic`, `difficulty`, `question`, `answer` (boolean), `explanation`, `source`, `sourceVersion`. `whyWrong` is strongly recommended.
 - Official/imported questions must keep their original wording and be marked with `source: "official"`; the UI shows a “Ministeriale” badge. Do not invent an answer or alter the official answer.
@@ -45,7 +46,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 
 ## Tests and invariants
 
-- `tests/data.test.js` asserts 25 topics, 25 modules, 305 original questions, 7,011 official questions, the 21/09/2026 source version, official image paths, no duplicate official text+image, valid mini-quiz links, manifest icons and service-worker precache entries. Update it deliberately if counts change.
+- `tests/data.test.js` asserts 25 topics, 25 modules, 305 original questions, 7,011 official questions, the 30/10/2026 source version, official image paths, no duplicate official text+image, valid mini-quiz links, manifest icons and service-worker precache entries. Update it deliberately if counts change.
 - `tools/verify_official_pdf.py <pdf>` requires `pypdf`, compares all 7,011 texts and answers with the current A/B PDF, and exits non-zero on any mismatch. It does not download the PDF and does not re-crop images.
 - `tests/insights.test.js` fixes fragility categories, fragile filtering/order, and confidence aggregation. `tests/stats.test.js` covers slow-answer counts and confidence history. `tests/quiz.test.js` covers the `fragili` and `intelligente` pools.
 - `tests/assets.test.js` asserts 1,024 credits, 744 public-domain figures in `assets/images/official/` (3,959 associations), sign/catalog/credit consistency, and `questionImagesEnabled: true`.

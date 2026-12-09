@@ -8,11 +8,11 @@ La banca dati unisce due fonti, sempre indicate nell’interfaccia:
 
 | Fonte | Domande | Etichetta | Spiegazioni |
 |---|---:|---|---|
-| Listato ufficiale A/B, aggiornato al 21/09/2026 | 7.011 domande uniche | **Ministeriale** | Assenti: l’app mostra **Risposta ufficiale** e il modulo da ripassare, senza presentare una frase standard come spiegazione |
+| Listato ufficiale A/B, aggiornato al 30/10/2026 | 7.011 domande uniche | **Ministeriale** | Assenti: l’app mostra **Risposta ufficiale** e il modulo da ripassare, senza presentare una frase standard come spiegazione |
 | Domande didattiche originali | 305 (12-13 per argomento) | **Didattica originale** | Spiegazione completa e motivo per cui l’alternativa è errata |
 | Eventuale listato importato dall’utente | variabile | **Ministeriale** o **Importata** | In base ai campi del file |
 
-Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **21/09/2026**.
+Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **30/10/2026**. Il confronto con il PDF del 21/09/2026 ha dato testo identico: l’aggiornamento riguarda la data, non il contenuto. L’audit del manuale esterno dell’Autoscuola Tesan è in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md).
 
 ### Diritti delle figure dei quesiti
 
@@ -39,7 +39,7 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 ## Contenuti
 
-### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.0, 1.8.0, 1.8.1, 1.8.2 e 1.9.0
+### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.0, 1.8.0, 1.8.1, 1.8.2, 1.9.0 e 1.9.1
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
@@ -61,6 +61,8 @@ La 1.8.2 allinea la banca ufficiale al PDF A/B del **21/09/2026**, verificato il
 
 La 1.9.0 introduce l’**apprendimento consapevole**. Ogni domanda conserva ora i conteggi delle valutazioni **Poco / Abbastanza / Molto**, uno storico compatto delle ultime 8 valutazioni, il numero di risposte corrette ma lente e i tempi di risposta. La sicurezza può essere indicata anche dopo una risposta sbagliata: non cambia il ripasso a 10 minuti, ma aiuta a distinguere un errore di distrazione da una regola non capita. Nuovo motore `insights.js` che calcola una priorità di fragilità per ogni domanda, nuova sezione **Domande fragili** in Progressi, due modalità **Domande fragili** e **Ripasso intelligente** in Allenati, e collegamento al ripasso intelligente anche in Dashboard. Il ripasso intelligente mette in testa scadenze, errori, insicurezze e domande lente, poi completa la sessione con domande adattive.
 
+La 1.9.1 aggiorna la banca ufficiale al PDF A/B del **30/10/2026**, verificato con `tools/verify_official_pdf.py`: 7.011 domande lette, 0 testi diversi, 0 risposte diverse, 0 mancanti. Il testo è identico a quello del PDF del 21/09/2026, quindi non cambiano le domande. Aggiunge l’audit del manuale esterno dell’Autoscuola Tesan in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md) e integra nel modulo 23 la parte sull’assicurazione RC: massimale, minimi di legge, certificato dematerializzato e chiarimento sul quiz ufficiale che chiede di esibire il certificato. Il manuale Tesan è datato 2017 e non viene usato come fonte normativa.
+
 | Elemento | Quantità |
 |---|---:|
 | Moduli del corso | 25 |
@@ -80,7 +82,7 @@ La 1.9.0 introduce l’**apprendimento consapevole**. Ogni domanda conserva ora 
 
 Il catalogo è stato esteso a **271 voci**. Le immagini delle voci principali sono state scaricate da **Wikimedia Commons** (in prevalenza CC BY-SA 3.0 e pubblico dominio) e sono tracciate in `data/assets/sign-map.json`; tutte le **28 spie del cruscotto** hanno ora un SVG tecnico dedicato in `assets/images/spie-cruscotto/`, con crediti in `data/assets/credits-dashboard-icons.json`. Restano 5 simboli con schema SVG originale. Le spie sono spiegate con colore, comportamento, esempi ed errori tipici.
 
-I contenuti normativi sono verificati all’**8 dicembre 2026**; il listato ufficiale è aggiornato al **21 settembre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
+I contenuti normativi sono verificati all’**8 dicembre 2026**; il listato ufficiale è aggiornato al **30 ottobre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
 
 ## Architettura
 

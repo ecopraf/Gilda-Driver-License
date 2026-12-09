@@ -11,7 +11,7 @@
 
 - Fonte: Portale dell’Automobilista — listati quiz patenti A/B
 - URL: https://www.ilportaledellautomobilista.it/web/portale-automobilista/listati-quiz-patenti
-- Versione del PDF: aggiornamento 21/09/2026
+- Versione del PDF: aggiornamento 30/10/2026
 - Uso: domande e risposte Vero/Falso in `data/quizzes/official.json`; le **744 figure uniche** (3.959 associazioni) sono ritagliate dal PDF e incluse in `assets/images/official/`.
 - Stato dei diritti delle figure: **pubblico dominio**, su dichiarazione del committente dell'**8 dicembre 2026**.
 - Documentazione della dichiarazione: questo file, `data/assets/credits.json` (`sourceVersions.publicDomainDeclaration`) e la pagina **Crediti immagini** dell'app.
@@ -38,7 +38,7 @@
 
 Il committente del progetto **Gilda Drive License** ha dichiarato in data **8 dicembre 2026** che le figure dei quesiti del listato A/B sono di **pubblico dominio** e possono essere incluse nell'app e nel repository.
 
-- Autore/fonte: Ministero delle Infrastrutture e dei Trasporti — listato A/B, aggiornamento 21/09/2026.
+- Autore/fonte: Ministero delle Infrastrutture e dei Trasporti — listato A/B, aggiornamento 30/10/2026.
 - Dichiarante: committente del progetto.
 - Data: 8 dicembre 2026.
 - Ambito: 744 immagini uniche in `assets/images/official/`, associate a 3.959 domande.

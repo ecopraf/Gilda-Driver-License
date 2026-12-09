@@ -7,7 +7,7 @@
   "subtitle": "Cosa puoi guidare, per quanto tempo e con quali documenti a bordo.",
   "minutes": 14,
   "level": 3,
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "keywords": [
     "patente B",
     "punti",
@@ -54,6 +54,12 @@
       "html": "<ul><li><strong>Patente</strong> valida.</li><li><strong>Carta di circolazione</strong> (libretto) del veicolo.</li><li><strong>Assicurazione RC</strong> valida: il certificato è dematerializzato, ma devi poter dimostrare la copertura.</li><li><strong>Bollo auto</strong>: non va esibito a bordo, ma deve essere pagato.</li></ul><p>La carta di circolazione riporta i dati del veicolo, la massa massima, i posti, la potenza e le altre caratteristiche. Non è la patente e non si sostituisce ad essa.</p>"
     },
     {
+      "id": "s10",
+      "kind": "concept",
+      "title": "Assicurazione RC: massimale e certificato",
+      "html": "<p>L’assicurazione per la responsabilità civile (RC) è obbligatoria. Copre i danni che causi a terzi — persone, animali e cose — ma non i danni al tuo veicolo e non le sanzioni. La compagnia paga entro un <strong>massimale</strong>: il tetto massimo previsto dal contratto per ogni sinistro. Se il danno supera quel tetto, la parte eccedente può restare a carico di chi ha causato il danno.</p><p>I minimi di legge del massimale sono <strong>6.450.000 €</strong> per i danni alle persone e <strong>1.300.000 €</strong> per i danni alle cose. Non sono il premio che paghi: sono il limite massimo della copertura.</p><p>Dal 2015 non si espone più il <strong>contrassegno cartaceo</strong>. Il certificato è dematerializzato e la copertura viene controllata dai sistemi elettronici. <strong>Attenzione ai quiz:</strong> il listato ministeriale può ancora chiedere se devi esibire il certificato di assicurazione a richiesta degli agenti. La risposta è <strong>VERO</strong>: devi poter dimostrare la copertura, anche senza un foglietto sul cruscotto.</p>"
+    },
+    {
       "id": "s5",
       "kind": "example",
       "title": "Controllo su strada",
@@ -69,7 +75,7 @@
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>. Il limite generale è 3,5 t. La deroga a 4,25 t vale solo per veicoli merci isolati, senza rimorchio, a combustibili alternativi, con patente B da almeno due anni e se l’eccesso di massa deriva da batterie o serbatoi, non dal carico.</li><li>«Se i punti vanno a zero la patente è revocata»: <strong>falso</strong>. Scatta la revisione con nuovo esame; la revoca è un provvedimento diverso.</li><li>«Con 18 punti, dopo due anni senza infrazioni ne guadagno solo 2»: <strong>falso</strong>. Il punteggio viene ripristinato a 20.</li></ul>"
+      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>. Il limite generale è 3,5 t. La deroga a 4,25 t vale solo per veicoli merci isolati, senza rimorchio, a combustibili alternativi, con patente B da almeno due anni e se l’eccesso di massa deriva da batterie o serbatoi, non dal carico.</li><li>«Se i punti vanno a zero la patente è revocata»: <strong>falso</strong>. Scatta la revisione con nuovo esame; la revoca è un provvedimento diverso.</li><li>«Con 18 punti, dopo due anni senza infrazioni ne guadagno solo 2»: <strong>falso</strong>. Il punteggio viene ripristinato a 20.</li><li>«Il contrassegno cartaceo va esposto sul parabrezza»: <strong>falso</strong>. Dal 2015 non è più previsto.</li><li>«L’assicurazione RC paga anche oltre il massimale»: <strong>falso</strong>. Oltre il massimale risponde il responsabile del danno.</li><li>«Se il certificato è dematerializzato non devo dimostrare nulla»: <strong>falso</strong>. Devi poter dimostrare la copertura.</li></ul>"
     },
     {
       "id": "s7",
@@ -81,7 +87,7 @@
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Patente B: 18 anni, 3,5 t, 9 posti.</li><li>Validità 10/5/3/2 anni in base all’età.</li><li>20 punti iniziali, massimo 30. Zero punti = revisione della patente con nuovo esame, non revoca automatica.</li><li>Sotto 20 punti: dopo due anni senza infrazioni si torna a 20; da 20 in su: +2 ogni due anni fino a 30.</li><li>Deroga 4,25 t: solo merci, senza rimorchio, combustibili alternativi, patente B da almeno 2 anni, eccesso dovuto a batterie o serbatoi.</li><li>Revisione del veicolo: dopo 4 anni, poi ogni 2.</li><li>A bordo: patente, libretto, assicurazione valida; bollo pagato.</li></ul>"
+      "html": "<ul><li>Patente B: 18 anni, 3,5 t, 9 posti.</li><li>Validità 10/5/3/2 anni in base all’età.</li><li>20 punti iniziali, massimo 30. Zero punti = revisione della patente con nuovo esame, non revoca automatica.</li><li>Sotto 20 punti: dopo due anni senza infrazioni si torna a 20; da 20 in su: +2 ogni due anni fino a 30.</li><li>Deroga 4,25 t: solo merci, senza rimorchio, combustibili alternativi, patente B da almeno 2 anni, eccesso dovuto a batterie o serbatoi.</li><li>Revisione del veicolo: dopo 4 anni, poi ogni 2.</li><li>A bordo: patente, libretto, assicurazione valida; bollo pagato.</li><li>RC obbligatoria: copre i terzi entro il massimale; niente contrassegno cartaceo, ma copertura dimostrabile.</li></ul>"
     }
   ],
   "miniQuiz": [
@@ -106,12 +112,17 @@
       "label": "Portale dell’Automobilista — manuale e quiz ufficiali",
       "url": "https://www.portaledellautomobilista.it/",
       "type": "istituzionale"
+    },
+    {
+      "label": "Codice delle assicurazioni private, D.Lgs. 209/2005, art. 128",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209",
+      "type": "norma"
     }
   ],
   "audit": {
     "status": "reviewed",
-    "verifiedAt": "2026-12-08",
-    "normativeCutoff": "2026-12-08",
-    "notes": "Verificati patente B, validità, punti e documenti; zero punti = revisione con nuovo esame, recupero sotto 20 e bonus; precisate le condizioni della deroga 4,25 t (merci, senza rimorchio, combustibili alternativi, B da 2 anni, eccesso per batterie/serbatoi)."
+    "verifiedAt": "2026-12-09",
+    "normativeCutoff": "2026-12-09",
+    "notes": "Verificati patente B, validità, punti, documenti e assicurazione RC: massimale e limiti minimi, certificato dematerializzato e contrassegno cartaceo abolito dal 2015; allineata la formulazione al quiz ufficiale sul certificato. Precisate le condizioni della deroga 4,25 t."
   }
 }

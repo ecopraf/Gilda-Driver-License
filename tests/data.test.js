@@ -117,6 +117,11 @@ test('le correzioni normative 1.6.2 sono applicate', () => {
   assert.match(l23, /senza rimorchio/);
   assert.match(l23, /trasporto di merci/);
   assert.match(l23, /batterie o dei serbatoi/);
+  assert.match(l23, /6\.450\.000/);
+  assert.match(l23, /1\.300\.000/);
+  assert.match(l23, /contrassegno cartaceo/);
+  assert.match(l23, /certificato di assicurazione/);
+  assert.doesNotMatch(l23, /774\.685/);
 
   const qVel = bank.questions.find((question) => question.id === 'Q-VEL-05');
   assert.match(qVel.explanation, /primi tre anni/);
@@ -131,8 +136,8 @@ test('le correzioni normative 1.6.2 sono applicate', () => {
 
 test('la banca ufficiale contiene il listato A/B aggiornato', () => {
   assert.equal(official.source, 'official');
-  assert.match(official.sourceVersion, /21\/09\/2026/);
-  assert.equal(official.updatedAt, '2026-09-21');
+  assert.match(official.sourceVersion, /30\/10\/2026/);
+  assert.equal(official.updatedAt, '2026-10-30');
   assert.ok(official.questions.length >= 7000, `solo ${official.questions.length} domande`);
   const ids = new Set();
   const topics = new Set();

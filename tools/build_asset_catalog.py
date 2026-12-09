@@ -177,7 +177,7 @@ def question_assets(official: dict) -> list[dict]:
             "sourceUrl": official.get("sourceUrl") or OFFICIAL_SOURCE,
             "acquiredAt": official.get("downloadedAt") or TODAY,
             "figureNumber": None,
-            "sourceVersion": "A/B aggiornamento 21/09/2026",
+            "sourceVersion": "A/B aggiornamento 30/10/2026",
             "rightsStatus": "public-domain",
             "distribution": "public",
             "questionCount": len(ids),
@@ -209,7 +209,7 @@ def main() -> None:
         "generatedAt": TODAY,
         "scope": "Asset locali dell'app Gilda Drive License / Patente B Academy",
         "sourceVersions": {
-            "listato": "A/B aggiornamento 21/09/2026",
+            "listato": "A/B aggiornamento 30/10/2026",
             "wikimediaSigns": "Wikimedia Commons / raccolta albertograva/italian_road_signs, consultazione 2026-12-08",
             "commons": "Wikimedia Commons, consultazione 2026-12-08",
             "dashboardIcons": "Wikimedia Commons / Category:Dashboard_SVG_icons, consultazione 2026-12-09",

@@ -57,7 +57,7 @@ export function infoSection() {
         <a class="link-arrow small" href="#/crediti">Crediti immagini e licenze ${icon('arrow-right', 13)}</a>
       </div>
       <div class="divider"></div>
-      <div class="notice">${icon('alert', 16)}<span>Questa app è uno strumento di studio indipendente, non un prodotto ufficiale. Include il listato ministeriale A/B aggiornato al 21/09/2026, ma non sostituisce il manuale di scuola guida. In caso di dubbi normativi, prevale la fonte ufficiale.</span></div>
+      <div class="notice">${icon('alert', 16)}<span>Questa app è uno strumento di studio indipendente, non un prodotto ufficiale. Include il listato ministeriale A/B aggiornato al 30/10/2026, ma non sostituisce il manuale di scuola guida. In caso di dubbi normativi, prevale la fonte ufficiale.</span></div>
       <p class="tiny muted" style="margin-top:10px">Le immagini dei segnali provengono dal listato ministeriale, dalla raccolta QuizPatenteB (MIT) e da Wikimedia Commons; dove un’immagine non è disponibile, l’app usa uno schema originale. Le figure dei quesiti sono incluse nella banca dati e dichiarate di pubblico dominio dal committente (8 dicembre 2026). I progressi sono salvati solo nel browser: cancellando i dati del sito si perdono, salvo backup esportato.</p>
     </div>`);
 }
