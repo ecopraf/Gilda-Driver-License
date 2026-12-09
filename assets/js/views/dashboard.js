@@ -170,7 +170,7 @@ export async function render() {
           <span class="badge">${lastExam.wrong} errori</span>
         </div>
         <p class="small muted" style="margin-bottom:12px">${formatDate(lastExam.at)} · tempo ${formatElapsed(lastExam.durationMs)}</p>
-      ` : `<p class="small muted" style="margin-bottom:12px">Non hai ancora svolto una simulazione completa. Il simulatore riproduce il formato ministeriale.</p>`}
+      ` : `<p class="small muted" style="margin-bottom:12px">Non hai ancora svolto una simulazione completa. Il simulatore riproduce il formato della prova di teoria.</p>`}
       <div class="row" style="gap:8px;flex-wrap:wrap">
         <a class="btn btn--primary" href="#/esame">${icon('play', 16)} ${lastExam ? 'Nuova simulazione' : 'Inizia la simulazione'}</a>
         ${exams.total ? `<a class="btn btn--ghost" href="#/progressi">Storico (${exams.total})</a>` : ''}
