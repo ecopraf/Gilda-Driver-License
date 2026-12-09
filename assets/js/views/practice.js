@@ -8,11 +8,13 @@ import { pct } from '../core/format.js';
 
 const MODE_CARDS = [
   { mode: 'programmato', icon: 'clock', label: 'Ripasso programmato', detail: 'Le revisioni di oggi', tone: 'warn' },
+  { mode: 'intelligente', icon: 'sparkles', label: 'Ripasso intelligente', detail: 'Scadenze, errori e sicurezza', tone: 'accent' },
   { mode: 'rapido', icon: 'play', label: 'Quiz rapido', detail: '5 domande', tone: '' },
   { mode: 'standard', icon: 'target', label: 'Quiz da 10', detail: 'Misto su tutto il programma', tone: 'accent' },
   { mode: 'lungo', icon: 'layers', label: 'Quiz da 20', detail: 'Sessione più lunga', tone: '' },
   { mode: 'misto', icon: 'list', label: 'Quiz misto', detail: '10 domande senza ripetizioni', tone: '' },
   { mode: 'errori', icon: 'refresh', label: 'Ripassa gli errori', detail: 'Solo ciò che hai sbagliato', tone: 'danger' },
+  { mode: 'fragili', icon: 'shield', label: 'Domande fragili', detail: 'Le conoscenze meno stabili', tone: 'warn' },
   { mode: 'nuove', icon: 'sparkles', label: 'Mai affrontate', detail: 'Scopri domande nuove', tone: 'success' },
   { mode: 'segnalibri', icon: 'bookmark', label: 'Domande salvate', detail: 'Il tuo elenco personale', tone: 'warn' },
   { mode: 'adattivo', icon: 'shield', label: 'Allenamento adattivo', detail: 'Priorità alle tue lacune', tone: 'accent' }
@@ -28,7 +30,9 @@ export async function render() {
   const unseen = availableFor(data.questions, state, 'nuove');
   const flagged = availableFor(data.questions, state, 'segnalibri');
   const due = availableFor(data.questions, state, 'programmato');
-  const counts = { programmato: due, errori: mistakes, nuove: unseen, segnalibri: flagged };
+  const fragile = availableFor(data.questions, state, 'fragili');
+  const intelligent = availableFor(data.questions, state, 'intelligente');
+  const counts = { programmato: due, errori: mistakes, nuove: unseen, segnalibri: flagged, fragili: fragile, intelligente: intelligent };
   const activeTopics = topics.filter((topic) => topic.seen > 0).length;
   const smartTopic = weak[0] || topics.find((topic) => !topic.seen) || topics[0];
 
@@ -77,13 +81,13 @@ export async function render() {
 
   const modeCards = MODE_CARDS.map((card) => {
     const available = counts[card.mode] ?? availableFor(data.questions, state, card.mode);
-    const disabled = (card.mode === 'programmato' && due === 0) || (card.mode === 'errori' && mistakes === 0) || (card.mode === 'nuove' && unseen === 0) || (card.mode === 'segnalibri' && flagged === 0);
+    const disabled = (card.mode === 'programmato' && due === 0) || (card.mode === 'errori' && mistakes === 0) || (card.mode === 'nuove' && unseen === 0) || (card.mode === 'segnalibri' && flagged === 0) || (card.mode === 'fragili' && fragile === 0) || (card.mode === 'intelligente' && intelligent === 0);
     return `
       <a class="mode-card ${disabled ? 'is-disabled' : ''}" href="${disabled ? '#/allenati' : `#/quiz/avvia/${card.mode}`}" ${disabled ? 'aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"' : ''}>
         <div class="mode-card__icon ${card.tone === 'danger' ? 'stat__icon--danger' : card.tone === 'success' ? 'stat__icon--success' : card.tone === 'warn' ? 'stat__icon--warn' : card.tone === 'accent' ? 'stat__icon--accent' : ''}">${icon(card.icon, 20)}</div>
         <div style="min-width:0">
           <b>${card.label}</b>
-          <span>${card.detail}${['programmato', 'errori', 'nuove', 'segnalibri'].includes(card.mode) ? ` · ${available} disponibili` : ''}</span>
+          <span>${card.detail}${['programmato', 'errori', 'nuove', 'segnalibri', 'fragili', 'intelligente'].includes(card.mode) ? ` · ${available} disponibili` : ''}</span>
         </div>
         <div class="mode-card__go">${icon('chevron-right', 18)}</div>
       </a>`;
@@ -120,6 +124,21 @@ export async function render() {
       </section>
 
       ${smartCard}
+
+      ${fragile > 0 ? `<div class="card" style="background:linear-gradient(135deg,var(--warn-soft),transparent);border-color:color-mix(in srgb,var(--warn) 25%,var(--line))">
+        <div class="row" style="gap:14px;align-items:flex-start;flex-wrap:wrap">
+          <div class="stat__icon stat__icon--warn">${icon('shield', 20)}</div>
+          <div style="flex:1;min-width:220px">
+            <div class="card__title">Domande fragili</div>
+            <p class="small muted" style="margin:4px 0 10px">${fragile} ${fragile === 1 ? 'domanda ha' : 'domande hanno'} segnali di insicurezza: errori, risposte lente o poca sicurezza dichiarata. Meglio lavorarci ora.</p>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <a class="btn btn--primary" href="#/quiz/avvia/fragili">${icon('play', 16)} Allena le fragili</a>
+              <a class="btn btn--ghost" href="#/quiz/avvia/intelligente">${icon('sparkles', 16)} Ripasso intelligente</a>
+            </div>
+          </div>
+          <div class="badge badge--warn" style="align-self:center">${fragile} fragili</div>
+        </div>
+      </div>` : ''}
 
       <section>
         <div class="section-head" style="margin-top:0">

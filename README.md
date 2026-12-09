@@ -39,7 +39,7 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 ## Contenuti
 
-### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.0, 1.8.0, 1.8.1 e 1.8.2
+### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.0, 1.8.0, 1.8.1, 1.8.2 e 1.9.0
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
@@ -58,6 +58,8 @@ La 1.8.0 aggiunge l’**indicatore esplicito di sicurezza**. Dopo una risposta c
 La 1.8.1 rende più attendibile la **preparazione all’esame**. Il 20% del punteggio non usa più il miglior esame storico, ma una media ponderata delle ultime 5 simulazioni, con più peso alle più recenti, insieme alla percentuale di esami superati. Con meno di 3 simulazioni la stima è dichiarata provvisoria e il livello massimo non viene assegnato: servono almeno 3 simulazioni recenti, 2 superate e una media recente di almeno 27/30. Il miglior risultato storico resta visibile come record personale, separato dalla preparazione attuale.
 
 La 1.8.2 allinea la banca ufficiale al PDF A/B del **21/09/2026**, verificato il 09/12/2026 contro la pagina dei listati aggiornata al 30/10/2026. Tutti i **7.011** testi e le risposte del JSON coincidono con il PDF: non ci sono domande mancanti, testi diversi o risposte invertite. L’aggiornamento è quindi di tracciabilità, non di contenuto. Il nuovo strumento `tools/verify_official_pdf.py` ripete il confronto e restituisce errore se il JSON e il PDF divergono.
+
+La 1.9.0 introduce l’**apprendimento consapevole**. Ogni domanda conserva ora i conteggi delle valutazioni **Poco / Abbastanza / Molto**, uno storico compatto delle ultime 8 valutazioni, il numero di risposte corrette ma lente e i tempi di risposta. La sicurezza può essere indicata anche dopo una risposta sbagliata: non cambia il ripasso a 10 minuti, ma aiuta a distinguere un errore di distrazione da una regola non capita. Nuovo motore `insights.js` che calcola una priorità di fragilità per ogni domanda, nuova sezione **Domande fragili** in Progressi, due modalità **Domande fragili** e **Ripasso intelligente** in Allenati, e collegamento al ripasso intelligente anche in Dashboard. Il ripasso intelligente mette in testa scadenze, errori, insicurezze e domande lente, poi completa la sessione con domande adattive.
 
 | Elemento | Quantità |
 |---|---:|
@@ -106,6 +108,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │       │   ├── stats.js       # statistiche, padronanza, prontezza
 │       │   ├── quiz.js        # estrazione domande e modalità
 │       │   ├── srs.js         # ripasso programmato e sicurezza percepita
+│       │   ├── insights.js    # fragilità, sicurezza aggregata, priorità di ripasso
 │       │   ├── exam.js        # simulazione, valutazione, timer
 │       │   └── import.js      # validazione e merge dei listati
 │       ├── data.js            # caricamento contenuti e indice di ricerca
@@ -173,6 +176,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - timer, tempo residuo, scadenza e ripresa da un inizio salvato;
 - salvataggio, normalizzazione, export/import e reset dei progressi;
 - pianificazione a intervalli: risposta sbagliata, risposta corretta, risposta veloce/lenta, sicurezza esplicita, migrazione dei vecchi dati, domande scadute e prossima revisione;
+- apprendimento consapevole: conteggi e storico della sicurezza, risposte corrette lente, classificazione delle domande fragili, priorità del ripasso intelligente e selezione senza duplicati;
 - validazione e merge dei listati importati;
 - integrità della banca ufficiale: 25 argomenti, ID unici, risposte Vero/Falso, immagini esistenti, nessun duplicato testo+immagine;
 - verifica ripetibile del listato ufficiale: `tools/verify_official_pdf.py` confronta tutti i 7.011 testi e le risposte con il PDF A/B;
@@ -182,7 +186,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
 
-Risultato attuale: **110 test superati, 0 falliti**.
+Risultato attuale: **119 test superati, 0 falliti**.
 
 ## Pubblicazione su GitHub Pages
 
@@ -277,6 +281,7 @@ Sono accettati anche i campi italiani `domanda`, `risposta`, `spiegazione`, `arg
 - La 1.8.0 chiede la sicurezza percepita solo dopo una risposta corretta. Per le risposte sbagliate il piano resta volutamente a 10 minuti e il selettore non compare.
 - La 1.8.1 calcola la preparazione sulle simulazioni recenti, non sul record storico. Con meno di 3 simulazioni il punteggio è una stima provvisoria: non basta un singolo esame perfetto per raggiungere il livello massimo.
 - La 1.8.2 verifica testi e risposte contro il PDF ufficiale, ma non rifà automaticamente il ritaglio delle immagini: le figure restano quelle già incluse e catalogate.
+- La 1.9.0 usa una euristica trasparente per la fragilità: non è una misura clinica né una previsione dell’esame. Serve a ordinare il ripasso, non a sostituire la lettura delle lezioni.
 - Il simulatore riproduce **30 domande, 20 minuti, 3 errori massimi** e il bilanciamento didattico Vero/Falso, ma non è una copia certificata del generatore ministeriale. L’integrità della banca è verificata sui dati, non domanda per domanda contro il PDF.
 - Non sono inclusi aggiornamenti automatici delle norme: la data di verifica è indicata nei contenuti e nelle impostazioni.
 - Il progetto non è stato pubblicato automaticamente su Vercel in questa sessione: la configurazione è pronta, ma l’URL di produzione dipende dal deploy dell’utente.

@@ -181,6 +181,7 @@ export async function render() {
         ${due
           ? `<a class="btn btn--primary" href="#/quiz/avvia/programmato">${icon('play', 16)} Ripassa ora</a>`
           : `<a class="btn btn--primary" href="#/allenati">${icon('target', 16)} Allenati</a>`}
+        <a class="btn btn--ghost" href="#/quiz/avvia/intelligente">${icon('sparkles', 16)} Ripasso intelligente</a>
         <a class="btn btn--ghost" href="#/progressi">Vedi il piano</a>
       </div>
     </div>`;

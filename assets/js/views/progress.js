@@ -8,7 +8,8 @@ import {
 } from '../core/stats.js';
 import { formatDate, formatDateTime } from '../core/date.js';
 import { formatElapsed, pct } from '../core/format.js';
-import { dueCount, nextDueAt, reviewLabel, scheduledCount } from '../core/srs.js';
+import { CONFIDENCE, dueCount, nextDueAt, reviewLabel, scheduledCount } from '../core/srs.js';
+import { FRAGILITY, confidenceStats, fragileCount, fragileQuestions } from '../core/insights.js';
 
 function lineChart(sessions) {
   if (sessions.length < 2) {
@@ -73,6 +74,14 @@ export async function render() {
   const due = dueCount(state);
   const nextDue = nextDueAt(state);
   const scheduled = scheduledCount(state);
+  const confidence = confidenceStats(state);
+  const fragile = fragileQuestions(state, data.questions, { limit: 6 });
+  const fragileTotal = fragileCount(state, data.questions);
+  const recentConfidence = Object.entries(state.questionStats)
+    .flatMap(([id, stat]) => (stat.confidenceLog || []).map((entry) => ({ ...entry, question: data.questionsById?.get(id) })))
+    .filter((entry) => entry.question && CONFIDENCE[entry.value])
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+    .slice(0, 3);
 
   const srsCard = `
     <div class="card">
@@ -106,6 +115,77 @@ export async function render() {
           ? `<a class="btn btn--primary" href="#/quiz/avvia/programmato">${icon('play', 16)} Ripassa le ${due} domande</a>`
           : `<a class="btn btn--primary" href="#/allenati">${icon('target', 16)} Allenati</a>`}
         <a class="btn btn--ghost" href="#/allenati">Tutti i quiz</a>
+      </div>
+    </div>`;
+
+  const confidenceCard = `
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <div class="card__title">Sicurezza percepita</div>
+          <div class="card__sub">Quanto ti sei sentita sicura dopo le risposte</div>
+        </div>
+        <span class="badge">${confidence.ratedQuestions} domande</span>
+      </div>
+      <div class="grid grid--3" style="margin-bottom:12px">
+        <div class="card card--pad-sm" style="box-shadow:none">
+          <div class="stat__value">${confidence.low}</div>
+          <div class="stat__label">Poco</div>
+          <div class="stat__hint">Da riprendere</div>
+        </div>
+        <div class="card card--pad-sm" style="box-shadow:none">
+          <div class="stat__value">${confidence.medium}</div>
+          <div class="stat__label">Abbastanza</div>
+          <div class="stat__hint">Ritmo normale</div>
+        </div>
+        <div class="card card--pad-sm" style="box-shadow:none">
+          <div class="stat__value">${confidence.high}</div>
+          <div class="stat__label">Molto</div>
+          <div class="stat__hint">Conoscenza solida</div>
+        </div>
+      </div>
+      ${confidence.total
+        ? `<p class="small muted" style="margin:0 0 10px">${confidence.total} valutazioni su ${confidence.ratedQuestions} domande. ${Math.round(confidence.lowRate * 100)}% sono “Poco”: sono le prime da riprendere.</p>`
+        : `<p class="small muted" style="margin:0 0 10px">Dopo una risposta puoi indicare quanto eri sicura. La scelta resta salvata e alimenta il ripasso intelligente.</p>`}
+      ${recentConfidence.length ? `<div class="stack--sm" style="display:grid;gap:6px;margin-bottom:12px">
+        <div class="tiny muted"><strong>Ultime valutazioni</strong></div>
+        ${recentConfidence.map((entry) => `<div class="row" style="gap:8px;align-items:flex-start">
+          <span class="badge badge--${CONFIDENCE[entry.value].id === 'low' ? 'warn' : CONFIDENCE[entry.value].id === 'high' ? 'success' : 'primary'}">${CONFIDENCE[entry.value].short}</span>
+          <span class="small" style="flex:1;min-width:0">${escapeHtml(entry.question.question.length > 90 ? `${entry.question.question.slice(0, 88)}…` : entry.question.question)}</span>
+          <span class="tiny muted">${formatDate(entry.at)}</span>
+        </div>`).join('')}
+      </div>` : ''}
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <a class="btn btn--ghost btn--sm" href="#/quiz/avvia/fragili">${icon('shield', 14)} Domande fragili</a>
+        <a class="btn btn--ghost btn--sm" href="#/quiz/avvia/intelligente">${icon('sparkles', 14)} Ripasso intelligente</a>
+      </div>
+    </div>`;
+
+  const fragileCard = `
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <div class="card__title">Domande fragili</div>
+          <div class="card__sub">Errori, risposte lente e sicurezza bassa</div>
+        </div>
+        <span class="badge ${fragileTotal ? 'badge--warn' : 'badge--success'}">${fragileTotal}</span>
+      </div>
+      ${fragile.length ? `<div class="stack--sm" style="display:grid;gap:10px;margin-bottom:12px">
+        ${fragile.map((row) => {
+          const meta = FRAGILITY[row.category] || FRAGILITY.learning;
+          return `<div class="review-item">
+            <div class="review-item__q">${escapeHtml(row.question.question.length > 120 ? `${row.question.question.slice(0, 118)}…` : row.question.question)}</div>
+            <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">
+              <span class="badge badge--${meta.tone}">${meta.label}</span>
+              <span class="badge">${escapeHtml(topicLabel(row.question.topic))}</span>
+              ${row.confidence.low ? `<span class="badge badge--warn">${row.confidence.low} “Poco”</span>` : ''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>` : `<p class="small muted" style="margin:0 0 12px">Nessun segnale di fragilità. Continua con quiz misti e simulazioni: se una domanda diventa incerta, comparirà qui.</p>`}
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <a class="btn btn--primary btn--sm" href="#/quiz/avvia/fragili">${icon('play', 14)} Allena le fragili</a>
+        <a class="btn btn--ghost btn--sm" href="#/quiz/avvia/intelligente">${icon('sparkles', 14)} Ripasso intelligente</a>
       </div>
     </div>`;
 
@@ -143,6 +223,11 @@ export async function render() {
       </div>
 
       ${srsCard}
+
+      <div class="grid grid--2" style="align-items:start">
+        ${confidenceCard}
+        ${fragileCard}
+      </div>
 
       <div class="grid grid--2" style="align-items:start">
         <div class="card">

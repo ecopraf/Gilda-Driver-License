@@ -1,5 +1,6 @@
 import { sample, shuffle, weightedSample } from './rng.js';
 import { dueQuestionIds } from './srs.js';
+import { fragileQuestions } from './insights.js';
 
 export const QUIZ_MODES = {
   rapido: { id: 'rapido', label: 'Quiz rapido', count: 5, description: '5 domande per scaldare la memoria.' },
@@ -12,6 +13,8 @@ export const QUIZ_MODES = {
   adattivo: { id: 'adattivo', label: 'Allenamento adattivo', count: 10, description: 'Il sistema sceglie le domande più utili per te.' },
   segnalibri: { id: 'segnalibri', label: 'Domande salvate', count: 10, description: 'Le domande che hai messo da parte.' },
   programmato: { id: 'programmato', label: 'Ripasso programmato', count: 10, description: 'Le domande che il piano di memoria ha programmato per oggi.' },
+  intelligente: { id: 'intelligente', label: 'Ripasso intelligente', count: 10, description: 'Combina scadenze, errori e sicurezza percepita.' },
+  fragili: { id: 'fragili', label: 'Domande fragili', count: 10, description: 'Le domande che conosci meno stabilmente.' },
   ripasso: { id: 'ripasso', label: 'Ripasso mirato', count: 0, description: 'Ripeti solo le domande di una sessione.' }
 };
 
@@ -33,6 +36,15 @@ export function filterByTopic(bank, topic) {
   return bank.filter((q) => q.topic === topic);
 }
 
+function intelligentPool(pool, state, now = Date.now()) {
+  const byId = new Map(pool.map((question) => [question.id, question]));
+  const due = dueQuestionIds(state, now).map((id) => byId.get(id)).filter(Boolean);
+  const wrong = pool.filter((question) => state.questionStats[question.id]?.lastCorrect === false);
+  const fragile = fragileQuestions(state, pool, { limit: pool.length, now }).map((row) => row.question);
+  const lowConfidence = pool.filter((question) => (state.questionStats[question.id]?.confidenceCounts?.low || 0) > 0);
+  return uniqueById([...due, ...wrong, ...fragile, ...lowConfidence]);
+}
+
 export function availableFor(bank, state, mode = 'rapido', topic = null) {
   const pool = filterByTopic(bank, topic);
   switch (mode) {
@@ -45,6 +57,10 @@ export function availableFor(bank, state, mode = 'rapido', topic = null) {
     case 'programmato':
       const available = new Set(pool.map((q) => q.id));
       return dueQuestionIds(state).filter((id) => available.has(id)).length;
+    case 'fragili':
+      return fragileQuestions(state, pool, { limit: pool.length }).length;
+    case 'intelligente':
+      return intelligentPool(pool, state).length;
     default:
       return pool.length;
   }
@@ -96,6 +112,22 @@ export function buildQuiz(bank, { mode = 'rapido', topic = null, state, count, r
         .map((id) => byId.get(id))
         .filter(Boolean)
         .slice(0, target);
+      break;
+    }
+    case 'fragili': {
+      questions = fragileQuestions(state, pool, { limit: target }).map((row) => row.question);
+      break;
+    }
+    case 'intelligente': {
+      const priority = intelligentPool(pool, state);
+      if (priority.length) {
+        questions = priority.slice(0, target);
+        if (questions.length < target) {
+          const used = new Set(questions.map((question) => question.id));
+          const rest = pool.filter((question) => !used.has(question.id));
+          questions = [...questions, ...sample(rest, target - questions.length, rng)];
+        }
+      }
       break;
     }
     case 'adattivo': {

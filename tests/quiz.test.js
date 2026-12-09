@@ -89,6 +89,62 @@ test('il ripasso programmato vuoto non inventa domande', () => {
   assert.equal(result.fallback, true);
 });
 
+test('le domande fragili selezionano errori e insicurezze, non le consolidate', () => {
+  const bank = makeBank(10);
+  const state = defaultState();
+  const now = Date.now();
+  state.questionStats.Q001 = {
+    seen: 3, correct: 1, wrong: 2, lastCorrect: false,
+    srs: { dueAt: new Date(now - 1000).toISOString(), lapses: 2, intervalDays: 0 }
+  };
+  state.questionStats.Q002 = {
+    seen: 3, correct: 3, wrong: 0, lastCorrect: true,
+    confidenceCounts: { low: 1, medium: 0, high: 0 },
+    srs: { dueAt: new Date(now + 86400000).toISOString(), lapses: 0, intervalDays: 1, confidence: 'low' }
+  };
+  state.questionStats.Q003 = {
+    seen: 5, correct: 5, wrong: 0, lastCorrect: true,
+    confidenceCounts: { low: 0, medium: 0, high: 1 },
+    srs: { dueAt: new Date(now + 30 * 86400000).toISOString(), lapses: 0, intervalDays: 30, confidence: 'high' }
+  };
+  const result = buildQuiz(bank, { mode: 'fragili', state, rng: seededRng(13) });
+  assert.deepEqual(result.questions.map((q) => q.id).sort(), ['Q001', 'Q002']);
+  assert.equal(new Set(result.questions.map((q) => q.id)).size, result.questions.length);
+  assert.equal(availableFor(bank, state, 'fragili'), 2);
+});
+
+test('il ripasso intelligente mette prima scadenze, errori e insicurezze', () => {
+  const bank = makeBank(20);
+  const state = defaultState();
+  const now = Date.now();
+  state.questionStats.Q001 = {
+    seen: 1, correct: 1, wrong: 0, lastCorrect: true,
+    srs: { dueAt: new Date(now - 5000).toISOString(), lapses: 0, intervalDays: 1 }
+  };
+  state.questionStats.Q002 = {
+    seen: 2, correct: 1, wrong: 1, lastCorrect: false,
+    srs: { dueAt: new Date(now + 60000).toISOString(), lapses: 1, intervalDays: 0 }
+  };
+  state.questionStats.Q003 = {
+    seen: 3, correct: 3, wrong: 0, lastCorrect: true,
+    confidenceCounts: { low: 1, medium: 0, high: 0 },
+    srs: { dueAt: new Date(now + 60000).toISOString(), lapses: 0, intervalDays: 2, confidence: 'low' }
+  };
+  const result = buildQuiz(bank, { mode: 'intelligente', state, count: 5, rng: seededRng(14) });
+  assert.equal(result.questions.length, 5);
+  assert.equal(new Set(result.questions.map((q) => q.id)).size, 5);
+  assert.deepEqual(result.questions.slice(0, 3).map((q) => q.id), ['Q001', 'Q002', 'Q003']);
+  assert.equal(availableFor(bank, state, 'intelligente'), 3);
+});
+
+test('il ripasso intelligente vuoto non inventa domande', () => {
+  const bank = makeBank(10);
+  const result = buildQuiz(bank, { mode: 'intelligente', state: defaultState(), rng: seededRng(15) });
+  assert.deepEqual(result.questions, []);
+  assert.equal(result.fallback, true);
+  assert.equal(availableFor(bank, defaultState(), 'intelligente'), 0);
+});
+
 test('quando le domande non bastano restituisce quelle disponibili', () => {
   const bank = makeBank(3, ['solo']);
   const result = buildQuiz(bank, { mode: 'argomento', topic: 'solo', state: defaultState(), rng: seededRng(9) });

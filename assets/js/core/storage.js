@@ -1,5 +1,5 @@
 import { clamp } from './format.js';
-import { normalizeSrs } from './srs.js';
+import { CONFIDENCE, normalizeSrs } from './srs.js';
 
 export const APP_ID = 'gilda-drive-license';
 export const STATE_VERSION = 1;
@@ -46,6 +46,27 @@ function sanitizeLesson(value) {
   };
 }
 
+function sanitizeConfidenceCounts(value) {
+  const entry = asObject(value);
+  return {
+    low: Math.round(asNumber(entry.low)),
+    medium: Math.round(asNumber(entry.medium)),
+    high: Math.round(asNumber(entry.high))
+  };
+}
+
+function sanitizeConfidenceLog(value) {
+  return asArray(value)
+    .map((item) => {
+      const entry = asObject(item);
+      const confidence = CONFIDENCE[entry.value] ? entry.value : null;
+      const at = asString(entry.at);
+      return confidence && Number.isFinite(Date.parse(at)) ? { value: confidence, at } : null;
+    })
+    .filter(Boolean)
+    .slice(-8);
+}
+
 function sanitizeQuestionStat(value, now) {
   const entry = asObject(value);
   const seen = Math.round(asNumber(entry.seen));
@@ -60,6 +81,11 @@ function sanitizeQuestionStat(value, now) {
     lastCorrect,
     lastSeen,
     flagged: asBool(entry.flagged),
+    confidenceCounts: sanitizeConfidenceCounts(entry.confidenceCounts),
+    confidenceLog: sanitizeConfidenceLog(entry.confidenceLog),
+    slowCount: Math.round(asNumber(entry.slowCount)),
+    responseMsTotal: Math.round(asNumber(entry.responseMsTotal)),
+    responseCount: Math.round(asNumber(entry.responseCount)),
     srs: normalizeSrs(entry.srs, {
       now,
       fallback: seen > 0 ? { seen, correct, wrong, lastSeen, lastCorrect } : null

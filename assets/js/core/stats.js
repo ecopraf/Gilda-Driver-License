@@ -1,6 +1,6 @@
 import { dayKey, isYesterday, lastNDays } from './date.js';
 import { clamp } from './format.js';
-import { applyConfidence, dueCount, reviewSrs } from './srs.js';
+import { SRS, applyConfidence, dueCount, reviewSrs } from './srs.js';
 
 export const MASTERY = {
   new: { id: 'new', label: 'Da iniziare', tone: 'muted', hint: 'Nessuna domanda svolta su questo argomento.' },
@@ -29,12 +29,30 @@ export function masteryOf(stat) {
 
 export function recordAnswer(state, question, isCorrect, ts = Date.now(), { responseMs = null } = {}) {
   const qid = question.id;
-  const qs = state.questionStats[qid] || { seen: 0, correct: 0, wrong: 0, lastCorrect: null, lastSeen: null, flagged: false };
+  const qs = state.questionStats[qid] || {
+    seen: 0,
+    correct: 0,
+    wrong: 0,
+    lastCorrect: null,
+    lastSeen: null,
+    flagged: false,
+    confidenceCounts: { low: 0, medium: 0, high: 0 },
+    confidenceLog: [],
+    slowCount: 0,
+    responseMsTotal: 0,
+    responseCount: 0
+  };
   qs.seen += 1;
   if (isCorrect) qs.correct += 1;
   else qs.wrong += 1;
   qs.lastCorrect = Boolean(isCorrect);
   qs.lastSeen = new Date(ts).toISOString();
+  const response = Number(responseMs);
+  if (Number.isFinite(response) && response >= 0) {
+    qs.responseCount = (Number(qs.responseCount) || 0) + 1;
+    qs.responseMsTotal = (Number(qs.responseMsTotal) || 0) + Math.round(response);
+    if (isCorrect && response > SRS.slowMs) qs.slowCount = (Number(qs.slowCount) || 0) + 1;
+  }
   qs.srs = reviewSrs(qs.srs, {
     isCorrect,
     responseMs,
@@ -64,7 +82,17 @@ export function recordAnswer(state, question, isCorrect, ts = Date.now(), { resp
 export function recordConfidence(state, question, confidence, ts = Date.now()) {
   const stat = state.questionStats[question.id];
   if (!stat?.srs) return state;
+  const previous = stat.srs.confidence;
   stat.srs = applyConfidence(stat.srs, confidence, { now: ts });
+  const applied = stat.srs.confidence && stat.srs.confidence !== previous;
+  if (applied) {
+    stat.confidenceCounts = stat.confidenceCounts || { low: 0, medium: 0, high: 0 };
+    stat.confidenceCounts[stat.srs.confidence] = (Number(stat.confidenceCounts[stat.srs.confidence]) || 0) + 1;
+    stat.confidenceLog = [...(Array.isArray(stat.confidenceLog) ? stat.confidenceLog : []), {
+      value: stat.srs.confidence,
+      at: new Date(ts).toISOString()
+    }].slice(-8);
+  }
   return state;
 }
 

@@ -27,7 +27,7 @@ test('normalizeState gestisce dati corrotti e valori fuori scala', () => {
   const state = normalizeState({
     settings: { dailyGoal: 999, theme: 'viola' },
     lessons: { L01: { status: 'boh', scroll: 4 } },
-    questionStats: { Q1: { seen: -3, correct: '2', wrong: 1, flagged: 'si' } },
+    questionStats: { Q1: { seen: -3, correct: '2', wrong: 1, flagged: 'si', confidenceCounts: { low: -2, high: '3' }, confidenceLog: [{ value: 'high', at: '2026-01-10T12:00:00Z' }, { value: 'boh', at: '2026-01-10T12:00:00Z' }], slowCount: '2', responseMsTotal: 40000, responseCount: '2' } },
     sessions: [{ total: 10, correct: 8, type: 'exam', passed: true }, { total: 0 }, null],
     streak: { current: -5, best: '7' }
   });
@@ -37,6 +37,12 @@ test('normalizeState gestisce dati corrotti e valori fuori scala', () => {
   assert.equal(state.lessons.L01.scroll, 1);
   assert.equal(state.questionStats.Q1.seen, 0);
   assert.equal(state.questionStats.Q1.flagged, false);
+  assert.deepEqual(state.questionStats.Q1.confidenceCounts, { low: 0, medium: 0, high: 3 });
+  assert.equal(state.questionStats.Q1.confidenceLog.length, 1);
+  assert.equal(state.questionStats.Q1.confidenceLog[0].value, 'high');
+  assert.equal(state.questionStats.Q1.slowCount, 2);
+  assert.equal(state.questionStats.Q1.responseMsTotal, 40000);
+  assert.equal(state.questionStats.Q1.responseCount, 2);
   assert.equal(state.sessions.length, 1);
   assert.equal(state.streak.best, 7);
 });
@@ -62,6 +68,9 @@ test('esporta e importa un backup completo', () => {
     state.sessions.push({ id: 's1', type: 'quiz', total: 5, correct: 4, at: new Date().toISOString() });
     state.questionStats.Q1 = {
       seen: 1, correct: 1, wrong: 0, lastCorrect: true, flagged: false, lastSeen: new Date().toISOString(),
+      confidenceCounts: { low: 1, medium: 0, high: 2 },
+      confidenceLog: [{ value: 'high', at: new Date().toISOString() }],
+      slowCount: 1, responseMsTotal: 30000, responseCount: 1,
       srs: { ease: 2.5, intervalDays: 1, repetitions: 1, lapses: 0, dueAt: new Date(Date.now() + 86400000).toISOString(), state: 'learning', confidence: 'high', lastConfidence: 'medium' }
     };
   });
@@ -71,6 +80,9 @@ test('esporta e importa un backup completo', () => {
   assert.equal(parsed.state.profile.name, 'Gilda');
   assert.equal(parsed.state.questionStats.Q1.srs.intervalDays, 1);
   assert.equal(parsed.state.questionStats.Q1.srs.confidence, 'high');
+  assert.deepEqual(parsed.state.questionStats.Q1.confidenceCounts, { low: 1, medium: 0, high: 2 });
+  assert.equal(parsed.state.questionStats.Q1.confidenceLog.length, 1);
+  assert.equal(parsed.state.questionStats.Q1.slowCount, 1);
 
   const other = createStore({ storage: memoryStorage() });
   const result = other.importText(text);
@@ -78,6 +90,8 @@ test('esporta e importa un backup completo', () => {
   assert.equal(other.state.profile.name, 'Gilda');
   assert.equal(other.state.sessions.length, 1);
   assert.equal(other.state.questionStats.Q1.srs.state, 'learning');
+  assert.deepEqual(other.state.questionStats.Q1.confidenceCounts, { low: 1, medium: 0, high: 2 });
+  assert.equal(other.state.questionStats.Q1.confidenceLog[0].value, 'high');
   assert.equal(other.state.questionStats.Q1.srs.intervalDays, 1);
   assert.equal(other.state.questionStats.Q1.srs.confidence, 'high');
   assert.equal(other.state.questionStats.Q1.srs.lastConfidence, 'medium');

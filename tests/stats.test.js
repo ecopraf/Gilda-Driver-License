@@ -8,6 +8,8 @@ import {
 import { defaultState } from '../assets/js/core/storage.js';
 import { dayKey } from '../assets/js/core/date.js';
 
+const day = 86400000;
+
 const lessons = Array.from({ length: 10 }, (_, i) => ({
   id: `L${i + 1}`, topic: `topic-${i}`, topicLabel: `Argomento ${i}`, order: i + 1
 }));
@@ -51,6 +53,37 @@ test('recordConfidence calibra solo il piano e non riconta la risposta', () => {
   assert.equal(state.questionStats.Q1.srs.repetitions, repetitions);
   assert.equal(state.questionStats.Q1.srs.confidence, 'high');
   assert.equal(state.questionStats.Q1.srs.intervalDays, 4);
+});
+
+test('recordAnswer conserva tempi di risposta e risposte corrette lente', () => {
+  const state = defaultState();
+  const q = question('Q1', 'alfa');
+  const start = new Date(2026, 0, 10, 12).getTime();
+  recordAnswer(state, q, true, start, { responseMs: 30000 });
+  recordAnswer(state, q, true, start + 1000, { responseMs: 5000 });
+  recordAnswer(state, q, false, start + 2000, { responseMs: 30000 });
+  const entry = state.questionStats.Q1;
+  assert.equal(entry.responseCount, 3);
+  assert.equal(entry.responseMsTotal, 65000);
+  assert.equal(entry.slowCount, 1);
+});
+
+test('recordConfidence aggiorna conteggi e storico senza doppioni', () => {
+  const state = defaultState();
+  const q = question('Q1', 'alfa');
+  const start = new Date(2026, 0, 10, 12).getTime();
+  recordAnswer(state, q, true, start, { responseMs: 5000 });
+  recordConfidence(state, q, 'low', start + 1000);
+  recordConfidence(state, q, 'high', start + 2000);
+  assert.deepEqual(state.questionStats.Q1.confidenceCounts, { low: 1, medium: 0, high: 0 });
+  assert.equal(state.questionStats.Q1.confidenceLog.length, 1);
+  assert.equal(state.questionStats.Q1.confidenceLog[0].value, 'low');
+
+  recordAnswer(state, q, false, start + day, { responseMs: 5000 });
+  recordConfidence(state, q, 'medium', start + day + 1000);
+  assert.deepEqual(state.questionStats.Q1.confidenceCounts, { low: 1, medium: 1, high: 0 });
+  assert.equal(state.questionStats.Q1.confidenceLog.length, 2);
+  assert.equal(state.questionStats.Q1.confidenceLog[1].value, 'medium');
 });
 
 test('lo streak aumenta nei giorni consecutivi e riparte dopo un giorno saltato', () => {

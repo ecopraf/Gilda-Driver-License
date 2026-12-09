@@ -189,20 +189,24 @@ export function reviewLessonLink(question) {
 }
 
 export function confidencePicker(srs, { correct = true } = {}) {
-  if (!correct || !srs) return '';
+  if (!srs) return '';
   const selected = CONFIDENCE[srs.confidence];
   if (selected) {
     return `<div class="confidence confidence--done">${icon('check', 14)} Sicurezza registrata: <strong>${selected.label}</strong></div>`;
   }
+  const heading = correct ? 'Quanto ti sentivi sicura?' : 'Quanto eri sicura prima di rispondere?';
+  const note = correct
+    ? 'La scelta calibra la prossima revisione. Non cambia la correttezza della risposta.'
+    : 'La risposta resta da rivedere tra 10 minuti. La sicurezza serve a capire meglio la tua lacuna.';
   return `<div class="confidence">
-    <div class="confidence__head">${icon('sparkles', 14)} Quanto ti sentivi sicura?</div>
+    <div class="confidence__head">${icon('sparkles', 14)} ${heading}</div>
     <div class="confidence__options">
       ${CONFIDENCE_ORDER.map((id) => {
         const item = CONFIDENCE[id];
         return `<button class="confidence__btn" type="button" data-confidence="${id}"><b>${item.short}</b><span>${item.hint}</span></button>`;
       }).join('')}
     </div>
-    <p class="confidence__note">La scelta calibra la prossima revisione. Non cambia la correttezza della risposta.</p>
+    <p class="confidence__note">${note}</p>
   </div>`;
 }
 

@@ -29,12 +29,15 @@ test('le domande collegate a un modulo mostrano il pulsante di ripasso', () => {
 });
 
 
-test('il selettore di sicurezza compare solo per le risposte corrette', () => {
-  const html = confidencePicker({ confidence: null }, { correct: true });
-  assert.match(html, /Quanto ti sentivi sicura/);
-  assert.match(html, /data-confidence="low"/);
-  assert.match(html, /data-confidence="high"/);
-  assert.equal(confidencePicker({ confidence: null }, { correct: false }), '');
+test('il selettore di sicurezza compare dopo risposte corrette e sbagliate', () => {
+  const correct = confidencePicker({ confidence: null }, { correct: true });
+  assert.match(correct, /Quanto ti sentivi sicura/);
+  assert.match(correct, /data-confidence="low"/);
+  assert.match(correct, /data-confidence="high"/);
+  const wrong = confidencePicker({ confidence: null }, { correct: false });
+  assert.match(wrong, /Quanto eri sicura prima di rispondere/);
+  assert.match(wrong, /resta da rivedere tra 10 minuti/);
+  assert.match(wrong, /data-confidence="low"/);
   assert.equal(confidencePicker(null, { correct: true }), '');
 });
 
