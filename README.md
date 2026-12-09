@@ -29,7 +29,7 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 - **Dashboard**: saluto, preparazione complessiva, lezioni completate, quiz svolti, precisione, ultimo esame, argomenti deboli, piano di studio giornaliero e accesso rapido.
 - **Impara**: 25 moduli con introduzione, regole spiegate, concetti chiave, esempi, schemi, errori tipici, trucchi, riepilogo e mini quiz. Ogni modulo di segnaletica mostra una sezione **“Riconosci i segnali sulla strada”** con immagini reali e schede apribili. Ogni modulo dichiara **fonti e data di verifica**, con stato “Verificato” o “Fonti mappate · verifica in corso”. Ripresa dal punto interrotto, preferiti, ricerca e avanzamento.
 - **Ripassa**: 271 segnali e spie in 12 categorie, con immagine ufficiale o scaricata da Wikimedia Commons dove disponibile (266 voci illustrate: 249 SVG scaricati e 17 figure del listato), significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca. Include la raccolta **Spie e simboli del cruscotto** e la categoria **Incroci e precedenze**. Le schede sono più grandi e leggibili; ogni segnale mostra i **segnali simili**, permette il **confronto visivo fino a tre segnali** e il collegamento diretto a lezione e quiz sull’argomento.
-- **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste e adattivi. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione per le domande originali; per le ufficiali, etichetta **Risposta ufficiale** e collegamento al modulo da ripassare, senza una falsa spiegazione. Sono incluse anche le domande con figura.
+- **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste e adattivi. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione per le domande originali e collegamento al modulo da ripassare; per le ufficiali, etichetta **Risposta ufficiale** e collegamento al modulo, senza una falsa spiegazione. Sono incluse anche le domande con figura.
 - **Quiz visivo**: dentro **Ripassa**, dieci segnali da riconoscere con quattro opzioni, feedback immediato, significato e comportamento. Il risultato viene registrato tra i quiz completati.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, **Risposta ufficiale** e modulo da ripassare per le domande ministeriali; ripasso mirato delle domande sbagliate.
 - **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, lezioni consigliate, storico esami e classificazione per argomento.
@@ -39,7 +39,7 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 ## Contenuti
 
-### Aggiornamenti 1.6, 1.6.1, 1.6.2 e 1.6.3
+### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3 e 1.6.4
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
@@ -48,6 +48,8 @@ La 1.6.1 corregge tre punti normativi: il limite neopatentati di 105 kW per le M
 La 1.6.2 è un aggiornamento di precisione normativa e didattica: recepisce la sentenza della Corte costituzionale n. 10/2026 sull’art. 187 CdS (non basta una positività qualsiasi: serve una quantità di sostanza generalmente idonea ad alterare le capacità di guida in un arco temporale vicino alla guida), corregge la spiegazione di `Q-VEL-05` sui 105 kW per tre anni, precisa le condizioni della deroga a 4.250 kg nel modulo 23 e separa nell’interfaccia la **Risposta ufficiale** dalla spiegazione didattica. Chiarito anche che il simulatore riproduce formato e soglia, ma non il generatore ministeriale.
 
 La 1.6.3 rende visibile la versione in esecuzione nella barra superiore, nel footer della sidebar e nella testata di **Impostazioni**, oltre alla scheda **App e modalità offline**. Aggiunto un test che verifica la coerenza tra `package.json`, `data/config/app.json` e service worker.
+
+La 1.6.4 collega tutte le **305 domande originali** al modulo del loro argomento tramite `lessonId`, così il pulsante **Ripassa il modulo** compare sempre dopo una risposta sbagliata. Il collegamento viene ricostruito automaticamente anche per le domande importate che non lo dichiarano. Aggiunti test su tutte le 305 associazioni.
 
 | Elemento | Quantità |
 |---|---:|
@@ -163,13 +165,13 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - salvataggio, normalizzazione, export/import e reset dei progressi;
 - validazione e merge dei listati importati;
 - integrità della banca ufficiale: 25 argomenti, ID unici, risposte Vero/Falso, immagini esistenti, nessun duplicato testo+immagine;
-- integrità dei contenuti: 25 moduli, 305 domande originali, 271 segnali e spie, collegamenti tra mini quiz e banca dati, asset del manifest, precache del service worker;
+- integrità dei contenuti: 25 moduli, 305 domande originali, 271 segnali e spie, collegamenti tra mini quiz, domande originali e moduli, asset del manifest, precache del service worker;
 - audit dei contenuti: ogni modulo ha fonti HTTPS e stato di verifica; i 25 moduli risultano riletti; le correzioni su luci, rotatorie, deroga 4,25 t, neopatentati 105 kW, punti, sosta, art. 187 e sentenza 10/2026 sono coperte da test;
 - separazione tra risposta ufficiale e spiegazione didattica: le domande ministeriali non mostrano una falsa spiegazione;
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
 
-Risultato attuale: **87 test superati, 0 falliti**.
+Risultato attuale: **90 test superati, 0 falliti**.
 
 ## Pubblicazione su GitHub Pages
 

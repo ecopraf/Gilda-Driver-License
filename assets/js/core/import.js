@@ -51,7 +51,8 @@ export function normalizeQuestion(raw, index = 0) {
     whyWrong: String(raw.whyWrong ?? raw.percheErrata ?? raw.spiegazioneAlternativa ?? '').trim() || null,
     source: String(source),
     sourceVersion: String(raw.sourceVersion ?? raw.versione ?? 'importata'),
-    tags: Array.isArray(raw.tags) ? raw.tags.filter((t) => typeof t === 'string') : []
+    tags: Array.isArray(raw.tags) ? raw.tags.filter((t) => typeof t === 'string') : [],
+    lessonId: typeof raw.lessonId === 'string' ? raw.lessonId : undefined
   };
 }
 

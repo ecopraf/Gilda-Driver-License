@@ -29,6 +29,11 @@ test('accetta un array diretto e normalizza i campi', () => {
   assert.equal(result.questions[0].source, 'official');
 });
 
+test('conserva il collegamento alla lezione nelle domande importate', () => {
+  const normalized = normalizeQuestion({ id: 'L1', topic: 'precedenza', question: 'Domanda valida?', answer: true, lessonId: 'L17' });
+  assert.equal(normalized.lessonId, 'L17');
+});
+
 test('scarta le domande senza testo o senza risposta valida', () => {
   const result = validateBank([
     { question: 'Valida?', answer: true, explanation: 'Sì', topic: 'test' },

@@ -16,7 +16,8 @@
       "whyWrong": "Se fosse falsa, si confonderebbe la carreggiata con l’intera strada, che comprende anche marciapiedi e banchine.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-STR-02",
@@ -29,7 +30,8 @@
       "whyWrong": "Se fosse vera, si potrebbe circolare o sostare sulla banchina come se fosse una corsia.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-STR-03",
@@ -42,7 +44,8 @@
       "whyWrong": "Se fosse vera, si autorizzerebbe una manovra molto pericolosa e vietata.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-STR-04",
@@ -55,7 +58,8 @@
       "whyWrong": "Se fosse falsa, si negherebbe il limite base dell’autostrada.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-STR-05",
@@ -68,7 +72,8 @@
       "whyWrong": "Se fosse falsa, si ridurrebbe la strada alla sola carreggiata.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-STR-06",
@@ -81,7 +86,8 @@
       "whyWrong": "Se fosse falso, si legittimerebbe la circolazione dei veicoli sul marciapiede.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-STR-07",
@@ -94,7 +100,8 @@
       "whyWrong": "Se fosse falsa, si confonderebbe la corsia con l’intera carreggiata.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-STR-08",
@@ -107,7 +114,8 @@
       "whyWrong": "Se fosse falso, si negherebbe la funzione di separazione dello spartitraffico.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-STR-09",
@@ -120,7 +128,8 @@
       "whyWrong": "Se fosse vera, si confonderebbero extraurbana principale e secondaria.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-STR-10",
@@ -133,7 +142,8 @@
       "whyWrong": "Se fosse falso, non si saprebbe dove cambiano i limiti urbani.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L01"
     },
     {
       "id": "Q-PER-01",
@@ -146,7 +156,8 @@
       "whyWrong": "Se fosse falso, si negherebbe la forma che li rende riconoscibili.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PER-02",
@@ -159,7 +170,8 @@
       "whyWrong": "Se fosse falsa, si sottovaluterebbe l’anticipo con cui viene segnalato il pericolo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PER-03",
@@ -172,7 +184,8 @@
       "whyWrong": "Se fosse vera, si confonderebbe un avviso con un divieto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PER-04",
@@ -185,7 +198,8 @@
       "whyWrong": "Se fosse falso, si trascurerebbe la temporaneità del pericolo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PER-05",
@@ -198,7 +212,8 @@
       "whyWrong": "Se fosse vera, si invertirebbe l’ordine delle curve.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PER-06",
@@ -211,7 +226,8 @@
       "whyWrong": "Se fosse falso, si ignorerebbe il rischio di perdita di aderenza.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PER-07",
@@ -224,7 +240,8 @@
       "whyWrong": "Se fosse falso, si sottovaluterebbe la mancanza di visibilità.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PER-08",
@@ -237,7 +254,8 @@
       "whyWrong": "Se fosse falso, si potrebbe mantenere la stessa andatura ignorando il rischio.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PER-09",
@@ -250,7 +268,8 @@
       "whyWrong": "Se fosse vero, si considererebbe il cantiere una condizione stabile della strada.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PER-10",
@@ -263,7 +282,8 @@
       "whyWrong": "Se fosse falso, si ridurrebbe la prudenza nei tratti frequentati da bambini.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L02"
     },
     {
       "id": "Q-PSE-01",
@@ -276,7 +296,8 @@
       "whyWrong": "Se fosse falso, si potrebbe passare senza fermarsi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-PSE-02",
@@ -289,7 +310,8 @@
       "whyWrong": "Se fosse falso, non si riconoscerebbe la forma tipica del segnale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-PSE-03",
@@ -302,7 +324,8 @@
       "whyWrong": "Se fosse vera, si confonderebbe con lo STOP.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-PSE-04",
@@ -315,7 +338,8 @@
       "whyWrong": "Se fosse falso, si confonderebbe con un segnale di pericolo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-PSE-05",
@@ -328,7 +352,8 @@
       "whyWrong": "Se fosse falso, si continuerebbe a rivendicare una precedenza non più garantita.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-PSE-06",
@@ -341,7 +366,8 @@
       "whyWrong": "Se fosse falso, non si riconoscerebbe la sua forma distintiva.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-PSE-07",
@@ -354,7 +380,8 @@
       "whyWrong": "Se fosse vera, si trasformerebbe lo STOP in un semplice dare precedenza.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-PSE-08",
@@ -367,7 +394,8 @@
       "whyWrong": "Se fosse falso, si ignorerebbe la regola generale dell’incrocio.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-PSE-09",
@@ -380,7 +408,8 @@
       "whyWrong": "Se fosse falso, il segnale non avrebbe alcun effetto pratico.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-PSE-10",
@@ -393,7 +422,8 @@
       "whyWrong": "Se fosse vero, il segnale di fine sarebbe inutile.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L03"
     },
     {
       "id": "Q-DIV-01",
@@ -406,7 +436,8 @@
       "whyWrong": "Se fosse falso, si negherebbe la forma che li distingue dai segnali di obbligo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-DIV-02",
@@ -419,7 +450,8 @@
       "whyWrong": "Se fosse falso, si confonderebbe con il divieto di fermata.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-DIV-03",
@@ -432,7 +464,8 @@
       "whyWrong": "Se fosse vero, si potrebbe parcheggiare dove è vietato anche solo fermarsi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-DIV-04",
@@ -445,7 +478,8 @@
       "whyWrong": "Se fosse falso, si confonderebbe con il divieto di transito generico.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-DIV-05",
@@ -458,7 +492,8 @@
       "whyWrong": "Se fosse falso, si potrebbe superare il limite senza infrangere la regola.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-DIV-06",
@@ -471,7 +506,8 @@
       "whyWrong": "Se fosse falso, si dovrebbe indovinare dove finisce il divieto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-DIV-07",
@@ -484,7 +520,8 @@
       "whyWrong": "Se fosse vero, il pannello avrebbe l’effetto opposto a quello previsto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-DIV-08",
@@ -497,7 +534,8 @@
       "whyWrong": "Se fosse falso, il segnale non avrebbe efficacia.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-DIV-09",
@@ -510,7 +548,8 @@
       "whyWrong": "Se fosse falso, non si riconoscerebbe la revoca del divieto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-DIV-10",
@@ -523,7 +562,8 @@
       "whyWrong": "Se fosse vera, si potrebbe superarlo senza conseguenze.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L04"
     },
     {
       "id": "Q-SOS-01",
@@ -536,7 +576,8 @@
       "whyWrong": "Se fosse falso, si confonderebbe con la fermata volontaria.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L05"
     },
     {
       "id": "Q-SOS-02",
@@ -549,7 +590,8 @@
       "whyWrong": "Se fosse falsa, si confonderebbe con la sosta prolungata.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L05"
     },
     {
       "id": "Q-SOS-03",
@@ -562,7 +604,8 @@
       "whyWrong": "Se fosse falsa, la sosta sarebbe identica alla fermata.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L05"
     },
     {
       "id": "Q-SOS-04",
@@ -575,7 +618,8 @@
       "whyWrong": "Se fosse falso, si potrebbe limitare la visibilità all’incrocio.",
       "source": "original",
       "sourceVersion": "2026.3",
-      "tags": []
+      "tags": [],
+      "lessonId": "L05"
     },
     {
       "id": "Q-SOS-05",
@@ -591,7 +635,8 @@
       "tags": [
         "v1.6.1",
         "correzione-normativa"
-      ]
+      ],
+      "lessonId": "L05"
     },
     {
       "id": "Q-SOS-06",
@@ -607,7 +652,8 @@
       "tags": [
         "v1.6.1",
         "correzione-normativa"
-      ]
+      ],
+      "lessonId": "L05"
     },
     {
       "id": "Q-SOS-07",
@@ -620,7 +666,8 @@
       "whyWrong": "Se fosse vero, si intralcerebbe la circolazione e si creerebbe pericolo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L05"
     },
     {
       "id": "Q-SOS-08",
@@ -633,7 +680,8 @@
       "whyWrong": "Se fosse falso, si negherebbe una possibilità prevista dal Codice.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L05"
     },
     {
       "id": "Q-SOS-09",
@@ -646,7 +694,8 @@
       "whyWrong": "Se fosse vero, si costringerebbero i pedoni a scendere in carreggiata.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L05"
     },
     {
       "id": "Q-SOS-10",
@@ -659,7 +708,8 @@
       "whyWrong": "Se fosse falso, si trascurerebbe un rischio concreto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L05"
     },
     {
       "id": "Q-OBB-01",
@@ -672,7 +722,8 @@
       "whyWrong": "Se fosse falso, si confonderebbero con i divieti.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-OBB-02",
@@ -685,7 +736,8 @@
       "whyWrong": "Se fosse falso, si potrebbe ignorare la direzione prescritta.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-OBB-03",
@@ -698,7 +750,8 @@
       "whyWrong": "Se fosse vera, si potrebbe scendere sotto il limite senza motivo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-OBB-04",
@@ -711,7 +764,8 @@
       "whyWrong": "Se fosse falso, si potrebbe percorrerla contromano.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-OBB-05",
@@ -724,7 +778,8 @@
       "whyWrong": "Se fosse vero, si invertirebbe il significato del colore.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-OBB-06",
@@ -737,7 +792,8 @@
       "whyWrong": "Se fosse falso, si potrebbe passare dal lato sbagliato.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-OBB-07",
@@ -750,7 +806,8 @@
       "whyWrong": "Se fosse vero, l’obbligo perderebbe efficacia.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-OBB-08",
@@ -763,7 +820,8 @@
       "whyWrong": "Se fosse falso, l’obbligo continuerebbe all’infinito.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-OBB-09",
@@ -776,7 +834,8 @@
       "whyWrong": "Se fosse falsa, si autorizzerebbero altri veicoli a occuparla.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-OBB-10",
@@ -789,7 +848,8 @@
       "whyWrong": "Se fosse vero, si confonderebbe con un limite massimo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L06"
     },
     {
       "id": "Q-ORI-01",
@@ -802,7 +862,8 @@
       "whyWrong": "Se fosse falso, si potrebbe invadere la corsia opposta nei tratti pericolosi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-ORI-02",
@@ -815,7 +876,8 @@
       "whyWrong": "Se fosse falsa, non si potrebbe mai cambiare corsia.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-ORI-03",
@@ -828,7 +890,8 @@
       "whyWrong": "Se fosse falso, si potrebbe sorpassare in curve e dossi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-ORI-04",
@@ -841,7 +904,8 @@
       "whyWrong": "Se fosse vero, si parcheggerebbe sopra un passaggio pedonale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-ORI-05",
@@ -854,7 +918,8 @@
       "whyWrong": "Se fosse falsa, ci si fermerebbe dentro l’incrocio.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-ORI-06",
@@ -867,7 +932,8 @@
       "whyWrong": "Se fosse vero, si ignorerebbero i cartelli.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-ORI-07",
@@ -880,7 +946,8 @@
       "whyWrong": "Se fosse falso, si parcheggerebbe senza pagare dove è richiesto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-ORI-08",
@@ -893,7 +960,8 @@
       "whyWrong": "Se fosse falso, si potrebbe svoltare dalla corsia sbagliata.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-ORI-09",
@@ -906,7 +974,8 @@
       "whyWrong": "Se fosse vero, si taglierebbe la corsia opposta in un punto pericoloso.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-ORI-10",
@@ -919,7 +988,8 @@
       "whyWrong": "Se fosse falso, non si saprebbe quale linea rispettare.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L07"
     },
     {
       "id": "Q-SEM-01",
@@ -932,7 +1002,8 @@
       "whyWrong": "Se fosse falso, si occuperebbe l’incrocio con il rosso.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-SEM-02",
@@ -945,7 +1016,8 @@
       "whyWrong": "Se fosse vero, si entrerebbe nell’incrocio mentre scatta il rosso.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-SEM-03",
@@ -958,7 +1030,8 @@
       "whyWrong": "Se fosse falso, si metterebbero in pericolo i pedoni.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-SEM-04",
@@ -971,7 +1044,8 @@
       "whyWrong": "Se fosse falso, si potrebbe svoltare in direzioni non consentite.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-SEM-05",
@@ -984,7 +1058,8 @@
       "whyWrong": "Se fosse falso, si interpreterebbe come via libera.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-SEM-06",
@@ -997,7 +1072,8 @@
       "whyWrong": "Se fosse vero, si creerebbe un conflitto con pedoni e altri veicoli.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-SEM-07",
@@ -1010,7 +1086,8 @@
       "whyWrong": "Se fosse falso, si seguirebbe il cartello invece del semaforo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-SEM-08",
@@ -1023,7 +1100,8 @@
       "whyWrong": "Se fosse vero, si bloccherebbe l’incrocio.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-SEM-09",
@@ -1036,7 +1114,8 @@
       "whyWrong": "Se fosse falso, i pedoni non avrebbero un riferimento.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-SEM-10",
@@ -1049,7 +1128,8 @@
       "whyWrong": "Se fosse vero, si potrebbe investire chi sta ancora attraversando.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L08"
     },
     {
       "id": "Q-IND-01",
@@ -1062,7 +1142,8 @@
       "whyWrong": "Se fosse falso, si confonderebbe l’autostrada con una strada extraurbana.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-IND-02",
@@ -1075,7 +1156,8 @@
       "whyWrong": "Se fosse falso, si confonderebbero con le autostrade.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-IND-03",
@@ -1088,7 +1170,8 @@
       "whyWrong": "Se fosse falso, non si distinguerebbero le indicazioni cittadine.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-IND-04",
@@ -1101,7 +1184,8 @@
       "whyWrong": "Se fosse falso, si cercherebbero monumenti seguendo il colore sbagliato.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-IND-05",
@@ -1114,7 +1198,8 @@
       "whyWrong": "Se fosse vero, ogni cartello diventerebbe un ordine.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-IND-06",
@@ -1127,7 +1212,8 @@
       "whyWrong": "Se fosse falso, si arriverebbe all’uscita senza preparazione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-IND-07",
@@ -1140,7 +1226,8 @@
       "whyWrong": "Se fosse falso, si ignorerebbe la temporaneità dell’indicazione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-IND-08",
@@ -1153,7 +1240,8 @@
       "whyWrong": "Se fosse falsa, si confonderebbe con una strada statale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-IND-09",
@@ -1166,7 +1254,8 @@
       "whyWrong": "Se fosse falso, non avrebbero funzione informativa.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-IND-10",
@@ -1179,7 +1268,8 @@
       "whyWrong": "Se fosse vero, si ignorerebbe il semaforo seguendo un cartello.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L09"
     },
     {
       "id": "Q-CAN-01",
@@ -1192,7 +1282,8 @@
       "whyWrong": "Se fosse falso, si confonderebbero con i segnali permanenti.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-CAN-02",
@@ -1205,7 +1296,8 @@
       "whyWrong": "Se fosse falso, si seguirebbero indicazioni non più valide.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-CAN-03",
@@ -1218,7 +1310,8 @@
       "whyWrong": "Se fosse vero, si invaderebbe una zona pericolosa.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-CAN-04",
@@ -1231,7 +1324,8 @@
       "whyWrong": "Se fosse falso, si manterrebbe la velocità normale in una situazione anomala.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-CAN-05",
@@ -1244,7 +1338,8 @@
       "whyWrong": "Se fosse vero, lo si potrebbe superare impunemente.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-CAN-06",
@@ -1257,7 +1352,8 @@
       "whyWrong": "Se fosse falso, resterebbero divieti senza motivo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-CAN-07",
@@ -1270,7 +1366,8 @@
       "whyWrong": "Se fosse falso, si ignorerebbe l’unico percorso sicuro.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-CAN-08",
@@ -1283,7 +1380,8 @@
       "whyWrong": "Se fosse vero, si potrebbero ignorare tutti i divieti di cantiere.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-CAN-09",
@@ -1296,7 +1394,8 @@
       "whyWrong": "Se fosse falso, si sottovaluterebbe un rischio grave.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-CAN-10",
@@ -1309,7 +1408,8 @@
       "whyWrong": "Se fosse vero, si creerebbe un pericolo per operai e altri veicoli.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L10"
     },
     {
       "id": "Q-PAN-01",
@@ -1322,7 +1422,8 @@
       "whyWrong": "Se fosse falso, si leggerebbe il pannello come un segnale a sé.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-PAN-02",
@@ -1335,7 +1436,8 @@
       "whyWrong": "Se fosse falso, si penserebbe che il divieto inizi dopo 200 metri.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-PAN-03",
@@ -1348,7 +1450,8 @@
       "whyWrong": "Se fosse vero, il divieto non avrebbe più senso.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-PAN-04",
@@ -1361,7 +1464,8 @@
       "whyWrong": "Se fosse vero, si interpreterebbero simboli senza contesto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-PAN-05",
@@ -1374,7 +1478,8 @@
       "whyWrong": "Se fosse falso, si parcheggerebbe oltre il tempo consentito.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-PAN-06",
@@ -1387,7 +1492,8 @@
       "whyWrong": "Se fosse falso, si ignorerebbe il rischio di rimozione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-PAN-07",
@@ -1400,7 +1506,8 @@
       "whyWrong": "Se fosse falso, si penserebbe che il divieto finisca all’incrocio.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-PAN-08",
@@ -1413,7 +1520,8 @@
       "whyWrong": "Se fosse falso, si confonderebbe con l’estensione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-PAN-09",
@@ -1426,7 +1534,8 @@
       "whyWrong": "Se fosse vero, ogni pannello andrebbe trattato come un triangolo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-PAN-10",
@@ -1439,7 +1548,8 @@
       "whyWrong": "Se fosse falso, si applicherebbe il divieto anche a chi ne è escluso.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L11"
     },
     {
       "id": "Q-NOR-01",
@@ -1452,7 +1562,8 @@
       "whyWrong": "Se fosse falso, si potrebbe guidare in modo pericoloso senza violare regole.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-NOR-02",
@@ -1465,7 +1576,8 @@
       "whyWrong": "Se fosse vero, si potrebbe causare un incidente «avendo ragione».",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-NOR-03",
@@ -1478,7 +1590,8 @@
       "whyWrong": "Se fosse falso, si potrebbe fuggire impunemente.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-NOR-04",
@@ -1491,7 +1604,8 @@
       "whyWrong": "Se fosse vero, si legittimerebbe una grave distrazione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-NOR-05",
@@ -1504,7 +1618,8 @@
       "whyWrong": "Se fosse vero, si metterebbero in pericolo i pedoni.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-NOR-06",
@@ -1517,7 +1632,8 @@
       "whyWrong": "Se fosse falso, si ritarderebbero i soccorsi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-NOR-07",
@@ -1530,7 +1646,8 @@
       "whyWrong": "Se fosse falso, si potrebbe abbandonare il luogo dell’incidente.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-NOR-08",
@@ -1543,7 +1660,8 @@
       "whyWrong": "Se fosse falso, si potrebbe correre con la nebbia rispettando solo il cartello.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-NOR-09",
@@ -1556,7 +1674,8 @@
       "whyWrong": "Se fosse vero, si bloccherebbe la circolazione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-NOR-10",
@@ -1569,7 +1688,8 @@
       "whyWrong": "Se fosse falso, non avrebbe valore per l’assicurazione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L12"
     },
     {
       "id": "Q-VEL-01",
@@ -1582,7 +1702,8 @@
       "whyWrong": "Se fosse falso, si negherebbe il limite base dell’autostrada.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L13"
     },
     {
       "id": "Q-VEL-02",
@@ -1595,7 +1716,8 @@
       "whyWrong": "Se fosse falso, si manterrebbe 130 km/h con fondo bagnato.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L13"
     },
     {
       "id": "Q-VEL-03",
@@ -1608,7 +1730,8 @@
       "whyWrong": "Se fosse falso, si applicherebbero i limiti ordinari anche a chi ha poca esperienza.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L13"
     },
     {
       "id": "Q-VEL-04",
@@ -1621,7 +1744,8 @@
       "whyWrong": "Se fosse vero, si ignorerebbero i limiti inferiori segnalati.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L13"
     },
     {
       "id": "Q-VEL-05",
@@ -1637,7 +1761,8 @@
       "tags": [
         "v1.6.2",
         "correzione-normativa"
-      ]
+      ],
+      "lessonId": "L13"
     },
     {
       "id": "Q-VEL-06",
@@ -1650,7 +1775,8 @@
       "whyWrong": "Se fosse falso, si correrebbe a 130 km/h anche con nebbia o traffico.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L13"
     },
     {
       "id": "Q-VEL-07",
@@ -1663,7 +1789,8 @@
       "whyWrong": "Se fosse falso, si manterrebbe 110 km/h con fondo bagnato.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L13"
     },
     {
       "id": "Q-VEL-08",
@@ -1676,7 +1803,8 @@
       "whyWrong": "Se fosse falso, si applicherebbe il limite generale di 0,5 g/l.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L13"
     },
     {
       "id": "Q-VEL-09",
@@ -1689,7 +1817,8 @@
       "whyWrong": "Se fosse falso, si confonderebbe con le extraurbane principali.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L13"
     },
     {
       "id": "Q-VEL-10",
@@ -1702,7 +1831,8 @@
       "whyWrong": "Se fosse vero, si potrebbe correre a piacere in autostrada.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L13"
     },
     {
       "id": "Q-DIS-01",
@@ -1715,7 +1845,8 @@
       "whyWrong": "Se fosse falso, si userebbe la stessa distanza a 30 e a 130 km/h.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-DIS-02",
@@ -1728,7 +1859,8 @@
       "whyWrong": "Se fosse falso, si dimenticherebbe il tempo di reazione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-DIS-03",
@@ -1741,7 +1873,8 @@
       "whyWrong": "Se fosse falso, si rimarrebbe troppo vicini con aderenza ridotta.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-DIS-04",
@@ -1754,7 +1887,8 @@
       "whyWrong": "Se fosse vero, a 130 km/h non ci sarebbe spazio per fermarsi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-DIS-05",
@@ -1767,7 +1901,8 @@
       "whyWrong": "Se fosse vero, si potrebbe stare incollati al veicolo davanti.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-DIS-06",
@@ -1780,7 +1915,8 @@
       "whyWrong": "Se fosse falso, si ignorerebbe una regola specifica per i mezzi pesanti.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-DIS-07",
@@ -1793,7 +1929,8 @@
       "whyWrong": "Se fosse falso, si sottovaluterebbe il rischio di guidare affaticati.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-DIS-08",
@@ -1806,7 +1943,8 @@
       "whyWrong": "Se fosse vero, si starebbe più vicini proprio quando serve più spazio.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-DIS-09",
@@ -1819,7 +1957,8 @@
       "whyWrong": "Se fosse falso, non ci sarebbe un riferimento semplice per la distanza.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-DIS-10",
@@ -1832,7 +1971,8 @@
       "whyWrong": "Se fosse falso, si sottovaluterebbe il rischio di sbandamento.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L14"
     },
     {
       "id": "Q-SOR-01",
@@ -1845,7 +1985,8 @@
       "whyWrong": "Se fosse falso, si sorpasserebbe a destra in ogni situazione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-SOR-02",
@@ -1858,7 +1999,8 @@
       "whyWrong": "Se fosse falso, si resterebbe bloccati dietro chi svolta.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-SOR-03",
@@ -1871,7 +2013,8 @@
       "whyWrong": "Se fosse vero, si potrebbe finire contro un veicolo non visibile.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-SOR-04",
@@ -1884,7 +2027,8 @@
       "whyWrong": "Se fosse falso, si potrebbe restare bloccati sui binari.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-SOR-05",
@@ -1897,7 +2041,8 @@
       "whyWrong": "Se fosse vero, si potrebbe investire un pedone nascosto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-SOR-06",
@@ -1910,7 +2055,8 @@
       "whyWrong": "Se fosse falso, si potrebbe scontrarsi con chi sopraggiunge.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-SOR-07",
@@ -1923,7 +2069,8 @@
       "whyWrong": "Se fosse falso, si rientrerebbe troppo presto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-SOR-08",
@@ -1936,7 +2083,8 @@
       "whyWrong": "Se fosse vero, si potrebbe correre per completare la manovra.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-SOR-09",
@@ -1949,7 +2097,8 @@
       "whyWrong": "Se fosse falso, si creerebbero sorpassi a catena.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-SOR-10",
@@ -1962,7 +2111,8 @@
       "whyWrong": "Se fosse falso, non si saprebbe quando il divieto cessa.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L15"
     },
     {
       "id": "Q-DIR-01",
@@ -1975,7 +2125,8 @@
       "whyWrong": "Se fosse falso, si potrebbe causare una collisione laterale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-DIR-02",
@@ -1988,7 +2139,8 @@
       "whyWrong": "Se fosse vero, basterebbe mettere la freccia per avere via libera.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-DIR-03",
@@ -2001,7 +2153,8 @@
       "whyWrong": "Se fosse falso, si attraverserebbero più corsie in diagonale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-DIR-04",
@@ -2014,7 +2167,8 @@
       "whyWrong": "Se fosse falso, si potrebbe invertire il senso in un punto cieco.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-DIR-05",
@@ -2027,7 +2181,8 @@
       "whyWrong": "Se fosse falso, si svolterebbe dalla corsia sbagliata.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-DIR-06",
@@ -2040,7 +2195,8 @@
       "whyWrong": "Se fosse falso, gli altri si troverebbero davanti a un cambio improvviso.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-DIR-07",
@@ -2053,7 +2209,8 @@
       "whyWrong": "Se fosse vero, si ignorerebbe l’angolo cieco.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-DIR-08",
@@ -2066,7 +2223,8 @@
       "whyWrong": "Se fosse falso, si creerebbe un conflitto frontale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-DIR-09",
@@ -2079,7 +2237,8 @@
       "whyWrong": "Se fosse falso, si metterebbero in pericolo i pedoni.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-DIR-10",
@@ -2092,7 +2251,8 @@
       "whyWrong": "Se fosse falso, si segnalerebbe una manovra che non si sta facendo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L16"
     },
     {
       "id": "Q-PRE-01",
@@ -2105,7 +2265,8 @@
       "whyWrong": "Se fosse falso, non ci sarebbe una regola base per gli incroci senza segnali.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-PRE-02",
@@ -2118,7 +2279,8 @@
       "whyWrong": "Se fosse vero, si ignorerebbe la regola della destra.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-PRE-03",
@@ -2131,7 +2293,8 @@
       "whyWrong": "Se fosse falso, lo STOP non avrebbe effetto sulla precedenza.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-PRE-04",
@@ -2144,7 +2307,8 @@
       "whyWrong": "Se fosse falso, si potrebbe passare sopra un attraversamento occupato.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-PRE-05",
@@ -2157,7 +2321,8 @@
       "whyWrong": "Se fosse falso, si ritarderebbero i soccorsi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-PRE-06",
@@ -2170,7 +2335,8 @@
       "whyWrong": "Se fosse vero, si bloccherebbe la circolazione uscendo da un cortile.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-PRE-07",
@@ -2183,7 +2349,8 @@
       "whyWrong": "Se fosse falso, si taglierebbe la strada a un veicolo che non può deviare.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-PRE-08",
@@ -2196,7 +2363,8 @@
       "whyWrong": "Se fosse falso, si potrebbe passare davanti a chi viene da destra.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-PRE-09",
@@ -2209,7 +2377,8 @@
       "whyWrong": "Se fosse falso, si entrerebbe tagliando la strada a chi è già in rotatoria.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-PRE-10",
@@ -2222,7 +2391,8 @@
       "whyWrong": "Se fosse vero, si potrebbe causare un incidente avendo formalmente ragione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L17"
     },
     {
       "id": "Q-INC-01",
@@ -2235,7 +2405,8 @@
       "whyWrong": "Se fosse falso, si entrerebbe contromano nell’anello.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-INC-02",
@@ -2248,7 +2419,8 @@
       "whyWrong": "Se fosse falso, si taglierebbe la strada a chi sta già circolando.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-INC-03",
@@ -2261,7 +2433,8 @@
       "whyWrong": "Se fosse vero, si creerebbe un conflitto all’ingresso.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-INC-04",
@@ -2274,7 +2447,8 @@
       "whyWrong": "Se fosse falso, gli altri non capirebbero dove stai andando.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-INC-05",
@@ -2287,7 +2461,8 @@
       "whyWrong": "Se fosse vero, si bloccherebbe la rotatoria.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-INC-06",
@@ -2300,7 +2475,8 @@
       "whyWrong": "Se fosse falso, si creerebbe un ingorgo nell’incrocio.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-INC-07",
@@ -2313,7 +2489,8 @@
       "whyWrong": "Se fosse vero, si creerebbe una traiettoria pericolosa.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-INC-08",
@@ -2326,7 +2503,8 @@
       "whyWrong": "Se fosse falso, si arriverebbe troppo veloci in un punto critico.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-INC-09",
@@ -2339,7 +2517,8 @@
       "whyWrong": "Se fosse falso, si cambierebbe corsia all’ultimo momento.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-INC-10",
@@ -2352,7 +2531,8 @@
       "whyWrong": "Se fosse falso, non ci sarebbe una regola per le rotatorie non segnalate.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L18"
     },
     {
       "id": "Q-ING-01",
@@ -2365,7 +2545,8 @@
       "whyWrong": "Se fosse falso, si potrebbe sovraccaricare l’auto mettendo a rischio freni e stabilità.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-ING-02",
@@ -2378,7 +2559,8 @@
       "whyWrong": "Se fosse falso, si potrebbe trasportare un carico troppo lungo e instabile.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-ING-03",
@@ -2391,7 +2573,8 @@
       "whyWrong": "Se fosse vero, si potrebbe urtare chi precede o ostacolare la visibilità.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-ING-04",
@@ -2404,7 +2587,8 @@
       "whyWrong": "Se fosse falso, si potrebbe viaggiare con oggetti liberi di muoversi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-ING-05",
@@ -2417,7 +2601,8 @@
       "whyWrong": "Se fosse vero, il veicolo non sarebbe identificabile.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-ING-06",
@@ -2430,7 +2615,8 @@
       "whyWrong": "Se fosse falso, gli altri non vedrebbero il carico.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-ING-07",
@@ -2443,7 +2629,8 @@
       "whyWrong": "Se fosse vero, si viaggerebbe senza cinture e in condizioni pericolose.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-ING-08",
@@ -2456,7 +2643,8 @@
       "whyWrong": "Se fosse falso, si caricherebbe il tetto senza precauzioni.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-ING-09",
@@ -2469,7 +2657,8 @@
       "whyWrong": "Se fosse falso, si potrebbe squilibrare l’auto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-ING-10",
@@ -2482,7 +2671,8 @@
       "whyWrong": "Se fosse vero, un animale libero potrebbe distrarre o bloccare il conducente.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L19"
     },
     {
       "id": "Q-LUC-01",
@@ -2495,7 +2685,8 @@
       "whyWrong": "Se fosse falso, si circolerebbe meno visibili fuori città.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-LUC-02",
@@ -2508,7 +2699,8 @@
       "whyWrong": "Se fosse falso, si accecherebbe l’altro conducente.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-LUC-03",
@@ -2521,7 +2713,8 @@
       "whyWrong": "Se fosse falso, si abbaglierebbe chi segue.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-LUC-04",
@@ -2534,7 +2727,8 @@
       "whyWrong": "Se fosse vero, si creerebbe rumore inutile e fastidio.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-LUC-05",
@@ -2547,7 +2741,8 @@
       "whyWrong": "Se fosse falso, si entrerebbe al buio senza essere visti.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-LUC-06",
@@ -2560,7 +2755,8 @@
       "whyWrong": "Se fosse vero, si userebbero le luci sbagliate.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-LUC-07",
@@ -2573,7 +2769,8 @@
       "whyWrong": "Se fosse vero, si potrebbe parcheggiare ovunque accendendole.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-LUC-08",
@@ -2586,7 +2783,8 @@
       "whyWrong": "Se fosse falso, si potrebbe andare più veloci di quanto si vede.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-LUC-09",
@@ -2599,7 +2797,8 @@
       "whyWrong": "Se fosse falso, si userebbero solo gli anabbaglianti in ogni condizione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-LUC-10",
@@ -2612,7 +2811,8 @@
       "whyWrong": "Se fosse vero, si guiderebbe senza vedere dove si va.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L20"
     },
     {
       "id": "Q-EQU-01",
@@ -2625,7 +2825,8 @@
       "whyWrong": "Se fosse falso, si potrebbe circolare con pneumatici lisci.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-EQU-02",
@@ -2638,7 +2839,8 @@
       "whyWrong": "Se fosse falso, si resterebbe senza strumenti di segnalazione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-EQU-03",
@@ -2651,7 +2853,8 @@
       "whyWrong": "Se fosse vero, si dovrebbe installare un estintore su ogni auto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-EQU-04",
@@ -2664,7 +2867,8 @@
       "whyWrong": "Se fosse falso, si controllerebbe la pressione con un valore non attendibile.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-EQU-05",
@@ -2677,7 +2881,8 @@
       "whyWrong": "Se fosse vero, si perderebbe ancora più aderenza.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-EQU-06",
@@ -2690,7 +2895,8 @@
       "whyWrong": "Se fosse falso, si sottovaluterebbe il pericolo con la pioggia.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-EQU-07",
@@ -2703,7 +2909,8 @@
       "whyWrong": "Se fosse falso, si trascurerebbe un controllo utile anche per l’ambiente.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-EQU-08",
@@ -2716,7 +2923,8 @@
       "whyWrong": "Se fosse vero, ogni auto dovrebbe avere una ruota di scorta.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-EQU-09",
@@ -2729,7 +2937,8 @@
       "whyWrong": "Se fosse falso, si scenderebbe dall’auto senza essere visibili.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-EQU-10",
@@ -2742,7 +2951,8 @@
       "whyWrong": "Se fosse falso, si userebbero pneumatici lisci senza conseguenze.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L21"
     },
     {
       "id": "Q-SIC-01",
@@ -2755,7 +2965,8 @@
       "whyWrong": "Se fosse falso, i passeggeri dietro viaggerebbero senza protezione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-SIC-02",
@@ -2768,7 +2979,8 @@
       "whyWrong": "Se fosse falso, i bambini userebbero solo la cintura dell’auto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-SIC-03",
@@ -2781,7 +2993,8 @@
       "whyWrong": "Se fosse vero, in caso di urto il bambino non sarebbe trattenuto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-SIC-04",
@@ -2794,7 +3007,8 @@
       "whyWrong": "Se fosse falso, si lascerebbe attivo un pericolo mortale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-SIC-05",
@@ -2807,7 +3021,8 @@
       "whyWrong": "Se fosse vero, il passeggero viaggerebbe senza protezione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-SIC-06",
@@ -2820,7 +3035,8 @@
       "whyWrong": "Se fosse vero, la cintura perderebbe gran parte della sua efficacia.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-SIC-07",
@@ -2833,7 +3049,8 @@
       "whyWrong": "Se fosse falso, si regolerebbe nel modo sbagliato.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-SIC-08",
@@ -2846,7 +3063,8 @@
       "whyWrong": "Se fosse falso, si potrebbe usare un casco non idoneo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-SIC-09",
@@ -2859,7 +3077,8 @@
       "whyWrong": "Se fosse falso, la cintura non avrebbe funzione di sicurezza.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-SIC-10",
@@ -2872,7 +3091,8 @@
       "whyWrong": "Se fosse vero, in città i bambini viaggerebbero senza seggiolino.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L22"
     },
     {
       "id": "Q-DOC-01",
@@ -2885,7 +3105,8 @@
       "whyWrong": "Se fosse falso, si potrebbe conseguire prima del limite di legge.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-DOC-02",
@@ -2898,7 +3119,8 @@
       "whyWrong": "Se fosse falso, si potrebbe guidare un mezzo troppo grande.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-DOC-03",
@@ -2911,7 +3133,8 @@
       "whyWrong": "Se fosse vero, si trascurerebbero i rinnovi più frequenti dopo i 50 anni.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-DOC-04",
@@ -2924,7 +3147,8 @@
       "whyWrong": "Se fosse falso, si circolerebbe con revisione scaduta.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-DOC-05",
@@ -2937,7 +3161,8 @@
       "whyWrong": "Se fosse falso, si sbaglierebbe il calcolo delle decurtazioni.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-DOC-06",
@@ -2950,7 +3175,8 @@
       "whyWrong": "Se fosse falso, si ignorerebbe il tetto massimo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-DOC-07",
@@ -2963,7 +3189,8 @@
       "whyWrong": "Se fosse vero, si confonderebbero due documenti diversi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-DOC-08",
@@ -2976,7 +3203,8 @@
       "whyWrong": "Se fosse falso, si circolerebbe senza copertura per i danni.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-DOC-09",
@@ -2989,7 +3217,8 @@
       "whyWrong": "Se fosse vero, si cercherebbe un documento non richiesto.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-DOC-10",
@@ -3002,7 +3231,8 @@
       "whyWrong": "Se fosse falso, si sottovaluterebbero le conseguenze delle infrazioni.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L23"
     },
     {
       "id": "Q-GUI-01",
@@ -3015,7 +3245,8 @@
       "whyWrong": "Se fosse falso, si potrebbe bere di più prima di guidare.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L24"
     },
     {
       "id": "Q-GUI-02",
@@ -3028,7 +3259,8 @@
       "whyWrong": "Se fosse falso, si applicherebbe il limite generale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L24"
     },
     {
       "id": "Q-GUI-03",
@@ -3041,7 +3273,8 @@
       "whyWrong": "Se fosse vero, si potrebbe bere e guidare dopo un caffè.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L24"
     },
     {
       "id": "Q-GUI-04",
@@ -3057,7 +3290,8 @@
       "tags": [
         "v1.6.2",
         "correzione-normativa"
-      ]
+      ],
+      "lessonId": "L24"
     },
     {
       "id": "Q-GUI-05",
@@ -3070,7 +3304,8 @@
       "whyWrong": "Se fosse falso, si dovrebbe ignorare l’obbligo di attivare i soccorsi in presenza di feriti.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L24"
     },
     {
       "id": "Q-GUI-06",
@@ -3083,7 +3318,8 @@
       "whyWrong": "Se fosse falso, si chiamerebbe un numero sbagliato.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L24"
     },
     {
       "id": "Q-GUI-07",
@@ -3096,7 +3332,8 @@
       "whyWrong": "Se fosse vero, si potrebbero aggravare lesioni.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L24"
     },
     {
       "id": "Q-GUI-08",
@@ -3109,7 +3346,8 @@
       "whyWrong": "Se fosse vero, si potrebbero causare danni alla colonna vertebrale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L24"
     },
     {
       "id": "Q-GUI-09",
@@ -3122,7 +3360,8 @@
       "whyWrong": "Se fosse falso, si guiderebbe affaticati senza rischi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L24"
     },
     {
       "id": "Q-GUI-10",
@@ -3135,7 +3374,8 @@
       "whyWrong": "Se fosse falso, si potrebbe usare il telefono liberamente.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L24"
     },
     {
       "id": "Q-AMB-01",
@@ -3148,7 +3388,8 @@
       "whyWrong": "Se fosse falso, l’eco-guida non avrebbe senso.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-AMB-02",
@@ -3161,7 +3402,8 @@
       "whyWrong": "Se fosse falso, si trascurerebbe un controllo utile.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-AMB-03",
@@ -3174,7 +3416,8 @@
       "whyWrong": "Se fosse vero, si potrebbe lasciare il motore acceso a lungo.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-AMB-04",
@@ -3187,7 +3430,8 @@
       "whyWrong": "Se fosse falso, si inquinerebbero suolo e acqua.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-AMB-05",
@@ -3200,7 +3444,8 @@
       "whyWrong": "Se fosse falso, si trasporterebbero oggetti inutili senza conseguenze.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-AMB-06",
@@ -3213,7 +3458,8 @@
       "whyWrong": "Se fosse vero, si potrebbe fare rumore senza limiti.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-AMB-07",
@@ -3226,7 +3472,8 @@
       "whyWrong": "Se fosse falso, si potrebbe guidare in modo aggressivo senza costi.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-AMB-08",
@@ -3239,7 +3486,8 @@
       "whyWrong": "Se fosse falso, l’uso del trasporto pubblico non avrebbe vantaggi ambientali.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-AMB-09",
@@ -3252,7 +3500,8 @@
       "whyWrong": "Se fosse vero, si userebbe senza attenzione.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-AMB-10",
@@ -3265,7 +3514,8 @@
       "whyWrong": "Se fosse falso, l’eco-guida sarebbe solo una questione ambientale.",
       "source": "original",
       "sourceVersion": "2026.1",
-      "tags": []
+      "tags": [],
+      "lessonId": "L25"
     },
     {
       "id": "Q-STR-11",

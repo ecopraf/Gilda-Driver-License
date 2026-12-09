@@ -140,6 +140,13 @@ export async function refreshImported() {
   if (data.config?.questionImagesEnabled === false) {
     merged.questions = merged.questions.filter((question) => !question.image);
   }
+  const lessonIdByTopic = new Map(data.lessons.map((lesson) => [lesson.topic, lesson.id]));
+  const withLessonLink = (question) => {
+    if (question.lessonId && data.lessonById.has(question.lessonId)) return question;
+    const fallback = lessonIdByTopic.get(question.topic) || null;
+    return { ...question, lessonId: fallback };
+  };
+  merged.questions = merged.questions.map(withLessonLink);
   data.questions = merged.questions;
   data.questionsById = new Map(data.questions.map((question) => [question.id, question]));
   data.sourceCounts = countSources(data.questions);

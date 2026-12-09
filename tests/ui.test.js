@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answerExplanation } from '../assets/js/ui.js';
+import { answerExplanation, reviewLessonLink } from '../assets/js/ui.js';
 
 test('le domande ministeriali mostrano la risposta ufficiale, non una finta spiegazione', () => {
   const html = answerExplanation({
@@ -19,4 +19,11 @@ test('le domande originali mostrano la spiegazione didattica', () => {
   });
   assert.match(html, /Spiegazione didattica verificabile/);
   assert.doesNotMatch(html, /Risposta ufficiale/);
+});
+
+test('le domande collegate a un modulo mostrano il pulsante di ripasso', () => {
+  const html = reviewLessonLink({ lessonId: 'L17' });
+  assert.match(html, /Ripassa il modulo/);
+  assert.match(html, /#\/lezione\/L17/);
+  assert.equal(reviewLessonLink({}), '');
 });

@@ -183,6 +183,16 @@ test('ogni domanda ha campi validi e spiegazione verificabile', () => {
   }
 });
 
+test('tutte le domande originali sono collegate alla lezione del loro argomento', () => {
+  const lessonByTopic = new Map(lessons.map((lesson) => [lesson.topic, lesson.id]));
+  assert.equal(bank.questions.length, 305);
+  for (const question of bank.questions) {
+    assert.ok(question.lessonId, `${question.id}: lessonId mancante`);
+    assert.equal(question.lessonId, lessonByTopic.get(question.topic), `${question.id}: lezione non coerente con ${question.topic}`);
+    assert.ok(lessons.some((lesson) => lesson.id === question.lessonId), `${question.id}: lezione inesistente`);
+  }
+});
+
 test('non ci sono domande duplicate nel testo', () => {
   const texts = bank.questions.map((question) => question.question.trim().toLowerCase());
   assert.equal(new Set(texts).size, texts.length);
