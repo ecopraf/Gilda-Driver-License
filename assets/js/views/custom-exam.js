@@ -14,7 +14,7 @@ export async function render() {
         <div>
           <div class="hero__greeting">Simulazione personalizzata</div>
           <h1>Allenati sulle regole che vuoi rinforzare.</h1>
-          <p>Scegli argomenti, numero di domande e durata. La soglia resta quella dell’esame: massimo 3 errori. Questa prova non sostituisce la simulazione ministeriale da 30 domande e 20 minuti.</p>
+          <p>Scegli un argomento, il numero di domande e la durata. La soglia resta quella dell’esame: massimo 3 errori. Questa prova non sostituisce la simulazione ministeriale da 30 domande e 20 minuti.</p>
           <div class="row" style="gap:10px;flex-wrap:wrap">
             <a class="btn btn--ghost" href="#/esame">${icon('award', 16)} Torna all’esame completo</a>
             ${active ? `<a class="btn btn--soft" href="#/esame/run">${icon('play', 16)} Riprendi la prova in corso</a>` : ''}
@@ -174,6 +174,6 @@ export async function render() {
   return {
     node,
     title: 'Simulazione personalizzata',
-    subtitle: 'Scegli argomenti, domande e tempo'
+    subtitle: 'Scegli argomento, domande e tempo'
   };
 }
