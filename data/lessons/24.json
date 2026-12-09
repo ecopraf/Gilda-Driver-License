@@ -49,7 +49,7 @@
       "id": "s3",
       "kind": "key",
       "title": "Sostanze stupefacenti e farmaci",
-      "html": "<p>Guidare sotto l’effetto di sostanze stupefacenti è vietato e sanzionato penalmente. La riforma del 2024 ha reso punibile la guida <strong>dopo l’assunzione</strong> di sostanze, con accertamenti specifici. Anche alcuni farmaci (antistaminici, sedativi, alcuni antidolorifici) possono ridurre i riflessi: leggi il foglietto illustrativo e chiedi al medico.</p><p>Caffè, doccia fredda e aria aperta <strong>non</strong> eliminano l’alcol. Solo il tempo lo fa, e non in modo prevedibile. Se hai bevuto, non guidare.</p>"
+      "html": "<p>Guidare sotto l’effetto di sostanze stupefacenti è vietato e sanzionato penalmente. La riforma del 2024 ha reso punibile la guida <strong>dopo l’assunzione</strong> di sostanze. La Corte costituzionale, con la <strong>sentenza n. 10/2026</strong>, ha però precisato che non basta una positività qualsiasi né un’assunzione remota: deve essere accertata, in un arco temporale ragionevolmente vicino alla guida, la presenza nei liquidi corporei di quantità della sostanza che, per qualità e quantità e secondo le conoscenze scientifiche, siano <strong>generalmente idonee ad alterare le capacità psico-fisiche di un assuntore medio</strong> e a creare pericolo per la circolazione. Non è necessario dimostrare l’alterazione effettiva del singolo conducente, ma la sola presenza di tracce non basta.</p><p>Anche alcuni farmaci (antistaminici, sedativi, alcuni antidolorifici) possono ridurre i riflessi: leggi il foglietto illustrativo e chiedi al medico. Caffè, doccia fredda e aria aperta <strong>non</strong> eliminano l’alcol: solo il tempo lo fa, e non in modo prevedibile. Se hai bevuto, non guidare.</p>"
     },
     {
       "id": "s4",
@@ -79,7 +79,7 @@
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«Il limite di 0,5 vale per tutti»: <strong>falso</strong>. Per neopatentati e under 21 è zero.</li><li>«Con un caffè forte si smaltisce l’alcol»: <strong>falso</strong>. Serve solo tempo.</li><li>«Se un ferito è cosciente posso dargli da bere»: <strong>falso</strong>. Non va dato da bere.</li><li>«Bisogna sempre togliere il casco a un motociclista incidentato»: <strong>falso</strong>. Solo se indispensabile e con cautela.</li></ul>"
+      "html": "<ul><li>«Il limite di 0,5 vale per tutti»: <strong>falso</strong>. Per neopatentati e under 21 è zero.</li><li>«Con un caffè forte si smaltisce l’alcol»: <strong>falso</strong>. Serve solo tempo.</li><li>«Se un ferito è cosciente posso dargli da bere»: <strong>falso</strong>. Non va dato da bere.</li><li>«Bisogna sempre togliere il casco a un motociclista incidentato»: <strong>falso</strong>. Solo se indispensabile e con cautela.</li><li>«Basta una traccia di sostanza nel corpo per essere puniti»: <strong>falso</strong>. La sentenza 10/2026 richiede quantità generalmente idonee ad alterare le capacità di guida, in un arco temporale vicino alla guida.</li></ul>"
     },
     {
       "id": "s7",
@@ -91,7 +91,7 @@
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Limite generale 0,5 g/l; zero per neopatentati, under 21 e professionali.</li><li>Sostanze stupefacenti: guida vietata, sanzioni penali.</li><li>Primo soccorso: proteggere, avvisare il 112, soccorrere.</li><li>Non spostare i feriti se non c’è pericolo; non togliere il casco se non necessario.</li><li>Neve, ghiaccio e vento: distanze maggiori, manovre dolci e luci adeguate.</li></ul>"
+      "html": "<ul><li>Limite generale 0,5 g/l; zero per neopatentati, under 21 e professionali.</li><li>Sostanze stupefacenti: guida vietata e sanzionata penalmente; non basta una positività qualsiasi, serve una quantità idonea ad alterare le capacità di guida (Corte cost. 10/2026).</li><li>Primo soccorso: proteggere, avvisare il 112, soccorrere.</li><li>Non spostare i feriti se non c’è pericolo; non togliere il casco se non necessario.</li><li>Neve, ghiaccio e vento: distanze maggiori, manovre dolci e luci adeguate.</li></ul>"
     }
   ],
   "miniQuiz": [
@@ -116,12 +116,17 @@
       "label": "Portale dell’Automobilista — manuale e quiz ufficiali",
       "url": "https://www.portaledellautomobilista.it/",
       "type": "istituzionale"
+    },
+    {
+      "label": "Corte costituzionale, sentenza n. 10/2026 (comunicato del 29 gennaio 2026)",
+      "url": "https://www.cortecostituzionale.it/uploads/release/697b5455f33f9.pdf",
+      "type": "giurisprudenza"
     }
   ],
   "audit": {
     "status": "reviewed",
     "verifiedAt": "2026-12-08",
     "normativeCutoff": "2026-12-08",
-    "notes": "Verificati limiti alcolici, neopatentati/under 21, sostanze stupefacenti e sequenza P-A-S."
+    "notes": "Verificati limiti alcolici, neopatentati/under 21, sostanze stupefacenti (art. 187 CdS e Corte cost. 10/2026) e sequenza P-A-S."
   }
 }

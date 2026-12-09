@@ -2,7 +2,7 @@ import { data, topicLabel } from '../data.js';
 import { store, answerQuestion, saveQuizSession, toggleFlag } from '../store.js';
 import { buildQuiz, summarizeQuiz, QUIZ_MODES } from '../core/quiz.js';
 import { icon } from '../icons.js';
-import { el, escapeHtml, toast, progressBar, ring, sourceBadge, difficultyLabel, emptyState, reviewLessonLink } from '../ui.js';
+import { el, escapeHtml, toast, progressBar, ring, sourceBadge, difficultyLabel, emptyState, reviewLessonLink, answerExplanation } from '../ui.js';
 import { formatElapsed, pct } from '../core/format.js';
 
 function retryIds() {
@@ -132,7 +132,7 @@ export async function render({ params, query }) {
             Risposta data: <strong>${given ? 'VERO' : 'FALSO'}</strong>
             ${correct ? '' : ` · Risposta corretta: <strong>${question.answer ? 'VERO' : 'FALSO'}</strong>`}
           </div>
-          <p>${escapeHtml(question.explanation)}</p>
+          ${answerExplanation(question)}
           ${question.whyWrong ? `<div class="feedback__why"><strong>Perché l’altra opzione non va bene:</strong> ${escapeHtml(question.whyWrong)}</div>` : ''}
           ${reviewLessonLink(question)}
         </div>
@@ -194,7 +194,7 @@ export async function render({ params, query }) {
                   <div class="review-item__q">${escapeHtml(question.question)}</div>
                   <div class="review-item__row"><b>La tua risposta</b> <span class="badge badge--danger">${given === null ? 'Non data' : given ? 'VERO' : 'FALSO'}</span></div>
                   <div class="review-item__row"><b>Risposta corretta</b> <span class="badge badge--success">${question.answer ? 'VERO' : 'FALSO'}</span></div>
-                  <p class="small muted" style="margin:8px 0 0">${escapeHtml(question.explanation)}</p>
+                  ${answerExplanation(question)}
                   <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${sourceBadge(question)}<span class="badge">${escapeHtml(topicLabel(question.topic))}</span>${reviewLessonLink(question)}</div>
                 </div>`).join('')}
             </div>

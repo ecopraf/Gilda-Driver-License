@@ -1630,11 +1630,14 @@
       "question": "Nei primi 12 mesi i neopatentati possono guidare auto con potenza massima superiore a 105 kW.",
       "image": null,
       "answer": false,
-      "explanation": "Nei primi 12 mesi il limite di potenza massima per le autovetture è 105 kW; il rapporto di 75 kW/t vale per i primi tre anni.",
-      "whyWrong": "Se fosse vero, si ignorerebbe una limitazione prevista per i neopatentati.",
+      "explanation": "Per le patenti B conseguite dal 14 dicembre 2024, il limite massimo di 105 kW per le autovetture M1 si applica per i primi tre anni, non soltanto per i primi dodici mesi. Si applica inoltre il limite di 75 kW per tonnellata.",
+      "whyWrong": "Se fosse vero, si potrebbe guidare per dodici mesi un’auto oltre i 105 kW, ignorando il limite triennale previsto per i neopatentati.",
       "source": "original",
-      "sourceVersion": "2026.1",
-      "tags": []
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.2",
+        "correzione-normativa"
+      ]
     },
     {
       "id": "Q-VEL-06",
@@ -3047,11 +3050,14 @@
       "question": "Guidare dopo aver assunto sostanze stupefacenti è vietato.",
       "image": null,
       "answer": true,
-      "explanation": "La guida dopo l’assunzione di sostanze è sanzionata penalmente.",
-      "whyWrong": "Se fosse falso, si potrebbe guidare sotto effetto di droghe.",
+      "explanation": "La guida dopo l’assunzione di sostanze stupefacenti è sanzionata penalmente (art. 187 CdS). La Corte costituzionale, con la sentenza n. 10/2026, ha precisato che non basta una positività qualsiasi: deve essere accertata, in un arco temporale vicino alla guida, la presenza nei liquidi corporei di quantità della sostanza generalmente idonee ad alterare le capacità di un assuntore medio e a creare pericolo per la circolazione. Non serve provare l’alterazione effettiva del singolo conducente.",
+      "whyWrong": "Se fosse falso, si potrebbe guidare dopo aver assunto droghe senza violare l’art. 187, anche quando la sostanza è ancora idonea a compromettere la guida.",
       "source": "original",
-      "sourceVersion": "2026.1",
-      "tags": []
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.2",
+        "correzione-normativa"
+      ]
     },
     {
       "id": "Q-GUI-05",

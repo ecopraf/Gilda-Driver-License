@@ -100,6 +100,35 @@ test('le correzioni normative 1.6.1 sono applicate', () => {
   assert.equal(q6.answer, true);
 });
 
+test('le correzioni normative 1.6.2 sono applicate', () => {
+  const lesson = (id) => lessons.find((item) => item.id === id);
+  const text = (id) => lesson(id).sections.map((section) => section.html || '').join(' ');
+
+  const l24 = text('L24');
+  assert.match(l24, /sentenza n\. 10\/2026/);
+  assert.match(l24, /liquidi corporei/);
+  assert.match(l24, /assuntore medio/);
+  assert.match(l24, /non basta una positività qualsiasi/);
+  assert.ok(lesson('L24').references.some((ref) => /10\/2026/.test(ref.label)));
+
+  const l23 = text('L23');
+  assert.match(l23, /4\.250 kg/);
+  assert.match(l23, /almeno due anni/);
+  assert.match(l23, /senza rimorchio/);
+  assert.match(l23, /trasporto di merci/);
+  assert.match(l23, /batterie o dei serbatoi/);
+
+  const qVel = bank.questions.find((question) => question.id === 'Q-VEL-05');
+  assert.match(qVel.explanation, /primi tre anni/);
+  assert.match(qVel.explanation, /non soltanto per i primi dodici mesi/);
+  assert.doesNotMatch(qVel.explanation, /Nei primi 12 mesi il limite di potenza massima/);
+
+  const qGui = bank.questions.find((question) => question.id === 'Q-GUI-04');
+  assert.match(qGui.explanation, /10\/2026/);
+  assert.match(qGui.explanation, /liquidi corporei/);
+  assert.match(qGui.explanation, /assuntore medio/);
+});
+
 test('la banca ufficiale contiene il listato A/B aggiornato', () => {
   assert.equal(official.source, 'official');
   assert.match(official.sourceVersion, /17\/09\/2026/);

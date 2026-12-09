@@ -187,6 +187,18 @@ export function reviewLessonLink(question) {
   return `<a class="btn btn--ghost btn--sm" href="#/lezione/${encodeURIComponent(question.lessonId)}">${icon('book', 14)} Ripassa il modulo</a>`;
 }
 
+export function answerExplanation(question) {
+  const source = String(question?.source || 'original');
+  if (source === 'official' || source === 'ministeriale' || source === 'ufficiale') {
+    return `<div class="answer-note">
+      <div class="answer-note__title">${icon('shield', 14)} Risposta ufficiale</div>
+      <p>La risposta corretta è quella del listato ministeriale. Il listato non contiene una spiegazione didattica: per capire il perché, ripassa il modulo collegato.</p>
+    </div>`;
+  }
+  const explanation = String(question?.explanation || '').trim();
+  return explanation ? `<p>${escapeHtml(explanation)}</p>` : '';
+}
+
 export function emptyState({ iconName = 'sparkles', title = '', text = '', action = '' } = {}) {
   return `
     <div class="empty">

@@ -1,7 +1,7 @@
 import { data, getQuestion, topicLabel } from '../data.js';
 import { store, startLesson, saveLessonScroll, completeLesson, toggleFavorite, isFavorite, answerQuestion } from '../store.js';
 import { icon } from '../icons.js';
-import { el, escapeHtml, toast, progressBar, sourceBadge, difficultyLabel, reviewLessonLink } from '../ui.js';
+import { el, escapeHtml, toast, progressBar, sourceBadge, difficultyLabel, reviewLessonLink, answerExplanation } from '../ui.js';
 import { diagramSVG, hasDiagram } from '../diagrams.js';
 import { signVisual } from '../sign-visual.js';
 import { openSign } from './signs.js';
@@ -136,7 +136,7 @@ function mountMiniQuiz(container, questions, lesson) {
         <div class="feedback ${correct ? 'feedback--ok' : 'feedback--ko'}">
           <div class="feedback__head">${icon(correct ? 'check' : 'x', 18)} ${correct ? 'Risposta corretta' : 'Risposta sbagliata'}</div>
           <div class="feedback__answer">La risposta giusta è <strong>${question.answer ? 'VERO' : 'FALSO'}</strong>.</div>
-          <p>${escapeHtml(question.explanation)}</p>
+          ${answerExplanation(question)}
           ${question.whyWrong ? `<div class="feedback__why"><strong>Perché l’altra risposta non va bene:</strong> ${escapeHtml(question.whyWrong)}</div>` : ''}
           ${reviewLessonLink(question)}
         </div>

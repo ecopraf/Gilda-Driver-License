@@ -2,7 +2,7 @@ import { data, topicLabel } from '../data.js';
 import { store } from '../store.js';
 import { evaluateExam, Countdown } from '../core/exam.js';
 import { icon } from '../icons.js';
-import { el, escapeHtml, ring, progressBar, emptyState, sourceBadge, difficultyLabel, reviewLessonLink } from '../ui.js';
+import { el, escapeHtml, ring, progressBar, emptyState, sourceBadge, difficultyLabel, reviewLessonLink, answerExplanation } from '../ui.js';
 import { formatDuration, formatElapsed, pct } from '../core/format.js';
 import { formatDateTime } from '../core/date.js';
 import { readActive, readResult, questionFromId } from './exam-session.js';
@@ -26,7 +26,7 @@ function introView() {
         <div>
           <div class="hero__greeting">Simulazione d’esame</div>
           <h1>Il formato dell’esame, spiegato bene.</h1>
-          <p>30 domande vero/falso, 20 minuti e massimo 3 errori. Nessun suggerimento durante la prova: stesso formato e stessa soglia della prova di teoria.</p>
+          <p>30 domande vero/falso, 20 minuti e massimo 3 errori. Nessun suggerimento durante la prova: formato e soglia della prova di teoria. La selezione è bilanciata a scopo didattico e non riproduce il generatore ministeriale.</p>
           <div class="row" style="gap:10px;flex-wrap:wrap">
             <a class="btn btn--primary" href="#/esame/run">${icon('play', 17)} ${active && activeQuestions.length ? 'Riprendi la simulazione' : 'Inizia la simulazione'}</a>
             <a class="btn btn--ghost" href="#/allenati">${icon('target', 17)} Prima allenati</a>
@@ -50,12 +50,12 @@ function introView() {
           <div class="card__head">
             <div>
               <div class="card__title">Come funziona</div>
-              <div class="card__sub">Formato e soglia conformi alla prova</div>
+              <div class="card__sub">Formato e soglia della prova, selezione didattica</div>
             </div>
             ${icon('shield', 20)}
           </div>
           <ul class="small" style="padding-left:1.1em;color:var(--text-soft)">
-            <li>Le 30 domande sono estratte casualmente, senza ripetizioni nella stessa prova.</li>
+            <li>Le 30 domande sono estratte casualmente, senza ripetizioni e con un bilanciamento didattico tra VERO e FALSO.</li>
             <li>Puoi rispondere, cambiare idea e tornare alle domande precedenti.</li>
             <li>Le domande senza risposta contano come <strong>errori</strong>: rispondi sempre.</li>
             <li>Con <strong>4 errori</strong> l’esame non è superato. Con 3 errori sei promossa.</li>
@@ -191,7 +191,7 @@ function resultView(id) {
                 <div class="review-item__q">${escapeHtml(question.question)}</div>
                 <div class="review-item__row"><b>La tua risposta</b> <span class="badge ${unanswered ? 'badge--warn' : 'badge--danger'}">${unanswered ? 'Non data' : given ? 'VERO' : 'FALSO'}</span></div>
                 <div class="review-item__row"><b>Risposta corretta</b> <span class="badge badge--success">${question.answer ? 'VERO' : 'FALSO'}</span></div>
-                <p class="small muted" style="margin:8px 0 0">${escapeHtml(question.explanation)}</p>
+                ${answerExplanation(question)}
                 ${question.whyWrong ? `<p class="tiny muted" style="margin:6px 0 0"><strong>Perché l’altra opzione non va bene:</strong> ${escapeHtml(question.whyWrong)}</p>` : ''}
                 <div style="margin-top:8px">${reviewLessonLink(question)}</div>
                 <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">

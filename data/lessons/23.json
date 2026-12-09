@@ -63,13 +63,13 @@
       "id": "s9",
       "kind": "concept",
       "title": "Rimorchio e patente B",
-      "html": "<p>Con la patente B puoi trainare un rimorchio di massa massima fino a <strong>750 kg</strong>. Se il rimorchio supera 750 kg, non basta la patente B: serve il codice armonizzato <strong>B96</strong>, che consente un complesso fino a 4.250 kg, oppure la patente <strong>BE</strong>, che consente un rimorchio fino a 3.500 kg e un complesso superiore a 4.250 kg.</p><p>Controlla sempre la massa massima autorizzata del veicolo, del rimorchio e del complesso: non è la stessa cosa del peso effettivo. Un carico o un rimorchio troppo pesante cambia frenata, stabilità e consumi.</p>"
+      "html": "<p>Con la patente B puoi trainare un rimorchio di massa massima fino a <strong>750 kg</strong>. Se il rimorchio supera 750 kg, non basta la patente B: serve il codice armonizzato <strong>B96</strong>, che consente un complesso fino a 4.250 kg, oppure la patente <strong>BE</strong>, che consente un rimorchio fino a 3.500 kg e un complesso superiore a 4.250 kg.</p><p><strong>Deroga dei 4.250 kg.</strong> Con la patente B posseduta da <strong>almeno due anni</strong> puoi guidare veicoli <strong>isolati, senza rimorchio</strong>, destinati al <strong>trasporto di merci</strong>, con massa massima fino a 4.250 kg, ma solo se sono alimentati con <strong>combustibili alternativi</strong> (elettrico, idrogeno, GNC, GPL) e se l’eccesso rispetto a 3.500 kg dipende dal peso delle <strong>batterie o dei serbatoi</strong>, non da una maggiore capacità di carico. Non è una deroga per qualsiasi veicolo elettrico o per le autovetture: controlla la carta di circolazione e le condizioni dell’art. 116 CdS.</p><p>Controlla sempre la massa massima autorizzata del veicolo, del rimorchio e del complesso: non è la stessa cosa del peso effettivo. Un carico o un rimorchio troppo pesante cambia frenata, stabilità e consumi.</p>"
     },
     {
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>. Il limite generale è 3,5 t; esistono deroghe specifiche per alcuni veicoli elettrici o a combustibili alternativi fino a 4,25 t, con condizioni e annotazioni previste dalla legge.</li><li>«Se i punti vanno a zero la patente è revocata»: <strong>falso</strong>. Scatta la revisione con nuovo esame; la revoca è un provvedimento diverso.</li><li>«Con 18 punti, dopo due anni senza infrazioni ne guadagno solo 2»: <strong>falso</strong>. Il punteggio viene ripristinato a 20.</li></ul>"
+      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>. Il limite generale è 3,5 t. La deroga a 4,25 t vale solo per veicoli merci isolati, senza rimorchio, a combustibili alternativi, con patente B da almeno due anni e se l’eccesso di massa deriva da batterie o serbatoi, non dal carico.</li><li>«Se i punti vanno a zero la patente è revocata»: <strong>falso</strong>. Scatta la revisione con nuovo esame; la revoca è un provvedimento diverso.</li><li>«Con 18 punti, dopo due anni senza infrazioni ne guadagno solo 2»: <strong>falso</strong>. Il punteggio viene ripristinato a 20.</li></ul>"
     },
     {
       "id": "s7",
@@ -81,7 +81,7 @@
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Patente B: 18 anni, 3,5 t, 9 posti.</li><li>Validità 10/5/3/2 anni in base all’età.</li><li>20 punti iniziali, massimo 30. Zero punti = revisione della patente con nuovo esame, non revoca automatica.</li><li>Sotto 20 punti: dopo due anni senza infrazioni si torna a 20; da 20 in su: +2 ogni due anni fino a 30.</li><li>Revisione del veicolo: dopo 4 anni, poi ogni 2.</li><li>A bordo: patente, libretto, assicurazione valida; bollo pagato.</li></ul>"
+      "html": "<ul><li>Patente B: 18 anni, 3,5 t, 9 posti.</li><li>Validità 10/5/3/2 anni in base all’età.</li><li>20 punti iniziali, massimo 30. Zero punti = revisione della patente con nuovo esame, non revoca automatica.</li><li>Sotto 20 punti: dopo due anni senza infrazioni si torna a 20; da 20 in su: +2 ogni due anni fino a 30.</li><li>Deroga 4,25 t: solo merci, senza rimorchio, combustibili alternativi, patente B da almeno 2 anni, eccesso dovuto a batterie o serbatoi.</li><li>Revisione del veicolo: dopo 4 anni, poi ogni 2.</li><li>A bordo: patente, libretto, assicurazione valida; bollo pagato.</li></ul>"
     }
   ],
   "miniQuiz": [
@@ -112,6 +112,6 @@
     "status": "reviewed",
     "verifiedAt": "2026-12-08",
     "normativeCutoff": "2026-12-08",
-    "notes": "Verificati patente B, validità, punti e documenti; zero punti = revisione con nuovo esame, recupero sotto 20 e bonus; precisata la deroga 4,25 t per veicoli alternativi."
+    "notes": "Verificati patente B, validità, punti e documenti; zero punti = revisione con nuovo esame, recupero sotto 20 e bonus; precisate le condizioni della deroga 4,25 t (merci, senza rimorchio, combustibili alternativi, B da 2 anni, eccesso per batterie/serbatoi)."
   }
 }
