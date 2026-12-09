@@ -24,9 +24,9 @@ function introView() {
     <div class="stack stack--lg">
       <section class="hero">
         <div>
-          <div class="hero__greeting">Simulatore ministeriale</div>
-          <h1>L’esame, come sarà davvero.</h1>
-          <p>30 domande vero/falso, 20 minuti e massimo 3 errori. Nessun suggerimento durante la prova: solo tu e le domande, come in Motorizzazione.</p>
+          <div class="hero__greeting">Simulazione d’esame</div>
+          <h1>Il formato dell’esame, spiegato bene.</h1>
+          <p>30 domande vero/falso, 20 minuti e massimo 3 errori. Nessun suggerimento durante la prova: stesso formato e stessa soglia della prova di teoria.</p>
           <div class="row" style="gap:10px;flex-wrap:wrap">
             <a class="btn btn--primary" href="#/esame/run">${icon('play', 17)} ${active && activeQuestions.length ? 'Riprendi la simulazione' : 'Inizia la simulazione'}</a>
             <a class="btn btn--ghost" href="#/allenati">${icon('target', 17)} Prima allenati</a>
@@ -50,7 +50,7 @@ function introView() {
           <div class="card__head">
             <div>
               <div class="card__title">Come funziona</div>
-              <div class="card__sub">Regole identiche alla prova di teoria</div>
+              <div class="card__sub">Formato e soglia conformi alla prova</div>
             </div>
             ${icon('shield', 20)}
           </div>
@@ -63,6 +63,7 @@ function introView() {
             <li>Durante la prova non vedrai spiegazioni né feedback.</li>
           </ul>
           <div class="notice" style="margin-top:6px">${icon('info', 16)}<span>Il timer parte quando inizi. Se chiudi o ricarichi la pagina, puoi riprendere la prova dal tempo rimasto.</span></div>
+          <p class="tiny muted" style="margin:10px 0 0">La simulazione rispetta formato e soglia di superamento. L’estrazione è casuale dal listato: non replichiamo una distribuzione per argomento non pubblicata dal Ministero.</p>
         </div>
 
         <div class="card">
