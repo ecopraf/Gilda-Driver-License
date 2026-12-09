@@ -62,7 +62,7 @@ test('esporta e importa un backup completo', () => {
     state.sessions.push({ id: 's1', type: 'quiz', total: 5, correct: 4, at: new Date().toISOString() });
     state.questionStats.Q1 = {
       seen: 1, correct: 1, wrong: 0, lastCorrect: true, flagged: false, lastSeen: new Date().toISOString(),
-      srs: { ease: 2.5, intervalDays: 1, repetitions: 1, lapses: 0, dueAt: new Date(Date.now() + 86400000).toISOString(), state: 'learning' }
+      srs: { ease: 2.5, intervalDays: 1, repetitions: 1, lapses: 0, dueAt: new Date(Date.now() + 86400000).toISOString(), state: 'learning', confidence: 'high', lastConfidence: 'medium' }
     };
   });
   const text = store.exportText();
@@ -70,6 +70,7 @@ test('esporta e importa un backup completo', () => {
   assert.equal(parsed.app, APP_ID);
   assert.equal(parsed.state.profile.name, 'Gilda');
   assert.equal(parsed.state.questionStats.Q1.srs.intervalDays, 1);
+  assert.equal(parsed.state.questionStats.Q1.srs.confidence, 'high');
 
   const other = createStore({ storage: memoryStorage() });
   const result = other.importText(text);
@@ -78,6 +79,8 @@ test('esporta e importa un backup completo', () => {
   assert.equal(other.state.sessions.length, 1);
   assert.equal(other.state.questionStats.Q1.srs.state, 'learning');
   assert.equal(other.state.questionStats.Q1.srs.intervalDays, 1);
+  assert.equal(other.state.questionStats.Q1.srs.confidence, 'high');
+  assert.equal(other.state.questionStats.Q1.srs.lastConfidence, 'medium');
 });
 
 test('rifiuta backup non validi', () => {

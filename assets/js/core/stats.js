@@ -1,6 +1,6 @@
 import { dayKey, isYesterday, lastNDays } from './date.js';
 import { clamp } from './format.js';
-import { dueCount, reviewSrs } from './srs.js';
+import { applyConfidence, dueCount, reviewSrs } from './srs.js';
 
 export const MASTERY = {
   new: { id: 'new', label: 'Da iniziare', tone: 'muted', hint: 'Nessuna domanda svolta su questo argomento.' },
@@ -58,6 +58,13 @@ export function recordAnswer(state, question, isCorrect, ts = Date.now(), { resp
   state.activity[day] = activity;
 
   touchDay(state, ts);
+  return state;
+}
+
+export function recordConfidence(state, question, confidence, ts = Date.now()) {
+  const stat = state.questionStats[question.id];
+  if (!stat?.srs) return state;
+  stat.srs = applyConfidence(stat.srs, confidence, { now: ts });
   return state;
 }
 

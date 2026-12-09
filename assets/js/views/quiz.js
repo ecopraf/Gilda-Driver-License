@@ -1,8 +1,8 @@
 import { data, topicLabel } from '../data.js';
-import { store, answerQuestion, saveQuizSession, toggleFlag } from '../store.js';
+import { store, answerQuestion, rateQuestion, saveQuizSession, toggleFlag } from '../store.js';
 import { buildQuiz, summarizeQuiz, QUIZ_MODES } from '../core/quiz.js';
 import { icon } from '../icons.js';
-import { el, escapeHtml, toast, progressBar, ring, sourceBadge, difficultyLabel, emptyState, reviewLessonLink, answerExplanation } from '../ui.js';
+import { el, escapeHtml, toast, progressBar, ring, sourceBadge, difficultyLabel, emptyState, reviewLessonLink, answerExplanation, confidencePicker } from '../ui.js';
 import { formatElapsed, pct } from '../core/format.js';
 import { reviewLabel } from '../core/srs.js';
 
@@ -144,6 +144,7 @@ export async function render({ params, query }) {
           </div>
           ${answerExplanation(question)}
           ${scheduleNote(question)}
+          ${confidencePicker(store.state.questionStats[question.id]?.srs, { correct })}
           ${question.whyWrong ? `<div class="feedback__why"><strong>Perché l’altra opzione non va bene:</strong> ${escapeHtml(question.whyWrong)}</div>` : ''}
           ${reviewLessonLink(question)}
         </div>
@@ -248,6 +249,12 @@ export async function render({ params, query }) {
       answer(choice.dataset.choice === 'true');
       return;
     }
+    const confidence = event.target.closest('[data-confidence]');
+    if (confidence) {
+      rateQuestion(currentQuestion(), confidence.dataset.confidence);
+      drawQuestion();
+      return;
+    }
     if (event.target.closest('[data-next]')) next();
   });
 
@@ -259,6 +266,7 @@ export async function render({ params, query }) {
 
   const onKey = (event) => {
     if (event.target.matches('input, textarea, select')) return;
+    if (event.target.closest('[data-confidence]')) return;
     const key = event.key.toLowerCase();
     const question = currentQuestion();
     const isAnswered = typeof answers.get(question.id) === 'boolean';

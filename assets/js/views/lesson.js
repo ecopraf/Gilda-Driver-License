@@ -1,7 +1,7 @@
 import { data, getQuestion, topicLabel } from '../data.js';
-import { store, startLesson, saveLessonScroll, completeLesson, toggleFavorite, isFavorite, answerQuestion } from '../store.js';
+import { store, startLesson, saveLessonScroll, completeLesson, toggleFavorite, isFavorite, answerQuestion, rateQuestion } from '../store.js';
 import { icon } from '../icons.js';
-import { el, escapeHtml, toast, progressBar, sourceBadge, difficultyLabel, reviewLessonLink, answerExplanation } from '../ui.js';
+import { el, escapeHtml, toast, progressBar, sourceBadge, difficultyLabel, reviewLessonLink, answerExplanation, confidencePicker } from '../ui.js';
 import { diagramSVG, hasDiagram } from '../diagrams.js';
 import { signVisual } from '../sign-visual.js';
 import { openSign } from './signs.js';
@@ -146,6 +146,7 @@ function mountMiniQuiz(container, questions, lesson) {
           <div class="feedback__answer">La risposta giusta è <strong>${question.answer ? 'VERO' : 'FALSO'}</strong>.</div>
           ${answerExplanation(question)}
           ${scheduleNote(question)}
+          ${confidencePicker(store.state.questionStats[question.id]?.srs, { correct })}
           ${question.whyWrong ? `<div class="feedback__why"><strong>Perché l’altra risposta non va bene:</strong> ${escapeHtml(question.whyWrong)}</div>` : ''}
           ${reviewLessonLink(question)}
         </div>
@@ -165,6 +166,12 @@ function mountMiniQuiz(container, questions, lesson) {
       answerQuestion(question, value === question.answer, { responseMs });
       draw();
       questionStartedAt = Date.now();
+      return;
+    }
+    const confidence = event.target.closest('[data-confidence]');
+    if (confidence) {
+      rateQuestion(questions[index], confidence.dataset.confidence);
+      draw();
       return;
     }
     if (event.target.closest('[data-next]')) {

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  newSrs, normalizeSrs, reviewSrs, isDue, dueEntries, dueCount, dueQuestionIds,
-  nextDueAt, scheduledCount, reviewLabel, SRS
+  newSrs, normalizeSrs, reviewSrs, applyConfidence, confidenceLabel, CONFIDENCE,
+  isDue, dueEntries, dueCount, dueQuestionIds, nextDueAt, scheduledCount, reviewLabel, SRS
 } from '../assets/js/core/srs.js';
 import { normalizeState } from '../assets/js/core/storage.js';
 
@@ -119,4 +119,71 @@ test('normalizeState migra le vecchie statistiche al ripasso programmato', () =>
   assert.equal(state.questionStats.Q1.srs.state, 'relearning');
   assert.equal(state.questionStats.Q1.srs.lapses, 1);
   assert.ok(Date.parse(state.questionStats.Q1.srs.dueAt) >= NOW);
+});
+
+
+test('la sicurezza esplicita calibra l’intervallo senza duplicare la risposta', () => {
+  const base = {
+    ease: 2.5, intervalDays: 10, repetitions: 3, lapses: 0,
+    dueAt: new Date(NOW + 10 * DAY).toISOString(), lastReviewedAt: new Date(NOW).toISOString(),
+    lastResponseMs: 12000, confidence: null, lastConfidence: null, state: 'review'
+  };
+  const low = applyConfidence(base, 'low', { now: NOW });
+  const high = applyConfidence(base, 'high', { now: NOW });
+  assert.equal(low.intervalDays, 6);
+  assert.equal(low.ease, 2.35);
+  assert.equal(high.intervalDays, 13);
+  assert.equal(high.ease, 2.6);
+  assert.equal(low.repetitions, base.repetitions);
+  assert.equal(low.confidence, 'low');
+  assert.equal(Date.parse(low.dueAt) - NOW, 6 * DAY);
+  assert.equal(Date.parse(high.dueAt) - NOW, 13 * DAY);
+});
+
+test('la sicurezza si applica una sola volta e non cambia un errore già programmato', () => {
+  const base = {
+    ease: 2.5, intervalDays: 10, repetitions: 3, lapses: 0,
+    dueAt: new Date(NOW + 10 * DAY).toISOString(), lastReviewedAt: new Date(NOW).toISOString(),
+    lastResponseMs: 12000, confidence: null, lastConfidence: null, state: 'review'
+  };
+  const low = applyConfidence(base, 'low', { now: NOW });
+  const again = applyConfidence(low, 'high', { now: NOW });
+  assert.equal(again.intervalDays, 6);
+  assert.equal(again.confidence, 'low');
+
+  const wrong = {
+    ease: 2.3, intervalDays: 0, repetitions: 0, lapses: 1,
+    dueAt: new Date(NOW + SRS.wrongDelayMs).toISOString(), lastReviewedAt: new Date(NOW).toISOString(),
+    lastResponseMs: 12000, confidence: null, lastConfidence: null, state: 'relearning'
+  };
+  const ratedWrong = applyConfidence(wrong, 'high', { now: NOW });
+  assert.equal(ratedWrong.intervalDays, 0);
+  assert.equal(Date.parse(ratedWrong.dueAt) - NOW, SRS.wrongDelayMs);
+  assert.equal(ratedWrong.confidence, 'high');
+});
+
+test('una nuova risposta azzera la sicurezza corrente e conserva quella precedente', () => {
+  const base = {
+    ease: 2.5, intervalDays: 3, repetitions: 2, lapses: 0,
+    dueAt: new Date(NOW + 3 * DAY).toISOString(), lastReviewedAt: new Date(NOW).toISOString(),
+    lastResponseMs: 12000, confidence: 'high', lastConfidence: 'high', state: 'learning'
+  };
+  const next = reviewSrs(base, { isCorrect: true, responseMs: 12000, now: NOW + 3 * DAY });
+  assert.equal(next.confidence, null);
+  assert.equal(next.lastConfidence, 'high');
+
+  const noCurrent = { ...base, confidence: null, lastConfidence: 'low' };
+  const nextWithoutRating = reviewSrs(noCurrent, { isCorrect: true, responseMs: 12000, now: NOW + 3 * DAY });
+  assert.equal(nextWithoutRating.lastConfidence, 'low');
+});
+
+test('normalizeSrs conserva solo valori di sicurezza validi', () => {
+  const valid = normalizeSrs({ confidence: 'high', lastConfidence: 'low' }, { now: NOW });
+  assert.equal(valid.confidence, 'high');
+  assert.equal(valid.lastConfidence, 'low');
+  const invalid = normalizeSrs({ confidence: 'boh', lastConfidence: 42 }, { now: NOW });
+  assert.equal(invalid.confidence, null);
+  assert.equal(invalid.lastConfidence, null);
+  assert.equal(confidenceLabel('medium'), CONFIDENCE.medium.label);
+  assert.equal(confidenceLabel('boh'), '');
 });

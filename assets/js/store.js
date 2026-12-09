@@ -1,5 +1,5 @@
 import { createStore } from './core/storage.js';
-import { recordAnswer, recordLessonActivity, recordSession, touchDay } from './core/stats.js';
+import { recordAnswer, recordConfidence, recordLessonActivity, recordSession, touchDay } from './core/stats.js';
 import { makeId } from './core/format.js';
 
 export const store = createStore({ storage: window.localStorage });
@@ -10,6 +10,10 @@ export function markOpen() {
 
 export function answerQuestion(question, isCorrect, { responseMs = null } = {}) {
   store.update((state) => recordAnswer(state, question, isCorrect, Date.now(), { responseMs }));
+}
+
+export function rateQuestion(question, confidence) {
+  store.update((state) => recordConfidence(state, question, confidence));
 }
 
 export function addSession(session) {

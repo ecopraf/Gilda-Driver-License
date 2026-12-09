@@ -1,5 +1,6 @@
 import { icon } from './icons.js';
 import { clamp, escapeHtml } from './core/format.js';
+import { CONFIDENCE, CONFIDENCE_ORDER } from './core/srs.js';
 
 export { escapeHtml };
 
@@ -185,6 +186,24 @@ export function difficultyLabel(difficulty) {
 export function reviewLessonLink(question) {
   if (!question?.lessonId) return '';
   return `<a class="btn btn--ghost btn--sm" href="#/lezione/${encodeURIComponent(question.lessonId)}">${icon('book', 14)} Ripassa il modulo</a>`;
+}
+
+export function confidencePicker(srs, { correct = true } = {}) {
+  if (!correct || !srs) return '';
+  const selected = CONFIDENCE[srs.confidence];
+  if (selected) {
+    return `<div class="confidence confidence--done">${icon('check', 14)} Sicurezza registrata: <strong>${selected.label}</strong></div>`;
+  }
+  return `<div class="confidence">
+    <div class="confidence__head">${icon('sparkles', 14)} Quanto ti sentivi sicura?</div>
+    <div class="confidence__options">
+      ${CONFIDENCE_ORDER.map((id) => {
+        const item = CONFIDENCE[id];
+        return `<button class="confidence__btn" type="button" data-confidence="${id}"><b>${item.short}</b><span>${item.hint}</span></button>`;
+      }).join('')}
+    </div>
+    <p class="confidence__note">La scelta calibra la prossima revisione. Non cambia la correttezza della risposta.</p>
+  </div>`;
 }
 
 export function answerExplanation(question) {

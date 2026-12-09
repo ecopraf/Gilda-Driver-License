@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answerExplanation, reviewLessonLink } from '../assets/js/ui.js';
+import { answerExplanation, confidencePicker, reviewLessonLink } from '../assets/js/ui.js';
 
 test('le domande ministeriali mostrano la risposta ufficiale, non una finta spiegazione', () => {
   const html = answerExplanation({
@@ -26,4 +26,21 @@ test('le domande collegate a un modulo mostrano il pulsante di ripasso', () => {
   assert.match(html, /Ripassa il modulo/);
   assert.match(html, /#\/lezione\/L17/);
   assert.equal(reviewLessonLink({}), '');
+});
+
+
+test('il selettore di sicurezza compare solo per le risposte corrette', () => {
+  const html = confidencePicker({ confidence: null }, { correct: true });
+  assert.match(html, /Quanto ti sentivi sicura/);
+  assert.match(html, /data-confidence="low"/);
+  assert.match(html, /data-confidence="high"/);
+  assert.equal(confidencePicker({ confidence: null }, { correct: false }), '');
+  assert.equal(confidencePicker(null, { correct: true }), '');
+});
+
+test('il selettore mostra la sicurezza già registrata', () => {
+  const html = confidencePicker({ confidence: 'high' }, { correct: true });
+  assert.match(html, /Sicurezza registrata/);
+  assert.match(html, /Molto sicura/);
+  assert.doesNotMatch(html, /data-confidence/);
 });

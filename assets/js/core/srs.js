@@ -11,6 +11,14 @@ export const SRS = {
   slowMs: 20000
 };
 
+export const CONFIDENCE = {
+  low: { id: 'low', label: 'Poco sicura', short: 'Poco', hint: 'Rivedila prima', intervalFactor: 0.6, easeDelta: -0.15 },
+  medium: { id: 'medium', label: 'Abbastanza sicura', short: 'Abbastanza', hint: 'Ritmo normale', intervalFactor: 1, easeDelta: 0 },
+  high: { id: 'high', label: 'Molto sicura', short: 'Molto', hint: 'Allontana il ripasso', intervalFactor: 1.25, easeDelta: 0.1 }
+};
+export const CONFIDENCE_ORDER = ['low', 'medium', 'high'];
+const validConfidence = (value) => (CONFIDENCE[value] ? value : null);
+
 const round2 = (value) => Math.round(value * 100) / 100;
 const iso = (ts) => new Date(ts).toISOString();
 const validTs = (value) => {
@@ -27,6 +35,8 @@ export function newSrs(now = Date.now()) {
     dueAt: iso(now),
     lastReviewedAt: null,
     lastResponseMs: null,
+    confidence: null,
+    lastConfidence: null,
     state: 'new'
   };
 }
@@ -64,6 +74,8 @@ export function normalizeSrs(value, { now = Date.now(), fallback = null } = {}) 
     dueAt: dueTs == null ? iso(now) : iso(dueTs),
     lastReviewedAt: lastTs == null ? null : iso(lastTs),
     lastResponseMs: Number.isFinite(response) && response >= 0 ? Math.round(response) : null,
+    confidence: validConfidence(value.confidence),
+    lastConfidence: validConfidence(value.lastConfidence),
     state: ['new', 'learning', 'review', 'relearning'].includes(value.state) ? value.state : 'new'
   };
 }
@@ -112,8 +124,34 @@ export function reviewSrs(previous, { isCorrect, responseMs = null, difficulty =
     dueAt: iso(dueAt),
     lastReviewedAt: iso(now),
     lastResponseMs: response,
+    confidence: null,
+    lastConfidence: srs.confidence || srs.lastConfidence,
     state
   };
+}
+
+export function applyConfidence(previous, confidence, { now = Date.now() } = {}) {
+  const srs = normalizeSrs(previous, { now });
+  const meta = CONFIDENCE[validConfidence(confidence)];
+  if (!meta || srs.confidence) return srs;
+  if (srs.state === 'relearning' || srs.intervalDays <= 0) {
+    return { ...srs, confidence: meta.id, lastConfidence: meta.id };
+  }
+  const base = validTs(srs.lastReviewedAt) ?? now;
+  const intervalDays = Math.round(clamp(srs.intervalDays * meta.intervalFactor, 1, SRS.maxIntervalDays));
+  const ease = clamp(srs.ease + meta.easeDelta, SRS.minEase, SRS.maxEase);
+  return {
+    ...srs,
+    ease: round2(ease),
+    intervalDays,
+    dueAt: iso(base + intervalDays * SRS.dayMs),
+    confidence: meta.id,
+    lastConfidence: meta.id
+  };
+}
+
+export function confidenceLabel(value) {
+  return CONFIDENCE[value]?.label || '';
 }
 
 export function isDue(stat, now = Date.now()) {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  recordAnswer, recordSession, masteryOf, accuracyOf, overallAccuracy, lessonsDone, completion,
+  recordAnswer, recordConfidence, recordSession, masteryOf, accuracyOf, overallAccuracy, lessonsDone, completion,
   readiness, levelInfo, weakTopics, recommendedLesson, dailyProgress, examStats, bestExam,
   totalAnswered, touchDay, MASTERY
 } from '../assets/js/core/stats.js';
@@ -34,6 +34,23 @@ test('recordAnswer aggiorna domanda, argomento, attività e streak', () => {
   assert.equal(state.streak.lastDay, '2026-01-10');
   assert.equal(totalAnswered(state), 2);
   assert.equal(overallAccuracy(state), 0.5);
+});
+
+test('recordConfidence calibra solo il piano e non riconta la risposta', () => {
+  const state = defaultState();
+  const q = question('Q1', 'alfa');
+  const start = new Date(2026, 0, 10, 12).getTime();
+  recordAnswer(state, q, true, start, { responseMs: 12000 });
+  recordAnswer(state, q, true, start + 86400000, { responseMs: 12000 });
+  const seen = state.questionStats.Q1.seen;
+  const correct = state.questionStats.Q1.correct;
+  const repetitions = state.questionStats.Q1.srs.repetitions;
+  assert.equal(recordConfidence(state, q, 'high', start + 86400000), state);
+  assert.equal(state.questionStats.Q1.seen, seen);
+  assert.equal(state.questionStats.Q1.correct, correct);
+  assert.equal(state.questionStats.Q1.srs.repetitions, repetitions);
+  assert.equal(state.questionStats.Q1.srs.confidence, 'high');
+  assert.equal(state.questionStats.Q1.srs.intervalDays, 4);
 });
 
 test('lo streak aumenta nei giorni consecutivi e riparte dopo un giorno saltato', () => {
