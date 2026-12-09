@@ -20,7 +20,7 @@ Il committente ha dichiarato che le figure del listato sono **di pubblico domini
 
 La dichiarazione è documentata in `THIRD_PARTY_NOTICES.md`, in `data/assets/credits.json` (`sourceVersions.publicDomainDeclaration`) e nella pagina **Crediti immagini**. Se la dichiarazione dovesse cambiare, le domande con figura possono essere escluse impostando `questionImagesEnabled` a `false` e rigenerando il service worker.
 
-Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla raccolta [Ed0ardo/QuizPatenteB](https://github.com/Ed0ardo/QuizPatenteB) (licenza MIT). I tre limiti di velocità 30, 50 e 90 km/h usano SVG vettoriali di Wikimedia Commons in pubblico dominio. Il catalogo completo, con fonte, autore e licenza, è in `data/assets/credits.json` ed è consultabile in **Impostazioni → Crediti immagini e licenze**. I dettagli sono in `THIRD_PARTY_NOTICES.md`.
+Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla raccolta [Ed0ardo/QuizPatenteB](https://github.com/Ed0ardo/QuizPatenteB) (licenza MIT). I tre limiti di velocità 30, 50 e 90 km/h e le 28 spie del cruscotto usano SVG vettoriali di Wikimedia Commons, con licenze e attribuzioni tracciate nel catalogo. Il catalogo completo, con fonte, autore e licenza, è in `data/assets/credits.json` ed è consultabile in **Impostazioni → Crediti immagini e licenze**. I dettagli sono in `THIRD_PARTY_NOTICES.md`.
 
 > Questa app è uno strumento di studio indipendente, non un prodotto ufficiale. Non sostituisce il manuale di scuola guida. In caso di dubbi normativi prevale la fonte ufficiale.
 
@@ -28,14 +28,14 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 - **Dashboard**: saluto, preparazione complessiva, lezioni completate, quiz svolti, precisione, ultimo esame, argomenti deboli, piano di studio giornaliero e accesso rapido.
 - **Impara**: 25 moduli con introduzione, regole spiegate, concetti chiave, esempi, schemi, errori tipici, trucchi, riepilogo e mini quiz. Ogni modulo di segnaletica mostra una sezione **“Riconosci i segnali sulla strada”** con immagini reali e schede apribili. Ogni modulo dichiara **fonti e data di verifica**, con stato “Verificato” o “Fonti mappate · verifica in corso”. Ripresa dal punto interrotto, preferiti, ricerca e avanzamento.
-- **Ripassa**: 265 segnali e spie in 12 categorie, con immagine ufficiale o scaricata da Wikimedia Commons dove disponibile (238 voci illustrate: 221 SVG scaricati e 17 figure del listato), significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca. Include la raccolta **Spie e simboli del cruscotto** e la categoria **Incroci e precedenze**. Le schede sono più grandi e leggibili; ogni segnale mostra i **segnali simili**, permette il **confronto visivo fino a tre segnali** e il collegamento diretto a lezione e quiz sull’argomento.
+- **Ripassa**: 271 segnali e spie in 12 categorie, con immagine ufficiale o scaricata da Wikimedia Commons dove disponibile (266 voci illustrate: 249 SVG scaricati e 17 figure del listato), significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca. Include la raccolta **Spie e simboli del cruscotto** e la categoria **Incroci e precedenze**. Le schede sono più grandi e leggibili; ogni segnale mostra i **segnali simili**, permette il **confronto visivo fino a tre segnali** e il collegamento diretto a lezione e quiz sull’argomento.
 - **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste e adattivi. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione; per le domande ufficiali, collegamento al modulo da ripassare. Sono incluse anche le domande con figura.
 - **Quiz visivo**: dentro **Ripassa**, dieci segnali da riconoscere con quattro opzioni, feedback immediato, significato e comportamento. Il risultato viene registrato tra i quiz completati.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, spiegazioni e ripasso mirato delle domande sbagliate.
 - **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, lezioni consigliate, storico esami e classificazione per argomento.
 - **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA e fonti.
-- **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 265 segnali e spie e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
-- **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, degli schemi e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop.
+- **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 271 segnali e spie e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
+- **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, delle spie, degli schemi e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop.
 
 ## Contenuti
 
@@ -48,15 +48,15 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 | Domande del listato ufficiale | 7.011 |
 | Domande didattiche originali | 250 |
 | Figure dei quesiti incluse | 744 file, 3.959 associazioni |
-| Asset catalogati | 1.018 |
-| Segnali e spie | 265 |
-| Voci con immagine | 238 (221 SVG Wikimedia + 17 figure del listato) |
-| Voci con schema originale | 27 (22 spie + 5 simboli) |
+| Asset catalogati | 1.024 |
+| Segnali e spie | 271 |
+| Voci con immagine | 266 (249 SVG Wikimedia + 17 figure del listato) |
+| Voci con schema originale | 5 (simboli senza file separato) |
 | Schemi didattici originali | 9 SVG CC0 |
 | Categorie | 12 |
 | Simulazioni d’esame | illimitate, generate casualmente |
 
-Il catalogo è stato esteso a **265 voci**. Le immagini delle voci principali sono state scaricate da **Wikimedia Commons** (in prevalenza CC BY-SA 3.0 e pubblico dominio) e sono tracciate in `data/assets/sign-map.json`; restano 27 voci con schema SVG originale, soprattutto le 22 spie del cruscotto e alcuni simboli non disponibili come file separato. Le spie sono simboli standardizzati, spiegati con colore, comportamento e errori tipici.
+Il catalogo è stato esteso a **271 voci**. Le immagini delle voci principali sono state scaricate da **Wikimedia Commons** (in prevalenza CC BY-SA 3.0 e pubblico dominio) e sono tracciate in `data/assets/sign-map.json`; tutte le **28 spie del cruscotto** hanno ora un SVG tecnico dedicato in `assets/images/spie-cruscotto/`, con crediti in `data/assets/credits-dashboard-icons.json`. Restano 5 simboli con schema SVG originale. Le spie sono spiegate con colore, comportamento, esempi ed errori tipici.
 
 I contenuti normativi sono verificati all’**8 dicembre 2026**; il listato ufficiale è aggiornato al **17 settembre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
 
@@ -77,6 +77,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   │   └── views.css          # lettore, segnali, quiz, esame, grafici
 │   ├── images/official/       # 744 figure dei quiz + 67 immagini dei segnali
 │   ├── images/signs/          # 3 SVG Wikimedia per i limiti di velocità
+│   ├── images/spie-cruscotto/ # 28 SVG Wikimedia per le spie del cruscotto
 │   ├── images/diagrams/       # 9 schemi originali CC0
 │   └── js/
 │       ├── core/              # logica pura e testabile
@@ -106,8 +107,8 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   ├── quizzes/
 │   │   ├── bank.json          # 250 domande originali
 │   │   └── official.json      # 7.011 domande ufficiali + metadati
-│   ├── signs/signs.json       # 265 segnali e spie, 12 categorie
-│   └── assets/                # credits.json, catalog.json, mappa Commons
+│   ├── signs/signs.json       # 271 segnali e spie, 12 categorie
+│   └── assets/                # credits.json, catalog.json, mappe Commons e spie
 ├── icons/                     # icone PWA e favicon
 ├── tests/                     # test con node:test
 └── tools/                     # generatori di contenuti e service worker
@@ -152,12 +153,12 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - salvataggio, normalizzazione, export/import e reset dei progressi;
 - validazione e merge dei listati importati;
 - integrità della banca ufficiale: 25 argomenti, ID unici, risposte Vero/Falso, immagini esistenti, nessun duplicato testo+immagine;
-- integrità dei contenuti: 25 moduli, 250 domande originali, 265 segnali e spie, collegamenti tra mini quiz e banca dati, asset del manifest, precache del service worker;
+- integrità dei contenuti: 25 moduli, 250 domande originali, 271 segnali e spie, collegamenti tra mini quiz e banca dati, asset del manifest, precache del service worker;
 - audit dei contenuti: ogni modulo ha fonti HTTPS e stato di verifica; i 25 moduli risultano riletti; le correzioni su luci, rotatorie e deroga 4,25 t sono coperte da test;
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
-- catalogo asset: 826 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
+- catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
 
-Risultato attuale: **79 test superati, 0 falliti**.
+Risultato attuale: **82 test superati, 0 falliti**.
 
 ## Pubblicazione su GitHub Pages
 

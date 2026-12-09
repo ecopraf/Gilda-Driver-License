@@ -29,7 +29,7 @@ def commons_url(file_name: str) -> str:
     return "https://commons.wikimedia.org/wiki/File:" + file_name.replace(" ", "_")
 
 
-def sign_asset(sign: dict, commons_map: dict) -> dict:
+def sign_asset(sign: dict, commons_map: dict, dashboard_map: dict) -> dict:
     image = sign.get("officialImage")
     base = {
         "id": f"sign-{sign['id']}",
@@ -73,6 +73,18 @@ def sign_asset(sign: dict, commons_map: dict) -> dict:
                 "rightsStatus": "verified",
                 "distribution": "public",
             })
+    elif image and image.startswith("assets/images/spie-cruscotto/"):
+        entry = dashboard_map[sign["id"]]
+        base.update({
+            "source": "Wikimedia Commons — Category:Dashboard_SVG_icons",
+            "author": entry["author"],
+            "license": entry["license"],
+            "licenseUrl": entry["licenseUrl"],
+            "sourceUrl": entry["sourceUrl"],
+            "rightsStatus": "verified",
+            "distribution": "public",
+            "modification": entry.get("modification"),
+        })
     elif image:
         base.update({
             "source": "Raccolta QuizPatenteB / listato ministeriale A/B",
@@ -101,6 +113,15 @@ def sign_asset(sign: dict, commons_map: dict) -> dict:
             "author": entry["author"],
             "sourceUrl": entry["sourceUrl"],
             "used": bool(image and image.startswith("assets/images/signs/")),
+        }
+    elif sign["id"] in dashboard_map:
+        entry = dashboard_map[sign["id"]]
+        base["commonsReference"] = {
+            "file": entry["sourceTitle"].removeprefix("File:"),
+            "license": entry["license"],
+            "author": entry["author"],
+            "sourceUrl": entry["sourceUrl"],
+            "used": bool(image and image.startswith("assets/images/spie-cruscotto/")),
         }
     return base
 
@@ -169,10 +190,12 @@ def main() -> None:
     signs_data = read(ROOT / "data" / "signs" / "signs.json")
     commons_data = read(ASSETS / "commons-signs.json")
     sign_map = read(ASSETS / "sign-map.json")
+    dashboard_data = read(ASSETS / "dashboard-icons.json")
     official = read(ROOT / "data" / "quizzes" / "official.json")
     commons_map = {sid: entry for sid, entry in sign_map.items()}
+    dashboard_map = {entry["id"]: entry for entry in dashboard_data["icons"]}
 
-    sign_assets_list = [sign_asset(sign, commons_map) for sign in signs_data["signs"]]
+    sign_assets_list = [sign_asset(sign, commons_map, dashboard_map) for sign in signs_data["signs"]]
     diagrams = diagram_assets()
     figures = question_assets(official)
     assets = sign_assets_list + diagrams + figures
@@ -189,12 +212,14 @@ def main() -> None:
             "listato": "A/B aggiornamento 17/09/2026",
             "wikimediaSigns": "Wikimedia Commons / raccolta albertograva/italian_road_signs, consultazione 2026-12-08",
             "commons": "Wikimedia Commons, consultazione 2026-12-08",
+            "dashboardIcons": "Wikimedia Commons / Category:Dashboard_SVG_icons, consultazione 2026-12-09",
             "quizPatenteB": "commit 512dd5d",
             "publicDomainDeclaration": "Dichiarazione del committente, 2026-12-08",
         },
         "notes": [
             "Le figure dei quesiti sono incluse in assets/images/official/ e sono dichiarate di pubblico dominio dal committente (8 dicembre 2026). La dichiarazione è riportata qui e in THIRD_PARTY_NOTICES.md.",
             "I segnali Wikimedia Commons mantengono la licenza indicata (in prevalenza CC BY-SA 3.0 e pubblico dominio); i segnali non sostituiti usano la raccolta QuizPatenteB (MIT) o uno schema originale. La licenza MIT copre la raccolta, non attribuisce diritti sul disegno normativo dei segnali.",
+            "Le 28 icone delle spie del cruscotto provengono da Wikimedia Commons, Category:Dashboard_SVG_icons; fonti, autori, licenze e modifiche sono in data/assets/credits-dashboard-icons.json.",
             "Nessuna immagine è stata scaricata da applicazioni o siti terzi senza licenza o dichiarazione di pubblico dominio.",
         ],
         "summary": {
@@ -203,6 +228,7 @@ def main() -> None:
             "diagrams": len(diagrams),
             "questionFigures": len(figures),
             "questionAssociations": sum(item["questionCount"] for item in figures),
+            "dashboardIcons": len(dashboard_map),
             "byLicense": dict(license_counts),
             "byDistribution": dict(distribution_counts),
             "byRightsStatus": dict(rights_counts),
@@ -225,7 +251,7 @@ def main() -> None:
                 "author": next(asset["author"] for asset in sign_assets_list if asset["id"] == f"sign-{sign['id']}"),
                 "license": next(asset["license"] for asset in sign_assets_list if asset["id"] == f"sign-{sign['id']}"),
                 "sourceUrl": next(asset["sourceUrl"] for asset in sign_assets_list if asset["id"] == f"sign-{sign['id']}"),
-                "commons": sign_map.get(sign["id"]),
+                "commons": sign_map.get(sign["id"]) or dashboard_map.get(sign["id"]),
             }
             for sign in signs_data["signs"]
         ],

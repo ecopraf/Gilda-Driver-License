@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updatedAt": "2026-12-08",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-09",
   "categories": [
     {
       "id": "pericolo",
@@ -2080,7 +2080,9 @@
       "mistakes": [
         "Pensare che indichi solo il livello e non la pressione.",
         "Continuare a guidare perché l’auto cammina ancora."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/olio-motore.svg",
+      "imageCredit": "dashboard-spia-olio"
     },
     {
       "code": null,
@@ -2103,7 +2105,9 @@
       "mistakes": [
         "Credere che sia sempre la batteria scarica.",
         "Fermarsi in mezzo alla strada senza segnalare il veicolo."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/batteria-alternatore.svg",
+      "imageCredit": "dashboard-spia-batteria"
     },
     {
       "code": null,
@@ -2119,14 +2123,17 @@
       "shape": "warning-light",
       "symbol": "brake",
       "lightColor": "#ef4444",
-      "meaning": "Segnala il freno di stazionamento inserito o un’anomalia dell’impianto frenante.",
-      "behavior": "Controlla il freno a mano. Se la spia resta accesa con il freno rilasciato, fermati e fai controllare l’impianto.",
-      "limits": "Rossa: può indicare un guasto ai freni o il livello del liquido insufficiente.",
-      "example": "La spia resta accesa dopo aver abbassato il freno a mano: non continuare come se nulla fosse.",
+      "meaning": "Segnala un’anomalia dell’impianto frenante o un livello insufficiente del liquido dei freni.",
+      "behavior": "Fermati in sicurezza e controlla il livello del liquido dei freni. Se la spia resta accesa, non continuare: fai controllare l’impianto.",
+      "limits": "Rossa: possibile guasto grave. Non è la spia del freno di stazionamento.",
+      "example": "La spia resta accesa con il freno a mano rilasciato: accosta e fai controllare subito l’impianto.",
       "mistakes": [
         "Confonderla con la spia dell’ABS.",
-        "Ignorarla perché i freni sembrano funzionare."
-      ]
+        "Ignorarla perché i freni sembrano funzionare.",
+        "Pensare che indichi soltanto il freno a mano."
+      ],
+      "officialImage": "assets/images/spie-cruscotto/impianto-frenante.svg",
+      "imageCredit": "dashboard-spia-freno"
     },
     {
       "code": null,
@@ -2149,7 +2156,9 @@
       "mistakes": [
         "Pensare che i freni non funzionino più.",
         "Fare una frenata di emergenza per “testare” il sistema."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/abs.svg",
+      "imageCredit": "dashboard-spia-abs"
     },
     {
       "code": null,
@@ -2172,7 +2181,9 @@
       "mistakes": [
         "Pensare che riguardi solo l’airbag del conducente.",
         "Disattivare l’airbag senza seguire le istruzioni del veicolo."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/airbag.svg",
+      "imageCredit": "dashboard-spia-airbag"
     },
     {
       "code": null,
@@ -2195,7 +2206,9 @@
       "mistakes": [
         "Continuare a guidare con la spia lampeggiante.",
         "Credere che indichi sempre il livello dell’olio."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/controllo-motore.svg",
+      "imageCredit": "dashboard-spia-motore"
     },
     {
       "code": null,
@@ -2218,7 +2231,9 @@
       "mistakes": [
         "Aprire il tappo del radiatore con il motore caldo.",
         "Continuare a guidare per arrivare a casa."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/temperatura-liquido.svg",
+      "imageCredit": "dashboard-spia-temperatura"
     },
     {
       "code": null,
@@ -2241,7 +2256,9 @@
       "mistakes": [
         "Pensare che l’auto possa percorrere ancora molti chilometri.",
         "Continuare a guidare finché il motore si spegne."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/riserva-carburante.svg",
+      "imageCredit": "dashboard-spia-carburante"
     },
     {
       "code": null,
@@ -2264,7 +2281,9 @@
       "mistakes": [
         "Ignorare la spia perché le gomme sembrano gonfie.",
         "Gonfiare gli pneumatici a caldo senza rispettare i valori."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/pressione-pneumatici.svg",
+      "imageCredit": "dashboard-spia-gomme"
     },
     {
       "code": null,
@@ -2287,7 +2306,9 @@
       "mistakes": [
         "Allacciare la cintura dietro la schiena per spegnere la spia.",
         "Pensare che la cintura serva solo in autostrada."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/cinture-sicurezza.svg",
+      "imageCredit": "dashboard-spia-cinture"
     },
     {
       "code": null,
@@ -2310,7 +2331,9 @@
       "mistakes": [
         "Ripartire con il portellone solo appoggiato.",
         "Pensare che la spia riguardi solo le portiere laterali."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/portiere-aperte.svg",
+      "imageCredit": "dashboard-spia-porte"
     },
     {
       "code": null,
@@ -2333,7 +2356,9 @@
       "mistakes": [
         "Dimenticare gli abbaglianti accesi.",
         "Usarli con la nebbia: la luce riflette e peggiora la visibilità."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/abbaglianti.svg",
+      "imageCredit": "dashboard-spia-abbaglianti"
     },
     {
       "code": null,
@@ -2356,7 +2381,9 @@
       "mistakes": [
         "Pensare che la spia verde indichi gli abbaglianti.",
         "Circolare di notte con le sole luci di posizione."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/anabbaglianti.svg",
+      "imageCredit": "dashboard-spia-anabbaglianti"
     },
     {
       "code": null,
@@ -2379,7 +2406,9 @@
       "mistakes": [
         "Tenere accesi i retronebbia con pioggia normale.",
         "Usare i fendinebbia come luci diurne."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/fendinebbia.svg",
+      "imageCredit": "dashboard-spia-fendinebbia"
     },
     {
       "code": null,
@@ -2402,7 +2431,9 @@
       "mistakes": [
         "Dimenticare la freccia accesa dopo la manovra.",
         "Ignorare il lampeggio rapido."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/indicatori-direzione.svg",
+      "imageCredit": "dashboard-spia-frecce"
     },
     {
       "code": null,
@@ -2425,7 +2456,9 @@
       "mistakes": [
         "Avviare subito il diesel ignorando la spia.",
         "Pensare che sia la spia del filtro dell’olio."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/candelette.svg",
+      "imageCredit": "dashboard-spia-candelette"
     },
     {
       "code": null,
@@ -2448,7 +2481,9 @@
       "mistakes": [
         "Spegnere il motore durante la rigenerazione.",
         "Continuare a fare solo tragitti urbani brevi."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/filtro-antiparticolato.svg",
+      "imageCredit": "dashboard-spia-filtro"
     },
     {
       "code": null,
@@ -2471,7 +2506,9 @@
       "mistakes": [
         "Pensare che sia solo un problema di comfort.",
         "Continuare a guidare con lo sterzo molto duro."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/servosterzo.svg",
+      "imageCredit": "dashboard-spia-servosterzo"
     },
     {
       "code": null,
@@ -2494,7 +2531,9 @@
       "mistakes": [
         "Pensare che l’ESP permetta di guidare più veloce.",
         "Ignorare la spia fissa."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/esp.svg",
+      "imageCredit": "dashboard-spia-esp"
     },
     {
       "code": null,
@@ -2517,7 +2556,9 @@
       "mistakes": [
         "Usare solo acqua in inverno, con rischio di gelo.",
         "Ignorare la scarsa visibilità."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/lavacristalli.svg",
+      "imageCredit": "dashboard-spia-lavacristalli"
     },
     {
       "code": null,
@@ -2540,7 +2581,9 @@
       "mistakes": [
         "Lasciarlo acceso con pioggia normale.",
         "Confonderlo con gli abbaglianti."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/retronebbia.svg",
+      "imageCredit": "dashboard-spia-retronebbia"
     },
     {
       "code": null,
@@ -2563,7 +2606,172 @@
       "mistakes": [
         "Circolare di notte con le sole posizioni.",
         "Dimenticare le luci accese dopo la sosta."
-      ]
+      ],
+      "officialImage": "assets/images/spie-cruscotto/luci-posizione.svg",
+      "imageCredit": "dashboard-spia-posizioni"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia freno di stazionamento",
+        "freno a mano",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-freno-stazionamento",
+      "category": "spie",
+      "name": "Spia freno di stazionamento",
+      "shape": "warning-light",
+      "symbol": "brake",
+      "lightColor": "#ef4444",
+      "meaning": "Indica che il freno di stazionamento (freno a mano o elettrico) è inserito. In alcune auto la stessa spia rossa segnala anche un livello insufficiente del liquido dei freni.",
+      "behavior": "Rilascia il freno di stazionamento prima di partire e verifica che la spia si spenga. Se resta accesa con il freno rilasciato, fermati e controlla il liquido dei freni o fai intervenire un’officina.",
+      "limits": "Rossa: non partire con il freno inserito. Se resta accesa dopo il rilascio, non trascurare il segnale.",
+      "example": "Parcheggi in salita, tiri il freno a mano e riparti senza rilasciarlo: la spia resta accesa e l’auto frena.",
+      "mistakes": [
+        "Partire con il freno a mano inserito.",
+        "Confondere la spia del freno di stazionamento con un guasto ai freni senza controllare il liquido."
+      ],
+      "officialImage": "assets/images/spie-cruscotto/freno-stazionamento.svg",
+      "imageCredit": "dashboard-spia-freno-stazionamento"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia quattro frecce",
+        "quattro frecce",
+        "emergenza",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-quattro-frecce",
+      "category": "spie",
+      "name": "Spia quattro frecce",
+      "shape": "warning-light",
+      "symbol": "turnSignal",
+      "lightColor": "#ef4444",
+      "meaning": "Indica che le quattro frecce, cioè la segnalazione luminosa di emergenza, sono attive.",
+      "behavior": "Usale per segnalare un veicolo fermo, un pericolo o una situazione di emergenza. Spegnile quando il pericolo è cessato; non usarle per giustificare una sosta vietata.",
+      "limits": "Non sostituiscono il triangolo o il giubbotto riflettente quando scendi dall’auto.",
+      "example": "L’auto si ferma in panne sulla corsia di emergenza: accendi le quattro frecce e indossa il giubbotto prima di scendere.",
+      "mistakes": [
+        "Lasciare le quattro frecce accese dopo aver risolto l’emergenza.",
+        "Pensare che le quattro frecce autorizzino la sosta in divieto."
+      ],
+      "officialImage": "assets/images/spie-cruscotto/quattro-frecce.svg",
+      "imageCredit": "dashboard-spia-quattro-frecce"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia immobilizzatore",
+        "immobilizzatore",
+        "antifurto",
+        "chiave",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-immobilizzatore",
+      "category": "spie",
+      "name": "Spia immobilizzatore",
+      "shape": "warning-light",
+      "symbol": "car",
+      "lightColor": "#f59e0b",
+      "meaning": "Indica che il sistema antifurto o immobilizzatore non riconosce la chiave, oppure che è attivo.",
+      "behavior": "Controlla che la chiave sia quella corretta e che la batteria della chiave sia carica. Se la spia resta accesa e il motore non parte, non insistere: chiama un’officina.",
+      "limits": "Non è un guasto del motore: riguarda il sistema di avviamento e l’antifurto.",
+      "example": "La chiave è nel taschino insieme al telefono e l’auto non parte: la spia dell’immobilizzatore resta accesa.",
+      "mistakes": [
+        "Insistere con l’avviamento.",
+        "Pensare che sia la spia della batteria."
+      ],
+      "officialImage": "assets/images/spie-cruscotto/immobilizzatore.svg",
+      "imageCredit": "dashboard-spia-immobilizzatore"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia pastiglie freno",
+        "usura freni",
+        "pastiglie",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-pastiglie-freno",
+      "category": "spie",
+      "name": "Spia usura pastiglie freno",
+      "shape": "warning-light",
+      "symbol": "brake",
+      "lightColor": "#f59e0b",
+      "meaning": "Segnala che le pastiglie dei freni sono consumate e vanno sostituite.",
+      "behavior": "Programma la sostituzione in officina; non aspettare che i freni facciano rumore o perdano efficacia.",
+      "limits": "Gialla: manutenzione necessaria, non un guasto immediato. Non ignorarla.",
+      "example": "Dopo molti chilometri in città la spia si accende: prenota la sostituzione delle pastiglie.",
+      "mistakes": [
+        "Aspettare che i freni stridano.",
+        "Confonderla con la spia rossa dell’impianto frenante."
+      ],
+      "officialImage": "assets/images/spie-cruscotto/pastiglie-freno.svg",
+      "imageCredit": "dashboard-spia-pastiglie-freno"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia controllo trazione",
+        "TC",
+        "ASR",
+        "trazione",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-controllo-trazione",
+      "category": "spie",
+      "name": "Spia controllo trazione (TC)",
+      "shape": "warning-light",
+      "symbol": "esp",
+      "lightColor": "#f59e0b",
+      "meaning": "Indica che il controllo di trazione è disinserito o che il sistema ha rilevato un’anomalia. Il simbolo mostra un’auto con le ruote che slittano e la scritta OFF.",
+      "behavior": "Tieni normalmente il sistema inserito. Se la spia resta accesa senza averlo disinserito, fai controllare il sistema. Con pioggia o fondo scivoloso guida con prudenza.",
+      "limits": "Non è la spia dell’ESP: l’ESP controlla la stabilità, il TC limita lo slittamento delle ruote motrici.",
+      "example": "Hai disinserito il controllo di trazione per uscire dalla neve: la spia resta accesa finché non lo riattivi.",
+      "mistakes": [
+        "Pensare che sia sempre un guasto.",
+        "Disinserirlo su strada bagnata senza motivo."
+      ],
+      "officialImage": "assets/images/spie-cruscotto/controllo-trazione.svg",
+      "imageCredit": "dashboard-spia-controllo-trazione"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia regolazione fari",
+        "regolazione fari",
+        "fari",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-regolazione-fari",
+      "category": "spie",
+      "name": "Spia regolazione fari",
+      "shape": "warning-light",
+      "symbol": "lowBeam",
+      "lightColor": "#ef4444",
+      "meaning": "Segnala un’anomalia nella regolazione elettrica dell’inclinazione dei fari.",
+      "behavior": "Fai controllare il sistema in officina. Nel frattempo regola manualmente se possibile e non abbagliare gli altri.",
+      "limits": "Riguarda l’orientamento dei fari, non l’accensione delle luci.",
+      "example": "Con il bagagliaio carico i fari puntano troppo in alto e la spia di regolazione si accende.",
+      "mistakes": [
+        "Pensare che indichi una lampadina bruciata.",
+        "Circolare con fari che abbagliano gli altri."
+      ],
+      "officialImage": "assets/images/spie-cruscotto/regolazione-fari.svg",
+      "imageCredit": "dashboard-spia-regolazione-fari"
     },
     {
       "code": null,
