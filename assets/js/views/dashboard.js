@@ -98,7 +98,7 @@ export async function render() {
     </div>`;
 
   const goalCard = `
-    <div class="card">
+    <div class="card dashboard-goal">
       <div class="card__head">
         <div>
           <div class="card__title">Obiettivo giornaliero</div>
@@ -273,21 +273,25 @@ export async function render() {
 
       ${stats}
 
-      <div class="grid grid--2" style="align-items:start">
+      <div class="grid grid--2 dashboard-row">
         ${planCard}
         ${goalCard}
       </div>
 
-      <div class="grid grid--2" style="align-items:start">
+      <div class="grid grid--2 dashboard-row">
         ${topicsCard}
-        <div class="stack">
-          ${srsCard}
-          ${scenarioCard}
-          ${mistakesCard}
-          ${continueCard}
-          ${examCard}
-        </div>
+        ${srsCard}
       </div>
+
+      <div class="grid grid--2 dashboard-row">
+        ${scenarioCard}
+        ${mistakesCard}
+      </div>
+
+      ${continueCard ? `<div class="grid grid--2 dashboard-row">
+        ${continueCard}
+        ${examCard}
+      </div>` : examCard}
 
       <div class="card card--flat" style="background:var(--surface-2)">
         <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:wrap">

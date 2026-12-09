@@ -1,4 +1,4 @@
-# Report qualità — versione 2.0.0
+# Report qualità — versione 2.0.1
 
 Data: **9 dicembre 2026**.
 

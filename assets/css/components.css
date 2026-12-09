@@ -126,9 +126,15 @@ textarea.input{min-height:100px;resize:vertical}
   .grid--2,.grid--3,.grid--4{grid-template-columns:minmax(0,1fr)}
   .view{padding-left:14px;padding-right:14px}
   .topbar{padding-left:14px;padding-right:14px}
+  .topbar > div:first-child{min-width:0}
+  .topbar__crumb,.version-chip{display:none}
+  .topbar__title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hero{border-radius:20px}
   .card{border-radius:16px}
   .lesson-card{min-height:150px}
+  .today__task{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:start}
+  .today__task .spacer{display:none}
+  .today__task .link-arrow{grid-column:2;justify-self:end}
   .modal__head,.modal__body,.modal__foot{padding-left:16px;padding-right:16px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}

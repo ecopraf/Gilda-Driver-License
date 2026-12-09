@@ -41,7 +41,7 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 ## Contenuti
 
-### Aggiornamenti dalla 1.6 alla 2.0.0
+### Aggiornamenti dalla 1.6 alla 2.0.1
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
@@ -68,6 +68,8 @@ La 1.9.1 aggiorna la banca ufficiale al PDF A/B del **30/10/2026**, verificato c
 La 1.10.0 introduce la verifica end-to-end e porta l’accessibilità a **zero violazioni gravi o critiche** WCAG 2.1 A/AA sulle route principali, in tema chiaro e scuro. Corregge il contrasto di badge, toast, callout e pulsanti di pericolo; aggiunge nomi accessibili a barre di avanzamento, schemi SVG e card dei segnali; rende le tabelle scorrevoli raggiungibili da tastiera. Aggiunge `npm run test:e2e` con Chromium/Playwright per navigazione, quiz, esame, timer, ripresa dopo reload, modalità offline, performance e controllo axe. La verifica PWA su iPhone/iPad è documentata in [`docs/pwa-ios-verification.md`](docs/pwa-ios-verification.md); il report qualità in [`docs/quality-report.md`](docs/quality-report.md).
 
 La 2.0.0 aggiunge tre strumenti per trasformare la regola in una scelta. **Scenari** propone 30 situazioni reali, con tre alternative e una spiegazione immediata; ogni scenario è collegato al modulo che spiega la regola. **Esame personalizzato** permette di scegliere argomento, 10/20/30 domande e 10/15/20/30 minuti, mantenendo la soglia dei 3 errori e il timer dell’esame. **Errori ricorrenti** aggrega gli sbagli per argomento in Dashboard e Progressi, così le lacune diventano un piano di ripasso concreto. Le nuove sessioni sono salvate separatamente da quiz ed esami, non alterano il conteggio delle simulazioni ministeriali e partecipano a precisione e argomenti. Aggiunti test unitari per scenari, errori ricorrenti ed esame personalizzato, test E2E per entrambi i flussi e controllo axe sulle nuove route.
+
+La 2.0.1 ottimizza la **Dashboard**: le card sono raggruppate in righe bilanciate, senza colonne vuote tra le sezioni; su mobile il piano di oggi va a capo correttamente e la barra superiore non taglia più il titolo.
 
 | Elemento | Quantità |
 |---|---:|

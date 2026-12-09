@@ -279,3 +279,5 @@
 .scenario-choice.is-dim{opacity:1;color:var(--text-soft);background:var(--surface-2);border-color:var(--line)}
 .feedback__why{color:var(--text-soft)}
 .feedback__why strong{color:var(--text)}
+
+.dashboard-goal{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
