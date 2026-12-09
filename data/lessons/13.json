@@ -74,5 +74,28 @@
     "Q-VEL-03",
     "Q-VEL-04",
     "Q-VEL-05"
-  ]
+  ],
+  "references": [
+    {
+      "label": "Codice della Strada, D.Lgs. 285/1992, artt. 117, 141-142",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285",
+      "type": "norma"
+    },
+    {
+      "label": "Regolamento di esecuzione e attuazione del Codice della Strada, D.P.R. 495/1992",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1992-12-16;495",
+      "type": "norma"
+    },
+    {
+      "label": "Portale dell’Automobilista — manuale e quiz ufficiali",
+      "url": "https://www.portaledellautomobilista.it/",
+      "type": "istituzionale"
+    }
+  ],
+  "audit": {
+    "status": "reviewed",
+    "verifiedAt": "2026-12-08",
+    "normativeCutoff": "2026-12-08",
+    "notes": "Verificati limiti ordinari, riduzioni con pioggia, neopatentati (75 kW/t per tre anni, 105 kW nei primi 12 mesi), alcol zero e punti."
+  }
 }

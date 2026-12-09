@@ -72,5 +72,28 @@
     "Q-SEM-03",
     "Q-SEM-04",
     "Q-SEM-05"
-  ]
+  ],
+  "references": [
+    {
+      "label": "Codice della Strada, D.Lgs. 285/1992, art. 41",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285",
+      "type": "norma"
+    },
+    {
+      "label": "Regolamento di esecuzione e attuazione del Codice della Strada, D.P.R. 495/1992",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1992-12-16;495",
+      "type": "norma"
+    },
+    {
+      "label": "Portale dell’Automobilista — manuale e quiz ufficiali",
+      "url": "https://www.portaledellautomobilista.it/",
+      "type": "istituzionale"
+    }
+  ],
+  "audit": {
+    "status": "reviewed",
+    "verifiedAt": "2026-12-08",
+    "normativeCutoff": "2026-12-08",
+    "notes": "Riletto; rosso, giallo, verde, frecce e giallo lampeggiante."
+  }
 }

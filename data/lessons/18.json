@@ -38,7 +38,7 @@
       "id": "s3",
       "kind": "key",
       "title": "La rotatoria",
-      "html": "<p>La rotatoria è un incrocio circolare a senso unico, che si percorre di norma in senso <strong>antiorario</strong>. All’ingresso:</p><ul><li>Se c’è il segnale di <strong>dare precedenza</strong>, lascia passare chi è già nell’anello.</li><li>Se non ci sono segnali, vale la regola generale della precedenza a destra.</li><li>Entra a velocità ridotta e scegli la corsia in base all’uscita.</li><li>Segnala con l’indicatore destro prima di uscire.</li><li>Non cambiare corsia all’ultimo momento e non tagliare l’isola centrale.</li></ul><p>Non serve segnalare a sinistra all’ingresso: la rotatoria si percorre in un solo senso. L’indicatore destro è importante per avvisare della tua uscita.</p>"
+      "html": "<p>La rotatoria è un incrocio circolare a senso unico, che si percorre di norma in senso <strong>antiorario</strong>. All’ingresso:</p><ul><li>Se c’è il segnale di <strong>dare precedenza</strong>, lascia passare chi è già nell’anello.</li><li>Se non ci sono segnali, vale la regola generale della precedenza a destra.</li><li>Entra a velocità ridotta e scegli la corsia in base all’uscita.</li><li>Segnala con l’indicatore destro prima di uscire.</li><li>Non cambiare corsia all’ultimo momento e non tagliare l’isola centrale.</li></ul><p>Non serve segnalare a sinistra all’ingresso: la rotatoria si percorre in un solo senso. L’indicatore destro è importante per avvisare della tua uscita.</p><p class=\"small\"><strong>Nota di verifica (8 dicembre 2026):</strong> è in discussione una riforma che renderebbe la precedenza a chi è già nell’anello anche in assenza del cartello. La riforma non è ancora in vigore: fino alla sua entrata in vigore si applicano la segnaletica e, in mancanza, la precedenza a destra.</p>"
     },
     {
       "id": "s4",
@@ -84,5 +84,28 @@
     "Q-INC-03",
     "Q-INC-04",
     "Q-INC-05"
-  ]
+  ],
+  "references": [
+    {
+      "label": "Codice della Strada, D.Lgs. 285/1992, art. 145",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285",
+      "type": "norma"
+    },
+    {
+      "label": "Regolamento di esecuzione e attuazione del Codice della Strada, D.P.R. 495/1992",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1992-12-16;495",
+      "type": "norma"
+    },
+    {
+      "label": "Portale dell’Automobilista — manuale e quiz ufficiali",
+      "url": "https://www.portaledellautomobilista.it/",
+      "type": "istituzionale"
+    }
+  ],
+  "audit": {
+    "status": "reviewed",
+    "verifiedAt": "2026-12-08",
+    "normativeCutoff": "2026-12-08",
+    "notes": "Verificata la rotatoria. Al 8/12/2026 la riforma che darebbe precedenza a chi è già nell’anello non è ancora in vigore."
+  }
 }
