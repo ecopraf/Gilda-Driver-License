@@ -55,7 +55,7 @@ function lineChart(sessions) {
 
 export async function render() {
   const state = store.state;
-  const ready = readiness(state, data.lessons);
+  const ready = readiness(state, data.lessons, { questionTotal: data.examQuestions.length, topics: data.topics });
   const level = levelInfo(state, data.lessons);
   const done = lessonsDone(state, data.lessons);
   const comp = completion(state, data.lessons);
@@ -82,7 +82,7 @@ export async function render() {
   const node = el(`
     <div class="stack stack--lg">
       <section class="card progress-hero">
-        ${ring({ value: ready.score / 100, size: 132, stroke: 11, label: `${ready.score}%`, sub: 'pronta', light: true })}
+        ${ring({ value: ready.score / 100, size: 132, stroke: 11, label: `${ready.score}%`, sub: 'preparazione', light: true })}
         <div>
           <span class="eyebrow">${icon('chart', 14)} I miei progressi</span>
           <h1 style="margin:6px 0 8px">${escapeHtml(level.name)}</h1>
@@ -119,7 +119,7 @@ export async function render() {
           <div class="card__head">
             <div>
               <div class="card__title">Come funziona il punteggio di preparazione</div>
-              <div class="card__sub">Un indicatore, non un voto</div>
+              <div class="card__sub">Preparazione e affidabilità sono cose diverse</div>
             </div>
             ${icon('info', 20)}
           </div>
@@ -135,6 +135,12 @@ export async function render() {
             <div>
               <div class="row row--between"><span class="small">Miglior simulazione</span><span class="small"><strong>${ready.examPart}%</strong> · peso 20%</span></div>
               ${progressBar(ready.examPart / 100, { size: 'sm' })}
+            </div>
+            <div class="divider"></div>
+            <div>
+              <div class="row row--between"><span class="small">Affidabilità della stima</span><span class="small"><strong>${ready.reliability}%</strong></span></div>
+              ${progressBar(ready.reliability / 100, { size: 'sm' })}
+              <p class="tiny muted" style="margin:8px 0 0">${ready.distinctQuestions} domande distinte${ready.coverage == null ? '' : ` · ${ready.coverage}% del listato`}${ready.topicCoverage == null ? '' : ` · ${ready.topicCoverage}% argomenti coperti`} · ${ready.recentExams} simulazioni recenti.</p>
             </div>
           </div>
           <div class="divider"></div>
@@ -249,7 +255,7 @@ export async function render() {
   return {
     node,
     title: 'I miei progressi',
-    subtitle: `${level.name} · ${ready.score}% di preparazione`,
+    subtitle: `${level.name} · ${ready.score}% di preparazione · affidabilità ${ready.reliability}%`,
     cleanup: null
   };
 }

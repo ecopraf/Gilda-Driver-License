@@ -41,7 +41,7 @@ function miniBars(days) {
 export async function render() {
   const state = store.state;
   const name = state.profile.name?.trim() || 'Gilda';
-  const ready = readiness(state, data.lessons);
+  const ready = readiness(state, data.lessons, { questionTotal: data.examQuestions.length, topics: data.topics });
   const level = levelInfo(state, data.lessons);
   const done = lessonsDone(state, data.lessons);
   const comp = completion(state, data.lessons);
@@ -191,7 +191,8 @@ export async function render() {
           </div>
         </div>
         <div class="hero__ring">
-          ${ring({ value: ready.score / 100, size: 132, stroke: 11, label: `${ready.score}%`, sub: 'pronta' })}
+          ${ring({ value: ready.score / 100, size: 132, stroke: 11, label: `${ready.score}%`, sub: 'preparazione' })}
+          <p class="tiny muted" style="margin-top:8px;text-align:center">Affidabilità ${ready.reliability}% · ${ready.distinctQuestions} domande distinte</p>
         </div>
       </section>
 

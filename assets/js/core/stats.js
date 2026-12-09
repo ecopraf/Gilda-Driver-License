@@ -119,17 +119,51 @@ export function bestExam(state) {
   }, exams[0]);
 }
 
-export function readiness(state, lessons) {
+export function readiness(state, lessons, { questionTotal = 0, topics = [], now = Date.now() } = {}) {
   const lessonPart = completion(state, lessons);
   const accuracyPart = overallAccuracy(state) ?? 0;
   const best = bestExam(state);
   const examPart = best ? clamp((best.correct / Math.max(1, best.total)) / 0.9, 0, 1) : 0;
   const score = lessonPart * 0.4 + accuracyPart * 0.4 + examPart * 0.2;
+
+  const seenQuestions = Object.values(state.questionStats).filter((stat) => Number(stat.seen) > 0);
+  const distinctQuestions = seenQuestions.length;
+  const coverage = questionTotal > 0 ? clamp(distinctQuestions / questionTotal, 0, 1) : null;
+  const topicCoverage = topics.length
+    ? clamp(topics.filter((topic) => Number(state.topicStats[topic.id]?.seen) > 0).length / topics.length, 0, 1)
+    : null;
+  const recentExams = examSessions(state).slice(-5);
+  const recentExamPart = recentExams.length
+    ? recentExams.reduce((sum, exam) => sum + (exam.total ? exam.correct / exam.total : 0), 0) / recentExams.length
+    : 0;
+  const recentSeen = seenQuestions.filter((stat) => {
+    const ts = Date.parse(stat.lastSeen || '');
+    return Number.isFinite(ts) && now - ts <= 14 * 24 * 60 * 60 * 1000;
+  }).length;
+  const recencyPart = distinctQuestions ? recentSeen / distinctQuestions : 0;
+  const reliabilityParts = [
+    { value: coverage, weight: 0.35 },
+    { value: topicCoverage, weight: 0.25 },
+    { value: recentExamPart, weight: 0.25 },
+    { value: recencyPart, weight: 0.15 }
+  ].filter((part) => part.value != null);
+  const reliabilityWeight = reliabilityParts.reduce((sum, part) => sum + part.weight, 0);
+  const reliability = reliabilityWeight
+    ? reliabilityParts.reduce((sum, part) => sum + part.value * part.weight, 0) / reliabilityWeight
+    : 0;
+
   return {
     score: Math.round(clamp(score, 0, 1) * 100),
     lessonPart: Math.round(lessonPart * 100),
     accuracyPart: Math.round(accuracyPart * 100),
-    examPart: Math.round(examPart * 100)
+    examPart: Math.round(examPart * 100),
+    reliability: Math.round(clamp(reliability, 0, 1) * 100),
+    distinctQuestions,
+    coverage: coverage == null ? null : Math.round(coverage * 100),
+    topicCoverage: topicCoverage == null ? null : Math.round(topicCoverage * 100),
+    recentExamPart: Math.round(recentExamPart * 100),
+    recencyPart: Math.round(recencyPart * 100),
+    recentExams: recentExams.length
   };
 }
 
