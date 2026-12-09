@@ -20,9 +20,11 @@
 ## Wikimedia Commons — catalogo dei segnali
 
 - Categoria: https://commons.wikimedia.org/wiki/Category:SVG_road_signs_in_Italy
-- Catalogo locale: `data/assets/commons-signs.json` (123 segnali con nome, licenza, autore e URL Commons).
-- Mappa app → Commons: `data/assets/sign-map.json` (51 segnali dell'app hanno un riferimento Commons catalogato).
-- Uso: solo i tre limiti di velocità sono attualmente inclusi come SVG; gli altri riferimenti sono catalogati per una futura sostituzione verificata.
+- Catalogo locale: `data/assets/commons-signs.json` (riferimenti storici con nome, licenza, autore e URL Commons).
+- Mappa app → Commons: `data/assets/sign-map.json` (224 voci con file, licenza, autore e URL della fonte).
+- Uso: **221 SVG** sono inclusi in `assets/images/signs/` e sostituiscono gli schemi generati per le voci principali. Le licenze sono indicate voce per voce in `sign-map.json` e in `data/assets/credits.json`; prevalgono **CC BY-SA 3.0** e **pubblico dominio**.
+- Raccolta di riferimento: https://github.com/albertograva/italian_road_signs (CC BY-SA 3.0), che raccoglie file SVG da Wikimedia Commons.
+- Nota: le immagini sono state scaricate da Wikimedia Commons; per ogni file la pagina di origine e la licenza effettiva sono riportate nei crediti dell'app.
 
 ### SVG dei limiti di velocità
 

@@ -135,7 +135,7 @@ test('i mini quiz dei moduli puntano a domande esistenti', () => {
 });
 
 test('l’enciclopedia contiene segnali completi per tutte le categorie', () => {
-  assert.ok(signsData.signs.length >= 100, `solo ${signsData.signs.length} segnali`);
+  assert.ok(signsData.signs.length >= 250, `solo ${signsData.signs.length} segnali`);
   assert.equal(signsData.categories.length, 12);
   const categories = new Set(signsData.categories.map((category) => category.id));
   const used = new Set();
@@ -158,12 +158,23 @@ test('l’enciclopedia contiene segnali completi per tutte le categorie', () => 
     }
   }
   assert.deepEqual(used, categories);
-  assert.ok(signsData.signs.filter((sign) => sign.officialImage).length >= 60, 'troppe poche immagini ufficiali nei segnali');
+  assert.ok(signsData.signs.filter((sign) => sign.officialImage).length >= 200, 'troppe poche immagini ufficiali nei segnali');
   const spie = signsData.signs.filter((sign) => sign.category === 'spie');
   assert.ok(spie.length >= 20, `solo ${spie.length} spie`);
   for (const sign of spie) assert.ok(sign.lightColor && sign.shape === 'warning-light', `${sign.id}: colore o forma spia`);
   const incroci = signsData.signs.filter((sign) => sign.category === 'incroci');
   assert.ok(incroci.length >= 5, `solo ${incroci.length} segnali di incrocio`);
+  const signMap = readJSON('data/assets/sign-map.json');
+  const localImages = signsData.signs.filter((sign) => (sign.officialImage || '').startsWith('assets/images/signs/'));
+  assert.ok(localImages.length >= 200, `solo ${localImages.length} immagini locali`);
+  for (const sign of localImages) {
+    assert.ok(fs.existsSync(path.join(root, sign.officialImage)), `${sign.id}: file immagine mancante`);
+    assert.ok(signMap[sign.id], `${sign.id}: credito immagine mancante`);
+    assert.ok(signMap[sign.id].license, `${sign.id}: licenza immagine mancante`);
+  }
+  for (const sign of signsData.signs) {
+    if (sign.officialImage) assert.ok(fs.existsSync(path.join(root, sign.officialImage)), `${sign.id}: immagine mancante`);
+  }
 });
 
 test('il manifest PWA punta a icone esistenti', () => {

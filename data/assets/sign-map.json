@@ -3,6 +3,7 @@
     "name": "Curva a destra",
     "file": "Italian_traffic_signs_-_curva_pericolosa_a_destra.svg",
     "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "author": "F l a n k e r",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_destra.svg"
   },
@@ -10,13 +11,15 @@
     "name": "Curva a sinistra",
     "file": "Italian_traffic_signs_-_curva_pericolosa_a_sinistra.svg",
     "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "author": "F l a n k e r",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_curva_pericolosa_a_sinistra.svg"
   },
   "doppia-curva": {
-    "name": "Doppia curva, la prima a destra",
+    "name": "Doppia curva",
     "file": "Italian_traffic_signs_-_doppia_curva_dx.svg",
     "license": "Public domain",
+    "licenseUrl": "",
     "author": "F l a n k e r",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_doppia_curva_dx.svg"
   },
@@ -24,6 +27,7 @@
     "name": "Dosso",
     "file": "Italian_traffic_signs_-_dosso.svg",
     "license": "Public domain",
+    "licenseUrl": "",
     "author": "F l a n k e r",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dosso.svg"
   },
@@ -31,329 +35,1760 @@
     "name": "Cunetta",
     "file": "Italian_traffic_signs_-_cunetta.svg",
     "license": "Public domain",
+    "licenseUrl": "",
     "author": "F l a n k e r",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_cunetta.svg"
   },
   "strettoia": {
-    "name": "Strettoia simmetrica",
+    "name": "Strettoia",
     "file": "Italian_traffic_signs_-_strettoia_simmetrica.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_simmetrica.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "sdrucciolevole": {
     "name": "Strada sdrucciolevole",
     "file": "Italian_traffic_signs_-_strada_sdrucciolevole.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_sdrucciolevole.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "bambini": {
     "name": "Bambini",
     "file": "Italian_traffic_signs_-_bambini.svg",
     "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "author": "F l a n k e r",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_bambini.svg"
   },
   "pedoni": {
-    "name": "Attraversamento pedonale (segnale di pericolo)",
+    "name": "Attraversamento pedonale (pericolo)",
     "file": "Italian_traffic_signs_-_attraversamento_pericoloso.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_pericoloso.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "ciclisti": {
-    "name": "Attraversamento ciclabile (segnale di pericolo)",
+    "name": "Attraversamento ciclisti",
     "file": "Italian_traffic_signs_-_attraversamento_ciclabile.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_ciclabile.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "animali": {
-    "name": "Animali domestici vaganti",
+    "name": "Animali",
     "file": "Italian_traffic_signs_-_animali_domestici_vaganti.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_animali_domestici_vaganti.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "lavori": {
     "name": "Lavori",
     "file": "Italian_traffic_signs_-_lavori.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_lavori.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "passaggio-livello": {
-    "name": "Passaggio a livello con barriere",
+    "name": "Passaggio a livello",
     "file": "Italian_traffic_signs_-_passaggio_a_livello_con_barriere.svg",
     "license": "Public domain",
+    "licenseUrl": "",
     "author": "F l a n k e r",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_a_livello_con_barriere.svg"
   },
   "caduta-massi": {
-    "name": "Caduta massi da destra",
+    "name": "Caduta massi",
     "file": "Italian_traffic_signs_-_caduta_massi_da_destra.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_caduta_massi_da_destra.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "vento-laterale": {
-    "name": "Forte vento laterale",
+    "name": "Vento laterale",
     "file": "Italian_traffic_signs_-_forte_vento_laterale.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_forte_vento_laterale.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "stop": {
-    "name": "Fermarsi e dare precedenza (STOP)",
+    "name": "STOP",
     "file": "Italian_traffic_signs_-_fermarsi_e_dare_precedenza_-_stop.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fermarsi_e_dare_precedenza_-_stop.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "dare-precedenza": {
     "name": "Dare precedenza",
     "file": "Italian_traffic_signs_-_dare_precedenza.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_dare_precedenza.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "diritto-precedenza": {
     "name": "Diritto di precedenza",
     "file": "Italian_traffic_signs_-_diritto_di_precedenza.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_diritto_di_precedenza.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "fine-diritto": {
     "name": "Fine del diritto di precedenza",
     "file": "Italian_traffic_signs_-_fine_del_diritto_di_precedenza.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_fine_del_diritto_di_precedenza.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "intersezione-destra": {
     "name": "Intersezione con precedenza a destra",
     "file": "Italian_traffic_signs_-_intersezione_con_precedenza_a_destra.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_intersezione_con_precedenza_a_destra.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "senso-vietato": {
     "name": "Senso vietato",
     "file": "Italian_traffic_signs_-_senso_vietato.svg",
     "license": "Public domain",
+    "licenseUrl": "",
     "author": "F l a n k e r",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_senso_vietato.svg"
   },
   "divieto-transito": {
     "name": "Divieto di transito",
     "file": "Italian_traffic_signs_-_divieto_di_transito.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "divieto-sorpasso": {
     "name": "Divieto di sorpasso",
     "file": "Italian_traffic_signs_-_divieto_di_sorpasso.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sorpasso.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "divieto-sosta": {
     "name": "Divieto di sosta",
     "file": "Italian_traffic_signs_-_divieto_di_sosta.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_sosta.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "divieto-fermata": {
     "name": "Divieto di fermata",
     "file": "Italian_traffic_signs_-_divieto_di_fermata.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_fermata.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "limite-50": {
-    "name": "Limite massimo di velocità (50 km/h)",
+    "name": "Limite di velocità 50 km/h",
     "file": "Italian_traffic_signs_-_limite_di_velocità_50.svg",
     "license": "Public domain",
+    "licenseUrl": "",
     "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocit%C3%A0_50.svg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocità_50.svg"
   },
   "divieto-clacson": {
     "name": "Divieto di segnalazioni acustiche",
     "file": "Italian_traffic_signs_-_divieto_di_segnalazioni_acustiche.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_segnalazioni_acustiche.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "divieto-bici": {
-    "name": "Transito vietato ai velocipedi",
+    "name": "Divieto di transito ai velocipedi",
     "file": "Italian_traffic_signs_-_transito_vietato_ai_velocipedi_(figura_II_55).svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_velocipedi_(figura_II_55).svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "divieto-pedoni": {
-    "name": "Transito vietato ai pedoni",
+    "name": "Divieto di transito ai pedoni",
     "file": "Italian_traffic_signs_-_transito_vietato_ai_pedoni.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_pedoni.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "divieto-mezzi-pesanti": {
-    "name": "Transito vietato ai veicoli di massa a pieno carico superiore a 3,5 t (autocarri)",
+    "name": "Divieto di transito ai mezzi pesanti",
     "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_da_trasporto.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_da_trasporto.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "limite-altezza": {
-    "name": "Transito vietato ai veicoli aventi altezza superiore a 3,50 m (valore d'esempio)",
+    "name": "Limite di altezza",
     "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_altezza_superiore_a_..._metri_(figura_II_66).svg",
-    "license": "Public domain",
-    "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_altezza_superiore_a_..._metri_(figura_II_66).svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "direzione-dritto": {
-    "name": "Direzione obbligatoria diritto",
+    "name": "Direzione obbligatoria: dritto",
     "file": "Italian_traffic_signs_-_direzione_obbligatoria_dritto.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_dritto.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "direzione-destra": {
-    "name": "Direzione obbligatoria a destra",
+    "name": "Direzione obbligatoria: destra",
     "file": "Italian_traffic_signs_-_direzione_obbligatoria_a_destra.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_destra.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "direzione-sinistra": {
-    "name": "Direzione obbligatoria a sinistra",
+    "name": "Direzione obbligatoria: sinistra",
     "file": "Italian_traffic_signs_-_direzione_obbligatoria_a_sinistra.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_direzione_obbligatoria_a_sinistra.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "rotatoria-obbligo": {
-    "name": "Rotatoria (segnale di obbligo)",
+    "name": "Rotatoria",
     "file": "Italian_traffic_signs_-_rotatoria.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rotatoria.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "tenere-destra": {
-    "name": "Passaggio obbligatorio a destra",
+    "name": "Tenere la destra",
     "file": "Italian_traffic_signs_-_passaggio_obbligatorio_a_destra.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_obbligatorio_a_destra.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "velocita-minima": {
-    "name": "Limite minimo di velocità (30 km/h)",
+    "name": "Velocità minima 30 km/h",
     "file": "Italian_traffic_signs_-_limite_minimo_di_velocità_(figura_II_85).svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_minimo_di_velocit%C3%A0_(figura_II_85).svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "pista-ciclabile": {
     "name": "Pista ciclabile",
     "file": "Italian_traffic_signs_-_pista_ciclabile.svg",
-    "license": "CC BY-SA 4.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_pista_ciclabile.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "percorso-pedonale": {
     "name": "Percorso pedonale",
     "file": "Italian_traffic_signs_-_percorso_pedonale.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_percorso_pedonale.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "catene-neve": {
     "name": "Catene per neve obbligatorie",
     "file": "Italian_traffic_signs_-_catene_da_neve_obbligatorie.svg",
     "license": "CC BY-SA 3.0",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_catene_da_neve_obbligatorie.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "parcheggio": {
     "name": "Parcheggio",
     "file": "Italian_traffic_signs_-_parcheggio_(figura_II_76).svg",
-    "license": "Public domain",
-    "author": "Original: Ministero dei Lavori Pubblici Vectorization: Arbalete",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_parcheggio_(figura_II_76).svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "ospedale": {
     "name": "Ospedale",
     "file": "Italian_traffic_signs_-_ospedale.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_ospedale.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "autostrada": {
-    "name": "Autostrada (inizio)",
+    "name": "Autostrada",
     "file": "Italian_traffic_signs_-_inizio_autostrada_(figura_II_345).svg",
-    "license": "Public domain",
-    "author": "Gigillo83",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_autostrada_(figura_II_345).svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "una-direzione": {
-    "name": "Senso unico frontale",
+    "name": "Senso unico",
     "file": "Italian_traffic_signs_-_senso_unico_frontale.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_senso_unico_frontale.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "strada-senza-uscita": {
     "name": "Strada senza uscita",
     "file": "Italian_traffic_signs_-_strada_senza_uscita.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_senza_uscita.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "attraversamento-ind": {
-    "name": "Attraversamento pedonale (segnale di indicazione)",
+    "name": "Attraversamento pedonale (indicazione)",
     "file": "Italian_traffic_signs_-_attraversamento_pedonale.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_pedonale.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "distributore": {
-    "name": "Rifornimento",
+    "name": "Distributore di carburante",
     "file": "Italian_traffic_signs_-_rifornimento.svg",
     "license": "CC BY-SA 3.0",
-    "author": "Gigillo83",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_rifornimento.svg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "area-servizio": {
     "name": "Area di servizio",
     "file": "Italian_traffic_signs_-_area_di_servizio.svg",
     "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "author": "Gigillo83",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_area_di_servizio.svg"
   },
   "centro-abitato": {
     "name": "Inizio centro abitato",
     "file": "Italian_traffic_signs_-_inizio_centro_abitato_(figura_II_273).svg",
-    "license": "Public domain",
-    "author": "Original: Ministero delle Infrastrutture e dei Trasporti Vectorization: Arbalete",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_inizio_centro_abitato_(figura_II_273).svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "lavori-temp": {
-    "name": "Lavori",
+    "name": "Lavori in corso",
     "file": "Italian_traffic_signs_-_lavori.svg",
-    "license": "Public domain",
-    "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_lavori.svg"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   },
   "strettoia-temp": {
-    "name": "Strettoia simmetrica",
-    "file": "Italian_traffic_signs_-_strettoia_simmetrica.svg",
+    "name": "Strettoia temporanea",
+    "file": "Italian_traffic_signs_-_strettoia_simmetrica_-_provvisorio.svg",
     "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "strisce-pedonali": {
+    "name": "Attraversamento pedonale",
+    "file": "Italian_traffic_signs_-_attraversamento_pericoloso.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "semaforo-veicolare": {
+    "name": "Semaforo veicolare",
+    "file": "Italian_traffic_signs_-_semaforo_verticale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "rotatoria-pericolo": {
+    "name": "Rotatoria (preavviso)",
+    "file": "Italian_traffic_signs_-_circolazione_rotatoria.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "intersezione-quattro": {
+    "name": "Incrocio a quattro vie",
+    "file": "Italian_traffic_signs_-_segnale_di_preavviso_di_intersezione_urbana_(figura_II_233).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "strada-deformata": {
+    "name": "Strada deformata",
+    "file": "Italian_traffic_signs_-_strada_deformata_(figura_II_1).svg",
+    "license": "Public domain",
+    "licenseUrl": "",
     "author": "F l a n k e r",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strettoia_simmetrica.svg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_strada_deformata_(figura_II_1).svg"
+  },
+  "doppia-curva-sx": {
+    "name": "Doppia curva pericolosa, la prima a sinistra",
+    "file": "Italian_traffic_signs_-_doppia_curva_sx.svg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_doppia_curva_sx.svg"
+  },
+  "passaggio-a-livello-senza-barriere": {
+    "name": "Passaggio a livello senza barriere",
+    "file": "Italian_traffic_signs_-_passaggio_a_livello_senza_barriere.svg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_passaggio_a_livello_senza_barriere.svg"
+  },
+  "croce-di-s-andrea": {
+    "name": "Croce di Sant'Andrea",
+    "file": "Italian_traffic_signs_-_croce_di_S.Andrea.svg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_croce_di_S.Andrea.svg"
+  },
+  "doppia-croce-di-sant-andrea": {
+    "name": "Doppia croce di Sant'Andrea",
+    "file": "Italian_traffic_signs_-_Doppia_croce_di_Sant'Andrea.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gigillo83",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_Doppia_croce_di_Sant'Andrea.svg"
+  },
+  "attraversamento-tramviario": {
+    "name": "Attraversamento tranviario",
+    "file": "Italian_traffic_signs_-_attraversamento_tramviario.svg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_attraversamento_tramviario.svg"
+  },
+  "discesa-pericolosa": {
+    "name": "Discesa pericolosa",
+    "file": "Italian_traffic_signs_-_discesa_pericolosa.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "salita-ripida": {
+    "name": "Salita ripida",
+    "file": "Italian_traffic_signs_-_salita_ripida.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "strettoia-asimmetrica-a-sinistra": {
+    "name": "Strettoia asimmetrica a sinistra",
+    "file": "Italian_traffic_signs_-_strettoia_asimmetrica_a_sinistra.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "strettoia-asimmetrica-a-destra": {
+    "name": "Strettoia asimmetrica a destra",
+    "file": "Italian_traffic_signs_-_strettoia_asimmetrica_a_destra.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "ponte-mobile": {
+    "name": "Ponte mobile",
+    "file": "Italian_traffic_signs_-_ponte_mobile.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "banchina-pericolosa": {
+    "name": "Banchina pericolosa",
+    "file": "Italian_traffic_signs_-_banchina_pericolosa.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "animali-selvatici-vaganti": {
+    "name": "Animali selvatici vaganti",
+    "file": "Italian_traffic_signs_-_animali_selvatici_vaganti.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "doppio-senso-di-circolazione": {
+    "name": "Doppio senso di circolazione",
+    "file": "Italian_traffic_signs_-_doppio_senso_di_circolazione_(figura_II_26).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "sbocco-su-molo": {
+    "name": "Sbocco su molo o argine",
+    "file": "Italian_traffic_signs_-_sbocco_su_molo.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "materiale-instabile": {
+    "name": "Materiale instabile sulla strada",
+    "file": "Italian_traffic_signs_-_materiale_instabile.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "caduta-massi-da-sinistra": {
+    "name": "Caduta massi da sinistra",
+    "file": "Italian_traffic_signs_-_caduta_massi_da_sinistra.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "semaforo-orizzontale": {
+    "name": "Semaforo orizzontale",
+    "file": "Italian_traffic_signs_-_semaforo_orizzontale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "aeromobili": {
+    "name": "Aeromobili",
+    "file": "Italian_traffic_signs_-_aeromobili.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "pericolo-di-incendio": {
+    "name": "Pericolo di incendio",
+    "file": "Italian_traffic_signs_-_pericolo_di_incendio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "altri-pericoli": {
+    "name": "Altri pericoli",
+    "file": "Italian_traffic_signs_-_altri_pericoli.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "strettoia-simmetrica-provvisorio": {
+    "name": "Strettoia simmetrica",
+    "file": "Italian_traffic_signs_-_strettoia_simmetrica_-_provvisorio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "strettoia-asimmetrica-a-sinistra-provvisorio": {
+    "name": "Strettoia asimmetrica a sinistra",
+    "file": "Italian_traffic_signs_-_strettoia_asimmetrica_a_sinistra_-_provvisorio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "strettoia-asimmetrica-a-destra-provvisorio": {
+    "name": "Strettoia asimmetrica a destra",
+    "file": "Italian_traffic_signs_-_strettoia_asimmetrica_a_destra_-_provvisorio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "doppio-senso-provvisorio": {
+    "name": "Doppio senso di circolazione",
+    "file": "Italian_traffic_signs_-_doppio_senso_-_provvisorio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "altri-pericoli-provvisorio": {
+    "name": "Altri pericoli",
+    "file": "Italian_traffic_signs_-_altri_pericoli_-_provvisorio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "strada-dissestata-provvisorio": {
+    "name": "Strada deformata",
+    "file": "Italian_traffic_signs_-_strada_dissestata_-_provvisorio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "materiale-instabile-provvisorio": {
+    "name": "Materiale instabile sulla strada",
+    "file": "Italian_traffic_signs_-_materiale_instabile_-_provvisorio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "semaforo-verticale-provvisorio": {
+    "name": "Semaforo",
+    "file": "Italian_traffic_signs_-_semaforo_verticale_-_provvisorio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "dare-precedenza-nei-sensi-unici-alternati": {
+    "name": "Dare precedenza nei sensi unici alternati",
+    "file": "Italian_traffic_signs_-_dare_precedenza_nei_sensi_unici_alternati.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "intersezione-con-diritto-di-precedenza": {
+    "name": "Intersezione con diritto di precedenza",
+    "file": "Italian_traffic_signs_-_intersezione_con_diritto_di_precedenza.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "intersezione-a-t-con-diritto-di-precedenza-dx": {
+    "name": "Intersezione a \"T\" con immissione da destra con diritto di precedenza",
+    "file": "Italian_traffic_signs_-_intersezione_a_T_con_diritto_di_precedenza_dx.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "intersezione-a-t-con-diritto-di-precedenza-sx": {
+    "name": "Intersezione a \"T\" con immissione da sinistra con diritto di precedenza",
+    "file": "Italian_traffic_signs_-_intersezione_a_T_con_diritto_di_precedenza_sx.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "confluenza-dx": {
+    "name": "Confluenza a destra",
+    "file": "Italian_traffic_signs_-_confluenza_dx.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "confluenza-sx": {
+    "name": "Confluenza a sinistra",
+    "file": "Italian_traffic_signs_-_confluenza_sx.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "diritto-di-precedenza-nei-sensi-unici-alternati": {
+    "name": "Diritto di precedenza nei sensi unici alternati",
+    "file": "Italian_traffic_signs_-_diritto_di_precedenza_nei_sensi_unici_alternati.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "distanziamento-minimo-obbligatorio": {
+    "name": "Distanziamento minimo obbligatorio",
+    "file": "Italian_traffic_signs_-_distanziamento_minimo_obbligatorio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-sorpasso-per-veicoli-oltre-3-5t": {
+    "name": "Divieto di sorpasso per veicoli di massa a pieno carico oltre 3,5 t",
+    "file": "Italian_traffic_signs_-_divieto_di_sorpasso_per_veicoli_oltre_3,5t.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-alla-trazione-animale": {
+    "name": "Divieto di transito ai veicoli a trazione animale",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_alla_trazione_animale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-motocicli": {
+    "name": "Divieto di transito ai motocicli",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_motocicli.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-a-veicoli-a-braccia": {
+    "name": "Divieto di transito ai veicoli a braccia",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_a_veicoli_a_braccia.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-a-tutti-gli-autoveicoli": {
+    "name": "Divieto di transito a tutti gli autoveicoli",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_a_tutti_gli_autoveicoli.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-agli-autobus": {
+    "name": "Divieto di transito agli autobus",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_agli_autobus.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "transito-vietato-ai-veicoli-di-massa-a-pieno-carico-superiore-alle-tonnellate": {
+    "name": "Divieto di transito ai veicoli che trasportano merci con massa autorizzata a pieno carico superiore oltre le 6,5 t",
+    "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_di_massa_a_pieno_carico_superiore_alle_..._tonnellate_(figura_II_60-b).svg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "This vector image includes elements that have been taken or adapted from this file:",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_transito_vietato_ai_veicoli_di_massa_a_pieno_carico_superiore_alle_..._tonnellate_(figura_II_60-b).svg"
+  },
+  "divieto-di-transito-ai-veicoli-a-motore-con-rimorchio": {
+    "name": "Divieto di transito a tutti i veicoli a motore trainanti un rimorchio",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_a_motore_con_rimorchio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-alle-macchine-agricole": {
+    "name": "Divieto di transito alle macchine agricole",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_alle_macchine_agricole.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-a-trasporti-pericolosi": {
+    "name": "Divieto di transito ai veicoli che trasportano merci pericolose",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_a_trasporti_pericolosi.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-ai-veicoli-con-esplosivi-od-infiammabili": {
+    "name": "Divieto di transito ai veicoli che trasportano esplosivo o prodotti facilmente infiammabili",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_con_esplosivi_od_infiammabili.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-agli-inquinanti-idrici": {
+    "name": "Divieto di transito ai veicoli che trasportano sostanze suscettibili di contaminare l'acqua",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_agli_inquinanti_idrici.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-motocicli-b": {
+    "name": "Divieto di transito ai ciclomotori",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_motocicli_B.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-motocarrozzette": {
+    "name": "Divieto di transito alle motocarrozzette",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_motocarrozzette.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "transito-vietato-ai-veicoli-aventi-larghezza-superiore-a-metri": {
+    "name": "Divieto di transito ai veicoli aventi larghezza superiore a 2,30 m",
+    "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_larghezza_superiore_a_..._metri_(figura_II_65).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "divieto-di-transito-ai-veicoli-lunghi": {
+    "name": "Divieto di transito ai veicoli od ai complessi di veicoli di lunghezza superiore ai 10 m",
+    "file": "Italian_traffic_signs_-_divieto_di_transito_ai_veicoli_lunghi.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "transito-vietato-ai-veicoli-aventi-una-massa-superiore-a-tonnellate": {
+    "name": "Divieto di transito ai veicoli aventi massa superiore a 7,00 t",
+    "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_una_massa_superiore_a_..._tonnellate_(figura_II_68).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "transito-vietato-ai-veicoli-aventi-massa-per-asse-superiore-a-tonnellate": {
+    "name": "Divieto di transito ai veicoli aventi peso per asse superiore a 6,5 t",
+    "file": "Italian_traffic_signs_-_transito_vietato_ai_veicoli_aventi_massa_per_asse_superiore_a_..._tonnellate_(figura_II_69).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "via-libera": {
+    "name": "Via libera",
+    "file": "Italian_traffic_signs_-_via_libera.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-limite-di-velocita-50": {
+    "name": "Fine del limite massimo di velocità",
+    "file": "Italian_traffic_signs_-_fine_limite_di_velocità_50.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-del-divieto-di-sorpasso": {
+    "name": "Fine del divieto di sorpasso",
+    "file": "Italian_traffic_signs_-_fine_del_divieto_di_sorpasso.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-del-divieto-di-sorpasso-per-veicoli-oltre-3-5t": {
+    "name": "Fine del divieto di sorpasso per veicoli di massa a pieno carico oltre 3,5 t",
+    "file": "Italian_traffic_signs_-_fine_del_divieto_di_sorpasso_per_veicoli_oltre_3,5t.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "preavviso-di-parcheggio": {
+    "name": "Preavviso di parcheggio",
+    "file": "Italian_traffic_signs_-_preavviso_di_parcheggio_(figura_II_77).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "passo-carrabile-2": {
+    "name": "Passo carrabile",
+    "file": "Italian_traffic_signs_-_passo_carrabile_2.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "parcheggio-riservato-ai-disabili-ad-personam-new": {
+    "name": "Sosta consentita a invalidi (personalizzato)",
+    "file": "Italian_traffic_signs_-_parcheggio_riservato_ai_disabili_ad_personam_-_new.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "regolazione-flessibile-della-sosta-in-centro-abitato": {
+    "name": "Regolazione flessibile della sosta in centro abitato",
+    "file": "Italian_traffic_signs_-_regolazione_flessibile_della_sosta_in_centro_abitato_(figura_II_79-d).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "preavviso-di-direzione-obbligatoria-a-destra": {
+    "name": "Preavviso di direzione obbligatoria a destra",
+    "file": "Italian_traffic_signs_-_preavviso_di_direzione_obbligatoria_a_destra.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "preavviso-di-direzione-obbligatoria-a-sinistra": {
+    "name": "Preavviso di direzione obbligatoria a sinistra",
+    "file": "Italian_traffic_signs_-_preavviso_di_direzione_obbligatoria_a_sinistra.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "direzioni-consentite-a-destra-ed-a-sinistra": {
+    "name": "Direzioni consentite a destra e a sinistra",
+    "file": "Italian_traffic_signs_-_direzioni_consentite_a_destra_ed_a_sinistra.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "direzioni-consentite-a-dritto-ed-a-destra": {
+    "name": "Direzioni consentite dritto e a destra",
+    "file": "Italian_traffic_signs_-_direzioni_consentite_a_dritto_ed_a_destra.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "direzioni-consentite-a-dritto-ed-a-sinistra": {
+    "name": "Direzioni consentite dritto e a sinistra",
+    "file": "Italian_traffic_signs_-_direzioni_consentite_a_dritto_ed_a_sinistra.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "passaggio-obbligatorio-a-sinistra": {
+    "name": "Passaggio obbligatorio a sinistra",
+    "file": "Italian_traffic_signs_-_passaggio_obbligatorio_a_sinistra.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "passaggi-consentiti": {
+    "name": "Passaggi consentiti",
+    "file": "Italian_traffic_signs_-_passaggi_consentiti.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-limite-minimo-di-velocita-30": {
+    "name": "Fine del limite minimo di velocità",
+    "file": "Italian_traffic_signs_-_fine_limite_minimo_di_velocità_30.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-percorso-pedonale": {
+    "name": "Fine percorso pedonale",
+    "file": "Italian_traffic_signs_-_fine_percorso_pedonale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-pista-ciclabile": {
+    "name": "Fine pista ciclabile",
+    "file": "Italian_traffic_signs_-_fine_pista_ciclabile.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "pista-ciclabile-contigua-al-marciapiede": {
+    "name": "Pista ciclabile contigua al marciapiede",
+    "file": "Italian_traffic_signs_-_pista_ciclabile_contigua_al_marciapiede.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "percorso-pedonale-e-ciclabile": {
+    "name": "Percorso pedonale e ciclabile",
+    "file": "Italian_traffic_signs_-_percorso_pedonale_e_ciclabile_(figura_II_92-b).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-pista-ciclabile-contigua-al-marciapiede": {
+    "name": "Fine di pista ciclabile contigua al marciapiede",
+    "file": "Italian_traffic_signs_-_fine_pista_ciclabile_contigua_al_marciapiede.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-percorso-pedonale-e-ciclabile": {
+    "name": "Fine percorso pedonale e ciclabile",
+    "file": "Italian_traffic_signs_-_fine_percorso_pedonale_e_ciclabile.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "percorso-riservato-ai-quadrupedi": {
+    "name": "Percorso riservato ai quadrupedi da soma o da sella",
+    "file": "Italian_traffic_signs_-_percorso_riservato_ai_quadrupedi.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-percorso-riservato-ai-quadrupedi": {
+    "name": "Fine percorso riservato ai quadrupedi da soma o da sella",
+    "file": "Italian_traffic_signs_-_fine_percorso_riservato_ai_quadrupedi.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "corsia-riservata-agli-autobus": {
+    "name": "Corsia riservata agli autobus",
+    "file": "Italian_traffic_signs_-_corsia_riservata_agli_autobus.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "strada-riservata-ai-veicoli-a-motore": {
+    "name": "Riservato alle autovetture",
+    "file": "Italian_traffic_signs_-_strada_riservata_ai_veicoli_a_motore.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "dogana": {
+    "name": "Dogana",
+    "file": "Italian_traffic_signs_-_dogana.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "posto-di-blocco": {
+    "name": "Posto di blocco",
+    "file": "Italian_traffic_signs_-_posto_di_blocco.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "stazione": {
+    "name": "Stazione di pedaggio",
+    "file": "Italian_traffic_signs_-_stazione.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-di-preavviso-di-intersezione-extraurbana": {
+    "name": "Preavviso di intersezione extraurbana",
+    "file": "Italian_traffic_signs_-_segnale_di_preavviso_di_intersezione_extraurbana.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-di-preavviso-di-intersezione-per-diramazione-autostradale": {
+    "name": "Preavviso di intersezione per diramazione autostradale",
+    "file": "Italian_traffic_signs_-_segnale_di_preavviso_di_intersezione_per_diramazione_autostradale_(figura_II_235).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-di-preavviso-di-intersezione-urbana-rotatoria": {
+    "name": "Preavviso di intersezione urbana a rotatoria",
+    "file": "Italian_traffic_signs_-_segnale_di_preavviso_di_intersezione_urbana_rotatoria_(figura_II_238).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "preavviso-ztl-sinistro": {
+    "name": "Preavviso di zona a traffico limitato",
+    "file": "Italian_traffic_signs_-_preavviso_ZTL_sinistro.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "direzione-alberghiera": {
+    "name": "Direzione alberghiera",
+    "file": "Italian_traffic_signs_-_direzione_alberghiera.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "avvio-zona-industriale": {
+    "name": "Avvio alla zona industriale",
+    "file": "Italian_traffic_signs_-_avvio_zona_industriale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "direzione-per-le-industrie": {
+    "name": "Direzione per le industrie",
+    "file": "Italian_traffic_signs_-_direzione_per_le_industrie.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnali-turistici-e-di-territorio": {
+    "name": "Segnali turistici",
+    "file": "Italian_traffic_signs_-_segnali_turistici_e_di_territorio_(figura_II_294).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnali-turistici-e-di-territorio-2": {
+    "name": "Segnali di territorio",
+    "file": "Italian_traffic_signs_-_segnali_turistici_e_di_territorio_(fuori_centro_abitato).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-identificazione-autostrada": {
+    "name": "Autostrada",
+    "file": "Italian_traffic_signs_-_segnale_identificazione_autostrada_(figura_II_257).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-identificazione-strada-statale": {
+    "name": "Strada statale",
+    "file": "Italian_traffic_signs_-_segnale_identificazione_strada_statale_(figura_II_258).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-identificazione-strada-provinciale": {
+    "name": "Strada provinciale",
+    "file": "Italian_traffic_signs_-_segnale_identificazione_strada_provinciale_(figura_II_259).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-identificazione-strada-comunale": {
+    "name": "Strada comunale",
+    "file": "Italian_traffic_signs_-_segnale_identificazione_strada_comunale_(figura_II_260).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-di-progressiva-ettometrica": {
+    "name": "Progressiva ettometrica",
+    "file": "Italian_traffic_signs_-_segnale_di_progressiva_ettometrica_(figura_II_262).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "progressiva-distanziometrica-integrata-con-segnale-di-conferma-su-strade-extraur": {
+    "name": "Progressiva chilometrica integrata con segnale di conferma",
+    "file": "Italian_traffic_signs_-_progressiva_distanziometrica_integrata_con_segnale_di_conferma_su_strade_extraurbane_(figura_II_265).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "progressiva-distanziometrica-per-strada-statale": {
+    "name": "Progressiva chilometrica",
+    "file": "Italian_traffic_signs_-_progressiva_distanziometrica_per_strada_statale_(figura_II_266).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-di-itinerario-extraurbano": {
+    "name": "Segnale di itinerario",
+    "file": "Italian_traffic_signs_-_segnale_di_itinerario_extraurbano_(figura_II_272).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "inizio-centro-abitato": {
+    "name": "Inizio centro abitato per le frazioni comunali",
+    "file": "Italian_traffic_signs_-_inizio_centro_abitato_(frazione).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-sperimentale-micromobilita-elettrica": {
+    "name": "Inizio centro abitato con sperimentazione della micromobilità elettrica",
+    "file": "Italian_traffic_signs_-_segnale_sperimentale_micromobilita_elettrica.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-centro-abitato": {
+    "name": "Fine centro abitato",
+    "file": "Italian_traffic_signs_-_fine_centro_abitato_(figura_II_274).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-di-inizio-e-fine-regione": {
+    "name": "Inizio e fine regione",
+    "file": "Italian_traffic_signs_-_segnale_di_inizio_e_fine_regione_(figura_II_275).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-di-inizio-e-fine-provincia": {
+    "name": "Inizio e fine provincia",
+    "file": "Italian_traffic_signs_-_segnale_di_inizio_e_fine_provincia_(figura_II_276).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "localizzazione-polizia-municipale": {
+    "name": "Direzione per localizzazione",
+    "file": "Italian_traffic_signs_-_localizzazione_polizia_municipale_(figura_II_284).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "inizio-territorio-comunale": {
+    "name": "Inizio territorio comunale",
+    "file": "Italian_traffic_signs_-_inizio_territorio_comunale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fiume": {
+    "name": "Fiume",
+    "file": "Italian_traffic_signs_-_fiume.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "scuolabus": {
+    "name": "Scuolabus",
+    "file": "Italian_traffic_signs_-_scuolabus_(figura_II_304).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "sos": {
+    "name": "SOS",
+    "file": "Italian_traffic_signs_-_SOS_(figura_II_305).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "sottopassaggio-pedonale": {
+    "name": "Sottopassaggio pedonale",
+    "file": "Italian_traffic_signs_-_sottopassaggio_pedonale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "sovrappassaggio-pedonale": {
+    "name": "Sovrappassaggio pedonale",
+    "file": "Italian_traffic_signs_-_sovrappassaggio_pedonale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "rampa-pedonale": {
+    "name": "Rampa pedonale inclinata",
+    "file": "Italian_traffic_signs_-_rampa_pedonale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "preavviso-di-strada-senza-uscita-odx": {
+    "name": "Preavviso di strada senza uscita",
+    "file": "Italian_traffic_signs_-_preavviso_di_strada_senza_uscita_ODX.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "velocita-consigliata-60": {
+    "name": "Velocità consigliata",
+    "file": "Italian_traffic_signs_-_velocità_consigliata_60.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-velocita-consigliata-60": {
+    "name": "Fine velocità consigliata",
+    "file": "Italian_traffic_signs_-_fine_velocità_consigliata_60.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-strada-riservata-ai-veicoli-a-motore": {
+    "name": "Fine strada riservata ai veicoli a motore",
+    "file": "Italian_traffic_signs_-_fine_strada_riservata_ai_veicoli_a_motore.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "galleria-blu": {
+    "name": "Galleria",
+    "file": "Italian_traffic_signs_-_galleria_blu.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "ponte-blu": {
+    "name": "Ponte",
+    "file": "Italian_traffic_signs_-_ponte_blu.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "zona-residenziale": {
+    "name": "Zona residenziale",
+    "file": "Italian_traffic_signs_-_zona_residenziale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-zona-residenziale": {
+    "name": "Fine zona residenziale",
+    "file": "Italian_traffic_signs_-_fine_zona_residenziale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "area-pedonale": {
+    "name": "Area pedonale",
+    "file": "Italian_traffic_signs_-_area_pedonale_(figura_II_320).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-area-pedonale": {
+    "name": "Fine area pedonale",
+    "file": "Italian_traffic_signs_-_fine_area_pedonale_(figura_II_321).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "zona-traffico-limitato": {
+    "name": "Zona a traffico limitato",
+    "file": "Italian_traffic_signs_-_zona_traffico_limitato_(figura_II_322-a).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fine-zona-a-traffico-limitato": {
+    "name": "Fine zona a traffico limitato",
+    "file": "Italian_traffic_signs_-_fine_zona_a_traffico_limitato_(figura_II_322-b).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "attraversamento-ciclabile-2": {
+    "name": "Attraversamento ciclabile",
+    "file": "Italian_traffic_signs_-_attraversamento_ciclabile_2.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "svolta-a-sx-semidiretta": {
+    "name": "Svolta a sinistra semidiretta",
+    "file": "Italian_traffic_signs_-_svolta_a_sx_semidiretta.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "svolta-a-sx-indiretta": {
+    "name": "Svolta a sinistra indiretta",
+    "file": "Italian_traffic_signs_-_svolta_a_sx_indiretta.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "inversione-di-marcia": {
+    "name": "Inversione di marcia",
+    "file": "Italian_traffic_signs_-_inversione_di_marcia.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "piazzola-su-viabilita-ordinaria": {
+    "name": "Piazzola di sosta",
+    "file": "Italian_traffic_signs_-_piazzola_su_viabilità_ordinaria.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "uso-corsie": {
+    "name": "Uso corsie",
+    "file": "Italian_traffic_signs_-_uso_corsie_(figura_II_337).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "variazione-corsie-disponibili": {
+    "name": "Riduzione corsie disponibili",
+    "file": "Italian_traffic_signs_-_variazione_corsie_disponibili_(figura_II_341).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "variazione-corsie-disponibili-2": {
+    "name": "Aumento corsie disponibili",
+    "file": "Italian_traffic_signs_-_variazione_corsie_disponibili_(figura_II_342).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "inizio-strada-extraurbana-principale": {
+    "name": "Inizio strada extraurbana principale",
+    "file": "Italian_traffic_signs_-_inizio_strada_extraurbana_principale_(figura_II_345).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "segnale-fine-strada-extraurbana-principale": {
+    "name": "Fine strada extraurbana principale",
+    "file": "Italian_traffic_signs_-_segnale_fine_strada_extraurbana_principale.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "preavviso-deviazione-consigliata-autocarri": {
+    "name": "Preavviso deviazione consigliata autocarri in transito",
+    "file": "Italian_traffic_signs_-_preavviso_deviazione_consigliata_autocarri.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "direzione-autocarri-consigliata": {
+    "name": "Direzione autocarri consigliata",
+    "file": "Italian_traffic_signs_-_direzione_autocarri_consigliata.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "limiti-di-velocita-generali": {
+    "name": "Limiti generali di velocità",
+    "file": "Italian_traffic_signs_-_limiti_di_velocità_generali_(figura_II_352).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "via-libera-2": {
+    "name": "Strada aperta al traffico",
+    "file": "Italian_traffic_signs_-_via_libera_(figura_II_331).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "pronto-soccorso": {
+    "name": "Pronto soccorso",
+    "file": "Italian_traffic_signs_-_pronto_soccorso_(figura_II_353).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "riparazioni": {
+    "name": "Assistenza meccanica",
+    "file": "Italian_traffic_signs_-_riparazioni.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "telefono": {
+    "name": "Telefono",
+    "file": "Italian_traffic_signs_-_telefono.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fermata-autobus": {
+    "name": "Fermata autobus",
+    "file": "Italian_traffic_sign_-_fermata_autobus.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "fermata-tram": {
+    "name": "Fermata tram",
+    "file": "Italian_traffic_signs_-_fermata_tram.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "informazioni": {
+    "name": "Informazioni",
+    "file": "Italian_traffic_signs_-_informazioni_(figura_II_360).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "ostello-per-la-gioventu": {
+    "name": "Ostello per la gioventù",
+    "file": "Italian_traffic_signs_-_ostello_per_la_gioventù.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "area-pic-nic": {
+    "name": "Area picnic",
+    "file": "Italian_traffic_signs_-_area_pic_nic.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "campeggio": {
+    "name": "Campeggio",
+    "file": "Italian_traffic_signs_-_campeggio.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "albergo": {
+    "name": "Motel",
+    "file": "Italian_traffic_signs_-_albergo.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "bar": {
+    "name": "Bar",
+    "file": "Italian_traffic_signs_-_bar.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "ristorante": {
+    "name": "Ristorante",
+    "file": "Italian_traffic_signs_-_ristorante.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "parcheggio-di-scambio-con-autobus": {
+    "name": "Parcheggio di scambio con linee autobus",
+    "file": "Italian_traffic_signs_-_parcheggio_di_scambio_con_autobus.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "parcheggio-di-scambio-con-tram": {
+    "name": "Parcheggio di scambio con tram",
+    "file": "Italian_traffic_signs_-_parcheggio_di_scambio_con_tram.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "parcheggio-di-scambio-con-metro": {
+    "name": "Parcheggio di scambio con metropolitane o altri servizi extraurbani su rotaia",
+    "file": "Italian_traffic_signs_-_parcheggio_di_scambio_con_metro.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "parcheggio-escursionismo": {
+    "name": "Parcheggio di scambio con itinerari turistici o escursionistici a piedi",
+    "file": "Italian_traffic_signs_-_parcheggio_+_escursionismo.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "auto-su-treno": {
+    "name": "Auto su treno",
+    "file": "Italian_traffic_signs_-_auto_su_treno_(figura_II_372).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "auto-al-seguito": {
+    "name": "Auto al seguito",
+    "file": "Italian_traffic_signs_-_auto_al_seguito_(figura_II_373).svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "auto-su-nave": {
+    "name": "Auto su nave",
+    "file": "Italian_traffic_signs_-_auto_su_nave.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "taxi": {
+    "name": "Taxi",
+    "file": "Italian_traffic_signs_-_taxi.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "area-con-scarico-liquami": {
+    "name": "Area attrezzata con impianti di scarico",
+    "file": "Italian_traffic_signs_-_area_con_scarico_liquami.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "preavviso-informazioni-turistico-alberghiere": {
+    "name": "Preavviso informazioni turistico alberghiere",
+    "file": "Italian_traffic_signs_-_preavviso_informazioni_turistico_alberghiere.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gigillo83",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_preavviso_informazioni_turistico_alberghiere.svg"
+  },
+  "informazioni-alberghere": {
+    "name": "Informazioni alberghiere",
+    "file": "Italian_traffic_signs_-_informazioni_alberghere.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "preavviso-alberghero": {
+    "name": "Preavviso alberghiero",
+    "file": "Italian_traffic_signs_-_preavviso_alberghero.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "limite-30": {
+    "name": "Limite di velocità 30 km/h",
+    "file": "Italian_traffic_signs_-_limite_di_velocità_30.svg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocità_30.svg"
+  },
+  "limite-90": {
+    "name": "Limite di velocità 90 km/h",
+    "file": "Italian_traffic_signs_-_limite_di_velocità_90.svg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "F l a n k e r",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italian_traffic_signs_-_limite_di_velocità_90.svg"
+  },
+  "confluenza-destra": {
+    "name": "Confluenza da destra",
+    "file": "Italian_traffic_signs_-_confluenza_dx.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "confluenza-sinistra": {
+    "name": "Confluenza da sinistra",
+    "file": "Italian_traffic_signs_-_confluenza_sx.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
+  },
+  "precedenza-sensi-unici-alternati": {
+    "name": "Precedenza nei sensi unici alternati",
+    "file": "Italian_traffic_signs_-_dare_precedenza_nei_sensi_unici_alternati.svg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "F l a n k e r / Wikimedia Commons contributors",
+    "sourceUrl": "https://github.com/albertograva/italian_road_signs"
   }
 }

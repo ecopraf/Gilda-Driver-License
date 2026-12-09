@@ -58,7 +58,7 @@ def sign_asset(sign: dict, commons_map: dict) -> dict:
                 "source": "Wikimedia Commons — serie Italian traffic signs",
                 "author": entry["author"],
                 "license": entry["license"],
-                "licenseUrl": commons_license_url(entry["license"]),
+                "licenseUrl": entry.get("licenseUrl") or commons_license_url(entry["license"]),
                 "sourceUrl": entry["sourceUrl"],
                 "rightsStatus": "verified",
                 "distribution": "public",
@@ -187,13 +187,14 @@ def main() -> None:
         "scope": "Asset locali dell'app Gilda Drive License / Patente B Academy",
         "sourceVersions": {
             "listato": "A/B aggiornamento 17/09/2026",
+            "wikimediaSigns": "Wikimedia Commons / raccolta albertograva/italian_road_signs, consultazione 2026-12-08",
             "commons": "Wikimedia Commons, consultazione 2026-12-08",
             "quizPatenteB": "commit 512dd5d",
             "publicDomainDeclaration": "Dichiarazione del committente, 2026-12-08",
         },
         "notes": [
             "Le figure dei quesiti sono incluse in assets/images/official/ e sono dichiarate di pubblico dominio dal committente (8 dicembre 2026). La dichiarazione è riportata qui e in THIRD_PARTY_NOTICES.md.",
-            "I segnali Wikimedia Commons mantengono la licenza indicata; i segnali non sostituiti usano la raccolta QuizPatenteB (MIT) o uno schema originale. La licenza MIT copre la raccolta, non attribuisce diritti sul disegno normativo dei segnali.",
+            "I segnali Wikimedia Commons mantengono la licenza indicata (in prevalenza CC BY-SA 3.0 e pubblico dominio); i segnali non sostituiti usano la raccolta QuizPatenteB (MIT) o uno schema originale. La licenza MIT copre la raccolta, non attribuisce diritti sul disegno normativo dei segnali.",
             "Nessuna immagine è stata scaricata da applicazioni o siti terzi senza licenza o dichiarazione di pubblico dominio.",
         ],
         "summary": {
