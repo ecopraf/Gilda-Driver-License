@@ -9,7 +9,7 @@ La banca dati unisce due fonti, sempre indicate nell’interfaccia:
 | Fonte | Domande | Etichetta | Spiegazioni |
 |---|---:|---|---|
 | Listato ufficiale A/B, aggiornato al 17/09/2026 | 7.011 domande uniche | **Ministeriale** | Non presenti nel listato: l’app mostra la risposta corretta e collega il modulo da ripassare |
-| Domande didattiche originali | 275 (11 per argomento) | **Didattica originale** | Spiegazione completa e motivo per cui l’alternativa è errata |
+| Domande didattiche originali | 305 (12-13 per argomento) | **Didattica originale** | Spiegazione completa e motivo per cui l’alternativa è errata |
 | Eventuale listato importato dall’utente | variabile | **Ministeriale** o **Importata** | In base ai campi del file |
 
 Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **17/09/2026**.
@@ -39,18 +39,20 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 ## Contenuti
 
-### Aggiornamento 1.6
+### Aggiornamenti 1.6 e 1.6.1
 
-Sono state aggiunte 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica passa da 250 a 275 domande originali, 11 per argomento.
+La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
+
+La 1.6.1 corregge tre punti normativi: il limite neopatentati di 105 kW per le M1 (tre anni, patenti dal 14/12/2024), la perdita totale dei punti (revisione della patente, non revoca automatica) e i divieti di fermata e sosta dell’art. 158 (5 metri solo per le intersezioni urbane; nessuna distanza generale di 5 metri dalle strisce; 15 metri per la sosta alle fermate bus non delimitate). Sono state aggiunte 8 sezioni su passaggi a livello, autostrada, agenti e segnali manuali, utenti vulnerabili, gallerie, guasti e meccanica, condizioni atmosferiche e responsabilità civile/penale/amministrativa. Le domande originali passano a 305, 12-13 per argomento.
 
 | Elemento | Quantità |
 |---|---:|
 | Moduli del corso | 25 |
 | Sezioni per modulo | 7–10 |
 | Mini quiz per modulo | 5 domande |
-| Domande totali | 7.286 |
+| Domande totali | 7.316 |
 | Domande del listato ufficiale | 7.011 |
-| Domande didattiche originali | 275 |
+| Domande didattiche originali | 305 |
 | Figure dei quesiti incluse | 744 file, 3.959 associazioni |
 | Asset catalogati | 1.024 |
 | Segnali e spie | 271 |
@@ -109,7 +111,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   ├── config/app.json        # argomenti, parti, regole d’esame
 │   ├── lessons/               # 25 moduli + index.json
 │   ├── quizzes/
-│   │   ├── bank.json          # 275 domande originali
+│   │   ├── bank.json          # 305 domande originali
 │   │   └── official.json      # 7.011 domande ufficiali + metadati
 │   ├── signs/signs.json       # 271 segnali e spie, 12 categorie
 │   └── assets/                # credits.json, catalog.json, mappe Commons e spie
@@ -157,12 +159,12 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - salvataggio, normalizzazione, export/import e reset dei progressi;
 - validazione e merge dei listati importati;
 - integrità della banca ufficiale: 25 argomenti, ID unici, risposte Vero/Falso, immagini esistenti, nessun duplicato testo+immagine;
-- integrità dei contenuti: 25 moduli, 275 domande originali, 271 segnali e spie, collegamenti tra mini quiz e banca dati, asset del manifest, precache del service worker;
-- audit dei contenuti: ogni modulo ha fonti HTTPS e stato di verifica; i 25 moduli risultano riletti; le correzioni su luci, rotatorie e deroga 4,25 t sono coperte da test;
+- integrità dei contenuti: 25 moduli, 305 domande originali, 271 segnali e spie, collegamenti tra mini quiz e banca dati, asset del manifest, precache del service worker;
+- audit dei contenuti: ogni modulo ha fonti HTTPS e stato di verifica; i 25 moduli risultano riletti; le correzioni su luci, rotatorie, deroga 4,25 t, neopatentati 105 kW, punti e sosta sono coperte da test;
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
 
-Risultato attuale: **82 test superati, 0 falliti**.
+Risultato attuale: **83 test superati, 0 falliti**.
 
 ## Pubblicazione su GitHub Pages
 
@@ -221,7 +223,7 @@ Formato minimo accettato dall’importazione:
 ```json
 {
   "source": "official",
-  "sourceVersion": "2026.1",
+  "sourceVersion": "2026.3",
   "questions": [
     {
       "id": "Q0001",
@@ -232,7 +234,7 @@ Formato minimo accettato dall’importazione:
       "whyWrong": "Perché l’altra risposta è errata",
       "difficulty": "easy",
       "source": "official",
-      "sourceVersion": "2026.1"
+      "sourceVersion": "2026.3"
     }
   ]
 }
@@ -242,7 +244,7 @@ Sono accettati anche i campi italiani `domanda`, `risposta`, `spiegazione`, `arg
 
 ## Limiti dichiarati
 
-- Il listato ufficiale **non contiene spiegazioni didattiche**. Per le domande ministeriali l’app mostra la risposta corretta e un collegamento al modulo; le spiegazioni complete sono disponibili nelle 275 domande originali.
+- Il listato ufficiale **non contiene spiegazioni didattiche**. Per le domande ministeriali l’app mostra la risposta corretta e un collegamento al modulo; le spiegazioni complete sono disponibili nelle 305 domande originali.
 - Le immagini dei segnali sono state ricavate dal listato e dalla raccolta QuizPatenteB. Alcuni segnali molto specifici (per esempio i limiti di velocità 30/50/90 km/h) usano uno schema SVG perché l’immagine ufficiale corrispondente non era univoca.
 - Non ci sono account né sincronizzazione: i progressi restano nel browser. Cancellando i dati del sito si perdono, salvo backup esportato.
 - Su iOS il salvataggio è legato a Safari e alla schermata Home; se il sito viene rimosso dai dati o l’app viene reinstallata, usa il backup JSON.

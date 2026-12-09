@@ -39,13 +39,13 @@
       "id": "s3",
       "kind": "key",
       "title": "Dove non puoi fermarti né sostare",
-      "html": "<ul><li>In corrispondenza e in prossimità di segnali stradali, semafori e attraversamenti pedonali.</li><li>A meno di <strong>5 metri</strong> da incroci, attraversamenti pedonali, curve e dossi.</li><li>A meno di <strong>15 metri</strong> dalle fermate dei mezzi pubblici.</li><li>Su marciapiedi, corsie riservate, piste ciclabili, spazi per disabili e passi carrabili.</li><li>In gallerie, sottopassi, passaggi a livello e sui binari.</li><li>In seconda fila, davanti a un altro veicolo o in modo da bloccare l’uscita.</li><li>Dove la segnaletica lo vieta espressamente.</li></ul><p>In caso di sosta in pendenza, inserisci il freno di stazionamento e sterza le ruote: in discesa verso il marciapiede, in salita verso la carreggiata. Non lasciare mai l’auto incustodita con il motore acceso.</p>"
+      "html": "<ul><li><strong>In corrispondenza o in prossimità di passaggi a livello e sui binari</strong>, o così vicino da intralciare il passaggio dei treni o dei tram.</li><li><strong>In gallerie, sottopassi, sottovia e sotto i portici</strong>, salvo diversa segnalazione.</li><li><strong>Su curve e dossi</strong>: sempre vietato. Fuori dai centri abitati e sulle strade urbane di scorrimento il divieto si estende anche alla prossimità.</li><li><strong>In prossimità di segnali verticali o semafori</strong> se il veicolo ne nasconde la vista, e in corrispondenza dei segnali orizzontali di preselezione o delle corsie di canalizzazione.</li><li><strong>Fuori dai centri abitati</strong>: in corrispondenza e in prossimità delle aree di intersezione.</li><li><strong>Nei centri abitati</strong>: in corrispondenza delle intersezioni e a meno di <strong>5 metri</strong> dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione.</li><li><strong>Su attraversamenti pedonali e ciclabili, piste ciclabili e loro sbocchi</strong>: sempre vietato fermarsi e sostare sopra di essi. Non esiste una distanza generale di 5 metri dalle strisce.</li><li><strong>Su marciapiedi</strong>, salvo diversa segnalazione, e negli spazi riservati a disabili, ricarica elettrica, fermate dei mezzi pubblici e carico/scarico.</li><li><strong>Allo sbocco dei passi carrabili</strong> (divieto di sosta) e in seconda fila, salvo i casi previsti per i veicoli a due ruote.</li><li><strong>Davanti a un altro veicolo</strong> o in modo da impedirne l’uscita o la manovra.</li><li><strong>Dove la segnaletica lo vieta espressamente</strong>.</li></ul><p>Per le fermate dei mezzi pubblici: la sosta è vietata negli spazi riservati e, se gli spazi non sono delimitati, a meno di <strong>15 metri</strong> dal segnale di fermata. Il divieto riguarda la sosta; la fermata breve è regolata dai segnali e non deve comunque creare intralcio.</p><p>In caso di sosta in pendenza, inserisci il freno di stazionamento e sterza le ruote: in discesa verso il marciapiede, in salita verso la carreggiata. Non lasciare mai l’auto incustodita con il motore acceso.</p>"
     },
     {
       "id": "s4",
       "kind": "figure",
       "diagram": "fermata",
-      "caption": "Le distanze minime da ricordare: 5 metri da incroci e attraversamenti, 15 metri dalle fermate dei bus.",
+      "caption": "Le distanze da ricordare: 5 metri dalle intersezioni urbane, 15 metri dalle fermate bus non delimitate. Su curve, dossi e strisce il divieto è diretto.",
       "html": ""
     },
     {
@@ -58,19 +58,19 @@
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«Arresto e fermata sono la stessa cosa»: <strong>falso</strong>. L’arresto è imposto dalla circolazione, la fermata è volontaria e breve.</li><li>«Posso sostare a 3 metri da un incrocio»: <strong>falso</strong>. Servono almeno 5 metri.</li><li>«Posso fermarmi davanti a un passo carrabile»: <strong>falso</strong>. È vietato anche il semplice stazionamento.</li><li>«Su un marciapiede posso parcheggiare se c’è spazio»: <strong>falso</strong>. Il marciapiede è dei pedoni.</li></ul>"
+      "html": "<ul><li>«Arresto e fermata sono la stessa cosa»: <strong>falso</strong>. L’arresto è imposto dalla circolazione, la fermata è volontaria e breve.</li><li>«Posso sostare a 3 metri da un incrocio in città»: <strong>falso</strong>. Servono almeno 5 metri, salvo diversa segnalazione.</li><li>«Posso fermarmi davanti a un passo carrabile»: <strong>falso</strong>. È vietato anche il semplice stazionamento.</li><li>«Su un marciapiede posso parcheggiare se c’è spazio»: <strong>falso</strong>. Il marciapiede è dei pedoni.</li><li>«Devo lasciare 5 metri dalle strisce pedonali»: <strong>falso</strong>. Il divieto è sopra le strisce; la distanza di 5 metri riguarda le intersezioni urbane.</li></ul>"
     },
     {
       "id": "s7",
       "kind": "trick",
       "title": "A-F-S",
-      "html": "<p><strong>A</strong> come <strong>Arresto</strong>: mi fermano gli altri. <strong>F</strong> come <strong>Fermata</strong>: breve, resto in auto. <strong>S</strong> come <strong>Sosta</strong>: lunga, posso scendere. Poi ricorda i numeri: <strong>5</strong> metri da incroci e strisce, <strong>15</strong> metri dalla fermata del bus.</p>"
+      "html": "<p><strong>A</strong> come <strong>Arresto</strong>: mi fermano gli altri. <strong>F</strong> come <strong>Fermata</strong>: breve, resto in auto. <strong>S</strong> come <strong>Sosta</strong>: lunga, posso scendere. Poi ricorda i numeri: <strong>5</strong> metri dalle intersezioni nei centri abitati, <strong>15</strong> metri dalla fermata del bus solo per la sosta e solo se gli spazi non sono delimitati. Su curve, dossi e strisce non c’è un “5 metri” generale: il divieto riguarda direttamente quei punti.</p>"
     },
     {
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Arresto = imposto dalla circolazione; fermata = breve e con conducente presente; sosta = prolungata.</li><li>Sosta a destra, parallela al bordo; a sinistra solo nelle strade a senso unico.</li><li>Vietato fermarsi e sostare a meno di 5 m da incroci e attraversamenti, a meno di 15 m dalle fermate bus.</li><li>Mai su marciapiedi, corsie riservate, passi carrabili, seconda fila.</li></ul>"
+      "html": "<ul><li>Arresto = imposto dalla circolazione; fermata = breve e con conducente presente; sosta = prolungata.</li><li>Sosta a destra, parallela al bordo; a sinistra solo nelle strade a senso unico.</li><li>Nei centri abitati: niente fermata o sosta a meno di 5 m dalle intersezioni, salvo segnaletica.</li><li>Fuori dai centri abitati: niente fermata o sosta in corrispondenza o in prossimità delle intersezioni; su curve e dossi il divieto è sempre valido.</li><li>Su attraversamenti e piste ciclabili: divieto sopra di essi, senza distanza generale di 5 m.</li><li>Fermate bus: sosta vietata a meno di 15 m solo se gli spazi non sono delimitati.</li><li>Mai su marciapiedi, corsie riservate, passi carrabili, seconda fila.</li></ul>"
     }
   ],
   "miniQuiz": [
@@ -101,6 +101,6 @@
     "status": "reviewed",
     "verifiedAt": "2026-12-08",
     "normativeCutoff": "2026-12-08",
-    "notes": "Riletto; distinzione arresto/fermata/sosta, divieti a 5 m e 15 m e sosta in pendenza."
+    "notes": "Riletto; distinzione arresto/fermata/sosta; art. 158: 5 m per le intersezioni urbane, divieto diretto su curve/dossi/strisce, 15 m per la sosta alle fermate bus non delimitate."
   }
 }

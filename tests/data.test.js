@@ -57,15 +57,47 @@ test('i moduli coprono esattamente gli argomenti della configurazione', () => {
   assert.deepEqual(new Set(lessons.map((lesson) => lesson.topic)), configTopics);
 });
 
-test('la banca dati contiene 275 domande originali, 11 per argomento', () => {
-  assert.equal(bank.questions.length, 275);
+test('la banca dati contiene 305 domande originali, almeno 12 per argomento', () => {
+  assert.equal(bank.questions.length, 305);
   assert.equal(bank.source, 'original');
   const counts = new Map();
   for (const question of bank.questions) {
     counts.set(question.topic, (counts.get(question.topic) || 0) + 1);
   }
   assert.equal(counts.size, 25);
-  for (const [topic, count] of counts) assert.equal(count, 11, topic);
+  for (const [topic, count] of counts) {
+    assert.ok(count >= 12, `${topic}: solo ${count} domande`);
+    assert.ok(count <= 14, `${topic}: troppe ${count} domande`);
+  }
+});
+
+test('le correzioni normative 1.6.1 sono applicate', () => {
+  const lesson = (id) => lessons.find((item) => item.id === id);
+  const text = (id) => lesson(id).sections.map((section) => section.html || '').join(' ');
+
+  const l13 = text('L13');
+  assert.match(l13, /105 kW/);
+  assert.match(l13, /primi tre anni/);
+  assert.match(l13, /14 dicembre 2024/);
+  assert.doesNotMatch(l13, /105 kW[^<]{0,80}12 mesi/i);
+
+  const l23 = text('L23');
+  assert.match(l23, /revisione della patente/);
+  assert.match(l23, /non viene revocata automaticamente/);
+  assert.match(l23, /meno di 20 punti/);
+  assert.doesNotMatch(l23, /punti arrivano a zero, la patente viene revocata/i);
+
+  const l05 = text('L05');
+  assert.match(l05, /Non esiste una distanza generale di 5 metri dalle strisce/);
+  assert.match(l05, /prolungamento del bordo più vicino/);
+  assert.doesNotMatch(l05, /5 metri da incroci, attraversamenti pedonali, curve e dossi/i);
+
+  const q5 = bank.questions.find((question) => question.id === 'Q-SOS-05');
+  const q6 = bank.questions.find((question) => question.id === 'Q-SOS-06');
+  assert.match(q5.question, /strisce pedonali/);
+  assert.equal(q5.answer, true);
+  assert.match(q6.question, /quando gli spazi non sono delimitati/);
+  assert.equal(q6.answer, true);
 });
 
 test('la banca ufficiale contiene il listato A/B aggiornato', () => {

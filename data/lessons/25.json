@@ -15,12 +15,16 @@
     "emissioni",
     "pneumatici",
     "rifiuti",
-    "utenti deboli"
+    "utenti deboli",
+    "responsabilità civile",
+    "responsabilità penale",
+    "assicurazione"
   ],
   "objectives": [
     "Adottare uno stile di guida che riduce consumi ed emissioni.",
     "Sapere cosa controllare per consumare meno.",
-    "Comportarti in modo responsabile verso ambiente e altri utenti."
+    "Comportarti in modo responsabile verso ambiente e altri utenti.",
+    "Distinguere responsabilità civile, penale e amministrativa."
   ],
   "sections": [
     {
@@ -48,6 +52,12 @@
       "html": "<p>Un tragitto di 3 km in città: a piedi o in bici è spesso più veloce che in auto, e non produce emissioni. Se devi usare l’auto, parti con calma, evita di scaldare il motore da fermo e mantieni un’andatura regolare. Non serve correre tra un semaforo e l’altro: consumi e freni di più per guadagnare pochi secondi.</p>"
     },
     {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Responsabilità civile, penale e amministrativa",
+      "html": "<p>Guidare comporta tre tipi di responsabilità. Quella <strong>civile</strong> riguarda il risarcimento dei danni causati ad altri: l’assicurazione RC è obbligatoria e copre i danni a terzi entro i massimali, ma non è una polizza “tutto compreso” per il proprio veicolo. Quella <strong>penale</strong> riguarda reati come la guida in stato di ebbrezza o sotto stupefacenti, l’omissione di soccorso e la fuga dopo un incidente. Quella <strong>amministrativa</strong> riguarda le sanzioni del Codice della Strada, come multe, punti e sospensione della patente.</p><p>Dopo un incidente fermati, metti in sicurezza il luogo, scambia i dati e compila la constatazione amichevole se possibile. Non ammettere responsabilità che non hai verificato e non lasciare il luogo: la fuga è un reato. Anche l’assicurazione va aggiornata e deve essere valida al momento della circolazione.</p><p>Il conducente deve avere patente valida, carta di circolazione, assicurazione e revisione in regola; deve inoltre mantenere il veicolo in condizioni di sicurezza. La responsabilità non si trasferisce al passeggero o al proprietario solo perché l’auto è di un altro: chi guida risponde delle proprie scelte.</p>"
+    },
+    {
       "id": "s5",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
@@ -63,7 +73,7 @@
       "id": "s7",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Guida fluida, marce adeguate, pressione corretta, carichi ridotti.</li><li>Manutenzione regolare e smaltimento corretto dei rifiuti.</li><li>Rumore e clacson: rispetta chi vive e cammina sulla strada.</li><li>Condividi l’auto e usa i mezzi pubblici quando puoi.</li></ul>"
+      "html": "<ul><li>Guida fluida, marce adeguate, pressione corretta, carichi ridotti.</li><li>Manutenzione regolare e smaltimento corretto dei rifiuti.</li><li>Rumore e clacson: rispetta chi vive e cammina sulla strada.</li><li>Condividi l’auto e usa i mezzi pubblici quando puoi.</li><li>Responsabilità: civile = risarcimento; penale = reati; amministrativa = sanzioni.</li></ul>"
     }
   ],
   "miniQuiz": [

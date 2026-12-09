@@ -240,30 +240,49 @@ const diagrams = {
 
   fermata: () => wrap(`${defs}
     ${label(320, 30, 'Dove non puoi fermarti né sostare', { size: 18 })}
-    ${label(320, 52, 'Incroci, attraversamenti, curve e dossi: almeno 5 metri prima.', { size: 12, fill: MUTED, weight: 600 })}
-    ${label(320, 72, 'Fermate dei mezzi pubblici: la sosta è vietata a meno di 15 metri.', { size: 12, fill: MUTED, weight: 600 })}
+    ${label(320, 52, 'Tre regole da non confondere', { size: 12, fill: MUTED, weight: 600 })}
 
-    <rect x="245" y="90" width="15" height="250" fill="#cbd5e1"/>
-    <rect x="380" y="90" width="15" height="250" fill="#cbd5e1"/>
-    <rect x="260" y="90" width="120" height="250" fill="${ROAD}"/>
-    <line x1="260" y1="90" x2="260" y2="340" stroke="${LINE}" stroke-width="3"/>
-    <line x1="380" y1="90" x2="380" y2="340" stroke="${LINE}" stroke-width="3"/>
-    ${car(350, 160, { scale: .65 })}
+    <rect x="30" y="80" width="180" height="235" rx="16" fill="#f8fafc" stroke="#dbe3ef"/>
+    <rect x="230" y="80" width="180" height="235" rx="16" fill="#f8fafc" stroke="#dbe3ef"/>
+    <rect x="430" y="80" width="180" height="235" rx="16" fill="#f8fafc" stroke="#dbe3ef"/>
 
-    <g fill="${LINE}">${Array.from({ length: 6 }, (_, i) => `<rect x="${270 + i * 17}" y="250" width="9" height="26"/>`).join('')}</g>
-    ${label(405, 266, 'attraversamento', { size: 11, fill: MUTED, weight: 600, anchor: 'start' })}
+    ${label(120, 108, 'In città', { size: 14 })}
+    <rect x="105" y="125" width="30" height="115" fill="${ROAD}"/>
+    <rect x="55" y="175" width="130" height="30" fill="${ROAD}"/>
+    <line x1="120" y1="125" x2="120" y2="240" stroke="${LINE}" stroke-width="2" stroke-dasharray="8 7"/>
+    <line x1="55" y1="190" x2="185" y2="190" stroke="${LINE}" stroke-width="2" stroke-dasharray="8 7"/>
+    <line x1="135" y1="160" x2="165" y2="160" stroke="${ACCENT}" stroke-width="2"/>
+    <line x1="135" y1="154" x2="135" y2="166" stroke="${ACCENT}" stroke-width="2"/>
+    <line x1="165" y1="154" x2="165" y2="166" stroke="${ACCENT}" stroke-width="2"/>
+    ${label(150, 150, '5 m', { size: 11, fill: ACCENT })}
+    ${label(120, 270, 'dall’incrocio', { size: 12, fill: MUTED, weight: 600 })}
+    ${label(120, 292, 'salvo diversa segnalazione', { size: 10, fill: MUTED, weight: 500 })}
 
-    <rect x="248" y="110" width="10" height="46" fill="#64748b"/>
-    <circle cx="253" cy="104" r="12" fill="#1d4ed8"/>
-    ${label(253, 109, 'P', { size: 13, fill: '#fff' })}
-    ${label(190, 104, 'fermata bus', { size: 11, fill: MUTED, anchor: 'end' })}
+    ${label(320, 108, 'Sulle strisce', { size: 14 })}
+    <rect x="300" y="125" width="40" height="115" fill="${ROAD}"/>
+    <g fill="${LINE}">
+      <rect x="305" y="145" width="30" height="10"/>
+      <rect x="305" y="165" width="30" height="10"/>
+      <rect x="305" y="185" width="30" height="10"/>
+      <rect x="305" y="205" width="30" height="10"/>
+    </g>
+    ${label(320, 270, 'divieto diretto', { size: 12, fill: MUTED, weight: 600 })}
+    ${label(320, 292, 'nessun “5 m” generale', { size: 10, fill: MUTED, weight: 500 })}
 
-    <line x1="225" y1="130" x2="225" y2="250" stroke="${ACCENT}" stroke-width="2"/>
-    <line x1="217" y1="130" x2="233" y2="130" stroke="${ACCENT}" stroke-width="2"/>
-    <line x1="217" y1="250" x2="233" y2="250" stroke="${ACCENT}" stroke-width="2"/>
-    ${label(215, 190, 'distanza minima', { size: 11, fill: ACCENT, anchor: 'end' })}
+    ${label(520, 108, 'Fermata bus', { size: 14 })}
+    <rect x="450" y="130" width="8" height="78" fill="#64748b"/>
+    <circle cx="454" cy="126" r="12" fill="#1d4ed8"/>
+    ${label(454, 131, 'P', { size: 12, fill: '#fff' })}
+    <line x1="470" y1="160" x2="568" y2="160" stroke="${ACCENT}" stroke-width="2"/>
+    <line x1="470" y1="154" x2="470" y2="166" stroke="${ACCENT}" stroke-width="2"/>
+    <line x1="568" y1="154" x2="568" y2="166" stroke="${ACCENT}" stroke-width="2"/>
+    ${label(520, 150, '15 m', { size: 11, fill: ACCENT })}
+    ${label(530, 230, 'sosta vietata', { size: 12, fill: MUTED, weight: 600 })}
+    ${label(530, 248, 'se non delimitata', { size: 10, fill: MUTED, weight: 500 })}
+    ${label(520, 275, 'solo per la sosta', { size: 10, fill: MUTED, weight: 500 })}
+    ${label(520, 293, 'non per la fermata breve', { size: 10, fill: MUTED, weight: 500 })}
 
-    ${label(320, 350, 'Non creare pericolo o intralcio: la sosta deve lasciare libero il passaggio.', { size: 11, fill: MUTED, weight: 600 })}
+    ${label(320, 340, 'Curve e dossi: divieto sempre. Fuori città: divieto anche in prossimità delle intersezioni.', { size: 11, fill: MUTED, weight: 600 })}
   `),
 
   luci: () => wrap(`${defs}

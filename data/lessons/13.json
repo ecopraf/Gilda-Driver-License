@@ -41,7 +41,7 @@
       "id": "s3",
       "kind": "key",
       "title": "Neopatentati: le regole aggiornate",
-      "html": "<p>Per i primi <strong>tre anni</strong> dal conseguimento della patente B valgono limiti di velocità più bassi: <strong>100 km/h in autostrada</strong> e <strong>90 km/h sulle strade extraurbane principali</strong>.</p><p>Per i primi tre anni non si possono guidare autoveicoli con potenza specifica superiore a <strong>75 kW/t</strong>. Nei primi <strong>12 mesi</strong>, per le autovetture (categoria M1), il limite di potenza massima è <strong>105 kW</strong>. Le regole sono state aggiornate dal nuovo Codice della Strada entrato in vigore nel dicembre 2024.</p><p>Per i neopatentati e per gli under 21 vige inoltre il <strong>tasso alcolemico zero</strong>. La decurtazione dei punti per molte infrazioni è raddoppiata nei primi anni.</p>"
+      "html": "<p>Per i primi <strong>tre anni</strong> dal conseguimento della patente B valgono limiti di velocità più bassi: <strong>100 km/h in autostrada</strong> e <strong>90 km/h sulle strade extraurbane principali</strong>.</p><p>Per i primi tre anni non si possono guidare autoveicoli con potenza specifica superiore a <strong>75 kW/t</strong>. Per le autovetture (categoria M1), anche elettriche o ibride plug-in, c’è un ulteriore limite di potenza massima pari a <strong>105 kW</strong>. Il limite dei 105 kW vale quindi per <strong>tutti i primi tre anni</strong>, non solo per i primi dodici mesi.</p><p>Queste regole valgono per le patenti conseguite <strong>dal 14 dicembre 2024</strong>. Chi ha conseguito la patente prima di quella data resta soggetto alla disciplina precedente, con le relative decorrenze.</p><p>Per i neopatentati e per gli under 21 vige inoltre il <strong>tasso alcolemico zero</strong>. La decurtazione dei punti per molte infrazioni è raddoppiata nei primi anni.</p>"
     },
     {
       "id": "s4",
@@ -53,7 +53,7 @@
       "id": "s5",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«Con la pioggia il limite in autostrada resta 130»: <strong>falso</strong>. Scende a 110.</li><li>«I neopatentati hanno gli stessi limiti di tutti»: <strong>falso</strong>. 100 in autostrada e 90 sulle extraurbane principali per tre anni.</li><li>«Il limite di velocità è la velocità da mantenere»: <strong>falso</strong>. È il massimo, e va ridotto se le condizioni lo richiedono.</li><li>«In città il limite è sempre 50»: <strong>falso</strong>. Può essere più basso, se segnalato.</li></ul>"
+      "html": "<ul><li>«Con la pioggia il limite in autostrada resta 130»: <strong>falso</strong>. Scende a 110.</li><li>«I neopatentati hanno gli stessi limiti di tutti»: <strong>falso</strong>. 100 in autostrada e 90 sulle extraurbane principali per tre anni.</li><li>«Il limite di velocità è la velocità da mantenere»: <strong>falso</strong>. È il massimo, e va ridotto se le condizioni lo richiedono.</li><li>«In città il limite è sempre 50»: <strong>falso</strong>. Può essere più basso, se segnalato.</li><li>«Il limite di 105 kW vale solo per il primo anno»: <strong>falso</strong>. Per le patenti conseguite dal 14 dicembre 2024 vale per i primi tre anni.</li></ul>"
     },
     {
       "id": "s6",
@@ -65,7 +65,7 @@
       "id": "s7",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>130 / 110 / 90 / 50 km/h per le autovetture, salvo segnaletica.</li><li>Con pioggia: 110 in autostrada, 90 sulle extraurbane principali.</li><li>Neopatentati per tre anni: 100 in autostrada, 90 sulle extraurbane principali; 75 kW/t per tre anni, 105 kW di potenza massima nei primi 12 mesi.</li><li>Il limite è un massimo: adatta sempre la velocità alle condizioni.</li></ul>"
+      "html": "<ul><li>130 / 110 / 90 / 50 km/h per le autovetture, salvo segnaletica.</li><li>Con pioggia: 110 in autostrada, 90 sulle extraurbane principali.</li><li>Neopatentati per tre anni: 100 in autostrada, 90 sulle extraurbane principali; 75 kW/t per tre anni e 105 kW di potenza massima per tre anni (patenti dal 14 dicembre 2024).</li><li>Il limite è un massimo: adatta sempre la velocità alle condizioni.</li></ul>"
     }
   ],
   "miniQuiz": [
@@ -96,6 +96,6 @@
     "status": "reviewed",
     "verifiedAt": "2026-12-08",
     "normativeCutoff": "2026-12-08",
-    "notes": "Verificati limiti ordinari, riduzioni con pioggia, neopatentati (75 kW/t per tre anni, 105 kW nei primi 12 mesi), alcol zero e punti."
+    "notes": "Verificati limiti ordinari, riduzioni con pioggia, neopatentati (75 kW/t e 105 kW per tre anni, patenti dal 14/12/2024), alcol zero e punti."
   }
 }

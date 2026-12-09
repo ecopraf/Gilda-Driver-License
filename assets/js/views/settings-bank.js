@@ -71,7 +71,7 @@ export function bankSection() {
   "explanation": "Spiegazione verificabile",
   "difficulty": "easy",
   "source": "official",
-  "sourceVersion": "2026.1"
+  "sourceVersion": "2026.3"
 }</pre>
           <p>Sono accettati anche i campi italiani <code>domanda</code>, <code>risposta</code>, <code>spiegazione</code>, <code>argomento</code>, <code>fonte</code>. Le domande senza testo o senza risposta Vero/Falso vengono scartate.</p>
           <p><strong>Nota importante:</strong> il listato ufficiale A/B aggiornato al 17/09/2026 è incluso nell’app. Le domande ufficiali non hanno una spiegazione ministeriale: l’app indica la risposta corretta e collega il modulo didattico da ripassare. Le ${info.counts.original} domande originali hanno spiegazioni complete. Verifica sempre fonti e diritti d’uso prima di una pubblicazione commerciale.</p>

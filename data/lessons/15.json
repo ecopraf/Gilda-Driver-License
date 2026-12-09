@@ -19,13 +19,18 @@
     "bicicletta",
     "motociclo",
     "tram",
-    "veicolo fermo"
+    "veicolo fermo",
+    "pedoni",
+    "bambini",
+    "disabilità",
+    "ciclisti"
   ],
   "objectives": [
     "Sapere da che lato si sorpassa e con quali eccezioni.",
     "Riconoscere i luoghi in cui il sorpasso è vietato.",
     "Eseguire un sorpasso in sicurezza e rientrare correttamente.",
-    "Sorpassare in sicurezza veicoli a due ruote e rispettare i tram."
+    "Sorpassare in sicurezza veicoli a due ruote e rispettare i tram.",
+    "Proteggere pedoni, bambini, ciclisti e persone con disabilità."
   ],
   "sections": [
     {
@@ -65,6 +70,12 @@
       "html": "<p>Quando superi una bicicletta o un motociclo, lascia una distanza laterale adeguata e non rientrare subito: il veicolo a due ruote può essere instabile. Non sorpassare un veicolo che si è fermato per far attraversare i pedoni. In una colonna, il semplice avanzare più velocemente in un’altra corsia non è un sorpasso: è un cambio di corsia e va fatto solo se la manovra è sicura.</p><p>Se sulla strada c’è un tram, non tagliare i binari e non fermarti sopra di essi. Il sorpasso a destra resta un’eccezione: è consentito quando il veicolo davanti ha segnalato la svolta a sinistra e ha lasciato spazio sufficiente. Non è un permesso per passare a destra in curva, in corsia di emergenza o dove la visibilità è limitata.</p>"
     },
     {
+      "id": "s10",
+      "kind": "concept",
+      "title": "Pedoni, bambini e persone con disabilità",
+      "html": "<p>I pedoni sono utenti vulnerabili: non hanno carrozzeria e possono fermarsi, cambiare direzione o sbucare all’improvviso. Sui passaggi pedonali devi dare precedenza a chi attraversa e anche a chi si accinge ad attraversare; avvicinati a velocità tale da poterti fermare, soprattutto se la visibilità è limitata da auto in sosta.</p><p>Davanti alle scuole, ai parchi e alle fermate dei mezzi pubblici aspettati bambini e gruppi di persone: rallenta, non usare il clacson in modo aggressivo e non sorpassare un veicolo fermo che sta facendo passare i pedoni. Quando svolti, controlla i pedoni che attraversano la strada che stai per imboccare.</p><p>Ciclisti e motociclisti sono più difficili da vedere, soprattutto nell’angolo cieco e di notte. Lascia loro spazio laterale, non tagliare la loro traiettoria e controlla due volte prima di cambiare corsia. Le persone con disabilità possono usare bastone bianco, cane guida o sedia a rotelle: dai loro tempo, non occupare gli spazi riservati e non suonare per farle sbrigare.</p>"
+    },
+    {
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
@@ -80,7 +91,7 @@
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Sorpasso a sinistra; a destra solo se il veicolo davanti svolta a sinistra e c’è spazio.</li><li>Vietato in curva, dossi, incroci non protetti, passaggi a livello, attraversamenti e dove segnalato.</li><li>Controlla specchietti e angolo cieco, segnala, supera e rientra quando vedi l’altro veicolo.</li><li>Non superare i limiti di velocità e non costringere gli altri a frenare.</li></ul>"
+      "html": "<ul><li>Sorpasso a sinistra; a destra solo se il veicolo davanti svolta a sinistra e c’è spazio.</li><li>Vietato in curva, dossi, incroci non protetti, passaggi a livello, attraversamenti e dove segnalato.</li><li>Controlla specchietti e angolo cieco, segnala, supera e rientra quando vedi l’altro veicolo.</li><li>Non superare i limiti di velocità e non costringere gli altri a frenare.</li><li>Pedoni, bambini e persone con disabilità: precedenza, spazio laterale e pazienza.</li></ul>"
     }
   ],
   "miniQuiz": [

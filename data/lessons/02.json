@@ -16,12 +16,15 @@
     "bambini",
     "lavori",
     "passaggio a livello",
-    "150 metri"
+    "150 metri",
+    "barriere",
+    "binari"
   ],
   "objectives": [
     "Riconoscere la forma e il significato dei segnali di pericolo.",
     "Sapere a che distanza vengono collocati e cosa impongono.",
-    "Distinguere i segnali permanenti da quelli temporanei di cantiere."
+    "Distinguere i segnali permanenti da quelli temporanei di cantiere.",
+    "Comportarsi correttamente ai passaggi a livello."
   ],
   "sections": [
     {
@@ -49,6 +52,12 @@
       "html": "<p>Vedi il triangolo con la curva a destra mentre viaggi a 90 km/h. Il segnale ti avvisa che tra 150 metri la strada girerà. Non aspettare la curva per frenare: riduci la velocità <strong>prima</strong>, entra in curva a velocità costante, con lo sguardo verso l’uscita. Se freni dentro la curva, rischi di perdere aderenza o di allargarti sulla corsia opposta.</p>"
     },
     {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Passaggi a livello: cosa fare",
+      "html": "<p>Il segnale di pericolo “passaggio a livello con barriere” o “senza barriere” avvisa che i binari incrociano la strada. Rallenta prima, non impegnare i binari se non hai spazio sufficiente per liberarli e non sorpassare i veicoli fermati davanti al passaggio.</p><p>Con le barriere, fermati prima della linea di arresto o della barriera quando le luci rosse lampeggiano o le sbarre stanno per abbassarsi. Non passare mentre si stanno chiudendo e non aggirare una barriera abbassata: l’attesa può sembrare lunga, ma un treno non frena in pochi metri. Attendi che le sbarre siano completamente aperte e che le luci rosse siano spente.</p><p>Senza barriere, fermati, guarda e ascolta da entrambi i lati: il treno può arrivare più veloce di quanto sembri. Se il veicolo si blocca sui binari, fai scendere tutti, allontanati e chiama subito il 112 e il numero di emergenza indicato sul posto; non restare a spingere l’auto mentre arriva un treno.</p>"
+    },
+    {
       "id": "s5",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
@@ -64,7 +73,7 @@
       "id": "s7",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Triangolo con bordo rosso = pericolo; fondo giallo = pericolo temporaneo.</li><li>Di norma il segnale è 150 m prima del pericolo fuori dai centri abitati.</li><li>Obbligo di rallentare, aumentare la distanza e adattare la guida.</li><li>Non è un divieto di transito: è un avviso.</li></ul>"
+      "html": "<ul><li>Triangolo con bordo rosso = pericolo; fondo giallo = pericolo temporaneo.</li><li>Di norma il segnale è 150 m prima del pericolo fuori dai centri abitati.</li><li>Obbligo di rallentare, aumentare la distanza e adattare la guida.</li><li>Non è un divieto di transito: è un avviso.</li><li>Passaggi a livello: mai sui binari senza spazio; barriere chiuse o luci rosse = fermarsi.</li></ul>"
     }
   ],
   "miniQuiz": [

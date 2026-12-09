@@ -45,7 +45,7 @@
       "id": "s3",
       "kind": "key",
       "title": "Punti e revisione",
-      "html": "<p>La patente parte con <strong>20 punti</strong>. Le infrazioni più gravi comportano decurtazioni; se i punti arrivano a zero, la patente viene revocata e va conseguita di nuovo. Chi non commette infrazioni recupera <strong>2 punti ogni due anni</strong>, fino a un massimo di <strong>30</strong>.</p><p>Per i neopatentati, nei primi tre anni, molte decurtazioni sono raddoppiate. La <strong>revisione</strong> dell’auto va fatta la prima volta dopo <strong>4 anni</strong> dalla prima immatricolazione, poi ogni <strong>2 anni</strong>.</p>"
+      "html": "<p>La patente parte con <strong>20 punti</strong>. Le infrazioni più gravi comportano decurtazioni. Se i punti arrivano a <strong>zero</strong>, la patente non viene revocata automaticamente: scatta la <strong>revisione della patente</strong>. Il Ministero invita a sostenere di nuovo gli esami entro <strong>30 giorni</strong>; in questo periodo puoi ancora circolare. Se non sostieni o non superi gli esami, la patente viene sospesa a tempo indeterminato. Dopo il superamento, ti vengono riassegnati <strong>20 punti</strong>.</p><p>Il recupero ordinario funziona così: se hai <strong>meno di 20 punti ma più di zero</strong>, dopo <strong>due anni</strong> senza violazioni che comportano decurtazione il punteggio torna a <strong>20</strong>. Se hai <strong>almeno 20 punti</strong>, ogni <strong>due anni</strong> senza violazioni guadagni <strong>2 punti</strong>, fino a un massimo di <strong>30</strong>. I neopatentati, nei primi tre anni, hanno anche un bonus di <strong>1 punto all’anno</strong> senza violazioni, fino a 3 punti totali.</p><p>Non confondere la <strong>revisione della patente</strong> con la <strong>revisione del veicolo</strong>: la prima riguarda il conducente e può essere disposta anche per perdita totale dei punti; la seconda è il controllo tecnico dell’auto, che va fatto dopo <strong>4 anni</strong> dalla prima immatricolazione e poi ogni <strong>2 anni</strong>.</p>"
     },
     {
       "id": "s4",
@@ -69,19 +69,19 @@
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>. Il limite generale è 3,5 t; esistono deroghe specifiche per alcuni veicoli elettrici o a combustibili alternativi fino a 4,25 t, con condizioni e annotazioni previste dalla legge.</li></ul>"
+      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>. Il limite generale è 3,5 t; esistono deroghe specifiche per alcuni veicoli elettrici o a combustibili alternativi fino a 4,25 t, con condizioni e annotazioni previste dalla legge.</li><li>«Se i punti vanno a zero la patente è revocata»: <strong>falso</strong>. Scatta la revisione con nuovo esame; la revoca è un provvedimento diverso.</li><li>«Con 18 punti, dopo due anni senza infrazioni ne guadagno solo 2»: <strong>falso</strong>. Il punteggio viene ripristinato a 20.</li></ul>"
     },
     {
       "id": "s7",
       "kind": "trick",
       "title": "20 punti, 4 anni, 2 anni",
-      "html": "<p><strong>20</strong> punti iniziali, massimo <strong>30</strong>. Prima revisione dopo <strong>4</strong> anni, poi ogni <strong>2</strong>. Patente: <strong>10</strong> anni fino a 50, poi 5, 3, 2. E sempre: patente, libretto, assicurazione.</p>"
+      "html": "<p><strong>20</strong> punti iniziali, massimo <strong>30</strong>. Se scendi sotto 20, dopo due anni senza infrazioni torni a 20; se sei almeno a 20, guadagni 2 punti ogni due anni. La <strong>revisione del veicolo</strong> è un’altra cosa: dopo 4 anni, poi ogni 2. Patente: 10 anni fino a 50, poi 5, 3, 2. E sempre: patente, libretto, assicurazione.</p>"
     },
     {
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Patente B: 18 anni, 3,5 t, 9 posti.</li><li>Validità 10/5/3/2 anni in base all’età.</li><li>20 punti iniziali, massimo 30; revisione auto dopo 4 anni, poi ogni 2.</li><li>A bordo: patente, libretto, assicurazione valida; bollo pagato.</li></ul>"
+      "html": "<ul><li>Patente B: 18 anni, 3,5 t, 9 posti.</li><li>Validità 10/5/3/2 anni in base all’età.</li><li>20 punti iniziali, massimo 30. Zero punti = revisione della patente con nuovo esame, non revoca automatica.</li><li>Sotto 20 punti: dopo due anni senza infrazioni si torna a 20; da 20 in su: +2 ogni due anni fino a 30.</li><li>Revisione del veicolo: dopo 4 anni, poi ogni 2.</li><li>A bordo: patente, libretto, assicurazione valida; bollo pagato.</li></ul>"
     }
   ],
   "miniQuiz": [
@@ -112,6 +112,6 @@
     "status": "reviewed",
     "verifiedAt": "2026-12-08",
     "normativeCutoff": "2026-12-08",
-    "notes": "Verificati patente B, validità, punti, revisione e documenti; precisata la deroga 4,25 t per veicoli alternativi."
+    "notes": "Verificati patente B, validità, punti e documenti; zero punti = revisione con nuovo esame, recupero sotto 20 e bonus; precisata la deroga 4,25 t per veicoli alternativi."
   }
 }

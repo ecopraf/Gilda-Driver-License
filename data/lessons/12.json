@@ -15,12 +15,20 @@
     "incidente",
     "pedoni",
     "utenti deboli",
-    "telefono"
+    "telefono",
+    "autostrada",
+    "corsia di emergenza",
+    "piazzola",
+    "agente",
+    "segnali manuali",
+    "moviere"
   ],
   "objectives": [
     "Capire il principio di prudenza e diligenza.",
     "Sapere cosa fare in caso di incidente.",
-    "Riconoscere i comportamenti vietati anche senza un cartello specifico."
+    "Riconoscere i comportamenti vietati anche senza un cartello specifico.",
+    "Circolare in autostrada con sicurezza.",
+    "Riconoscere la precedenza dei segnali degli agenti."
   ],
   "sections": [
     {
@@ -48,6 +56,18 @@
       "html": "<p>Sei in un incrocio con precedenza a destra e arrivi da sinistra. Un’auto sbuca veloce da destra senza rispettare nulla. Formalmente la precedenza è tua? No: in quell’incrocio la precedenza è di chi viene da destra. Anche se fosse tua, la prudenza ti impone di rallentare e evitare l’urto. La precedenza non è un diritto a scontrarsi.</p>"
     },
     {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Circolare in autostrada",
+      "html": "<p>L’autostrada è una strada a carreggiate separate, con accessi controllati e corsia di emergenza. Vi possono circolare solo i veicoli a motore ammessi e in grado di mantenere una velocità adeguata; pedoni, biciclette, animali e veicoli troppo lenti non possono entrarvi. Si entra dalla corsia di accelerazione e si esce da quella di decelerazione: se sbagli l’uscita, prosegui fino alla successiva, senza inversioni, retromarce o attraversamenti dello spartitraffico.</p><p>Si percorre la corsia più a destra; le altre servono per il sorpasso, che si effettua a sinistra e solo se la manovra è sicura. Non si sosta sulla carreggiata e non si usa la corsia di emergenza per riposare, telefonare o superare la coda: è riservata alle emergenze e ai soccorsi. Per una sosta normale usa un’area di servizio; le piazzole sono per le emergenze.</p><p>In coda mantieni la distanza, non cambiare corsia a zig-zag e non usare la corsia di emergenza. Se hai un guasto, accosta il più possibile a destra, accendi le luci di emergenza, indossa il giubbotto prima di scendere e chiama il 112 o il soccorso stradale.</p>"
+    },
+    {
+      "id": "s9",
+      "kind": "concept",
+      "title": "Agenti e segnali manuali",
+      "html": "<p>Gli agenti del traffico possono regolare la circolazione con la paletta, il fischietto e i gesti delle braccia. I loro segnali prevalgono, di norma, su semafori, segnali verticali e segnaletica orizzontale: se un agente ti dice di fermarti, fermati anche se il semaforo è verde; se ti dice di passare, passa solo dopo aver controllato che l’incrocio sia libero.</p><p>Un braccio alzato è un segnale di arresto; un cenno di via libera autorizza a procedere, ma non elimina l’obbligo di prudenza. Non cercare di interpretare il gesto in modo più favorevole: in caso di dubbio, fermati e attendi. Non sorpassare un agente che sta regolando il traffico e non fermarti dentro l’incrocio.</p><p>Anche i movieri dei cantieri usano segnali manuali: vanno rispettati, ma non sono agenti del traffico. In presenza di un agente, segui le sue indicazioni; in sua assenza, rispetta semafori, segnali e movieri.</p>"
+    },
+    {
       "id": "s5",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
@@ -63,7 +83,7 @@
       "id": "s7",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Prudenza e diligenza sono obblighi, non consigli.</li><li>Adatta velocità e condotta a strada, traffico e condizioni.</li><li>In caso di incidente: fermati, soccorri, segnala, scambia i dati.</li><li>La precedenza non elimina l’obbligo di evitare il pericolo.</li></ul>"
+      "html": "<ul><li>Prudenza e diligenza sono obblighi, non consigli.</li><li>Adatta velocità e condotta a strada, traffico e condizioni.</li><li>In caso di incidente: fermati, soccorri, segnala, scambia i dati.</li><li>La precedenza non elimina l’obbligo di evitare il pericolo.</li><li>Autostrada: corsia destra, corsia di emergenza solo per emergenze; i segnali degli agenti prevalgono.</li></ul>"
     }
   ],
   "miniQuiz": [

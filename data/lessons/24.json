@@ -19,13 +19,18 @@
     "telefono",
     "cellulare",
     "distrazione",
-    "omissione di soccorso"
+    "omissione di soccorso",
+    "neve",
+    "ghiaccio",
+    "vento",
+    "aquaplaning"
   ],
   "objectives": [
     "Conoscere i limiti di alcol e le regole su sostanze stupefacenti.",
     "Riconoscere i segnali di stanchezza e distrazione.",
     "Applicare le prime azioni di soccorso.",
-    "Riconoscere la distrazione alla guida e l’obbligo di soccorso."
+    "Riconoscere la distrazione alla guida e l’obbligo di soccorso.",
+    "Guidare con neve, ghiaccio, vento e visibilità ridotta."
   ],
   "sections": [
     {
@@ -65,6 +70,12 @@
       "html": "<p>Usare il telefono in mano durante la guida è vietato: distoglie lo sguardo, la mano e l’attenzione. Anche un auricolare o il vivavoce possono distrarre: la chiamata va fatta solo quando non riduce la concentrazione. Imposta il navigatore prima di partire e non inviare messaggi mentre guidi.</p><p>Dopo un incidente con feriti bisogna fermarsi, mettere in sicurezza il luogo, chiamare il 112 e prestare assistenza secondo le proprie capacità. Allontanarsi senza soccorrere può configurare il reato di <strong>omissione di soccorso</strong>.</p>"
     },
     {
+      "id": "s10",
+      "kind": "concept",
+      "title": "Neve, ghiaccio, vento e visibilità",
+      "html": "<p>Con pioggia intensa riduci la velocità, aumenta la distanza e accendi gli anabbaglianti. Se senti che il volante diventa leggero e l’auto galleggia, è aquaplaning: non frenare bruscamente e non sterzare di colpo; togli gradualmente gas e mantieni il volante fermo finché le ruote riprendono aderenza.</p><p>Con nebbia usa anabbaglianti e fendinebbia anteriori; il retronebbia posteriore solo se la visibilità è inferiore a 50 metri. Non usare gli abbaglianti, che riflettono nella nebbia. Riduci la velocità e guida dentro lo spazio che riesci a vedere, usando la linea di margine come riferimento.</p><p>Con neve e ghiaccio servono pneumatici invernali o catene quando richiesto, partenze e frenate dolci, marce alte e distanze molto maggiori. Con vento laterale tieni saldamente il volante, riduci la velocità su ponti e tratti aperti e attenzione a camion e autobus che possono spostarsi. Con sole basso o abbagliamento, pulisci il parabrezza, usa l’aletta parasole e rallenta.</p>"
+    },
+    {
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
@@ -80,7 +91,7 @@
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Limite generale 0,5 g/l; zero per neopatentati, under 21 e professionali.</li><li>Sostanze stupefacenti: guida vietata, sanzioni penali.</li><li>Primo soccorso: proteggere, avvisare il 112, soccorrere.</li><li>Non spostare i feriti se non c’è pericolo; non togliere il casco se non necessario.</li></ul>"
+      "html": "<ul><li>Limite generale 0,5 g/l; zero per neopatentati, under 21 e professionali.</li><li>Sostanze stupefacenti: guida vietata, sanzioni penali.</li><li>Primo soccorso: proteggere, avvisare il 112, soccorrere.</li><li>Non spostare i feriti se non c’è pericolo; non togliere il casco se non necessario.</li><li>Neve, ghiaccio e vento: distanze maggiori, manovre dolci e luci adeguate.</li></ul>"
     }
   ],
   "miniQuiz": [

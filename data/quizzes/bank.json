@@ -1,7 +1,7 @@
 {
   "title": "Banca dati didattica originale",
   "source": "original",
-  "sourceVersion": "2026.2",
+  "sourceVersion": "2026.3",
   "updatedAt": "2026-12-08",
   "notice": "Domande didattiche originali, non ministeriali. Servono a comprendere le regole; il listato ufficiale A/B è incluso separatamente in official.json. Aggiornamento 1.6: approfondimenti su corsie, sorpasso, incroci, carico, ABS/ESP, seggiolini, rimorchio, distrazione e cantieri.",
   "questions": [
@@ -571,37 +571,43 @@
       "question": "È vietato sostare a meno di 5 metri da un incrocio.",
       "image": null,
       "answer": true,
-      "explanation": "La sosta è vietata a meno di 5 metri da incroci, attraversamenti, curve e dossi.",
+      "explanation": "Nei centri abitati la sosta è vietata a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione. Fuori dai centri abitati è vietata in corrispondenza e in prossimità dell’incrocio.",
       "whyWrong": "Se fosse falso, si potrebbe limitare la visibilità all’incrocio.",
       "source": "original",
-      "sourceVersion": "2026.1",
+      "sourceVersion": "2026.3",
       "tags": []
     },
     {
       "id": "Q-SOS-05",
       "topic": "sosta",
       "difficulty": "easy",
-      "question": "È consentito sostare a 3 metri da un attraversamento pedonale.",
+      "question": "È vietato fermarsi o sostare sopra le strisce pedonali.",
       "image": null,
-      "answer": false,
-      "explanation": "La distanza minima dagli attraversamenti è di 5 metri.",
-      "whyWrong": "Se fosse vero, si ostacolerebbe la visibilità dei pedoni.",
+      "answer": true,
+      "explanation": "L’art. 158 del Codice della Strada vieta la fermata e la sosta sui passaggi e sugli attraversamenti pedonali. Il divieto riguarda l’attraversamento stesso: non è una distanza generale di 5 metri dalle strisce.",
+      "whyWrong": "Se fosse falsa, si autorizzerebbe a occupare l’area riservata ai pedoni, rendendo pericoloso l’attraversamento.",
       "source": "original",
-      "sourceVersion": "2026.1",
-      "tags": []
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "correzione-normativa"
+      ]
     },
     {
       "id": "Q-SOS-06",
       "topic": "sosta",
       "difficulty": "hard",
-      "question": "La sosta è vietata a meno di 15 metri dalle fermate dei mezzi pubblici.",
+      "question": "La sosta è vietata a meno di 15 metri dalle fermate dei mezzi pubblici quando gli spazi non sono delimitati.",
       "image": null,
       "answer": true,
-      "explanation": "Il divieto serve a lasciare spazio alla fermata e alla salita dei passeggeri.",
-      "whyWrong": "Se fosse falso, si bloccherebbe il servizio pubblico.",
+      "explanation": "L’art. 158 vieta la sosta negli spazi riservati alle fermate dei mezzi pubblici; se gli spazi non sono delimitati, il divieto si estende fino a 15 metri dal segnale di fermata. Il limite riguarda la sosta, non una generica fermata.",
+      "whyWrong": "Se fosse falsa, si potrebbe sostare davanti a una fermata non delimitata, ostacolando autobus e passeggeri.",
       "source": "original",
-      "sourceVersion": "2026.1",
-      "tags": []
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "correzione-normativa"
+      ]
     },
     {
       "id": "Q-SOS-07",
@@ -3679,6 +3685,531 @@
         "approfondimento"
       ],
       "lessonId": "L25"
+    },
+    {
+      "id": "Q-STR-12",
+      "topic": "strade",
+      "difficulty": "easy",
+      "question": "In autostrada la corsia di emergenza può essere utilizzata per una sosta di emergenza.",
+      "image": null,
+      "answer": true,
+      "explanation": "La corsia di emergenza è riservata alle soste di emergenza e ai mezzi di soccorso. Non va usata per riposare, telefonare o superare la coda.",
+      "whyWrong": "Se fosse falsa, si negherebbe l’unico uso consentito della corsia di emergenza.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L01"
+    },
+    {
+      "id": "Q-PER-12",
+      "topic": "pericolo",
+      "difficulty": "easy",
+      "question": "Al passaggio a livello con barriere, se le luci rosse lampeggiano, bisogna fermarsi prima della barriera.",
+      "image": null,
+      "answer": true,
+      "explanation": "Le luci rosse lampeggianti e le sbarre in movimento impongono di fermarsi. Non si deve passare finché le sbarre non sono aperte e le luci spente.",
+      "whyWrong": "Se fosse falsa, si autorizzerebbe a impegnare i binari mentre sta arrivando un treno.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L02"
+    },
+    {
+      "id": "Q-PSE-12",
+      "topic": "precedenza-segnali",
+      "difficulty": "medium",
+      "question": "Il segnale di intersezione con precedenza a destra non attribuisce la precedenza a chi proviene da sinistra.",
+      "image": null,
+      "answer": true,
+      "explanation": "Il segnale avvisa che all’incrocio vale la regola della precedenza a destra: chi arriva da sinistra deve cedere il passo.",
+      "whyWrong": "Se fosse falsa, si attribuirebbe la precedenza a chi proviene da sinistra, invertendo la regola.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L03"
+    },
+    {
+      "id": "Q-DIV-12",
+      "topic": "divieto",
+      "difficulty": "easy",
+      "question": "Il divieto di fermata vieta anche la sosta.",
+      "image": null,
+      "answer": true,
+      "explanation": "Se è vietata la fermata, è vietata a maggior ragione la sosta: non si può lasciare il veicolo in un punto in cui non ci si può nemmeno fermare.",
+      "whyWrong": "Se fosse falsa, si potrebbe sostare dove è vietato fermarsi, con un evidente controsenso.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L04"
+    },
+    {
+      "id": "Q-SOS-12",
+      "topic": "sosta",
+      "difficulty": "medium",
+      "question": "Nei centri abitati, la sosta è vietata a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione.",
+      "image": null,
+      "answer": true,
+      "explanation": "L’art. 158 fissa questa distanza per le intersezioni urbane. Fuori dai centri abitati il divieto riguarda la corrispondenza e la prossimità dell’intersezione, senza un generico limite di 5 metri.",
+      "whyWrong": "Se fosse falsa, si potrebbe sostare troppo vicino all’incrocio, limitando la visibilità e la manovra.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L05"
+    },
+    {
+      "id": "Q-SOS-13",
+      "topic": "sosta",
+      "difficulty": "easy",
+      "question": "La sosta è consentita negli spazi riservati alla fermata degli autobus.",
+      "image": null,
+      "answer": false,
+      "explanation": "Gli spazi riservati alle fermate dei mezzi pubblici devono restare liberi: la sosta è vietata. Se gli spazi non sono delimitati, la sosta è vietata anche a meno di 15 metri dal segnale di fermata.",
+      "whyWrong": "Se fosse vera, si potrebbe parcheggiare davanti agli autobus, ostacolando il servizio e la salita dei passeggeri.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L05"
+    },
+    {
+      "id": "Q-OBB-12",
+      "topic": "obbligo",
+      "difficulty": "medium",
+      "question": "Il segnale di velocità minima obbliga a circolare almeno a quella velocità, salvo che le condizioni di traffico impongano di rallentare.",
+      "image": null,
+      "answer": true,
+      "explanation": "La velocità minima è un obbligo, ma non elimina il dovere di adattare la velocità a traffico, visibilità e sicurezza. Se il traffico è fermo o c’è pericolo, si rallenta.",
+      "whyWrong": "Se fosse falsa, si trasformerebbe un obbligo in un semplice consiglio.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L06"
+    },
+    {
+      "id": "Q-ORI-12",
+      "topic": "orizzontale",
+      "difficulty": "medium",
+      "question": "La linea gialla a zig-zag prima di un attraversamento pedonale consente la sosta.",
+      "image": null,
+      "answer": false,
+      "explanation": "La linea gialla a zig-zag serve a mantenere libera la visuale dell’attraversamento: su quella fascia non si deve sostare.",
+      "whyWrong": "Se fosse vera, si potrebbe parcheggiare davanti alle strisce, nascondendo i pedoni agli altri conducenti.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L07"
+    },
+    {
+      "id": "Q-SEM-12",
+      "topic": "semafori",
+      "difficulty": "easy",
+      "question": "Con il semaforo giallo bisogna fermarsi se si può farlo in sicurezza.",
+      "image": null,
+      "answer": true,
+      "explanation": "Il giallo avvisa che il rosso sta per arrivare. Se hai spazio e tempo per fermarti senza pericolo, devi farlo; non devi accelerare per passare.",
+      "whyWrong": "Se fosse falsa, si autorizzerebbe ad accelerare con il giallo, aumentando il rischio di incidente.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L08"
+    },
+    {
+      "id": "Q-IND-12",
+      "topic": "indicazione",
+      "difficulty": "medium",
+      "question": "I segnali di conferma non indicano la strada che si sta percorrendo.",
+      "image": null,
+      "answer": false,
+      "explanation": "I segnali di conferma servono proprio a confermare l’itinerario e possono riportare le distanze dai centri abitati o dalle località indicate.",
+      "whyWrong": "Se fosse vera, si negherebbe la funzione di orientamento dei segnali di conferma.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L09"
+    },
+    {
+      "id": "Q-CAN-12",
+      "topic": "cantieri",
+      "difficulty": "easy",
+      "question": "Le luci gialle lampeggianti nei cantieri sono decorative e non segnalano un pericolo.",
+      "image": null,
+      "answer": false,
+      "explanation": "Nei cantieri le luci gialle richiamano l’attenzione su un pericolo temporaneo, come operai, mezzi o una corsia chiusa. Bisogna rallentare e seguire la segnaletica.",
+      "whyWrong": "Se fosse vera, si ignorerebbe un avviso di pericolo temporaneo, con rischio per operai e conducenti.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L10"
+    },
+    {
+      "id": "Q-PAN-12",
+      "topic": "pannelli",
+      "difficulty": "easy",
+      "question": "Il pannello integrativo ha significato da solo, anche senza il segnale sopra.",
+      "image": null,
+      "answer": false,
+      "explanation": "Il pannello completa o limita il significato del segnale principale: da solo non è un segnale autonomo e non va interpretato separatamente.",
+      "whyWrong": "Se fosse vera, si potrebbe attribuire al pannello un significato che non ha, sbagliando l’interpretazione del segnale.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L11"
+    },
+    {
+      "id": "Q-NOR-12",
+      "topic": "norme",
+      "difficulty": "medium",
+      "question": "In caso di incidente con soli danni alle cose, il conducente deve fermarsi e scambiare i dati.",
+      "image": null,
+      "answer": true,
+      "explanation": "Anche senza feriti il conducente deve fermarsi, fornire i propri dati e raccogliere le informazioni necessarie per la constatazione e l’assicurazione.",
+      "whyWrong": "Se fosse falsa, si autorizzerebbe la fuga dopo un incidente, contraria agli obblighi del conducente.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L12"
+    },
+    {
+      "id": "Q-VEL-12",
+      "topic": "velocita",
+      "difficulty": "medium",
+      "question": "Per i neopatentati, il limite di 105 kW per le autovetture M1 vale per i primi tre anni.",
+      "image": null,
+      "answer": true,
+      "explanation": "La legge 177/2024 prevede per i primi tre anni dalla patente B il limite di 75 kW/t e, per le M1, anche il limite massimo di 105 kW. Vale per le patenti conseguite dal 14 dicembre 2024.",
+      "whyWrong": "Se fosse falsa, si tornerebbe al vecchio limite di dodici mesi, superato dalla riforma.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L13"
+    },
+    {
+      "id": "Q-VEL-13",
+      "topic": "velocita",
+      "difficulty": "medium",
+      "question": "Il limite di 105 kW non riguarda le autovetture elettriche o ibride plug-in di categoria M1.",
+      "image": null,
+      "answer": false,
+      "explanation": "La norma parla espressamente di veicoli M1, anche elettrici o ibridi plug-in: il limite di potenza massima si applica anche a queste auto.",
+      "whyWrong": "Se fosse vera, si escluderebbero le auto elettriche e ibride dal limite, creando una disparità non prevista.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L13"
+    },
+    {
+      "id": "Q-DIS-12",
+      "topic": "distanza",
+      "difficulty": "medium",
+      "question": "La distanza di sicurezza può diminuire quando il carico è pesante.",
+      "image": null,
+      "answer": false,
+      "explanation": "Un carico pesante allunga lo spazio di frenata e può modificare la stabilità. Serve quindi più distanza dal veicolo che precede, non meno.",
+      "whyWrong": "Se fosse vera, si ridurrebbe il margine di sicurezza proprio quando il veicolo frena meno prontamente.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L14"
+    },
+    {
+      "id": "Q-SOR-12",
+      "topic": "sorpasso",
+      "difficulty": "medium",
+      "question": "Quando si sorpassa un veicolo fermo, bisogna accertarsi che non ci siano pedoni o ostacoli nascosti.",
+      "image": null,
+      "answer": true,
+      "explanation": "Un veicolo fermo può nascondere pedoni, ciclisti o altri ostacoli. Prima di superarlo bisogna controllare e procedere a velocità tale da potersi fermare.",
+      "whyWrong": "Se fosse falsa, si potrebbe superare il veicolo senza vedere chi sta attraversando davanti a esso.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L15"
+    },
+    {
+      "id": "Q-DIR-12",
+      "topic": "direzione",
+      "difficulty": "medium",
+      "question": "Prima di svoltare a destra non serve controllare i pedoni e i ciclisti che attraversano la strada che si sta per imboccare.",
+      "image": null,
+      "answer": false,
+      "explanation": "La svolta non dà la precedenza a chi attraversa la nuova strada. Bisogna controllare pedoni e ciclisti e dare loro precedenza quando attraversano.",
+      "whyWrong": "Se fosse vera, si potrebbe tagliare la traiettoria di chi attraversa, causando un incidente.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L16"
+    },
+    {
+      "id": "Q-PRE-12",
+      "topic": "precedenza",
+      "difficulty": "medium",
+      "question": "I pedoni che si accingono ad attraversare sulle strisce non hanno precedenza finché non sono sulle strisce.",
+      "image": null,
+      "answer": false,
+      "explanation": "Il conducente deve dare precedenza non solo a chi ha già iniziato l’attraversamento, ma anche a chi si accinge a farlo sulle strisce.",
+      "whyWrong": "Se fosse vera, si potrebbe passare davanti a un pedone che sta per attraversare, rendendo inutile la tutela delle strisce.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L17"
+    },
+    {
+      "id": "Q-INC-12",
+      "topic": "incroci",
+      "difficulty": "medium",
+      "question": "In una rotatoria con più corsie, bisogna scegliere la corsia in base all’uscita e segnalare prima di uscire.",
+      "image": null,
+      "answer": true,
+      "explanation": "La corsia va scelta in base all’uscita prevista; i cambi di corsia vanno fatti uno alla volta e l’uscita va segnalata con l’indicatore destro.",
+      "whyWrong": "Se fosse falsa, si potrebbe girare senza preavviso o cambiare corsia all’ultimo, creando conflitti.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L18"
+    },
+    {
+      "id": "Q-ING-12",
+      "topic": "ingombro",
+      "difficulty": "medium",
+      "question": "Il carico sul tetto abbassa il baricentro e riduce il rischio di ribaltamento.",
+      "image": null,
+      "answer": false,
+      "explanation": "Un carico alto sposta verso l’alto il baricentro e rende il veicolo meno stabile, soprattutto in curva. Va fissato e non deve superare la portata delle barre.",
+      "whyWrong": "Se fosse vera, si sottovaluterebbe un rischio reale per la stabilità del veicolo.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L19"
+    },
+    {
+      "id": "Q-LUC-12",
+      "topic": "luci",
+      "difficulty": "easy",
+      "question": "Il retronebbia posteriore va tenuto acceso anche quando la visibilità migliora.",
+      "image": null,
+      "answer": false,
+      "explanation": "Il retronebbia posteriore si usa solo con visibilità molto ridotta, di norma inferiore a 50 metri. Quando la visibilità migliora va spento per non abbagliare chi segue.",
+      "whyWrong": "Se fosse vera, si continuerebbe a usare una luce abbagliante anche quando non serve.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L20"
+    },
+    {
+      "id": "Q-EQU-12",
+      "topic": "equipaggiamento",
+      "difficulty": "medium",
+      "question": "Il triangolo va collocato a meno di 10 metri dietro il veicolo fuori dai centri abitati.",
+      "image": null,
+      "answer": false,
+      "explanation": "Il triangolo serve a segnalare il veicolo fermo con sufficiente anticipo. Fuori dai centri abitati va posto ad almeno 50 metri, sempre se la manovra è sicura.",
+      "whyWrong": "Se fosse vera, il triangolo sarebbe troppo vicino e non darebbe ai veicoli che sopraggiungono il tempo di reagire.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L21"
+    },
+    {
+      "id": "Q-SIC-12",
+      "topic": "sicurezza",
+      "difficulty": "medium",
+      "question": "Un seggiolino rivolto all’indietro non va installato sul sedile anteriore con l’airbag attivo.",
+      "image": null,
+      "answer": true,
+      "explanation": "L’airbag frontale può colpire con violenza il seggiolino rivolto all’indietro. Se il seggiolino viene installato davanti, l’airbag del passeggero deve essere disattivato.",
+      "whyWrong": "Se fosse falsa, si esporrebbe il bambino a un rischio gravissimo in caso di urto.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L22"
+    },
+    {
+      "id": "Q-DOC-12",
+      "topic": "documenti",
+      "difficulty": "medium",
+      "question": "Se i punti della patente arrivano a zero, si deve sostenere un nuovo esame di idoneità.",
+      "image": null,
+      "answer": true,
+      "explanation": "L’azzeramento dei punti comporta la revisione della patente: il conducente viene invitato a sostenere nuovamente gli esami. Se non li sostiene o non li supera, la patente è sospesa.",
+      "whyWrong": "Se fosse falsa, si confonderebbe la revisione con la revoca automatica, che è un provvedimento diverso.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L23"
+    },
+    {
+      "id": "Q-DOC-13",
+      "topic": "documenti",
+      "difficulty": "medium",
+      "question": "Dopo due anni senza infrazioni, chi ha meno di 20 punti resta sotto 20.",
+      "image": null,
+      "answer": false,
+      "explanation": "Chi ha meno di 20 punti ma più di zero, dopo due anni senza violazioni che comportano decurtazione, vede ripristinato il punteggio iniziale di 20.",
+      "whyWrong": "Se fosse vera, si negherebbe il ripristino del punteggio iniziale previsto per chi scende sotto i 20 punti.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L23"
+    },
+    {
+      "id": "Q-GUI-12",
+      "topic": "guida-sicura",
+      "difficulty": "medium",
+      "question": "Con neve o ghiaccio bisogna aumentare la distanza di sicurezza e usare frenate dolci.",
+      "image": null,
+      "answer": true,
+      "explanation": "Neve e ghiaccio riducono l’aderenza e allungano lo spazio di frenata. Servono distanze maggiori, frenate progressive e manovre dolci.",
+      "whyWrong": "Se fosse falsa, si frenerebbe troppo tardi o troppo bruscamente, con rischio di slittamento.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L24"
+    },
+    {
+      "id": "Q-GUI-13",
+      "topic": "guida-sicura",
+      "difficulty": "medium",
+      "question": "In caso di aquaplaning bisogna frenare bruscamente per riprendere aderenza.",
+      "image": null,
+      "answer": false,
+      "explanation": "Con l’aquaplaning le ruote perdono aderenza. Bisogna togliere gradualmente gas, mantenere il volante fermo e evitare frenate o sterzate brusche.",
+      "whyWrong": "Se fosse vera, si rischierebbe di perdere completamente il controllo del veicolo.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L24"
+    },
+    {
+      "id": "Q-AMB-12",
+      "topic": "ambiente",
+      "difficulty": "easy",
+      "question": "Il climatizzatore acceso non incide sui consumi.",
+      "image": null,
+      "answer": false,
+      "explanation": "Il climatizzatore assorbe energia dal motore. In città, con continue fermate e ripartenze, l’incidenza sui consumi è maggiore.",
+      "whyWrong": "Se fosse vera, si sottovaluterebbe un consumo aggiuntivo reale, soprattutto nei percorsi urbani.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento",
+        "correzione-normativa"
+      ],
+      "lessonId": "L25"
+    },
+    {
+      "id": "Q-PER-13",
+      "topic": "pericolo",
+      "difficulty": "easy",
+      "question": "Al passaggio a livello senza barriere bisogna fermarsi, guardare e ascoltare prima di attraversare.",
+      "image": null,
+      "answer": true,
+      "explanation": "Senza barriere non c’è un dispositivo che blocca la strada: bisogna fermarsi, controllare entrambi i lati e attraversare solo quando è libero. Il treno può arrivare più veloce di quanto sembri.",
+      "whyWrong": "Se fosse falsa, si attraverserebbero i binari senza controllare, con rischio di collisione con un treno.",
+      "source": "original",
+      "sourceVersion": "2026.3",
+      "tags": [
+        "v1.6.1",
+        "approfondimento"
+      ],
+      "lessonId": "L02"
     }
   ]
 }

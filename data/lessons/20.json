@@ -14,12 +14,15 @@
     "fendinebbia",
     "clacson",
     "luci di emergenza",
-    "galleria"
+    "galleria",
+    "incendio",
+    "evacuazione"
   ],
   "objectives": [
     "Sapere quando usare anabbaglianti e abbaglianti.",
     "Conoscere le regole per fendinebbia e luci di emergenza.",
-    "Usare il clacson nei casi consentiti."
+    "Usare il clacson nei casi consentiti.",
+    "Gestire guasti e incendio in galleria."
   ],
   "sections": [
     {
@@ -54,6 +57,12 @@
       "html": "<p>Entri in un banco di nebbia. Accendi gli anabbaglianti e i fendinebbia anteriori, riduci la velocità e aumenti la distanza. Accendi il fendinebbia posteriore solo se la visibilità scende sotto i 50 metri. Non usi gli abbaglianti: la nebbia riflette la luce e peggiora la visibilità.</p>"
     },
     {
+      "id": "s9",
+      "kind": "concept",
+      "title": "Gallerie: guasti, incendio e evacuazione",
+      "html": "<p>Prima di entrare in galleria accendi gli anabbaglianti e togli gli occhiali da sole scuri; dentro mantieni la distanza, rispetta i limiti e non fermarti, non invertire il senso di marcia e non fare retromarcia. In caso di coda, lascia libere le vie di fuga e non occupare le piazzole di emergenza.</p><p>Se il veicolo si guasta, accosta in una piazzola o il più possibile a destra, accendi le luci di emergenza, spegni il motore e indossa il giubbotto. Usa il telefono di emergenza o il pulsante SOS della galleria, indica la posizione e segui le istruzioni; se puoi farlo in sicurezza, segnala il veicolo con il triangolo.</p><p>In caso di incendio fermati in un’area sicura, spegni il motore, lascia le chiavi e allontanati a piedi dalle vie di fuga. Non tornare indietro per prendere oggetti. Il fumo è più pericoloso del fuoco: cammina basso, proteggi naso e bocca e raggiungi l’uscita di emergenza più vicina.</p>"
+    },
+    {
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
@@ -75,7 +84,7 @@
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Fuori città: luci diurne di giorno, anabbaglianti di notte e con pioggia/nebbia.</li><li>Abbaglianti solo su strada libera e buia.</li><li>Fendinebbia posteriore solo con visibilità sotto 50 m.</li><li>Clacson solo per evitare un pericolo.</li></ul>"
+      "html": "<ul><li>Fuori città: luci diurne di giorno, anabbaglianti di notte e con pioggia/nebbia.</li><li>Abbaglianti solo su strada libera e buia.</li><li>Fendinebbia posteriore solo con visibilità sotto 50 m.</li><li>Clacson solo per evitare un pericolo.</li><li>Gallerie: luci accese, SOS e vie di fuga; niente inversioni o retromarcia.</li></ul>"
     }
   ],
   "miniQuiz": [
