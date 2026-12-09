@@ -98,7 +98,9 @@ test('readiness combina moduli, precisione ed esame', () => {
 
   state.sessions.push({ type: 'exam', total: 30, correct: 30, wrong: 0, passed: true, at: new Date().toISOString() });
   const withExam = readiness(state, lessons);
-  assert.equal(withExam.examPart, 100);
+  assert.equal(withExam.examPart, 33);
+  assert.equal(withExam.examSample, 1);
+  assert.equal(withExam.examProvisional, true);
   assert.ok(withExam.score > ready.score);
 });
 
@@ -124,7 +126,11 @@ test('readiness misura affidabilità, copertura e simulazioni recenti', () => {
   assert.equal(ready.distinctQuestions, 30);
   assert.equal(ready.coverage, 30);
   assert.equal(ready.topicCoverage, 50);
-  assert.equal(ready.recentExamPart, 85);
+  assert.equal(ready.recentExamPart, 83);
+  assert.equal(ready.recentPassRate, 50);
+  assert.equal(ready.examSample, 2);
+  assert.equal(ready.examProvisional, true);
+  assert.equal(ready.examPart, 56);
   assert.equal(ready.recencyPart, 100);
   assert.equal(ready.recentExams, 2);
   assert.ok(ready.reliability > 0 && ready.reliability < 100);
@@ -138,8 +144,45 @@ test('levelInfo cresce con corso e precisione', () => {
   for (const lesson of lessons.slice(0, 7)) state.lessons[lesson.id] = { status: 'done' };
   assert.equal(levelInfo(state, lessons).level, 3);
   for (const lesson of lessons) state.lessons[lesson.id] = { status: 'done' };
-  state.sessions.push({ type: 'exam', total: 30, correct: 28, wrong: 2, passed: true, at: new Date().toISOString() });
+  state.sessions.push(
+    { type: 'exam', total: 30, correct: 28, wrong: 2, passed: true, at: new Date().toISOString() },
+    { type: 'exam', total: 30, correct: 28, wrong: 2, passed: true, at: new Date().toISOString() },
+    { type: 'exam', total: 30, correct: 28, wrong: 2, passed: true, at: new Date().toISOString() }
+  );
   assert.equal(levelInfo(state, lessons).level, 4);
+});
+
+test('un solo esame perfetto non basta per il livello massimo', () => {
+  const state = defaultState();
+  for (const lesson of lessons) state.lessons[lesson.id] = { status: 'done' };
+  for (let i = 0; i < 30; i++) state.questionStats[`Q${i}`] = { seen: 1, correct: 1, wrong: 0 };
+  state.sessions.push({ type: 'exam', total: 30, correct: 30, wrong: 0, passed: true, at: new Date().toISOString() });
+  const one = readiness(state, lessons);
+  assert.equal(one.score, 87);
+  assert.equal(one.examPart, 33);
+  assert.equal(one.examProvisional, true);
+  assert.equal(levelInfo(state, lessons).level, 3);
+  state.sessions.push(
+    { type: 'exam', total: 30, correct: 30, wrong: 0, passed: true, at: new Date().toISOString() },
+    { type: 'exam', total: 30, correct: 30, wrong: 0, passed: true, at: new Date().toISOString() }
+  );
+  const three = readiness(state, lessons);
+  assert.equal(three.score, 100);
+  assert.equal(three.examPart, 100);
+  assert.equal(three.examProvisional, false);
+  assert.equal(levelInfo(state, lessons).level, 4);
+});
+
+test('readiness pesa di più le simulazioni recenti', () => {
+  const state = defaultState();
+  const perfect = { type: 'exam', total: 30, correct: 30, wrong: 0, passed: true, at: new Date().toISOString() };
+  const weak = { type: 'exam', total: 30, correct: 18, wrong: 12, passed: false, at: new Date().toISOString() };
+  state.sessions.push(perfect, weak);
+  const improvingDown = readiness(state, lessons);
+  state.sessions = [weak, perfect];
+  const improvingUp = readiness(state, lessons);
+  assert.ok(improvingUp.recentExamPart > improvingDown.recentExamPart);
+  assert.ok(improvingUp.examPart > improvingDown.examPart);
 });
 
 test('weakTopics ordina per precisione più bassa', () => {

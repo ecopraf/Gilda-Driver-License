@@ -133,12 +133,31 @@ export function bestExam(state) {
   }, exams[0]);
 }
 
+function examRatio(exam) {
+  return exam.total ? clamp(exam.correct / exam.total, 0, 1) : 0;
+}
+
+function recentExamSummary(state) {
+  const exams = examSessions(state).slice(-5);
+  const sample = exams.length;
+  const weights = exams.map((_, index) => index + 1);
+  const weightTotal = weights.reduce((sum, weight) => sum + weight, 0);
+  const weightedRatio = weightTotal
+    ? exams.reduce((sum, exam, index) => sum + examRatio(exam) * weights[index], 0) / weightTotal
+    : 0;
+  const passed = exams.filter((exam) => exam.passed).length;
+  const passRate = sample ? passed / sample : 0;
+  const sampleFactor = sample ? Math.min(1, sample / 3) : 0;
+  const normalized = clamp(weightedRatio / 0.9, 0, 1);
+  const part = (normalized * 0.8 + passRate * 0.2) * sampleFactor;
+  return { sample, weightedRatio, passRate, sampleFactor, part };
+}
+
 export function readiness(state, lessons, { questionTotal = 0, topics = [], now = Date.now() } = {}) {
   const lessonPart = completion(state, lessons);
   const accuracyPart = overallAccuracy(state) ?? 0;
-  const best = bestExam(state);
-  const examPart = best ? clamp((best.correct / Math.max(1, best.total)) / 0.9, 0, 1) : 0;
-  const score = lessonPart * 0.4 + accuracyPart * 0.4 + examPart * 0.2;
+  const exams = recentExamSummary(state);
+  const score = lessonPart * 0.4 + accuracyPart * 0.4 + exams.part * 0.2;
 
   const seenQuestions = Object.values(state.questionStats).filter((stat) => Number(stat.seen) > 0);
   const distinctQuestions = seenQuestions.length;
@@ -146,10 +165,6 @@ export function readiness(state, lessons, { questionTotal = 0, topics = [], now 
   const topicCoverage = topics.length
     ? clamp(topics.filter((topic) => Number(state.topicStats[topic.id]?.seen) > 0).length / topics.length, 0, 1)
     : null;
-  const recentExams = examSessions(state).slice(-5);
-  const recentExamPart = recentExams.length
-    ? recentExams.reduce((sum, exam) => sum + (exam.total ? exam.correct / exam.total : 0), 0) / recentExams.length
-    : 0;
   const recentSeen = seenQuestions.filter((stat) => {
     const ts = Date.parse(stat.lastSeen || '');
     return Number.isFinite(ts) && now - ts <= 14 * 24 * 60 * 60 * 1000;
@@ -158,7 +173,7 @@ export function readiness(state, lessons, { questionTotal = 0, topics = [], now 
   const reliabilityParts = [
     { value: coverage, weight: 0.35 },
     { value: topicCoverage, weight: 0.25 },
-    { value: recentExamPart, weight: 0.25 },
+    { value: exams.part, weight: 0.25 },
     { value: recencyPart, weight: 0.15 }
   ].filter((part) => part.value != null);
   const reliabilityWeight = reliabilityParts.reduce((sum, part) => sum + part.weight, 0);
@@ -170,28 +185,33 @@ export function readiness(state, lessons, { questionTotal = 0, topics = [], now 
     score: Math.round(clamp(score, 0, 1) * 100),
     lessonPart: Math.round(lessonPart * 100),
     accuracyPart: Math.round(accuracyPart * 100),
-    examPart: Math.round(examPart * 100),
+    examPart: Math.round(exams.part * 100),
     reliability: Math.round(clamp(reliability, 0, 1) * 100),
     distinctQuestions,
     coverage: coverage == null ? null : Math.round(coverage * 100),
     topicCoverage: topicCoverage == null ? null : Math.round(topicCoverage * 100),
-    recentExamPart: Math.round(recentExamPart * 100),
+    recentExamPart: Math.round(exams.weightedRatio * 100),
+    recentPassRate: Math.round(exams.passRate * 100),
+    examSample: exams.sample,
+    examProvisional: exams.sample < 3,
     recencyPart: Math.round(recencyPart * 100),
-    recentExams: recentExams.length
+    recentExams: exams.sample
   };
 }
 
 export function levelInfo(state, lessons) {
   const comp = completion(state, lessons);
   const accuracy = overallAccuracy(state) ?? 0;
-  const best = bestExam(state);
-  const passed = Boolean(best?.passed);
+  const exams = recentExamSummary(state);
+  const recent = examSessions(state).slice(-5);
+  const recentPassed = recent.filter((exam) => exam.passed).length;
   const seen = totalAnswered(state);
+  const examReady = exams.sample >= 3 && recentPassed >= 2 && exams.weightedRatio >= 0.9 && exams.passRate >= 0.6;
 
-  if (comp >= 0.9 && accuracy >= 0.85 && passed) {
+  if (comp >= 0.9 && accuracy >= 0.85 && examReady) {
     return { level: 4, name: 'Preparazione all’esame', short: 'Livello 4', description: 'Sei pronta: mantieni il ritmo con simulazioni complete.', next: 'Fai una simulazione d’esame a giorni alterni.' };
   }
-  if (comp >= 0.6 && accuracy >= 0.72 && (best || seen >= 30)) {
+  if (comp >= 0.6 && accuracy >= 0.72 && (recent.length || seen >= 30)) {
     return { level: 3, name: 'Avanzato', short: 'Livello 3', description: 'Affronti domande simili a quelle dell’esame. Rifinisci i dettagli.', next: 'Completa le lezioni rimaste e prova l’esame completo.' };
   }
   if ((comp >= 0.25 || seen >= 30) && accuracy >= 0.55) {

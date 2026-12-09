@@ -224,7 +224,7 @@ export async function render() {
         </div>
         <div class="hero__ring">
           ${ring({ value: ready.score / 100, size: 132, stroke: 11, label: `${ready.score}%`, sub: 'preparazione' })}
-          <p class="tiny muted" style="margin-top:8px;text-align:center">Affidabilità ${ready.reliability}% · ${ready.distinctQuestions} domande distinte</p>
+          <p class="tiny muted" style="margin-top:8px;text-align:center">Affidabilità ${ready.reliability}% · ${ready.distinctQuestions} domande distinte${ready.examProvisional && ready.examSample ? ' · stima esame provvisoria' : ''}</p>
         </div>
       </section>
 

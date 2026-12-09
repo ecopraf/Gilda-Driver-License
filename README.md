@@ -32,14 +32,14 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 - **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste, adattivi e **ripasso programmato**. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione per le domande originali e collegamento al modulo da ripassare; per le ufficiali, etichetta **Risposta ufficiale** e collegamento al modulo, senza una falsa spiegazione. Dopo una risposta corretta puoi indicare **quanto ti sentivi sicura**: il ripasso si accorcia o si allontana di conseguenza. Sono incluse anche le domande con figura.
 - **Quiz visivo**: dentro **Ripassa**, dieci segnali da riconoscere con quattro opzioni, feedback immediato, significato e comportamento. Il risultato viene registrato tra i quiz completati.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, **Risposta ufficiale** e modulo da ripassare per le domande ministeriali; ripasso mirato delle domande sbagliate.
-- **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, **piano di ripasso programmato**, lezioni consigliate, storico esami e classificazione per argomento.
+- **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito storico, media ponderata delle simulazioni recenti, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, **piano di ripasso programmato**, lezioni consigliate, storico esami e classificazione per argomento.
 - **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA, versione in esecuzione e fonti.
 - **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 271 segnali e spie e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
 - **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, delle spie, degli schemi e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop.
 
 ## Contenuti
 
-### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.0 e 1.8.0
+### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.0, 1.8.0 e 1.8.1
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
@@ -54,6 +54,8 @@ La 1.6.4 collega tutte le **305 domande originali** al modulo del loro argomento
 La 1.7.0 introduce il **ripasso programmato a intervalli**. Ogni domanda ha ora un piano `srs` salvato dentro `questionStats`: una risposta sbagliata torna dopo 10 minuti; una corretta passa a 1 giorno, poi 3 giorni e poi a intervalli crescenti. Una risposta veloce allunga l’intervallo, una lenta o difficile lo accorcia. Il piano viene salvato, esportato e importato insieme ai progressi; i vecchi progressi vengono migrati automaticamente. Nuova modalità **Ripasso programmato**, card dedicata in Dashboard, Allenati e Progressi, e indicazione **Prossima revisione** dopo ogni risposta.
 
 La 1.8.0 aggiunge l’**indicatore esplicito di sicurezza**. Dopo una risposta corretta puoi scegliere **Poco**, **Abbastanza** o **Molto**: la scelta calibra la prossima revisione senza ricontare la risposta. “Poco” accorcia l’intervallo e abbassa leggermente la facilità, “Molto” lo allunga e la alza. La sicurezza viene salvata nel piano `srs`, resta disponibile nei backup e viene azzerata alla risposta successiva; la precedente resta in `lastConfidence`. Per le risposte sbagliate il ripasso resta a 10 minuti.
+
+La 1.8.1 rende più attendibile la **preparazione all’esame**. Il 20% del punteggio non usa più il miglior esame storico, ma una media ponderata delle ultime 5 simulazioni, con più peso alle più recenti, insieme alla percentuale di esami superati. Con meno di 3 simulazioni la stima è dichiarata provvisoria e il livello massimo non viene assegnato: servono almeno 3 simulazioni recenti, 2 superate e una media recente di almeno 27/30. Il miglior risultato storico resta visibile come record personale, separato dalla preparazione attuale.
 
 | Elemento | Quantità |
 |---|---:|
@@ -177,7 +179,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
 
-Risultato attuale: **108 test superati, 0 falliti**.
+Risultato attuale: **110 test superati, 0 falliti**.
 
 ## Pubblicazione su GitHub Pages
 
@@ -263,6 +265,7 @@ Sono accettati anche i campi italiani `domanda`, `risposta`, `spiegazione`, `arg
 - Su iOS il salvataggio è legato a Safari e alla schermata Home; se il sito viene rimosso dai dati o l’app viene reinstallata, usa il backup JSON.
 - Il timer usa l’orologio del dispositivo. Cambiare l’ora di sistema può alterare il tempo residuo.
 - La 1.8.0 chiede la sicurezza percepita solo dopo una risposta corretta. Per le risposte sbagliate il piano resta volutamente a 10 minuti e il selettore non compare.
+- La 1.8.1 calcola la preparazione sulle simulazioni recenti, non sul record storico. Con meno di 3 simulazioni il punteggio è una stima provvisoria: non basta un singolo esame perfetto per raggiungere il livello massimo.
 - Il simulatore riproduce **30 domande, 20 minuti, 3 errori massimi** e il bilanciamento didattico Vero/Falso, ma non è una copia certificata del generatore ministeriale. L’integrità della banca è verificata sui dati, non domanda per domanda contro il PDF.
 - Non sono inclusi aggiornamenti automatici delle norme: la data di verifica è indicata nei contenuti e nelle impostazioni.
 - Il progetto non è stato pubblicato automaticamente su Vercel in questa sessione: la configurazione è pronta, ma l’URL di produzione dipende dal deploy dell’utente.

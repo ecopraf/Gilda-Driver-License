@@ -174,8 +174,9 @@ export async function render() {
               ${progressBar(ready.accuracyPart / 100, { size: 'sm' })}
             </div>
             <div>
-              <div class="row row--between"><span class="small">Miglior simulazione</span><span class="small"><strong>${ready.examPart}%</strong> · peso 20%</span></div>
+              <div class="row row--between"><span class="small">Simulazioni recenti</span><span class="small"><strong>${ready.examPart}%</strong> · peso 20%</span></div>
               ${progressBar(ready.examPart / 100, { size: 'sm' })}
+              <p class="tiny muted" style="margin:8px 0 0">Media ponderata ${ready.recentExamPart}% · ${ready.recentPassRate}% superate · ${ready.examSample} ${ready.examSample === 1 ? 'simulazione' : 'simulazioni'}${ready.examProvisional && ready.examSample ? ' · stima provvisoria' : ''}.</p>
             </div>
             <div class="divider"></div>
             <div>

@@ -46,6 +46,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 
 - `tests/data.test.js` asserts 25 topics, 25 modules, 305 original questions, 7,011 official questions, official image paths, no duplicate official text+image, valid mini-quiz links, manifest icons and service-worker precache entries. Update it deliberately if counts change.
 - `tests/assets.test.js` asserts 1,024 credits, 744 public-domain figures in `assets/images/official/` (3,959 associations), sign/catalog/credit consistency, and `questionImagesEnabled: true`.
+- `assets/js/core/stats.js` computes readiness from course completion (40%), overall quiz accuracy (40%) and a recency-weighted average of the last five exams plus recent pass rate (20%). With fewer than 3 exams the exam component is scaled as provisional; level 4 requires at least 3 recent exams, 2 passed, a recent weighted average of at least 27/30 and at least 60% recent passes. `bestExam` remains a historical record only and must not drive readiness or level 4.
 - `tests/exam.test.js` fixes the exam contract: 30 questions, 20 minutes, max 3 errors, 4 errors = fail, unanswered = wrong.
 - `tests/audit.test.js` enforces lesson sources/audit metadata and the fixes for daytime lights, roundabout reform status and the 4.25 t alternative-fuel exception.
 - `tests/sign-study.test.js` covers similar-sign ranking and visual-quiz generation (10 questions, 4 unique options, correct option present, small-pool fallback).
