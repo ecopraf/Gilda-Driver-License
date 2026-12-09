@@ -30,7 +30,7 @@ topics = [
 
 config = {
  "version": "1.0.0",
- "contentUpdated": "2026-12-08",
+ "contentUpdated": "2026-12-09",
  "exam": {"questions": 30, "minutes": 20, "maxErrors": 3},
  "parts": [
    {"id": 1, "title": "Fondamenti e segnaletica essenziale"},

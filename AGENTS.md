@@ -28,12 +28,12 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `assets/js/core/sign-study.js` — pure sign-learning logic: token similarity, `similarSigns`, `buildVisualQuiz`. Keep DOM out of it; `views/signs.js` renders the comparison and visual quiz.
 - `assets/js/core/srs.js` — pure spaced-repetition scheduler. Every answered question gets `questionStats[id].srs` with `ease`, `intervalDays`, `repetitions`, `lapses`, `dueAt`, `state`, `confidence` and `lastConfidence`. Wrong answers return after 10 minutes; correct answers go 1 day → 3 days → growing intervals. The scheduler is persisted through `normalizeState`; old progress is migrated automatically. `views/quiz.js` and `views/lesson.js` pass the response time and, after a correct answer, a three-level explicit confidence. `applyConfidence` adjusts the already scheduled interval once, without recounting the answer; wrong answers stay on the 10-minute relearning step.
 - `assets/js/icons.js` / `diagrams.js` — UI icons and lesson diagrams. `tools/export_diagrams.mjs` writes the 9 diagrams to `assets/images/diagrams/`.
-- `tools/` — content generators, `build_sw.py`, `build_asset_catalog.py` (credits/catalog), `export_diagrams.mjs`. Generated `service-worker.js` must not be hand-edited.
+- `tools/` — content generators, `build_sw.py`, `build_asset_catalog.py` (credits/catalog), `export_diagrams.mjs`, `verify_official_pdf.py` (compares every official text and answer with the ministerial A/B PDF). Generated `service-worker.js` must not be hand-edited.
 - `data/assets/credits.json` is the source of truth for asset provenance and licences. There is no local-only reference directory: the 744 figures are public assets.
 
 ## Content rules
 
-- The bundled bank has 7,011 **official** questions from the A/B list updated 17/09/2026 (`data/quizzes/official.json`, `source: "official"`) and 305 **original didactic** questions (`data/quizzes/bank.json`, `source: "original"`). All 7,316 are active. Never label the original ones as official.
+- The bundled bank has 7,011 **official** questions from the A/B list updated 21/09/2026 (`data/quizzes/official.json`, `source: "official"`) and 305 **original didactic** questions (`data/quizzes/bank.json`, `source: "original"`). All 7,316 are active. Never label the original ones as official.
 - Official questions have no ministerial explanation: keep the neutral explanation and `lessonId`, and never invent a per-question reason. The 305 original questions carry full explanations.
 - Every question needs `id`, `topic`, `difficulty`, `question`, `answer` (boolean), `explanation`, `source`, `sourceVersion`. `whyWrong` is strongly recommended.
 - Official/imported questions must keep their original wording and be marked with `source: "official"`; the UI shows a “Ministeriale” badge. Do not invent an answer or alter the official answer.
@@ -44,7 +44,8 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 
 ## Tests and invariants
 
-- `tests/data.test.js` asserts 25 topics, 25 modules, 305 original questions, 7,011 official questions, official image paths, no duplicate official text+image, valid mini-quiz links, manifest icons and service-worker precache entries. Update it deliberately if counts change.
+- `tests/data.test.js` asserts 25 topics, 25 modules, 305 original questions, 7,011 official questions, the 21/09/2026 source version, official image paths, no duplicate official text+image, valid mini-quiz links, manifest icons and service-worker precache entries. Update it deliberately if counts change.
+- `tools/verify_official_pdf.py <pdf>` requires `pypdf`, compares all 7,011 texts and answers with the current A/B PDF, and exits non-zero on any mismatch. It does not download the PDF and does not re-crop images.
 - `tests/assets.test.js` asserts 1,024 credits, 744 public-domain figures in `assets/images/official/` (3,959 associations), sign/catalog/credit consistency, and `questionImagesEnabled: true`.
 - `assets/js/core/stats.js` computes readiness from course completion (40%), overall quiz accuracy (40%) and a recency-weighted average of the last five exams plus recent pass rate (20%). With fewer than 3 exams the exam component is scaled as provisional; level 4 requires at least 3 recent exams, 2 passed, a recent weighted average of at least 27/30 and at least 60% recent passes. `bestExam` remains a historical record only and must not drive readiness or level 4.
 - `tests/exam.test.js` fixes the exam contract: 30 questions, 20 minutes, max 3 errors, 4 errors = fail, unanswered = wrong.

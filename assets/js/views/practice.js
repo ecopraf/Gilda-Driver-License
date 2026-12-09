@@ -145,7 +145,7 @@ export async function render() {
       <div class="card card--flat" style="background:var(--surface-2)">
         <div class="row" style="gap:10px;align-items:flex-start">
           ${icon('info', 18)}
-          <p class="tiny muted" style="margin:0">La banca dati unisce il <strong>listato ufficiale A/B del 17/09/2026</strong> e <strong>${data.bankMeta?.originalCount ?? data.sourceCounts.original} domande didattiche originali</strong>. Le domande ufficiali sono etichettate “Ministeriale”; le originali servono a spiegare le regole con esempi e spiegazioni.</p>
+          <p class="tiny muted" style="margin:0">La banca dati unisce il <strong>listato ufficiale A/B del 21/09/2026</strong> e <strong>${data.bankMeta?.originalCount ?? data.sourceCounts.original} domande didattiche originali</strong>. Le domande ufficiali sono etichettate “Ministeriale”; le originali servono a spiegare le regole con esempi e spiegazioni.</p>
         </div>
       </div>
     </div>`);

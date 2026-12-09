@@ -8,11 +8,11 @@ La banca dati unisce due fonti, sempre indicate nell’interfaccia:
 
 | Fonte | Domande | Etichetta | Spiegazioni |
 |---|---:|---|---|
-| Listato ufficiale A/B, aggiornato al 17/09/2026 | 7.011 domande uniche | **Ministeriale** | Assenti: l’app mostra **Risposta ufficiale** e il modulo da ripassare, senza presentare una frase standard come spiegazione |
+| Listato ufficiale A/B, aggiornato al 21/09/2026 | 7.011 domande uniche | **Ministeriale** | Assenti: l’app mostra **Risposta ufficiale** e il modulo da ripassare, senza presentare una frase standard come spiegazione |
 | Domande didattiche originali | 305 (12-13 per argomento) | **Didattica originale** | Spiegazione completa e motivo per cui l’alternativa è errata |
 | Eventuale listato importato dall’utente | variabile | **Ministeriale** o **Importata** | In base ai campi del file |
 
-Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **17/09/2026**.
+Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **21/09/2026**.
 
 ### Diritti delle figure dei quesiti
 
@@ -39,7 +39,7 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 ## Contenuti
 
-### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.0, 1.8.0 e 1.8.1
+### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.7.0, 1.8.0, 1.8.1 e 1.8.2
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
@@ -56,6 +56,8 @@ La 1.7.0 introduce il **ripasso programmato a intervalli**. Ogni domanda ha ora 
 La 1.8.0 aggiunge l’**indicatore esplicito di sicurezza**. Dopo una risposta corretta puoi scegliere **Poco**, **Abbastanza** o **Molto**: la scelta calibra la prossima revisione senza ricontare la risposta. “Poco” accorcia l’intervallo e abbassa leggermente la facilità, “Molto” lo allunga e la alza. La sicurezza viene salvata nel piano `srs`, resta disponibile nei backup e viene azzerata alla risposta successiva; la precedente resta in `lastConfidence`. Per le risposte sbagliate il ripasso resta a 10 minuti.
 
 La 1.8.1 rende più attendibile la **preparazione all’esame**. Il 20% del punteggio non usa più il miglior esame storico, ma una media ponderata delle ultime 5 simulazioni, con più peso alle più recenti, insieme alla percentuale di esami superati. Con meno di 3 simulazioni la stima è dichiarata provvisoria e il livello massimo non viene assegnato: servono almeno 3 simulazioni recenti, 2 superate e una media recente di almeno 27/30. Il miglior risultato storico resta visibile come record personale, separato dalla preparazione attuale.
+
+La 1.8.2 allinea la banca ufficiale al PDF A/B del **21/09/2026**, verificato il 09/12/2026 contro la pagina dei listati aggiornata al 30/10/2026. Tutti i **7.011** testi e le risposte del JSON coincidono con il PDF: non ci sono domande mancanti, testi diversi o risposte invertite. L’aggiornamento è quindi di tracciabilità, non di contenuto. Il nuovo strumento `tools/verify_official_pdf.py` ripete il confronto e restituisce errore se il JSON e il PDF divergono.
 
 | Elemento | Quantità |
 |---|---:|
@@ -173,6 +175,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - pianificazione a intervalli: risposta sbagliata, risposta corretta, risposta veloce/lenta, sicurezza esplicita, migrazione dei vecchi dati, domande scadute e prossima revisione;
 - validazione e merge dei listati importati;
 - integrità della banca ufficiale: 25 argomenti, ID unici, risposte Vero/Falso, immagini esistenti, nessun duplicato testo+immagine;
+- verifica ripetibile del listato ufficiale: `tools/verify_official_pdf.py` confronta tutti i 7.011 testi e le risposte con il PDF A/B;
 - integrità dei contenuti: 25 moduli, 305 domande originali, 271 segnali e spie, collegamenti tra mini quiz, domande originali e moduli, asset del manifest, precache del service worker;
 - audit dei contenuti: ogni modulo ha fonti HTTPS e stato di verifica; i 25 moduli risultano riletti; le correzioni su luci, rotatorie, deroga 4,25 t, neopatentati 105 kW, punti, sosta, art. 187 e sentenza 10/2026 sono coperte da test;
 - separazione tra risposta ufficiale e spiegazione didattica: le domande ministeriali non mostrano una falsa spiegazione;
@@ -229,9 +232,16 @@ Il file `.vercelignore` esclude `tools/`, `tests/` e `AGENTS.md`: le figure dei 
 La banca ufficiale è già inclusa in `data/quizzes/official.json`. Per sostituirla con una versione più recente:
 
 1. Scarica il PDF del listato A/B dal Portale dell’Automobilista.
-2. Rigenera il JSON con lo script di importazione, oppure importa un JSON già pronto da **Impostazioni → Banca dati delle domande**.
-3. Mantieni `source: "official"` per le domande ministeriali e `sourceVersion` con la data del listato.
-4. Esegui `npm test` e rigenera il precache con `python3 tools/build_sw.py`.
+2. Confronta il JSON esistente con il PDF:
+
+```bash
+python3 -m pip install pypdf
+python3 tools/verify_official_pdf.py /percorso/Conseguimento+A-B+italiano.pdf
+```
+
+3. Se il confronto segnala differenze, rigenera il JSON con lo script di importazione, oppure importa un JSON già pronto da **Impostazioni → Banca dati delle domande**.
+4. Mantieni `source: "official"` per le domande ministeriali e `sourceVersion` con la data del listato.
+5. Esegui `npm test` e rigenera il precache con `python3 tools/build_sw.py`.
 
 Formato minimo accettato dall’importazione:
 
@@ -266,6 +276,7 @@ Sono accettati anche i campi italiani `domanda`, `risposta`, `spiegazione`, `arg
 - Il timer usa l’orologio del dispositivo. Cambiare l’ora di sistema può alterare il tempo residuo.
 - La 1.8.0 chiede la sicurezza percepita solo dopo una risposta corretta. Per le risposte sbagliate il piano resta volutamente a 10 minuti e il selettore non compare.
 - La 1.8.1 calcola la preparazione sulle simulazioni recenti, non sul record storico. Con meno di 3 simulazioni il punteggio è una stima provvisoria: non basta un singolo esame perfetto per raggiungere il livello massimo.
+- La 1.8.2 verifica testi e risposte contro il PDF ufficiale, ma non rifà automaticamente il ritaglio delle immagini: le figure restano quelle già incluse e catalogate.
 - Il simulatore riproduce **30 domande, 20 minuti, 3 errori massimi** e il bilanciamento didattico Vero/Falso, ma non è una copia certificata del generatore ministeriale. L’integrità della banca è verificata sui dati, non domanda per domanda contro il PDF.
 - Non sono inclusi aggiornamenti automatici delle norme: la data di verifica è indicata nei contenuti e nelle impostazioni.
 - Il progetto non è stato pubblicato automaticamente su Vercel in questa sessione: la configurazione è pronta, ma l’URL di produzione dipende dal deploy dell’utente.

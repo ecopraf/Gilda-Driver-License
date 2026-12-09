@@ -131,8 +131,8 @@ test('le correzioni normative 1.6.2 sono applicate', () => {
 
 test('la banca ufficiale contiene il listato A/B aggiornato', () => {
   assert.equal(official.source, 'official');
-  assert.match(official.sourceVersion, /17\/09\/2026/);
-  assert.equal(official.updatedAt, '2026-09-17');
+  assert.match(official.sourceVersion, /21\/09\/2026/);
+  assert.equal(official.updatedAt, '2026-09-21');
   assert.ok(official.questions.length >= 7000, `solo ${official.questions.length} domande`);
   const ids = new Set();
   const topics = new Set();
