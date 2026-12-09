@@ -65,3 +65,4 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - The exam timer is timestamp-based and persisted in `sessionStorage`; reloading resumes it, closing the tab loses it.
 - `openModal({ dismissible: false })` hides the close button and disables backdrop/Escape close.
 - iOS Safari can evict `localStorage`; the JSON backup/restore in Settings is the recovery path.
+- GitHub Pages occasionally reports `No artifacts named "github-pages"` because `deploy-pages` runs before the uploaded artifact is visible. The workflow sleeps 5 seconds before deploy. If it still happens, delete the duplicate artifact and rerun the failed job.
