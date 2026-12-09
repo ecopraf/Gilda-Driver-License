@@ -25,6 +25,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `assets/js/store.js` — state mutations; always go through it rather than writing `localStorage` directly.
 - `assets/js/ui.js` — DOM helpers, modals, toasts, `ring`, `progressBar`, `sourceBadge`, `setDocumentTitle`.
 - `assets/js/signs-render.js` + `signs-symbols.js` — original schematic SVG fallback for road signs. `sign-visual.js` prefers `sign.officialImage` and falls back to `signSVG(sign, { size })`. `assets/images/signs/` holds three public-domain Wikimedia SVG speed limits (30/50/90) used through `officialImage`.
+- `assets/js/core/sign-study.js` — pure sign-learning logic: token similarity, `similarSigns`, `buildVisualQuiz`. Keep DOM out of it; `views/signs.js` renders the comparison and visual quiz.
 - `assets/js/icons.js` / `diagrams.js` — UI icons and lesson diagrams. `tools/export_diagrams.mjs` writes the 9 diagrams to `assets/images/diagrams/`.
 - `tools/` — content generators, `build_sw.py`, `build_asset_catalog.py` (credits/catalog), `export_diagrams.mjs`. Generated `service-worker.js` must not be hand-edited.
 - `data/assets/credits.json` is the source of truth for asset provenance and licences. There is no local-only reference directory: the 744 figures are public assets.
@@ -46,6 +47,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `tests/assets.test.js` asserts 826 credits, 744 public-domain figures in `assets/images/official/` (3,959 associations), sign/catalog/credit consistency, and `questionImagesEnabled: true`.
 - `tests/exam.test.js` fixes the exam contract: 30 questions, 20 minutes, max 3 errors, 4 errors = fail, unanswered = wrong.
 - `tests/audit.test.js` enforces lesson sources/audit metadata and the fixes for daytime lights, roundabout reform status and the 4.25 t alternative-fuel exception.
+- `tests/sign-study.test.js` covers similar-sign ranking and visual-quiz generation (10 questions, 4 unique options, correct option present, small-pool fallback).
 - Do not weaken tests to make a change pass. Fix the logic or update the contract explicitly.
 
 ## Gotchas
