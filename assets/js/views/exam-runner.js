@@ -57,7 +57,7 @@ function runner(active) {
         <span class="timer" id="exam-timer" role="timer">${icon('clock', 15)} <span>${formatDuration(durationLimit)}</span></span>
         <span class="small muted" id="exam-position">Domanda 1 di ${questions.length}</span>
         <div class="spacer"></div>
-        <span class="badge badge--warn">Max ${maxErrors} errori</span>
+        <span class="badge badge--warn">Max ${maxErrors} ${maxErrors === 1 ? 'errore' : 'errori'}</span>
         <button class="btn btn--danger btn--sm" id="exam-submit" type="button">${icon('check', 15)} Consegna</button>
       </div>
       <div style="display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:20px;align-items:start" id="exam-layout">

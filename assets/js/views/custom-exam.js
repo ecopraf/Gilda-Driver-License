@@ -1,5 +1,5 @@
 import { data, topicLabel } from '../data.js';
-import { buildCustomExam, customExamPool, CUSTOM_EXAM } from '../core/exam.js';
+import { buildCustomExam, customExamPool, customExamMaxErrors, CUSTOM_EXAM } from '../core/exam.js';
 import { icon } from '../icons.js';
 import { el, escapeHtml, toast, confirmDialog } from '../ui.js';
 import { readActive, startCustomExam } from './exam-session.js';
@@ -14,7 +14,7 @@ export async function render() {
         <div>
           <div class="hero__greeting">Simulazione personalizzata</div>
           <h1>Allenati sulle regole che vuoi rinforzare.</h1>
-          <p>Scegli un argomento, il numero di domande e la durata. La soglia resta quella dell’esame: massimo 3 errori. Questa prova non sostituisce la simulazione ministeriale da 30 domande e 20 minuti.</p>
+          <p>Scegli un argomento, il numero di domande e la durata. La soglia è proporzionale: 1 errore su 10 domande, 2 su 20, 3 su 30. Questa prova non sostituisce la simulazione ministeriale da 30 domande e 20 minuti.</p>
           <div class="row" style="gap:10px;flex-wrap:wrap">
             <a class="btn btn--ghost" href="#/esame">${icon('award', 16)} Torna all’esame completo</a>
             ${active ? `<a class="btn btn--soft" href="#/esame/run">${icon('play', 16)} Riprendi la prova in corso</a>` : ''}
@@ -83,7 +83,7 @@ export async function render() {
             <li>Le domande sono estratte casualmente e senza ripetizioni.</li>
             <li>Puoi navigare avanti e indietro e cambiare risposta prima della consegna.</li>
             <li>Le domande senza risposta contano come errori.</li>
-            <li>Il limite è di <strong>3 errori</strong>, come nell’esame.</li>
+            <li>Il limite di errori dipende dal numero di domande: <strong>1 su 10</strong>, <strong>2 su 20</strong>, <strong>3 su 30</strong>.</li>
             <li>Allo scadere del tempo la prova viene consegnata automaticamente.</li>
             <li>Non ricevi feedback durante la prova: il riepilogo arriva alla fine.</li>
           </ul>
@@ -112,7 +112,8 @@ export async function render() {
     const available = customExamPool(currentPool(), { topics: selectedTopics() }).length;
     const requested = Math.min(count, available);
     const label = topicSelect.value ? topicLabel(topicSelect.value) : 'tutti gli argomenti';
-    availability.innerHTML = `${icon('info', 16)}<span>${available} domande disponibili per ${escapeHtml(label)}. La prova userà ${requested} ${requested === 1 ? 'domanda' : 'domande'}.</span>`;
+    const maxErrors = customExamMaxErrors(requested);
+    availability.innerHTML = `${icon('info', 16)}<span>${available} domande disponibili per ${escapeHtml(label)}. La prova userà ${requested} ${requested === 1 ? 'domanda' : 'domande'} · massimo ${maxErrors} ${maxErrors === 1 ? 'errore' : 'errori'}.</span>`;
   }
 
   function selectChip(group, value) {
@@ -161,7 +162,7 @@ export async function render() {
     startCustomExam({
       questions,
       durationMs: minutes * 60 * 1000,
-      maxErrors: CUSTOM_EXAM.maxErrors,
+      maxErrors: customExamMaxErrors(questions.length),
       title: topicSelect.value ? `Simulazione · ${topicName}` : 'Simulazione personalizzata',
       topics: selectedTopics()
     });

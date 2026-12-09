@@ -15,13 +15,24 @@ export function scenarioTopicCounts(scenarios) {
   return [...counts.entries()].map(([topic, count]) => ({ topic, count })).sort((a, b) => b.count - a.count || a.topic.localeCompare(b.topic));
 }
 
+export function shuffleScenarioChoices(scenario, rng = Math.random) {
+  const choices = shuffle(scenario.choices, rng);
+  if (choices.length > 1 && choices.every((choice, index) => choice.id === scenario.choices[index].id)) {
+    choices.push(choices.shift());
+  }
+  return { ...scenario, choices };
+}
+
 export function pickScenarios(scenarios, { count = SCENARIO_SESSION_SIZE, topic = null, ids = null, rng = Math.random } = {}) {
   const pool = scenarioPool(scenarios, { topic });
+  let picked;
   if (ids?.length) {
     const byId = new Map(pool.map((scenario) => [scenario.id, scenario]));
-    return [...new Set(ids)].map((id) => byId.get(id)).filter(Boolean).slice(0, count);
+    picked = [...new Set(ids)].map((id) => byId.get(id)).filter(Boolean).slice(0, count);
+  } else {
+    picked = shuffle(pool, rng).slice(0, Math.max(0, count));
   }
-  return shuffle(pool, rng).slice(0, Math.max(0, count));
+  return picked.map((scenario) => shuffleScenarioChoices(scenario, rng));
 }
 
 export function summarizeScenarios(results) {

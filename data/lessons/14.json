@@ -32,7 +32,7 @@
       "id": "s2",
       "kind": "concept",
       "title": "Come si compone lo spazio di arresto",
-      "html": "<p>Lo <strong>spazio di arresto</strong> è la somma di due parti:</p><ul><li><strong>Spazio di reazione</strong>: lo spazio percorso nel tempo che impieghi a capire il pericolo e a premere il freno. In condizioni normali si considera circa <strong>1 secondo</strong>.</li><li><strong>Spazio di frenata</strong>: lo spazio percorso da quando freni fino all’arresto. Cresce con il quadrato della velocità: raddoppiare la velocità non raddoppia lo spazio, lo quadruplica.</li></ul><p>Indicativamente, su asfalto asciutto: a <strong>50 km/h</strong> servono circa <strong>30 metri</strong>, a <strong>90 km/h</strong> circa <strong>80 metri</strong>, a <strong>130 km/h</strong> circa <strong>170 metri</strong>. Sono valori didattici arrotondati, non una garanzia.</p><p>Fuori dai centri abitati, i veicoli con massa superiore a 3,5 t devono mantenere almeno <strong>100 metri</strong> dal veicolo che precede. In galleria e con fondo bagnato la distanza va aumentata.</p>"
+      "html": "<p>Lo <strong>spazio di arresto</strong> è la somma di due parti:</p><ul><li><strong>Spazio di reazione</strong>: lo spazio percorso nel tempo che impieghi a capire il pericolo e a premere il freno. In condizioni normali si considera circa <strong>1 secondo</strong>.</li><li><strong>Spazio di frenata</strong>: lo spazio percorso da quando freni fino all’arresto. Cresce con il quadrato della velocità: raddoppiare la velocità non raddoppia lo spazio, lo quadruplica.</li></ul><p>Indicativamente, su asfalto asciutto: a <strong>50 km/h</strong> servono circa <strong>30 metri</strong>, a <strong>90 km/h</strong> circa <strong>80 metri</strong>, a <strong>130 km/h</strong> circa <strong>170 metri</strong>. Sono valori didattici arrotondati, non una garanzia.</p><p>Fuori dai centri abitati, quando il divieto di sorpasso vale solo per alcune categorie di veicoli, tra quei veicoli va mantenuta una distanza di almeno <strong>100 metri</strong>; non è una regola generale per tutte le auto e non si applica sulle strade con due o più corsie per senso di marcia. In galleria e con fondo bagnato la distanza va aumentata.</p>"
     },
     {
       "id": "s3",
@@ -56,7 +56,7 @@
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«La distanza di sicurezza è sempre di 10 metri»: <strong>falso</strong>. Dipende dalla velocità e dalle condizioni.</li><li>«Con l’ABS posso stare più vicino»: <strong>falso</strong>. L’ABS aiuta a non bloccare le ruote, non riduce lo spazio di reazione.</li><li>«La pioggia non cambia la distanza»: <strong>falso</strong>. Aumenta lo spazio di frenata.</li><li>«I 100 metri valgono per tutte le auto fuori città»: <strong>falso</strong>. Valgono per i veicoli oltre 3,5 t.</li></ul>"
+      "html": "<ul><li>«La distanza di sicurezza è sempre di 10 metri»: <strong>falso</strong>. Dipende dalla velocità e dalle condizioni.</li><li>«Con l’ABS posso stare più vicino»: <strong>falso</strong>. L’ABS aiuta a non bloccare le ruote, ma non riduce lo spazio di arresto.</li><li>«La pioggia non cambia la distanza»: <strong>falso</strong>. Aumenta lo spazio di frenata.</li><li>«I 100 metri valgono per tutte le auto fuori città»: <strong>falso</strong>. Valgono nei casi previsti dall’art. 149, comma 2: fuori dai centri abitati, quando il divieto di sorpasso riguarda solo alcune categorie di veicoli, tra quei veicoli. Non valgono sulle strade con due o più corsie per senso di marcia.</li></ul>"
     },
     {
       "id": "s7",
@@ -68,7 +68,7 @@
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Spazio di arresto = spazio di reazione + spazio di frenata.</li><li>Cresce con la velocità, il fondo bagnato, il carico e la stanchezza.</li><li>Regola pratica: almeno 2 secondi dal veicolo davanti.</li><li>Veicoli oltre 3,5 t fuori città: almeno 100 m.</li></ul>"
+      "html": "<ul><li>Spazio di arresto = spazio di reazione + spazio di frenata.</li><li>Cresce con la velocità, il fondo bagnato, il carico e la stanchezza.</li><li>Regola pratica: almeno 2 secondi dal veicolo davanti.</li><li>100 m solo nei casi dell’art. 149, comma 2: divieto di sorpasso per alcune categorie, fuori città e senza due corsie per senso di marcia.</li></ul>"
     }
   ],
   "miniQuiz": [
@@ -97,8 +97,8 @@
   ],
   "audit": {
     "status": "reviewed",
-    "verifiedAt": "2026-12-08",
-    "normativeCutoff": "2026-12-08",
-    "notes": "Verificati spazio di arresto, distanza di sicurezza e obbligo dei 100 m per i veicoli oltre 3,5 t fuori dai centri abitati."
+    "verifiedAt": "2026-12-09",
+    "normativeCutoff": "2026-12-09",
+    "notes": "Rivista la distanza di sicurezza: i 100 m non sono un minimo generale per tutte le auto. Allineati art. 149, comma 2, spiegazione dello spazio di arresto e regola pratica dei secondi."
   }
 }

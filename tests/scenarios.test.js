@@ -2,7 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { pickScenarios, summarizeScenarios, recordScenarioAnswer, scenarioTopicCounts } from '../assets/js/core/scenarios.js';
+import {
+  pickScenarios,
+  shuffleScenarioChoices,
+  summarizeScenarios,
+  recordScenarioAnswer,
+  scenarioTopicCounts
+} from '../assets/js/core/scenarios.js';
 import { hasDiagram } from '../assets/js/diagrams.js';
 
 const root = process.cwd();
@@ -13,9 +19,10 @@ const lessons = read('data/lessons/index.json').files.map((file) => read(`data/l
 const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 const topicIds = new Set(config.topics.map((topic) => topic.id));
 
-test('la raccolta contiene 30 scenari originali e completi', () => {
+test('la raccolta contiene 31 scenari originali e completi', () => {
   assert.equal(bank.source, 'original');
-  assert.equal(bank.scenarios.length, 30);
+  assert.equal(bank.version, '2.0.2');
+  assert.equal(bank.scenarios.length, 31);
   const ids = new Set();
   for (const scenario of bank.scenarios) {
     assert.ok(scenario.id && !ids.has(scenario.id), `id duplicato: ${scenario.id}`);
@@ -26,8 +33,7 @@ test('la raccolta contiene 30 scenari originali e completi', () => {
     assert.equal(lesson.topic, scenario.topic, `${scenario.id}: modulo di un altro argomento`);
     assert.ok(scenario.title.length > 5);
     assert.ok(scenario.situation.length > 60);
-    assert.ok(scenario.choices.length >= 3);
-    assert.equal(new Set(scenario.choices.map((choice) => choice.id)).size, scenario.choices.length);
+    assert.deepEqual(scenario.choices.map((choice) => choice.id), ['a', 'b', 'c'], `${scenario.id}: identificativi non coerenti`);
     assert.ok(scenario.choices.some((choice) => choice.id === scenario.answer), `${scenario.id}: risposta assente`);
     assert.ok(scenario.explanation.length > 80);
     for (const choice of scenario.choices) {
@@ -35,6 +41,12 @@ test('la raccolta contiene 30 scenari originali e completi', () => {
     }
     if (scenario.diagram) assert.ok(hasDiagram(scenario.diagram), `${scenario.id}: diagramma mancante ${scenario.diagram}`);
   }
+});
+
+test('le risposte corrette sono distribuite tra A, B e C', () => {
+  const counts = { a: 0, b: 0, c: 0 };
+  for (const scenario of bank.scenarios) counts[scenario.answer] += 1;
+  assert.deepEqual(counts, { a: 10, b: 10, c: 11 });
 });
 
 test('gli scenari coprono tutti i 25 argomenti', () => {
@@ -53,6 +65,64 @@ test('estrazione senza duplicati, filtro per argomento e ordine dei richiami', (
   assert.ok(filtered.every((scenario) => scenario.topic === topic));
   const ids = bank.scenarios.slice(0, 3).map((scenario) => scenario.id);
   assert.deepEqual(pickScenarios(bank.scenarios, { ids, count: 3 }).map((scenario) => scenario.id), ids);
+});
+
+test('le alternative vengono mescolate senza mutare la banca né la risposta corretta', () => {
+  const original = bank.scenarios[0];
+  const before = original.choices.map((choice) => choice.text);
+  const shuffled = shuffleScenarioChoices(original, () => 0);
+  assert.notDeepEqual(shuffled.choices.map((choice) => choice.id), original.choices.map((choice) => choice.id));
+  assert.deepEqual(original.choices.map((choice) => choice.text), before);
+  assert.equal(shuffled.answer, original.answer);
+  assert.equal(
+    shuffled.choices.find((choice) => choice.id === shuffled.answer).text,
+    original.choices.find((choice) => choice.id === original.answer).text
+  );
+  assert.deepEqual(
+    shuffled.choices.map((choice) => choice.text).sort(),
+    before.slice().sort()
+  );
+});
+
+test('S05 applica il metro e mezzo a tutte le strade', () => {
+  const scenario = bank.scenarios.find((item) => item.id === 'S05');
+  assert.ok(scenario);
+  assert.match(scenario.explanation, /tutte le strade/);
+  assert.match(scenario.explanation, /1,5 metri/);
+  assert.match(scenario.rule, /148/);
+  assert.match(scenario.choices.find((choice) => choice.id === scenario.answer).text, /1,5 metri/);
+});
+
+test('S06 non presenta i 100 metri come minimo generale per tutte le auto', () => {
+  const scenario = bank.scenarios.find((item) => item.id === 'S06');
+  assert.ok(scenario);
+  assert.match(scenario.explanation, /art\. 149, comma 2/);
+  assert.match(scenario.explanation, /spazio di arresto/);
+  assert.match(scenario.explanation, /non un limite numerico generale/);
+  assert.ok(!scenario.choices.some((choice) => /almeno 100 metri/.test(choice.text)));
+});
+
+test('S31 copre i limiti di potenza dei neopatentati', () => {
+  const scenario = bank.scenarios.find((item) => item.id === 'S31');
+  assert.ok(scenario);
+  assert.equal(scenario.topic, 'documenti');
+  assert.equal(scenario.lessonId, 'L23');
+  assert.match(scenario.explanation, /75 kW\/t/);
+  assert.match(scenario.explanation, /105 kW/);
+  assert.match(scenario.choices.find((choice) => choice.id === scenario.answer).text, /Auto A/);
+  assert.match(scenario.rule, /117/);
+});
+
+test('i moduli collegati non contraddicono le correzioni normative', () => {
+  const l14 = lessonById.get('L14').sections.map((section) => section.html || '').join(' ');
+  const l15 = lessonById.get('L15').sections.map((section) => section.html || '').join(' ');
+  const l23 = lessonById.get('L23').sections.map((section) => section.html || '').join(' ');
+  assert.match(l14, /art\. 149, comma 2/);
+  assert.ok(!/veicoli con massa superiore a 3,5 t devono mantenere almeno/.test(l14));
+  assert.match(l15, /1,5 metri/);
+  assert.match(l15, /tutte le strade/);
+  assert.match(l23, /75 kW\/t/);
+  assert.match(l23, /105 kW/);
 });
 
 test('riepilogo e registrazione di una risposta scenario', () => {

@@ -1,9 +1,9 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.2",
   "updatedAt": "2026-12-09",
   "source": "original",
   "title": "Scenari di guida",
-  "notice": "Scenari didattici originali: non sono domande del listato ministeriale. Servono a collegare le regole a situazioni reali.",
+  "notice": "31 scenari didattici originali: non sono domande del listato ministeriale. Servono a collegare le regole a situazioni reali; le alternative vengono mescolate a ogni sessione.",
   "scenarios": [
     {
       "id": "S01",
@@ -14,14 +14,14 @@
       "situation": "Arrivi a un incrocio senza semafori, senza segnali di precedenza e senza agenti. Stai per proseguire dritta. Da destra arriva un’auto che vuole attraversare lo stesso incrocio.",
       "diagram": "incrocio-destra",
       "choices": [
-        { "id": "a", "text": "Passo per prima: vado dritta e ho la precedenza." },
-        { "id": "b", "text": "Do la precedenza all’auto che arriva da destra." },
+        { "id": "a", "text": "Do la precedenza all’auto che arriva da destra." },
+        { "id": "b", "text": "Passo per prima: vado dritta e ho la precedenza." },
         { "id": "c", "text": "Suono il clacson e passo: così l’altra auto si ferma." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "Quando mancano semafori, segnali o agenti, vale la regola della precedenza a destra: chi arriva da destra ha la precedenza. Non basta andare dritti e il clacson non crea una precedenza.",
       "whyWrong": {
-        "a": "La direzione di marcia non dà la precedenza: conta da dove arriva l’altro veicolo.",
+        "b": "La direzione di marcia non dà la precedenza: conta da dove arriva l’altro veicolo.",
         "c": "Il clacson è un avviso, non un diritto di passaggio."
       },
       "rule": "Codice della Strada, art. 145",
@@ -37,14 +37,14 @@
       "diagram": "rotatoria",
       "choices": [
         { "id": "a", "text": "Entro: nell’anello vale la precedenza a destra." },
-        { "id": "b", "text": "Do la precedenza all’auto che è già nell’anello." },
-        { "id": "c", "text": "Entro subito, purché non ci siano auto al mio ingresso." }
+        { "id": "b", "text": "Entro subito, purché non ci siano auto al mio ingresso." },
+        { "id": "c", "text": "Do la precedenza all’auto che è già nell’anello." }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "Con il segnale di dare precedenza all’ingresso, devi lasciare passare chi è già nella rotatoria. La precedenza a destra non si applica automaticamente all’anello.",
       "whyWrong": {
         "a": "La rotatoria non è un incrocio a precedenza a destra: conta la segnaletica e chi è già nell’anello.",
-        "c": "Devi controllare anche i veicoli già presenti nell’anello, non solo quelli vicino al tuo ingresso."
+        "b": "Devi controllare anche i veicoli già presenti nell’anello, non solo quelli vicino al tuo ingresso."
       },
       "rule": "Codice della Strada, norme sulla precedenza",
       "tags": ["rotatoria", "precedenza"]
@@ -78,14 +78,14 @@
       "title": "Il giallo al semaforo",
       "situation": "Il semaforo diventa giallo. Sei ancora abbastanza lontana dalla linea di arresto e puoi fermarti in sicurezza.",
       "choices": [
-        { "id": "a", "text": "Accelero per passare prima del rosso." },
-        { "id": "b", "text": "Mi fermo, perché posso farlo in sicurezza." },
+        { "id": "a", "text": "Mi fermo, perché posso farlo in sicurezza." },
+        { "id": "b", "text": "Accelero per passare prima del rosso." },
         { "id": "c", "text": "Faccio retromarcia per tornare indietro." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "Il giallo significa che il rosso sta per arrivare. Se puoi fermarti in sicurezza, ti fermi; se sei già troppo vicina per fermarti senza pericolo, prosegui e liberi l’incrocio.",
       "whyWrong": {
-        "a": "Accelerare per «passare prima del rosso» è pericoloso e può diventare una violazione.",
+        "b": "Accelerare per «passare prima del rosso» è pericoloso e può diventare una violazione.",
         "c": "La retromarcia all’incrocio è pericolosa e non è la manovra corretta."
       },
       "rule": "Codice della Strada, art. 41",
@@ -96,22 +96,23 @@
       "topic": "sorpasso",
       "lessonId": "L15",
       "difficulty": "medium",
-      "title": "Il ciclista sulla strada extraurbana",
-      "situation": "Stai per sorpassare un ciclista su una strada extraurbana. La strada è libera davanti a te e non c’è traffico in senso opposto.",
+      "title": "Il ciclista sulla strada",
+      "situation": "Stai per sorpassare un ciclista su una strada a una corsia per senso di marcia. La strada è libera davanti a te, ma non hai molto spazio per allargarti.",
       "diagram": "sorpasso",
       "choices": [
         { "id": "a", "text": "Passo a 50 cm dal ciclista, così non invado la corsia opposta." },
-        { "id": "b", "text": "Rallento e lascio almeno 1,5 metri di spazio laterale, se le condizioni lo consentono." },
-        { "id": "c", "text": "Suono il clacson e sorpasso senza rallentare." }
+        { "id": "b", "text": "Suono il clacson e sorpasso senza rallentare." },
+        { "id": "c", "text": "Rallento, valuto il traffico e lascio almeno 1,5 metri se le condizioni della strada lo consentono; altrimenti aspetto." }
       ],
-      "answer": "b",
-      "explanation": "Fuori dai centri abitati il sorpasso di un ciclista richiede almeno 1,5 metri di spazio laterale, quando le condizioni della strada lo consentono. Bisogna anche rallentare e valutare il traffico opposto.",
+      "answer": "c",
+      "explanation": "L’art. 148, comma 9-bis, del Codice della Strada, introdotto dalla legge 177/2024, vale su tutte le strade, non solo fuori dai centri abitati: nel sorpasso di un velocipede serve un adeguato distanziamento laterale, in funzione della velocità e dell’ingombro, e almeno 1,5 metri dove le condizioni della strada lo consentono. Se non puoi garantire la distanza in sicurezza, non sorpassi: attendi.",
       "whyWrong": {
         "a": "50 cm sono troppo pochi: il ciclista può spostarsi o perdere l’equilibrio.",
-        "c": "Il clacson può spaventare e non sostituisce la distanza di sicurezza."
+        "b": "Il clacson può spaventare e non sostituisce la distanza di sicurezza."
       },
-      "rule": "Codice della Strada, art. 148",
-      "tags": ["ciclista", "sorpasso", "distanza"]
+      "rule": "Codice della Strada, art. 148, comma 9-bis (L. 177/2024)",
+      "sourceUrl": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art148",
+      "tags": ["ciclista", "sorpasso", "distanza", "tutte le strade"]
     },
     {
       "id": "S06",
@@ -119,21 +120,22 @@
       "lessonId": "L14",
       "difficulty": "medium",
       "title": "La distanza in autostrada",
-      "situation": "Viaggi in autostrada a 100 km/h, con tempo asciutto e visibilità buona. Il veicolo davanti a te mantiene la stessa velocità.",
+      "situation": "Viaggi in autostrada a 100 km/h, con tempo asciutto e visibilità buona. Il veicolo davanti a te procede alla stessa velocità. Devi scegliere la distanza da mantenere.",
       "diagram": "distanza",
       "choices": [
         { "id": "a", "text": "Posso stare a 20 metri: tanto la velocità è la stessa." },
-        { "id": "b", "text": "Mantengo almeno 100 metri di distanza, aumentandola se le condizioni peggiorano." },
-        { "id": "c", "text": "Posso stare a 50 metri, perché ho i freni ABS." }
+        { "id": "b", "text": "Posso stare a 50 metri, perché l’ABS riduce lo spazio di arresto." },
+        { "id": "c", "text": "Mantengo una distanza che mi consenta l’arresto tempestivo, aumentandola con pioggia, buio o traffico. Non esiste un minimo generale di 100 metri per tutte le auto." }
       ],
-      "answer": "b",
-      "explanation": "A 100 km/h la distanza di sicurezza in condizioni ideali è di almeno 100 metri. Con pioggia, buio o traffico intenso va aumentata. L’ABS aiuta a non bloccare le ruote, ma non riduce lo spazio di arresto.",
+      "answer": "c",
+      "explanation": "La distanza di sicurezza deve garantire l’arresto tempestivo ed evitare la collisione: dipende da velocità, riflessi, fondo, pneumatici, carico e visibilità. Lo spazio di arresto è spazio di reazione più spazio di frenata; l’ABS non lo riduce. I 100 metri dell’art. 149, comma 2, valgono fuori dai centri abitati quando il divieto di sorpasso riguarda solo alcune categorie di veicoli, tra quei veicoli, e non si applicano sulle strade con due o più corsie per senso di marcia. La regola dei secondi è un metodo pratico: circa due secondi in condizioni ideali, di più con pioggia o buio, non un limite numerico generale imposto dal Codice.",
       "whyWrong": {
         "a": "La stessa velocità non annulla lo spazio di arresto se il veicolo davanti frena.",
-        "c": "L’ABS non garantisce uno spazio di arresto più breve: la distanza va rispettata."
+        "b": "L’ABS aiuta a non bloccare le ruote, ma non riduce lo spazio di arresto: la distanza va rispettata."
       },
       "rule": "Codice della Strada, art. 149",
-      "tags": ["distanza", "autostrada", "frenata"]
+      "sourceUrl": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art149",
+      "tags": ["distanza", "autostrada", "frenata", "spazio di arresto"]
     },
     {
       "id": "S07",
@@ -143,14 +145,14 @@
       "title": "Neopatentata in autostrada",
       "situation": "Hai preso la patente B da pochi mesi. Sei in autostrada con la tua auto e vuoi sapere quale limite di velocità devi rispettare.",
       "choices": [
-        { "id": "a", "text": "130 km/h, come tutti gli altri conducenti." },
-        { "id": "b", "text": "100 km/h, come previsto per i neopatentati." },
+        { "id": "a", "text": "100 km/h, come previsto per i neopatentati." },
+        { "id": "b", "text": "130 km/h, come tutti gli altri conducenti." },
         { "id": "c", "text": "110 km/h, perché la mia auto è piccola." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "Nei primi tre anni dal conseguimento della patente B, il limite in autostrada è 100 km/h. Il limite scende a 90 km/h sulle strade extraurbane principali. La cilindrata o la dimensione dell’auto non cambiano questi limiti.",
       "whyWrong": {
-        "a": "Il limite di 130 km/h non vale per i neopatentati nei primi tre anni.",
+        "b": "Il limite di 130 km/h non vale per i neopatentati nei primi tre anni.",
         "c": "Non esiste un limite di 110 km/h legato alla dimensione dell’auto."
       },
       "rule": "Codice della Strada, art. 117",
@@ -165,14 +167,14 @@
       "situation": "Sei neopatentata e hai bevuto una birra durante una cena. Ti senti lucida e pensi di poter guidare.",
       "choices": [
         { "id": "a", "text": "Posso guidare: il limite è 0,5 g/l per tutti." },
-        { "id": "b", "text": "Non guido: per i neopatentati il limite è zero." },
-        { "id": "c", "text": "Bevo un caffè e aspetto dieci minuti: così posso guidare." }
+        { "id": "b", "text": "Bevo un caffè e aspetto dieci minuti: così posso guidare." },
+        { "id": "c", "text": "Non guido: per i neopatentati il limite è zero." }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "Per i neopatentati nei primi tre anni il tasso alcolemico consentito è zero. Il caffè non elimina l’alcol: solo il tempo lo fa smaltire, e non in pochi minuti.",
       "whyWrong": {
         "a": "Il limite di 0,5 g/l non vale per i neopatentati.",
-        "c": "Il caffè non riduce il tasso alcolemico."
+        "b": "Il caffè non riduce il tasso alcolemico."
       },
       "rule": "Codice della Strada, art. 186-bis",
       "tags": ["alcol", "neopatentati", "sicurezza"]
@@ -208,14 +210,14 @@
       "situation": "Devi accompagnare un bambino alto 1,40 metri. Il seggiolino omologato è disponibile, ma il tragitto è breve.",
       "choices": [
         { "id": "a", "text": "Uso la cintura normale: il bambino è già grande." },
-        { "id": "b", "text": "Uso il seggiolino o l’adattatore omologato adatto alla sua altezza." },
-        { "id": "c", "text": "Lo faccio sedere davanti con la cintura normale." }
+        { "id": "b", "text": "Lo faccio sedere davanti con la cintura normale." },
+        { "id": "c", "text": "Uso il seggiolino o l’adattatore omologato adatto alla sua altezza." }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "I bambini di statura inferiore a 1,50 metri devono usare un sistema di ritenuta omologato adatto alla loro altezza e al loro peso. La cintura normale da sola non basta.",
       "whyWrong": {
         "a": "Sotto 1,50 metri la cintura da sola non è sufficiente.",
-        "c": "Anche davanti serve un sistema di ritenuta adeguato; inoltre il seggiolino va installato secondo le istruzioni."
+        "b": "Anche davanti serve un sistema di ritenuta adeguato; inoltre il seggiolino va installato secondo le istruzioni."
       },
       "rule": "Codice della Strada, art. 172",
       "tags": ["seggiolini", "bambini", "sicurezza"]
@@ -229,14 +231,14 @@
       "situation": "Cerchi un posto per fermarti pochi minuti. Vedi uno spazio libero davanti a un passo carrabile.",
       "diagram": "fermata",
       "choices": [
-        { "id": "a", "text": "Posso fermarmi cinque minuti con le quattro frecce." },
-        { "id": "b", "text": "Non posso fermarmi né sostare davanti al passo carrabile." },
+        { "id": "a", "text": "Non posso fermarmi né sostare davanti al passo carrabile." },
+        { "id": "b", "text": "Posso fermarmi cinque minuti con le quattro frecce." },
         { "id": "c", "text": "Posso sostare solo di notte." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "Davanti a un passo carrabile la fermata e la sosta sono vietate, perché impediscono l’accesso. Le quattro frecce non rendono lecita la sosta.",
       "whyWrong": {
-        "a": "Le quattro frecce segnalano un’emergenza, non autorizzano la sosta.",
+        "b": "Le quattro frecce segnalano un’emergenza, non autorizzano la sosta.",
         "c": "Il divieto vale a tutte le ore."
       },
       "rule": "Codice della Strada, art. 158",
@@ -273,14 +275,14 @@
       "diagram": "luci",
       "choices": [
         { "id": "a", "text": "Accendo gli abbaglianti per vedere meglio." },
-        { "id": "b", "text": "Accendo i proiettori anabbaglianti." },
-        { "id": "c", "text": "Non serve accendere le luci: la galleria è illuminata." }
+        { "id": "b", "text": "Non serve accendere le luci: la galleria è illuminata." },
+        { "id": "c", "text": "Accendo i proiettori anabbaglianti." }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "In galleria vanno usati i proiettori anabbaglianti, anche se l’illuminazione è accesa. Gli abbaglianti possono abbagliare gli altri conducenti.",
       "whyWrong": {
         "a": "Gli abbaglianti sono pericolosi in galleria e possono disturbare chi arriva in senso opposto.",
-        "c": "L’illuminazione della galleria non esonera dall’accendere le luci."
+        "b": "L’illuminazione della galleria non esonera dall’accendere le luci."
       },
       "rule": "Codice della Strada, art. 153",
       "tags": ["luci", "galleria"]
@@ -314,14 +316,14 @@
       "title": "L’ingresso in autostrada",
       "situation": "Stai entrando in autostrada da una corsia di accelerazione. Sulla corsia di destra arriva un veicolo che sta già percorrendo l’autostrada.",
       "choices": [
-        { "id": "a", "text": "Mi fermo in fondo alla corsia di accelerazione e aspetto." },
-        { "id": "b", "text": "Uso la corsia di accelerazione per adeguare la velocità e do la precedenza a chi è già in autostrada." },
+        { "id": "a", "text": "Uso la corsia di accelerazione per adeguare la velocità e do la precedenza a chi è già in autostrada." },
+        { "id": "b", "text": "Mi fermo in fondo alla corsia di accelerazione e aspetto." },
         { "id": "c", "text": "Entro subito: chi si immette ha sempre la precedenza." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "La corsia di accelerazione serve ad adeguare la velocità al traffico autostradale. Devi inserirti solo quando c’è spazio e dare la precedenza ai veicoli che già percorrono l’autostrada.",
       "whyWrong": {
-        "a": "Fermarsi in fondo alla corsia di accelerazione è pericoloso: serve a prendere velocità.",
+        "b": "Fermarsi in fondo alla corsia di accelerazione è pericoloso: serve a prendere velocità.",
         "c": "Chi si immette non ha la precedenza sul traffico già presente."
       },
       "rule": "Codice della Strada, art. 176",
@@ -356,14 +358,14 @@
       "title": "Dopo un incidente",
       "situation": "Sei la prima persona ad arrivare su un incidente. Una persona è a terra e respira, ma è ancora sulla carreggiata.",
       "choices": [
-        { "id": "a", "text": "La sposto subito in auto, senza guardare il traffico." },
-        { "id": "b", "text": "Metto in sicurezza la scena, chiamo il 112 e non la sposto se non c’è pericolo imminente." },
+        { "id": "a", "text": "Metto in sicurezza la scena, chiamo il 112 e non la sposto se non c’è pericolo imminente." },
+        { "id": "b", "text": "La sposto subito in auto, senza guardare il traffico." },
         { "id": "c", "text": "Proseguo: non sono tenuta a fermarmi." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "Prima di tutto bisogna proteggere la scena e chiamare il 112. Una persona ferita non va spostata, salvo pericolo immediato, perché un movimento sbagliato può aggravare le lesioni.",
       "whyWrong": {
-        "a": "Spostare un ferito senza necessità può peggiorare le lesioni.",
+        "b": "Spostare un ferito senza necessità può peggiorare le lesioni.",
         "c": "Omettre l’assistenza a un ferito è un comportamento grave e sanzionato."
       },
       "rule": "Codice della Strada, art. 189",
@@ -377,14 +379,14 @@
       "title": "La revisione dell’auto",
       "situation": "Hai comprato un’auto nuova. Vuoi sapere quando dovrà fare la prima revisione.",
       "choices": [
-        { "id": "a", "text": "Dopo un anno, poi ogni anno." },
-        { "id": "b", "text": "Dopo quattro anni, poi ogni due anni." },
+        { "id": "a", "text": "Dopo quattro anni, poi ogni due anni." },
+        { "id": "b", "text": "Dopo un anno, poi ogni anno." },
         { "id": "c", "text": "Mai, se percorro pochi chilometri." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "Per le autovetture la prima revisione è dopo quattro anni dalla prima immatricolazione; successivamente va ripetuta ogni due anni. Il chilometraggio non esonera dall’obbligo.",
       "whyWrong": {
-        "a": "La revisione annuale non è la regola per le autovetture nuove.",
+        "b": "La revisione annuale non è la regola per le autovetture nuove.",
         "c": "La revisione è obbligatoria anche se l’auto percorre pochi chilometri."
       },
       "rule": "Codice della Strada, art. 80",
@@ -399,14 +401,14 @@
       "situation": "Prima di un viaggio controlli gli pneumatici. Uno ha il battistrada consumato e la pressione è più bassa del valore indicato.",
       "choices": [
         { "id": "a", "text": "Posso partire: basta che il battistrada superi 0,8 mm." },
-        { "id": "b", "text": "Controllo la pressione a freddo e verifico che il battistrada sia almeno 1,6 mm." },
-        { "id": "c", "text": "La pressione conta solo con gli pneumatici invernali." }
+        { "id": "b", "text": "La pressione conta solo con gli pneumatici invernali." },
+        { "id": "c", "text": "Controllo la pressione a freddo e verifico che il battistrada sia almeno 1,6 mm." }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "La pressione va controllata a freddo e il battistrada deve avere una profondità minima di 1,6 mm. Pneumatici sgonfi o consumati allungano lo spazio di frenata e aumentano il rischio di aquaplaning.",
       "whyWrong": {
         "a": "0,8 mm è sotto il limite minimo di legge.",
-        "c": "La pressione è importante con tutti gli pneumatici, non solo con quelli invernali."
+        "b": "La pressione è importante con tutti gli pneumatici, non solo con quelli invernali."
       },
       "rule": "Codice della Strada, norme sugli pneumatici",
       "tags": ["pneumatici", "manutenzione", "sicurezza"]
@@ -442,14 +444,14 @@
       "situation": "Vuoi ridurre consumi ed emissioni nei tuoi spostamenti quotidiani.",
       "choices": [
         { "id": "a", "text": "Tengo il motore acceso anche durante le soste lunghe." },
-        { "id": "b", "text": "Accelero con dolcezza, mantengo la pressione degli pneumatici e spengo il motore nelle soste prolungate." },
-        { "id": "c", "text": "Uso sempre le marce basse a giri alti." }
+        { "id": "b", "text": "Uso sempre le marce basse a giri alti." },
+        { "id": "c", "text": "Accelero con dolcezza, mantengo la pressione degli pneumatici e spengo il motore nelle soste prolungate." }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "Una guida fluida, la pressione corretta degli pneumatici e lo spegnimento del motore nelle soste prolungate riducono consumi ed emissioni. Tenere il motore acceso da fermo consuma senza utilità.",
       "whyWrong": {
         "a": "Il motore acceso da fermo consuma e inquina inutilmente.",
-        "c": "I giri alti aumentano i consumi."
+        "b": "I giri alti aumentano i consumi."
       },
       "rule": "Codice della Strada, guida ecologica",
       "tags": ["ambiente", "consumi", "guida"]
@@ -484,14 +486,14 @@
       "situation": "Arrivi a un passaggio a livello. Le barriere sono alzate, ma la luce rossa lampeggia e senti il segnale acustico.",
       "choices": [
         { "id": "a", "text": "Passo velocemente prima che arrivino le barriere." },
-        { "id": "b", "text": "Mi fermo e aspetto che il treno sia passato e il segnale si spenga." },
-        { "id": "c", "text": "Sorpasso la coda ferma e passo per primo." }
+        { "id": "b", "text": "Sorpasso la coda ferma e passo per primo." },
+        { "id": "c", "text": "Mi fermo e aspetto che il treno sia passato e il segnale si spenga." }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "La luce rossa e il segnale acustico impongono l’arresto, anche se le barriere non sono ancora abbassate. Non si deve mai sorpassare la coda o attraversare con il segnale attivo.",
       "whyWrong": {
         "a": "La luce rossa vieta l’attraversamento: il treno può arrivare prima delle barriere.",
-        "c": "Sorpassare la coda al passaggio a livello è estremamente pericoloso e vietato."
+        "b": "Sorpassare la coda al passaggio a livello è estremamente pericoloso e vietato."
       },
       "rule": "Codice della Strada, art. 147",
       "tags": ["passaggio a livello", "treno", "sicurezza"]
@@ -504,14 +506,14 @@
       "title": "La zona a traffico limitato",
       "situation": "Davanti a te c’è il segnale di inizio di una zona a traffico limitato (ZTL). Non hai un’autorizzazione per entrare.",
       "choices": [
-        { "id": "a", "text": "Entro se la telecamera sembra spenta." },
-        { "id": "b", "text": "Non entro: serve un’autorizzazione." },
+        { "id": "a", "text": "Non entro: serve un’autorizzazione." },
+        { "id": "b", "text": "Entro se la telecamera sembra spenta." },
         { "id": "c", "text": "Entro seguendo un’altra auto." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "La ZTL è un’area con accesso riservato a determinate categorie di veicoli o a chi ha un’autorizzazione. Il divieto vale anche se non vedi una telecamera attiva.",
       "whyWrong": {
-        "a": "L’assenza apparente di controllo non elimina il divieto.",
+        "b": "L’assenza apparente di controllo non elimina il divieto.",
         "c": "Seguire un’altra auto non dà alcuna autorizzazione."
       },
       "rule": "Codice della Strada, art. 7",
@@ -568,14 +570,14 @@
       "title": "Il senso unico",
       "situation": "Un segnale di obbligo indica la direzione obbligatoria verso destra. Ti trovi in una strada a senso unico.",
       "choices": [
-        { "id": "a", "text": "Posso andare nella direzione opposta se non arriva nessuno." },
-        { "id": "b", "text": "Seguo la direzione indicata dal segnale." },
+        { "id": "a", "text": "Seguo la direzione indicata dal segnale." },
+        { "id": "b", "text": "Posso andare nella direzione opposta se non arriva nessuno." },
         { "id": "c", "text": "Posso fare retromarcia per uscire dal senso unico." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "I segnali di obbligo impongono il comportamento indicato. In una strada a senso unico si circola solo nella direzione consentita, indipendentemente dal traffico.",
       "whyWrong": {
-        "a": "L’assenza di traffico non autorizza a contromano.",
+        "b": "L’assenza di traffico non autorizza a contromano.",
         "c": "La retromarcia non è un modo per aggirare il senso unico."
       },
       "rule": "Codice della Strada, segnali di obbligo",
@@ -611,14 +613,14 @@
       "situation": "Vedi un grande segnale verde con la scritta «A1» e una freccia. Devi capire che tipo di strada stai per imboccare.",
       "choices": [
         { "id": "a", "text": "Una strada urbana con limite di 30 km/h." },
-        { "id": "b", "text": "Un’autostrada." },
-        { "id": "c", "text": "Una zona residenziale." }
+        { "id": "b", "text": "Una zona residenziale." },
+        { "id": "c", "text": "Un’autostrada." }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "In Italia i segnali di indicazione autostradale sono verdi. Il segnale con «A1» indica l’autostrada A1 e la direzione da seguire.",
       "whyWrong": {
         "a": "I segnali urbani non usano il verde autostradale con la sigla A1.",
-        "c": "La zona residenziale ha segnaletica diversa."
+        "b": "La zona residenziale ha segnaletica diversa."
       },
       "rule": "Codice della Strada, segnaletica di indicazione",
       "tags": ["indicazione", "autostrada", "segnali"]
@@ -631,18 +633,40 @@
       "title": "Il pannello «A 100 m»",
       "situation": "Sotto un segnale di pericolo c’è un pannello integrativo con la scritta «A 100 m».",
       "choices": [
-        { "id": "a", "text": "Il limite di velocità diventa 100 km/h." },
-        { "id": "b", "text": "Il pericolo segnalato inizia a 100 metri dal segnale." },
+        { "id": "a", "text": "Il pericolo segnalato inizia a 100 metri dal segnale." },
+        { "id": "b", "text": "Il limite di velocità diventa 100 km/h." },
         { "id": "c", "text": "Il divieto vale per 100 metri." }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "Il pannello integrativo di distanza indica a quale distanza dal segnale inizia la prescrizione o il pericolo. Non è un limite di velocità e non indica la lunghezza del tratto.",
       "whyWrong": {
-        "a": "«A 100 m» è una distanza, non una velocità.",
+        "b": "«A 100 m» è una distanza, non una velocità.",
         "c": "Per indicare la lunghezza del tratto si usano altri pannelli o indicazioni."
       },
       "rule": "Regolamento di esecuzione, pannelli integrativi",
       "tags": ["pannelli integrativi", "distanza", "segnali"]
+    },
+    {
+      "id": "S31",
+      "topic": "documenti",
+      "lessonId": "L23",
+      "difficulty": "medium",
+      "title": "L’auto della neopatentata",
+      "situation": "Hai conseguito la patente B il 20 gennaio 2025. Valuti due auto ipotetiche: l’Auto A ha potenza massima 100 kW e tara 1.400 kg; l’Auto B ha potenza massima 110 kW e tara 1.500 kg. Quale puoi guidare nei primi tre anni?",
+      "choices": [
+        { "id": "a", "text": "Nessuna delle due: il limite è di 75 kW di potenza massima." },
+        { "id": "b", "text": "Anche l’Auto B: ha circa 73 kW/t, quindi il tetto di 105 kW non conta." },
+        { "id": "c", "text": "Solo l’Auto A: ha circa 71 kW/t e 100 kW, quindi rispetta entrambi i limiti." }
+      ],
+      "answer": "c",
+      "explanation": "Per le patenti B conseguite dal 14 dicembre 2024, nei primi tre anni non si possono guidare autoveicoli con potenza specifica superiore a 75 kW/t; per i veicoli M1, anche elettrici o ibridi plug-in, c’è anche un limite di potenza massima di 105 kW. L’Auto A ha 100 / 1,4 ≈ 71,4 kW/t e 100 kW: va bene. L’Auto B ha 110 / 1,5 ≈ 73,3 kW/t, ma supera i 105 kW: non va bene. Le limitazioni non si applicano ai veicoli per persone invalide con la persona a bordo, né quando a fianco c’è un istruttore di età non superiore a 65 anni con patente idonea da almeno dieci anni.",
+      "whyWrong": {
+        "a": "75 kW/t è un limite di potenza specifica, non di potenza massima: l’Auto A rientra.",
+        "b": "Il rapporto è sotto 75 kW/t, ma per le M1 resta il tetto di 105 kW: 110 kW lo supera."
+      },
+      "rule": "Codice della Strada, art. 117, comma 2-bis (L. 177/2024)",
+      "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=24G00199&art.dataPubblicazioneGazzetta=2024-11-29&art.flagTipoArticolo=0&art.idArticolo=7&art.idGruppo=3&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
+      "tags": ["neopatentati", "potenza", "patente B", "105 kW", "75 kW/t"]
     }
   ]
 }

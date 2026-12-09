@@ -28,12 +28,12 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 - **Dashboard**: saluto, preparazione complessiva, lezioni completate, quiz svolti, precisione, ultimo esame, argomenti deboli, **errori ricorrenti**, **ripasso programmato**, piano di studio giornaliero e accesso rapido.
 - **Impara**: 25 moduli con introduzione, regole spiegate, concetti chiave, esempi, schemi, errori tipici, trucchi, riepilogo e mini quiz. Ogni modulo di segnaletica mostra una sezione **“Riconosci i segnali sulla strada”** con immagini reali e schede apribili. Ogni modulo dichiara **fonti e data di verifica**, con stato “Verificato” o “Fonti mappate · verifica in corso”. Ripresa dal punto interrotto, preferiti, ricerca e avanzamento.
-- **Scenari**: 30 situazioni reali in 25 argomenti. Ogni scenario propone una scena, tre scelte e una spiegazione immediata del perché la risposta corretta è sicura; il modulo collegato permette di ripassare la regola. Le sessioni da cinque scenari alimentano precisione, argomenti e ripasso.
+- **Scenari**: 31 situazioni reali in 25 argomenti. Ogni scenario propone una scena, tre scelte e una spiegazione immediata del perché la risposta corretta è sicura; il modulo collegato permette di ripassare la regola. Le alternative vengono mescolate a ogni sessione, mantenendo invariata la risposta corretta. Le sessioni da cinque scenari alimentano precisione, argomenti e ripasso.
 - **Ripassa**: 271 segnali e spie in 12 categorie, con immagine ufficiale o scaricata da Wikimedia Commons dove disponibile (266 voci illustrate: 249 SVG scaricati e 17 figure del listato), significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca. Include la raccolta **Spie e simboli del cruscotto** e la categoria **Incroci e precedenze**. Le schede sono più grandi e leggibili; ogni segnale mostra i **segnali simili**, permette il **confronto visivo fino a tre segnali** e il collegamento diretto a lezione e quiz sull’argomento.
 - **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste, adattivi e **ripasso programmato**. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione per le domande originali e collegamento al modulo da ripassare; per le ufficiali, etichetta **Risposta ufficiale** e collegamento al modulo, senza una falsa spiegazione. Dopo una risposta corretta puoi indicare **quanto ti sentivi sicura**: il ripasso si accorcia o si allontana di conseguenza. Sono incluse anche le domande con figura.
 - **Quiz visivo**: dentro **Ripassa**, dieci segnali da riconoscere con quattro opzioni, feedback immediato, significato e comportamento. Il risultato viene registrato tra i quiz completati.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, **Risposta ufficiale** e modulo da ripassare per le domande ministeriali; ripasso mirato delle domande sbagliate.
-- **Esame personalizzato**: scegli argomento, numero di domande (10, 20 o 30), durata (10, 15, 20 o 30 minuti) ed eventualmente le domande didattiche. La soglia resta quella dell’esame (massimo 3 errori), il timer e il riepilogo sono gli stessi, ma la prova non sostituisce la simulazione ministeriale.
+- **Esame personalizzato**: scegli argomento, numero di domande (10, 20 o 30), durata (10, 15, 20 o 30 minuti) ed eventualmente le domande didattiche. La soglia è proporzionale: 1 errore su 10 domande, 2 su 20, 3 su 30. Il timer e il riepilogo sono gli stessi, ma la prova non sostituisce la simulazione ministeriale.
 - **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito storico, media ponderata delle simulazioni recenti, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, **errori ricorrenti**, **piano di ripasso programmato**, lezioni consigliate, storico esami e classificazione per argomento.
 - **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA, versione in esecuzione e fonti.
 - **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 271 segnali e spie e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
@@ -41,7 +41,7 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 ## Contenuti
 
-### Aggiornamenti dalla 1.6 alla 2.0.1
+### Aggiornamenti dalla 1.6 alla 2.0.2
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
@@ -67,9 +67,11 @@ La 1.9.1 aggiorna la banca ufficiale al PDF A/B del **30/10/2026**, verificato c
 
 La 1.10.0 introduce la verifica end-to-end e porta l’accessibilità a **zero violazioni gravi o critiche** WCAG 2.1 A/AA sulle route principali, in tema chiaro e scuro. Corregge il contrasto di badge, toast, callout e pulsanti di pericolo; aggiunge nomi accessibili a barre di avanzamento, schemi SVG e card dei segnali; rende le tabelle scorrevoli raggiungibili da tastiera. Aggiunge `npm run test:e2e` con Chromium/Playwright per navigazione, quiz, esame, timer, ripresa dopo reload, modalità offline, performance e controllo axe. La verifica PWA su iPhone/iPad è documentata in [`docs/pwa-ios-verification.md`](docs/pwa-ios-verification.md); il report qualità in [`docs/quality-report.md`](docs/quality-report.md).
 
-La 2.0.0 aggiunge tre strumenti per trasformare la regola in una scelta. **Scenari** propone 30 situazioni reali, con tre alternative e una spiegazione immediata; ogni scenario è collegato al modulo che spiega la regola. **Esame personalizzato** permette di scegliere argomento, 10/20/30 domande e 10/15/20/30 minuti, mantenendo la soglia dei 3 errori e il timer dell’esame. **Errori ricorrenti** aggrega gli sbagli per argomento in Dashboard e Progressi, così le lacune diventano un piano di ripasso concreto. Le nuove sessioni sono salvate separatamente da quiz ed esami, non alterano il conteggio delle simulazioni ministeriali e partecipano a precisione e argomenti. Aggiunti test unitari per scenari, errori ricorrenti ed esame personalizzato, test E2E per entrambi i flussi e controllo axe sulle nuove route.
+La 2.0.0 aggiunge tre strumenti per trasformare la regola in una scelta. **Scenari** propone 30 situazioni reali (31 dalla 2.0.2), con tre alternative e una spiegazione immediata; ogni scenario è collegato al modulo che spiega la regola. **Esame personalizzato** permette di scegliere argomento, 10/20/30 domande e 10/15/20/30 minuti, mantenendo la soglia dei 3 errori (oggi proporzionale) e il timer dell’esame. **Errori ricorrenti** aggrega gli sbagli per argomento in Dashboard e Progressi, così le lacune diventano un piano di ripasso concreto. Le nuove sessioni sono salvate separatamente da quiz ed esami, non alterano il conteggio delle simulazioni ministeriali e partecipano a precisione e argomenti. Aggiunti test unitari per scenari, errori ricorrenti ed esame personalizzato, test E2E per entrambi i flussi e controllo axe sulle nuove route.
 
 La 2.0.1 ottimizza la **Dashboard**: le card sono raggruppate in righe bilanciate, senza colonne vuote tra le sezioni; su mobile il piano di oggi va a capo correttamente e la barra superiore non taglia più il titolo.
+
+La 2.0.2 è un aggiornamento di correttezza e affidabilità. Ribilancia le risposte corrette degli scenari tra A, B e C, mescola le alternative a ogni sessione senza mutare la banca né le statistiche e corregge due contenuti normativi: il sorpasso dei ciclisti (art. 148, comma 9-bis, L. 177/2024, su tutte le strade) e la distanza di sicurezza (i 100 m dell’art. 149, comma 2, non sono un minimo generale per tutte le auto). Aggiunge lo scenario sui limiti di potenza dei neopatentati B dal 14/12/2024 (75 kW/t e 105 kW per le M1), aggiorna i moduli 14, 15 e 23 e rende proporzionale la soglia dell’esame personalizzato: 1 errore su 10 domande, 2 su 20, 3 su 30. Il simulatore ministeriale resta 30 domande, 20 minuti e massimo 3 errori.
 
 | Elemento | Quantità |
 |---|---:|
@@ -86,12 +88,12 @@ La 2.0.1 ottimizza la **Dashboard**: le card sono raggruppate in righe bilanciat
 | Voci con schema originale | 5 (simboli senza file separato) |
 | Schemi didattici originali | 9 SVG CC0 |
 | Categorie | 12 |
-| Scenari di guida | 30 |
+| Scenari di guida | 31 |
 | Simulazioni d’esame | illimitate, generate casualmente |
 
 Il catalogo è stato esteso a **271 voci**. Le immagini delle voci principali sono state scaricate da **Wikimedia Commons** (in prevalenza CC BY-SA 3.0 e pubblico dominio) e sono tracciate in `data/assets/sign-map.json`; tutte le **28 spie del cruscotto** hanno ora un SVG tecnico dedicato in `assets/images/spie-cruscotto/`, con crediti in `data/assets/credits-dashboard-icons.json`. Restano 5 simboli con schema SVG originale. Le spie sono spiegate con colore, comportamento, esempi ed errori tipici.
 
-I contenuti normativi sono verificati all’**8 dicembre 2026**; il listato ufficiale è aggiornato al **30 ottobre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
+I contenuti normativi sono verificati al **9 dicembre 2026**; il listato ufficiale è aggiornato al **30 ottobre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
 
 ## Architettura
 
@@ -146,7 +148,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   │   ├── bank.json          # 305 domande originali
 │   │   └── official.json      # 7.011 domande ufficiali + metadati
 │   ├── signs/signs.json       # 271 segnali e spie, 12 categorie
-│   ├── scenarios/scenarios.json # 30 scenari in 25 argomenti
+│   ├── scenarios/scenarios.json # 31 scenari in 25 argomenti
 │   └── assets/                # credits.json, catalog.json, mappe Commons e spie
 ├── icons/                     # icone PWA e favicon
 ├── tests/                     # test con node:test
@@ -200,13 +202,13 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - audit dei contenuti: ogni modulo ha fonti HTTPS e stato di verifica; i 25 moduli risultano riletti; le correzioni su luci, rotatorie, deroga 4,25 t, neopatentati 105 kW, punti, sosta, art. 187 e sentenza 10/2026 sono coperte da test;
 - separazione tra risposta ufficiale e spiegazione didattica: le domande ministeriali non mostrano una falsa spiegazione;
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
-- scenari: 30 situazioni complete, copertura dei 25 argomenti, estrazione senza duplicati, filtro per argomento, registrazione delle risposte e riepilogo;
+- scenari: 31 situazioni complete, distribuzione delle risposte A/B/C, copertura dei 25 argomenti, estrazione senza duplicati, mescolamento delle alternative, filtro per argomento, registrazione delle risposte e riepilogo;
 - errori ricorrenti: aggregazione per argomento, ordinamento e suggerimento di ripasso;
-- esame personalizzato: conteggi, durate, soglia dei 3 errori, valutazione e salvataggio separato;
+- esame personalizzato: conteggi, durate, soglia proporzionale (1/2/3 errori), valutazione e salvataggio separato;
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
 - qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **136 test superati, 0 falliti**.
+Risultato attuale: **145 test superati, 0 falliti**.
 
 ### Test end-to-end, accessibilità e performance
 

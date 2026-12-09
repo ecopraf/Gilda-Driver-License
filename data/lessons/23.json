@@ -20,13 +20,17 @@
     "rimorchio",
     "B96",
     "BE",
-    "750 kg"
+    "750 kg",
+    "75 kW/t",
+    "105 kW",
+    "potenza neopatentati"
   ],
   "objectives": [
     "Conoscere i requisiti e i limiti della patente B.",
     "Sapere quali documenti servono per circolare.",
     "Ricordare revisione, punti e validità della patente.",
-    "Conoscere i limiti della patente B con il rimorchio."
+    "Conoscere i limiti della patente B con il rimorchio.",
+    "Conoscere i limiti di potenza per i neopatentati con patente B conseguita dal 14 dicembre 2024."
   ],
   "sections": [
     {
@@ -34,6 +38,12 @@
       "kind": "intro",
       "title": "La patente B",
       "html": "<p>La patente B si consegue a <strong>18 anni</strong> e consente di guidare autoveicoli con massa massima non superiore a <strong>3,5 tonnellate</strong> e con non più di <strong>9 posti</strong>, compreso il conducente. Consente anche di guidare ciclomotori e alcuni altri veicoli nei limiti previsti.</p>"
+    },
+    {
+      "id": "s11",
+      "kind": "concept",
+      "title": "Neopatentati: potenza e velocità",
+      "html": "<p>Per le patenti B conseguite <strong>dal 14 dicembre 2024</strong>, nei primi <strong>tre anni</strong> dal rilascio non si possono guidare autoveicoli con una <strong>potenza specifica</strong>, riferita alla tara, superiore a <strong>75 kW/t</strong>. Per i veicoli di categoria <strong>M1</strong>, anche elettrici o ibridi plug-in, c’è anche un limite di <strong>potenza massima di 105 kW</strong>.</p><p>La <strong>potenza specifica</strong> è la potenza massima divisa per la tara: un’auto da 100 kW con tara 1.400 kg ha 100 / 1,4 ≈ 71,4 kW/t. Non basta guardare i kW: conta il rapporto con il peso. Per i primi tre anni restano anche i limiti di velocità: <strong>100 km/h in autostrada</strong> e <strong>90 km/h sulle strade extraurbane principali</strong>.</p><p>Le limitazioni di potenza non si applicano ai veicoli adibiti al servizio di persone invalide, autorizzate ai sensi dell’art. 188, purché la persona invalida sia presente sul veicolo. Non si applicano nemmeno quando a fianco del conducente c’è, in funzione di istruttore, una persona di età non superiore a 65 anni con patente valida per la stessa categoria conseguita da almeno dieci anni, o per una categoria superiore.</p><p>Le patenti conseguite prima del 14 dicembre 2024 seguono le regole precedenti: la data di rilascio sulla patente è decisiva. Controlla sempre la carta di circolazione, che riporta potenza e tara del veicolo.</p>"
     },
     {
       "id": "s2",
@@ -75,7 +85,7 @@
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>. Il limite generale è 3,5 t. La deroga a 4,25 t vale solo per veicoli merci isolati, senza rimorchio, a combustibili alternativi, con patente B da almeno due anni e se l’eccesso di massa deriva da batterie o serbatoi, non dal carico.</li><li>«Se i punti vanno a zero la patente è revocata»: <strong>falso</strong>. Scatta la revisione con nuovo esame; la revoca è un provvedimento diverso.</li><li>«Con 18 punti, dopo due anni senza infrazioni ne guadagno solo 2»: <strong>falso</strong>. Il punteggio viene ripristinato a 20.</li><li>«Il contrassegno cartaceo va esposto sul parabrezza»: <strong>falso</strong>. Dal 2015 non è più previsto.</li><li>«L’assicurazione RC paga anche oltre il massimale»: <strong>falso</strong>. Oltre il massimale risponde il responsabile del danno.</li><li>«Se il certificato è dematerializzato non devo dimostrare nulla»: <strong>falso</strong>. Devi poter dimostrare la copertura.</li></ul>"
+      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Il limite dei neopatentati è 75 kW di potenza massima»: <strong>falso</strong>. È 75 kW/t di potenza specifica; per le M1 c’è anche un tetto di 105 kW. La data di rilascio della patente conta.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>. Il limite generale è 3,5 t. La deroga a 4,25 t vale solo per veicoli merci isolati, senza rimorchio, a combustibili alternativi, con patente B da almeno due anni e se l’eccesso di massa deriva da batterie o serbatoi, non dal carico.</li><li>«Se i punti vanno a zero la patente è revocata»: <strong>falso</strong>. Scatta la revisione con nuovo esame; la revoca è un provvedimento diverso.</li><li>«Con 18 punti, dopo due anni senza infrazioni ne guadagno solo 2»: <strong>falso</strong>. Il punteggio viene ripristinato a 20.</li><li>«Il contrassegno cartaceo va esposto sul parabrezza»: <strong>falso</strong>. Dal 2015 non è più previsto.</li><li>«L’assicurazione RC paga anche oltre il massimale»: <strong>falso</strong>. Oltre il massimale risponde il responsabile del danno.</li><li>«Se il certificato è dematerializzato non devo dimostrare nulla»: <strong>falso</strong>. Devi poter dimostrare la copertura.</li></ul>"
     },
     {
       "id": "s7",
@@ -87,7 +97,7 @@
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Patente B: 18 anni, 3,5 t, 9 posti.</li><li>Validità 10/5/3/2 anni in base all’età.</li><li>20 punti iniziali, massimo 30. Zero punti = revisione della patente con nuovo esame, non revoca automatica.</li><li>Sotto 20 punti: dopo due anni senza infrazioni si torna a 20; da 20 in su: +2 ogni due anni fino a 30.</li><li>Deroga 4,25 t: solo merci, senza rimorchio, combustibili alternativi, patente B da almeno 2 anni, eccesso dovuto a batterie o serbatoi.</li><li>Revisione del veicolo: dopo 4 anni, poi ogni 2.</li><li>A bordo: patente, libretto, assicurazione valida; bollo pagato.</li><li>RC obbligatoria: copre i terzi entro il massimale; niente contrassegno cartaceo, ma copertura dimostrabile.</li></ul>"
+      "html": "<ul><li>Patente B: 18 anni, 3,5 t, 9 posti.</li><li>Neopatentati B dal 14/12/2024: per tre anni max 75 kW/t e, per le M1, max 105 kW; 100 km/h in autostrada e 90 km/h sulle extraurbane principali.</li><li>Validità 10/5/3/2 anni in base all’età.</li><li>20 punti iniziali, massimo 30. Zero punti = revisione della patente con nuovo esame, non revoca automatica.</li><li>Sotto 20 punti: dopo due anni senza infrazioni si torna a 20; da 20 in su: +2 ogni due anni fino a 30.</li><li>Deroga 4,25 t: solo merci, senza rimorchio, combustibili alternativi, patente B da almeno 2 anni, eccesso dovuto a batterie o serbatoi.</li><li>Revisione del veicolo: dopo 4 anni, poi ogni 2.</li><li>A bordo: patente, libretto, assicurazione valida; bollo pagato.</li><li>RC obbligatoria: copre i terzi entro il massimale; niente contrassegno cartaceo, ma copertura dimostrabile.</li></ul>"
     }
   ],
   "miniQuiz": [
@@ -117,12 +127,17 @@
       "label": "Codice delle assicurazioni private, D.Lgs. 209/2005, art. 128",
       "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209",
       "type": "norma"
+    },
+    {
+      "label": "Legge 25 novembre 2024, n. 177, art. 7 — limiti di potenza per i neopatentati",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2024/11/29/24G00199/sg",
+      "type": "norma"
     }
   ],
   "audit": {
     "status": "reviewed",
     "verifiedAt": "2026-12-09",
     "normativeCutoff": "2026-12-09",
-    "notes": "Verificati patente B, validità, punti, documenti e assicurazione RC: massimale e limiti minimi, certificato dematerializzato e contrassegno cartaceo abolito dal 2015; allineata la formulazione al quiz ufficiale sul certificato. Precisate le condizioni della deroga 4,25 t."
+    "notes": "Aggiunti i limiti di potenza per i neopatentati B dal 14 dicembre 2024: 75 kW/t e, per le M1, 105 kW; richiamate durata, velocità ed eccezioni previste dall’art. 117, comma 2-bis, CdS."
   }
 }

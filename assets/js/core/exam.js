@@ -9,9 +9,13 @@ export const EXAM = {
 
 export const CUSTOM_EXAM = {
   counts: [10, 20, 30],
-  minutes: [10, 15, 20, 30],
-  maxErrors: 3
+  minutes: [10, 15, 20, 30]
 };
+
+export function customExamMaxErrors(questionCount) {
+  const count = Math.max(1, Number(questionCount) || 0);
+  return Math.min(EXAM.maxErrors, Math.max(1, Math.ceil(count / 10)));
+}
 
 export function buildExam(bank, { count = EXAM.questionCount, rng = Math.random } = {}) {
   const pool = uniqueById(bank);

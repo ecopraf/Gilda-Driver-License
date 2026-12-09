@@ -8,6 +8,7 @@ const root = process.cwd();
 const port = Number(process.env.E2E_PORT || 4173);
 const base = `http://127.0.0.1:${port}/`;
 const axeSource = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
+const scenarioBank = JSON.parse(readFileSync('data/scenarios/scenarios.json', 'utf8'));
 const routes = ['#/', '#/impara', '#/lezione/L01', '#/lezione/L23', '#/ripassa', '#/scenari', '#/scenari/avvia', '#/allenati', '#/esame', '#/esame/personalizzato', '#/progressi', '#/impostazioni', '#/crediti'];
 
 function findChromium() {
@@ -234,11 +235,16 @@ async function testScenarios(browser) {
   assert.equal(await page.locator('.scenario-choice').count(), 3, 'lo scenario non ha tre scelte');
 
   for (let index = 0; index < 5; index += 1) {
-    await page.locator('.scenario-choice').first().click();
+    const title = (await page.locator('.quiz-card h2').innerText()).trim();
+    const scenario = scenarioBank.scenarios.find((item) => item.title === title);
+    assert.ok(scenario, `scenario non trovato: ${title}`);
+    const wrong = scenario.choices.find((choice) => choice.id !== scenario.answer).id;
+    const choiceId = index === 1 ? wrong : scenario.answer;
+    await page.locator(`[data-choice="${choiceId}"]`).click();
     await page.waitForSelector('.feedback');
     const feedback = await page.locator('.feedback').innerText();
-    assert.match(feedback, /Scelta (corretta|da rivedere)/);
     assert.match(feedback, /La scelta corretta è/);
+    assert.match(feedback, index === 1 ? /Scelta da rivedere/ : /Scelta corretta/);
     if (index === 0) await assertA11y(page, 'scenario con feedback');
     await page.click('[data-next]');
     await page.waitForTimeout(150);
@@ -247,15 +253,28 @@ async function testScenarios(browser) {
   await page.waitForTimeout(300);
   const summary = await page.locator('#view').innerText();
   assert.match(summary, /corrette su 5/);
+  assert.match(summary, /1 errore/);
   assert.match(await page.locator('.topbar').innerText(), /Riepilogo scenari/);
+
+  await page.click('[data-retry]');
+  await page.waitForSelector('.quiz-card');
+  assert.match(await page.locator('#scenario-count').innerText(), /^1 \/ 1$/);
+  const retryTitle = (await page.locator('.quiz-card h2').innerText()).trim();
+  const retryScenario = scenarioBank.scenarios.find((item) => item.title === retryTitle);
+  assert.ok(retryScenario);
+  await page.locator(`[data-choice="${retryScenario.answer}"]`).click();
+  await page.click('[data-next]');
+  await page.waitForTimeout(300);
+  assert.match(await page.locator('#view').innerText(), /1 corrette su 1/);
+
   const scenarioSessions = await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('gdl.state.v1'));
     return state.sessions.filter((session) => session.type === 'scenario').length;
   });
-  assert.ok(scenarioSessions >= 1, 'sessione scenario non salvata');
+  assert.ok(scenarioSessions >= 2, 'sessioni scenario non salvate');
   assert.deepEqual(errors, []);
   await context.close();
-  console.log('✓ scenari: 5 situazioni, feedback, spiegazioni e salvataggio');
+  console.log('✓ scenari: risposta corretta/errata, ripasso errori e salvataggio');
 }
 
 async function testCustomExam(browser) {
@@ -266,12 +285,18 @@ async function testCustomExam(browser) {
   await onboard(page);
   await openApp(page, '#/esame/personalizzato');
   assert.equal(await page.locator('#custom-topic').count(), 1, 'manca il selettore argomento');
+  await page.click('[data-count="20"]');
+  assert.match(await page.locator('#custom-availability').innerText(), /massimo 2 errori/);
+  await page.click('[data-count="30"]');
+  assert.match(await page.locator('#custom-availability').innerText(), /massimo 3 errori/);
   await page.click('[data-count="10"]');
+  assert.match(await page.locator('#custom-availability').innerText(), /massimo 1 errore/);
   await page.click('[data-minutes="10"]');
   await page.click('#custom-start');
   await page.waitForSelector('#exam-timer');
   assert.equal(await page.locator('[data-jump]').count(), 10, 'la prova personalizzata non ha 10 domande');
   assert.match(await page.locator('.exam-bar').innerText(), /Simulazione personalizzata/);
+  assert.match(await page.locator('.exam-bar').innerText(), /Max 1 errore/);
   assert.match(await page.locator('#exam-timer span').innerText(), /^(09:\d{2}|10:00)$/);
   await page.click('#exam-submit');
   await page.waitForSelector('[data-ok]');
@@ -282,6 +307,7 @@ async function testCustomExam(browser) {
   assert.match(result, /SIMULAZIONE (SUPERATA|NON SUPERATA)/i);
   assert.match(await page.locator('.topbar').innerText(), /Simulazione (superata|non superata)/i);
   assert.match(result, /0\/10|\d+\/10/);
+  assert.match(result, /Soglia: max 1 errore/);
   const customSessions = await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('gdl.state.v1'));
     return state.sessions.filter((session) => session.type === 'custom-exam').length;

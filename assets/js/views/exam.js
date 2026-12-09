@@ -98,7 +98,7 @@ function introView() {
           <div class="stat__icon">${icon('settings', 20)}</div>
           <div style="flex:1;min-width:220px">
             <div class="card__title">Simulazione personalizzata</div>
-            <p class="small muted" style="margin:4px 0 10px">Scegli un argomento, il numero di domande e il tempo. Utile per allenarti su una regola specifica senza perdere il formato dell’esame.</p>
+            <p class="small muted" style="margin:4px 0 10px">Scegli un argomento, il numero di domande e il tempo. La soglia è proporzionale: 1 errore su 10 domande, 2 su 20, 3 su 30.</p>
             <div class="row" style="gap:8px;flex-wrap:wrap">
               <a class="btn btn--primary" href="#/esame/personalizzato">${icon('target', 16)} Costruisci la prova</a>
               ${customExams.length ? `<span class="badge">${customExams.length} ${customExams.length === 1 ? 'prova personalizzata' : 'prove personalizzate'} nello storico</span>` : ''}
@@ -173,7 +173,7 @@ function resultView(id) {
           <div class="divider"></div>
           <div class="row" style="gap:8px;flex-wrap:wrap">
             <span class="badge ${passed ? 'badge--success' : 'badge--danger'}">${pct(evaluation.percentage)} corrette</span>
-            <span class="badge">Soglia: max ${maxErrors} errori</span>
+            <span class="badge">Soglia: max ${maxErrors} ${maxErrors === 1 ? 'errore' : 'errori'}</span>
           </div>
         </div>
 

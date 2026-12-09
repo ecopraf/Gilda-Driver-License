@@ -242,7 +242,7 @@ function runnerView({ query }) {
         <p class="lead" style="margin-bottom:12px">${escapeHtml(scenario.situation)}</p>
         ${scenario.diagram && hasDiagram(scenario.diagram) ? `<div class="scenario-diagram">${diagramSVG(scenario.diagram)}</div>` : ''}
         <div class="scenario-choices">
-          ${scenario.choices.map((choice) => {
+          ${scenario.choices.map((choice, choiceIndex) => {
             const stateClass = answered
               ? choice.id === scenario.answer
                 ? 'is-correct'
@@ -251,7 +251,7 @@ function runnerView({ query }) {
                   : 'is-dim'
               : '';
             return `<button class="answer-btn scenario-choice ${stateClass}" type="button" data-choice="${escapeHtml(choice.id)}" ${answered ? 'disabled' : ''} aria-pressed="${choice.id === selectedChoice}">
-              <span class="answer-btn__key">${choice.id.toUpperCase()}</span> ${escapeHtml(choice.text)}
+              <span class="answer-btn__key">${String.fromCharCode(65 + choiceIndex)}</span> ${escapeHtml(choice.text)}
             </button>`;
           }).join('')}
         </div>

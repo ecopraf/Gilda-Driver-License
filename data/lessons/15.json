@@ -67,7 +67,7 @@
       "id": "s9",
       "kind": "concept",
       "title": "Due ruote, tram e veicoli fermi",
-      "html": "<p>Quando superi una bicicletta o un motociclo, lascia una distanza laterale adeguata e non rientrare subito: il veicolo a due ruote può essere instabile. Non sorpassare un veicolo che si è fermato per far attraversare i pedoni. In una colonna, il semplice avanzare più velocemente in un’altra corsia non è un sorpasso: è un cambio di corsia e va fatto solo se la manovra è sicura.</p><p>Se sulla strada c’è un tram, non tagliare i binari e non fermarti sopra di essi. Il sorpasso a destra resta un’eccezione: è consentito quando il veicolo davanti ha segnalato la svolta a sinistra e ha lasciato spazio sufficiente. Non è un permesso per passare a destra in curva, in corsia di emergenza o dove la visibilità è limitata.</p>"
+      "html": "<p>Quando superi una bicicletta o un motociclo, lascia una distanza laterale adeguata e non rientrare subito: il veicolo a due ruote può essere instabile. Per i <strong>velocipedi</strong>, l’art. 148, comma 9-bis, introdotto dalla legge 177/2024, chiede un distanziamento laterale adeguato in funzione della velocità e dell’ingombro e, <strong>ove le condizioni della strada lo consentano, almeno 1,5 metri</strong>. Vale su tutte le strade, non solo fuori città: se non puoi garantirlo in sicurezza, non sorpassare e attendi.</p><p>Non sorpassare un veicolo che si è fermato per far attraversare i pedoni. In una colonna, il semplice avanzare più velocemente in un’altra corsia non è un sorpasso: è un cambio di corsia e va fatto solo se la manovra è sicura.</p><p>Se sulla strada c’è un tram, non tagliare i binari e non fermarti sopra di essi. Il sorpasso a destra resta un’eccezione: è consentito quando il veicolo davanti ha segnalato la svolta a sinistra e ha lasciato spazio sufficiente. Non è un permesso per passare a destra in curva, in corsia di emergenza o dove la visibilità è limitata.</p>"
     },
     {
       "id": "s10",
@@ -79,7 +79,7 @@
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«Il sorpasso si fa a destra»: <strong>falso</strong>. Di norma a sinistra, con l’eccezione del veicolo che svolta a sinistra.</li><li>«Posso sorpassare in curva se non arriva nessuno»: <strong>falso</strong>. È vietato quando la visibilità è limitata.</li><li>«Posso superare chi è fermo sulle strisce pedonali»: <strong>falso</strong>. È vietato e pericoloso.</li><li>«Rientro appena supero la cabina»: <strong>falso</strong>. Bisogna vedere il veicolo nello specchietto.</li></ul>"
+      "html": "<ul><li>«Il sorpasso si fa a destra»: <strong>falso</strong>. Di norma a sinistra, con l’eccezione del veicolo che svolta a sinistra.</li><li>«Posso sorpassare in curva se non arriva nessuno»: <strong>falso</strong>. È vietato quando la visibilità è limitata.</li><li>«Posso superare chi è fermo sulle strisce pedonali»: <strong>falso</strong>. È vietato e pericoloso.</li><li>«Rientro appena supero la cabina»: <strong>falso</strong>. Bisogna vedere il veicolo nello specchietto.</li><li>«Il metro e mezzo vale solo fuori città»: <strong>falso</strong>. Vale su tutte le strade, ove le condizioni lo consentano; se non è possibile, non si sorpassa.</li></ul>"
     },
     {
       "id": "s7",
@@ -91,7 +91,7 @@
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
-      "html": "<ul><li>Sorpasso a sinistra; a destra solo se il veicolo davanti svolta a sinistra e c’è spazio.</li><li>Vietato in curva, dossi, incroci non protetti, passaggi a livello, attraversamenti e dove segnalato.</li><li>Controlla specchietti e angolo cieco, segnala, supera e rientra quando vedi l’altro veicolo.</li><li>Non superare i limiti di velocità e non costringere gli altri a frenare.</li><li>Pedoni, bambini e persone con disabilità: precedenza, spazio laterale e pazienza.</li></ul>"
+      "html": "<ul><li>Sorpasso a sinistra; a destra solo se il veicolo davanti svolta a sinistra e c’è spazio.</li><li>Vietato in curva, dossi, incroci non protetti, passaggi a livello, attraversamenti e dove segnalato.</li><li>Controlla specchietti e angolo cieco, segnala, supera e rientra quando vedi l’altro veicolo.</li><li>Non superare i limiti di velocità e non costringere gli altri a frenare.</li><li>Ciclisti: distanziamento laterale adeguato e, ove possibile, almeno 1,5 m su tutte le strade.</li><li>Pedoni, bambini e persone con disabilità: precedenza, spazio laterale e pazienza.</li></ul>"
     }
   ],
   "miniQuiz": [
@@ -116,12 +116,17 @@
       "label": "Portale dell’Automobilista — manuale e quiz ufficiali",
       "url": "https://www.portaledellautomobilista.it/",
       "type": "istituzionale"
+    },
+    {
+      "label": "Legge 25 novembre 2024, n. 177, art. 148, comma 9-bis — sorpasso dei velocipedi",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2024/11/29/24G00199/sg",
+      "type": "norma"
     }
   ],
   "audit": {
     "status": "reviewed",
-    "verifiedAt": "2026-12-08",
-    "normativeCutoff": "2026-12-08",
-    "notes": "Verificati sorpasso a sinistra, eccezione a destra, divieti e rientro."
+    "verifiedAt": "2026-12-09",
+    "normativeCutoff": "2026-12-09",
+    "notes": "Aggiornato il sorpasso dei velocipedi all’art. 148, comma 9-bis (L. 177/2024): distanziamento adeguato e almeno 1,5 m ove le condizioni lo consentano, su tutte le strade."
   }
 }
