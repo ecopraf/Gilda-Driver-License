@@ -45,9 +45,9 @@ Misura locale su Chromium headless, viewport mobile, server Python senza compres
 
 | Metrica | Valore |
 |---|---:|
-| DOMContentLoaded | 136 ms |
+| DOMContentLoaded | 141 ms |
 | Richieste iniziali | 80 |
-| Payload iniziale | 6.068 KB |
+| Payload iniziale | 6.069 KB |
 | Richieste esterne | 0 |
 | Immagini senza `alt` | 0 |
 

@@ -54,6 +54,18 @@ function errorView(error) {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || refreshing) return;
+    refreshing = true;
+    const busy = Boolean(sessionStorage.getItem('gdl.exam.active')) || /^#\/(quiz\/avvia|esame\/run|scenari\/avvia)/.test(location.hash);
+    if (busy) {
+      toast('Nuova versione pronta: ricarica quando hai finito questa attività.', { type: 'warn', duration: 8000 });
+      return;
+    }
+    window.location.reload();
+  });
   const register = async () => {
     try {
       const registration = await navigator.serviceWorker.register('./service-worker.js');
@@ -61,8 +73,8 @@ function registerServiceWorker() {
         const worker = registration.installing;
         if (!worker) return;
         worker.addEventListener('statechange', () => {
-          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-            toast('Nuova versione disponibile: ricarica per aggiornare.', { type: 'warn', duration: 6000 });
+          if (worker.state === 'installed' && navigator.serviceWorker.controller && !refreshing) {
+            toast('Aggiornamento in corso…', { type: 'warn', duration: 3000 });
           }
         });
       });

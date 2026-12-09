@@ -66,7 +66,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 ## Gotchas
 
 - Hash routing (`#/impara`, `#/lezione/L01`, `#/esame/run`). Vercel needs no rewrite rules.
-- The service worker is cache-first for assets; during development, bump the cache version by rerunning `build_sw.py` and reload twice (or clear site data) to see changes.
+- The service worker is cache-first for assets; during development, bump the cache version by rerunning `build_sw.py` and reload twice (or clear site data) to see changes. `main.js` reloads automatically on `controllerchange` unless a quiz, exam or scenario session is active; clients older than 2.0.0 need one manual reload because they lack that listener.
 - The 744 question figures are part of the public deploy and service-worker precache. If the public-domain declaration changes, set `questionImagesEnabled` to `false`, update credits/notices, and rebuild the service worker.
 - The exam timer is timestamp-based and persisted in `sessionStorage`; reloading resumes it, closing the tab loses it.
 - `openModal({ dismissible: false })` hides the close button and disables backdrop/Escape close.

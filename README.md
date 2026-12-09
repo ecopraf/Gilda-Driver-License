@@ -37,7 +37,7 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 - **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito storico, media ponderata delle simulazioni recenti, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, **errori ricorrenti**, **piano di ripasso programmato**, lezioni consigliate, storico esami e classificazione per argomento.
 - **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA, versione in esecuzione e fonti.
 - **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 271 segnali e spie e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
-- **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, delle spie, degli schemi, degli scenari e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop.
+- **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, delle spie, degli schemi, degli scenari e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop. Gli aggiornamenti del service worker vengono applicati con un ricaricamento automatico, tranne durante quiz, esame o scenari in corso.
 
 ## Contenuti
 
