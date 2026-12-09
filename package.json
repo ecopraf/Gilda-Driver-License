@@ -1,14 +1,19 @@
 {
   "name": "gilda-drive-license",
-  "version": "1.9.1",
+  "version": "1.10.0",
   "private": true,
   "type": "module",
   "description": "Webapp statica per lo studio della patente B italiana: manuale, quiz, simulatore d'esame e statistiche.",
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "test:e2e": "node tools/e2e.mjs",
     "serve": "python3 -m http.server 12000"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2"
   }
 }

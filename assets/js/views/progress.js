@@ -252,21 +252,21 @@ export async function render() {
           <div class="stack--sm" style="display:grid;gap:12px">
             <div>
               <div class="row row--between"><span class="small">Moduli completati</span><span class="small"><strong>${ready.lessonPart}%</strong> · peso 40%</span></div>
-              ${progressBar(ready.lessonPart / 100, { size: 'sm' })}
+              ${progressBar(ready.lessonPart / 100, { size: 'sm', label: 'Percorso del corso' })}
             </div>
             <div>
               <div class="row row--between"><span class="small">Precisione nei quiz</span><span class="small"><strong>${ready.accuracyPart}%</strong> · peso 40%</span></div>
-              ${progressBar(ready.accuracyPart / 100, { size: 'sm' })}
+              ${progressBar(ready.accuracyPart / 100, { size: 'sm', label: 'Precisione delle risposte' })}
             </div>
             <div>
               <div class="row row--between"><span class="small">Simulazioni recenti</span><span class="small"><strong>${ready.examPart}%</strong> · peso 20%</span></div>
-              ${progressBar(ready.examPart / 100, { size: 'sm' })}
+              ${progressBar(ready.examPart / 100, { size: 'sm', label: 'Simulazioni recenti' })}
               <p class="tiny muted" style="margin:8px 0 0">Media ponderata ${ready.recentExamPart}% · ${ready.recentPassRate}% superate · ${ready.examSample} ${ready.examSample === 1 ? 'simulazione' : 'simulazioni'}${ready.examProvisional && ready.examSample ? ' · stima provvisoria' : ''}.</p>
             </div>
             <div class="divider"></div>
             <div>
               <div class="row row--between"><span class="small">Affidabilità della stima</span><span class="small"><strong>${ready.reliability}%</strong></span></div>
-              ${progressBar(ready.reliability / 100, { size: 'sm' })}
+              ${progressBar(ready.reliability / 100, { size: 'sm', label: 'Affidabilità della stima' })}
               <p class="tiny muted" style="margin:8px 0 0">${ready.distinctQuestions} domande distinte${ready.coverage == null ? '' : ` · ${ready.coverage}% del listato`}${ready.topicCoverage == null ? '' : ` · ${ready.topicCoverage}% argomenti coperti`} · ${ready.recentExams} simulazioni recenti.</p>
             </div>
           </div>
@@ -295,7 +295,7 @@ export async function render() {
                   <div class="small" style="font-weight:750">${escapeHtml(topic.short || topic.label)}</div>
                   <div class="tiny muted">${topic.wrong} errori su ${topic.seen} domande · ${escapeHtml(topic.mastery.hint)}</div>
                 </div>
-                <div style="width:120px">${progressBar(topic.accuracy ?? 0, { tone: 'danger' })}</div>
+                <div style="width:120px">${progressBar(topic.accuracy ?? 0, { tone: 'danger', label: `Precisione: ${topic.label}` })}</div>
                 <span class="badge badge--danger">${pct(topic.accuracy)}</span>
                 <a class="btn btn--sm btn--soft" href="#/quiz/avvia/argomento?topic=${encodeURIComponent(topic.id)}">Rinforza</a>
               </div>`).join('')}
@@ -332,7 +332,7 @@ export async function render() {
             ${icon('award', 20)}
           </div>
           ${examList.length ? `
-            <div class="table-wrap" style="border:0">
+            <div class="table-wrap" style="border:0" tabindex="0" role="region" aria-label="Storico delle simulazioni">
               <table class="table" style="min-width:0">
                 <thead><tr><th>Data</th><th>Esito</th><th>Errori</th><th>Tempo</th></tr></thead>
                 <tbody>
@@ -357,7 +357,7 @@ export async function render() {
           </div>
           <a class="link-arrow small" href="#/allenati">Allenati ${icon('arrow-right', 14)}</a>
         </div>
-        <div class="table-wrap" style="border:0">
+        <div class="table-wrap" style="border:0" tabindex="0" role="region" aria-label="Tabella degli argomenti">
           <table class="table" style="min-width:520px">
             <thead><tr><th>Argomento</th><th>Domande</th><th>Precisione</th><th>Livello</th><th></th></tr></thead>
             <tbody>${topicTable}</tbody>

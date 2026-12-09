@@ -298,6 +298,19 @@ const diagrams = {
   `)
 };
 
+const DIAGRAM_LABELS = {
+  'tipi-strada': 'Confronto tra autostrada, strada extraurbana e strada urbana',
+  'incrocio-destra': 'Incrocio senza segnali: precedenza a destra',
+  rotatoria: 'Rotatoria: precedenza a chi è già nell’anello',
+  distanza: 'Distanza di sicurezza e spazio di arresto',
+  sorpasso: 'Sorpasso a sinistra e rientro',
+  'spazio-arresto': 'Spazio di arresto a 50, 90 e 130 km/h',
+  carico: 'Carico e ingombro della carreggiata',
+  cinture: 'Cinture di sicurezza e seggiolini',
+  fermata: 'Fermata, sosta e divieti',
+  luci: 'Uso dei fari e dei fendinebbia'
+};
+
 export function hasDiagram(name) {
   return Object.prototype.hasOwnProperty.call(diagrams, name);
 }
@@ -305,5 +318,6 @@ export function hasDiagram(name) {
 export function diagramSVG(name) {
   const build = diagrams[name];
   if (!build) return '';
-  return build();
+  const label = DIAGRAM_LABELS[name] || 'Schema esplicativo';
+  return build().replace('role="img"', `role="img" aria-label="${label}"`);
 }

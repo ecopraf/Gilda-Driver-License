@@ -109,7 +109,7 @@ export async function render({ params, query }) {
     const correct = isAnswered && given === question.answer;
 
     countEl.textContent = `${index + 1} / ${questions.length}`;
-    progressEl.innerHTML = progressBar(index / questions.length, { size: 'sm' });
+    progressEl.innerHTML = progressBar(index / questions.length, { size: 'sm', label: 'Avanzamento del quiz' });
     syncFlag();
 
     const optionClass = (value) => {

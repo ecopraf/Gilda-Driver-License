@@ -1,0 +1,308 @@
+import { chromium } from 'playwright-core';
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
+import assert from 'node:assert/strict';
+
+const root = process.cwd();
+const port = Number(process.env.E2E_PORT || 4173);
+const base = `http://127.0.0.1:${port}/`;
+const axeSource = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
+const routes = ['#/', '#/impara', '#/lezione/L01', '#/lezione/L23', '#/ripassa', '#/allenati', '#/esame', '#/progressi', '#/impostazioni', '#/crediti'];
+
+function findChromium() {
+  const candidates = [
+    process.env.CHROMIUM_PATH,
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+async function startServer() {
+  try {
+    const response = await fetch(base);
+    if (response.ok) return null;
+  } catch {
+    // il server non è ancora attivo
+  }
+  const server = spawn('python3', ['-m', 'http.server', String(port)], { cwd: root, stdio: 'ignore' });
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    await sleep(100);
+    try {
+      const response = await fetch(base);
+      if (response.ok) return server;
+    } catch {
+      // attesa
+    }
+  }
+  server.kill();
+  throw new Error(`Server statico non avviato sulla porta ${port}`);
+}
+
+function collectErrors(page) {
+  const errors = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+  page.on('dialog', (dialog) => dialog.accept());
+  return errors;
+}
+
+async function openApp(page, hash = '#/') {
+  await page.goto(`${base}?e2e=${Date.now()}${hash}`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(250);
+}
+
+async function onboard(page) {
+  if (await page.locator('#onb-name').count()) {
+    await page.fill('#onb-name', 'Prova E2E');
+    await page.click('[data-start]');
+    await page.waitForTimeout(300);
+  }
+}
+
+async function assertLayout(page, label) {
+  const state = await page.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+    text: document.getElementById('view')?.innerText.trim() || '',
+    headings: document.querySelectorAll('#view h1').length
+  }));
+  assert.equal(state.overflow, false, `${label}: overflow orizzontale`);
+  assert.ok(state.text.length > 20, `${label}: schermata vuota`);
+  assert.ok(state.headings > 0, `${label}: manca un h1`);
+}
+
+async function assertA11y(page, label) {
+  await page.addScriptTag({ content: axeSource });
+  const result = await page.evaluate(async () => {
+    return axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+  });
+  const serious = result.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact));
+  assert.equal(serious.length, 0, `${label}: ${serious.map((violation) => `${violation.id} (${violation.nodes.length})`).join(', ')}`);
+}
+
+async function testRoutes(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await assertLayout(page, 'dashboard');
+
+  const mobileChrome = await page.evaluate(() => ({
+    tabbar: getComputedStyle(document.getElementById('tabbar')).display !== 'none',
+    sidebar: getComputedStyle(document.getElementById('sidebar')).display !== 'none'
+  }));
+  assert.equal(mobileChrome.tabbar, true, 'mobile: tabbar non visibile');
+  assert.equal(mobileChrome.sidebar, false, 'mobile: sidebar visibile');
+
+  for (const route of routes) {
+    await openApp(page, route);
+    await assertLayout(page, route);
+    await assertA11y(page, route);
+  }
+
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('gdl.state.v1'));
+    state.settings.theme = 'dark';
+    localStorage.setItem('gdl.state.v1', JSON.stringify(state));
+  });
+  for (const route of routes) {
+    await openApp(page, route);
+    await assertA11y(page, `${route} (tema scuro)`);
+  }
+
+  assert.deepEqual(errors, [], 'errori JavaScript durante la navigazione');
+  await context.close();
+  console.log('✓ route, responsive mobile e accessibilità chiaro/scuro');
+}
+
+async function testDesktop(browser) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  const chrome = await page.evaluate(() => ({
+    tabbar: getComputedStyle(document.getElementById('tabbar')).display !== 'none',
+    sidebar: getComputedStyle(document.getElementById('sidebar')).display !== 'none'
+  }));
+  assert.equal(chrome.sidebar, true, 'desktop: sidebar non visibile');
+  assert.equal(chrome.tabbar, false, 'desktop: tabbar visibile');
+  await assertLayout(page, 'dashboard desktop');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ layout desktop');
+}
+
+async function testQuiz(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await openApp(page, '#/quiz/avvia/rapido');
+  assert.equal(await page.locator('.quiz-card').count(), 1, 'quiz non avviato');
+
+  for (let index = 0; index < 5; index += 1) {
+    const question = await page.locator('.quiz-q').innerText();
+    assert.ok(question.trim().length > 10, `domanda ${index + 1} vuota`);
+    const tags = await page.locator('.quiz-tags .badge').allInnerTexts();
+    assert.ok(tags.some((tag) => /Ministeriale|Didattica originale/.test(tag)), `domanda ${index + 1}: provenienza non visibile`);
+    await page.click('[data-choice="true"]');
+    await page.waitForSelector('.feedback');
+    const feedback = await page.locator('.feedback').innerText();
+    assert.match(feedback, /Risposta (corretta|sbagliata)/);
+    assert.match(feedback, /Risposta data/);
+    if (index === 0) await assertA11y(page, 'quiz con feedback');
+    await page.click('[data-next]');
+    if (index < 4) await page.waitForSelector('.quiz-q');
+  }
+
+  await page.waitForSelector('#quiz-summary .card');
+  const summary = await page.locator('#quiz-summary').innerText();
+  assert.match(summary, /corrette su 5/);
+  assert.match(summary, /Nuovo quiz/);
+  await assertA11y(page, 'riepilogo quiz');
+  const quizSessions = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('gdl.state.v1'));
+    return state.sessions.filter((session) => session.type === 'quiz').length;
+  });
+  assert.ok(quizSessions >= 1, 'sessione quiz non salvata');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ quiz completo, feedback, spiegazioni, salvataggio e accessibilità');
+}
+
+async function testExam(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await openApp(page, '#/esame/run');
+  assert.equal(await page.locator('[data-jump]').count(), 30, 'l’esame non ha 30 domande');
+
+  const timer1 = await page.locator('#exam-timer span').innerText();
+  assert.match(timer1, /^\d{2}:\d{2}$/);
+  await page.waitForTimeout(1200);
+  const timer2 = await page.locator('#exam-timer span').innerText();
+  assert.notEqual(timer2, timer1, 'il timer non avanza');
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('[data-jump]').count(), 30, 'la prova non riprende dopo il reload');
+  const timer3 = await page.locator('#exam-timer span').innerText();
+  assert.notEqual(timer3, '20:00', 'il timer è stato azzerato dal reload');
+
+  await page.click('[data-choice="true"]');
+  await page.click('#exam-submit');
+  await page.waitForSelector('[data-ok]');
+  assert.match(await page.locator('.modal').innerText(), /Consegnare/);
+  await page.click('[data-ok]');
+  await page.waitForFunction(() => location.hash.startsWith('#/esame/esito/'), null, { timeout: 10000 });
+  await page.waitForTimeout(400);
+  const result = await page.locator('#view').innerText();
+  assert.match(result, /ESAME (SUPERATO|NON SUPERATO)/i);
+  assert.match(result, /30/);
+  await assertA11y(page, 'esito esame');
+  const examSessions = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('gdl.state.v1'));
+    return state.sessions.filter((session) => session.type === 'exam').length;
+  });
+  assert.ok(examSessions >= 1, 'sessione esame non salvata');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ esame 30 domande, timer persistente, consegna, esito e salvataggio');
+}
+
+async function testOffline(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'allow' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await page.goto(base, { waitUntil: 'networkidle' });
+  await onboard(page);
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  let cache = { keys: [], count: 0 };
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    cache = await page.evaluate(async () => {
+      const keys = await caches.keys();
+      if (!keys.length) return { keys, count: 0 };
+      const entries = await (await caches.open(keys[0])).keys();
+      return { keys, count: entries.length };
+    });
+    if (cache.count > 1000) break;
+    await sleep(250);
+  }
+  assert.ok(cache.keys.length > 0, 'nessuna cache del service worker');
+  assert.ok(cache.count > 1000, `precache incompleta: ${cache.count} risorse`);
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(900);
+  await assertLayout(page, 'dashboard offline');
+  assert.match(await page.locator('#view').innerText(), /Oggi|Dashboard|Gilda/);
+  assert.match(await page.locator('.topbar').innerText(), /Offline/);
+  assert.deepEqual(errors, []);
+  await context.setOffline(false);
+  await context.close();
+  console.log(`✓ PWA offline con ${cache.count} risorse in cache`);
+}
+
+async function testPerformance(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const started = Date.now();
+  await page.goto(`${base}?perf=${Date.now()}`, { waitUntil: 'networkidle' });
+  const wallMs = Date.now() - started;
+  const metrics = await page.evaluate(() => {
+    const navigation = performance.getEntriesByType('navigation')[0];
+    const resources = performance.getEntriesByType('resource');
+    const origin = location.origin;
+    return {
+      domContentLoaded: navigation.domContentLoadedEventEnd,
+      resources: resources.length,
+      encodedBytes: resources.reduce((total, resource) => total + (resource.encodedBodySize || 0), 0),
+      external: resources.map((resource) => resource.name).filter((name) => new URL(name).origin !== origin),
+      imagesWithoutAlt: document.querySelectorAll('img:not([alt])').length
+    };
+  });
+  assert.ok(metrics.domContentLoaded < 3000, `DOMContentLoaded lento: ${Math.round(metrics.domContentLoaded)} ms`);
+  assert.ok(metrics.resources < 120, `troppe richieste iniziali: ${metrics.resources}`);
+  assert.ok(metrics.encodedBytes < 8_000_000, `payload iniziale troppo grande: ${Math.round(metrics.encodedBytes / 1024)} KB`);
+  assert.equal(metrics.external.length, 0, `richieste esterne: ${metrics.external.join(', ')}`);
+  assert.equal(metrics.imagesWithoutAlt, 0, 'immagini senza attributo alt');
+  assert.ok(wallMs < 8000, `primo caricamento lento: ${wallMs} ms`);
+  await context.close();
+  console.log(`✓ performance: ${Math.round(metrics.domContentLoaded)} ms DCL, ${metrics.resources} richieste, ${Math.round(metrics.encodedBytes / 1024)} KB`);
+}
+
+const executablePath = findChromium();
+if (!executablePath) {
+  console.error('Chromium non trovato. Imposta CHROMIUM_PATH o installa Chromium/Chrome.');
+  process.exit(1);
+}
+
+const server = await startServer();
+const browser = await chromium.launch({ executablePath, headless: true, args: ['--no-sandbox'] });
+try {
+  await testRoutes(browser);
+  await testDesktop(browser);
+  await testQuiz(browser);
+  await testExam(browser);
+  await testOffline(browser);
+  await testPerformance(browser);
+  console.log('\nE2E completato.');
+} finally {
+  await browser.close();
+  if (server) server.kill();
+}

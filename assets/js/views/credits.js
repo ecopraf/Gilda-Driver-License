@@ -42,7 +42,7 @@ export async function render() {
 
       <section class="card">
         <div class="card__head"><div><div class="card__title">Licenze presenti</div><div class="card__sub">Riepilogo dell'archivio locale</div></div>${icon('shield', 20)}</div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Riepilogo delle licenze">
           <table class="table">
             <thead><tr><th>Licenza</th><th>Asset</th></tr></thead>
             <tbody>${byLicense.map(([license, count]) => `<tr><td><span class="badge ${licenseBadge(license)}">${escapeHtml(license)}</span></td><td class="num">${count}</td></tr>`).join('')}</tbody>
@@ -53,7 +53,7 @@ export async function render() {
 
       <section class="card">
         <div class="card__head"><div><div class="card__title">Segnali stradali</div><div class="card__sub">Fonte e licenza di ogni scheda</div></div>${icon('signs', 20)}</div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Crediti dei segnali stradali">
           <table class="table">
             <thead><tr><th>Segnale</th><th>Categoria</th><th>Fonte</th><th>Licenza</th></tr></thead>
             <tbody>${signs.map((sign) => `

@@ -157,9 +157,9 @@ export function ring({ value = 0, size = 112, stroke = 10, label = '', sub = '',
     </div>`;
 }
 
-export function progressBar(value, { size = '', tone = '' } = {}) {
+export function progressBar(value, { size = '', tone = '', label = 'Avanzamento' } = {}) {
   const percent = Math.round(clamp(value, 0, 1) * 100);
-  return `<div class="progress ${size ? `progress--${size}` : ''}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><div class="progress__bar ${tone ? `progress__bar--${tone}` : ''}" style="--value:${percent}"></div></div>`;
+  return `<div class="progress ${size ? `progress--${size}` : ''}" role="progressbar" aria-label="${escapeHtml(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><div class="progress__bar ${tone ? `progress__bar--${tone}` : ''}" style="--value:${percent}"></div></div>`;
 }
 
 export function masteryBadge(mastery) {
@@ -255,7 +255,7 @@ export function topicRow({ label, accuracy, seen, mastery, href = '', meta = '' 
         <div class="topic-row__name">${escapeHtml(label)}</div>
         <div class="topic-row__meta">${escapeHtml(meta || `${seen} domande svolte`)}</div>
       </div>
-      ${progressBar(percent / 100, { tone })}
+      ${progressBar(percent / 100, { tone, label: `Precisione: ${label}` })}
       <div class="topic-row__pct">${accuracy == null ? '—' : `${percent}%`}</div>
       <div>${href ? `<a class="btn btn--sm btn--soft" href="${href}">${mastery?.id === 'new' ? 'Inizia' : 'Allena'}</a>` : masteryBadge(mastery)}</div>
     </div>`;

@@ -10,6 +10,8 @@ Question figures from the ministerial PDF are **public domain per the project ow
 
 ```bash
 npm test                      # node:test suites in tests/
+npm install                   # dev dependencies for the E2E suite only
+npm run test:e2e              # Chromium E2E, axe accessibility, offline and performance
 python3 -m http.server 12000  # local static server (required; file:// breaks ES modules)
 npm run serve                 # same server via package.json
 python3 tools/build_sw.py     # regenerate service-worker.js precache list
@@ -29,8 +31,9 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `assets/js/core/srs.js` — pure spaced-repetition scheduler. Every answered question gets `questionStats[id].srs` with `ease`, `intervalDays`, `repetitions`, `lapses`, `dueAt`, `state`, `confidence` and `lastConfidence`. Wrong answers return after 10 minutes; correct answers go 1 day → 3 days → growing intervals. The scheduler is persisted through `normalizeState`; old progress is migrated automatically. `views/quiz.js` and `views/lesson.js` pass the response time and a three-level explicit confidence after both correct and wrong answers. `applyConfidence` adjusts the already scheduled interval once, without recounting the answer; wrong answers stay on the 10-minute relearning step.
 - `assets/js/core/insights.js` — pure fragility model. `fragilityOf` scores a question from last error, accuracy, lapses, low confidence, slow correct answers and SRS interval; `fragileQuestions` ranks the fragile ones; `confidenceStats` aggregates rating counts. `quiz.js` uses it for the `fragili` and `intelligente` modes. Keep DOM out of this folder.
 - `assets/js/icons.js` / `diagrams.js` — UI icons and lesson diagrams. `tools/export_diagrams.mjs` writes the 9 diagrams to `assets/images/diagrams/`.
-- `tools/` — content generators, `build_sw.py`, `build_asset_catalog.py` (credits/catalog), `export_diagrams.mjs`, `verify_official_pdf.py` (compares every official text and answer with the ministerial A/B PDF). Generated `service-worker.js` must not be hand-edited.
+- `tools/` — content generators, `build_sw.py`, `build_asset_catalog.py` (credits/catalog), `export_diagrams.mjs`, `verify_official_pdf.py` (compares every official text and answer with the ministerial A/B PDF) and `e2e.mjs` (Playwright/Chromium smoke, accessibility and offline suite). Generated `service-worker.js` must not be hand-edited.
 - `data/assets/credits.json` is the source of truth for asset provenance and licences. There is no local-only reference directory: the 744 figures are public assets.
+- `docs/pwa-ios-verification.md` records the automated PWA/offline check and the manual iPhone/iPad checklist. `docs/quality-report.md` records axe and performance results.
 - `docs/audit-manuale-tesan.md` records the audit of the external 2017 Autoscuola Tesan manual. It is a didactic comparison only, never a normative source. L23 now covers RCA massimale, the 6,450,000/1,300,000 minimums and the dematerialized certificate; keep the quiz nuance that the official list still asks to exhibit the insurance certificate.
 
 ## Content rules
@@ -55,6 +58,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `tests/audit.test.js` enforces lesson sources/audit metadata and the fixes for daytime lights, roundabout reform status and the 4.25 t alternative-fuel exception.
 - `tests/sign-study.test.js` covers similar-sign ranking and visual-quiz generation (10 questions, 4 unique options, correct option present, small-pool fallback).
 - `tests/dashboard-icons.test.js` checks the 28 dashboard SVGs, their Commons mapping and attribution, and the `signs.json` → `credits.json` → `catalog.json` chain.
+- `tests/quality.test.js` checks the PWA manifest, `index.html` accessibility/PWA requirements, full service-worker precache coverage and static size budgets. `npm run test:e2e` runs axe on 11 routes in light and dark themes; serious/critical violations must stay at zero.
 - Do not weaken tests to make a change pass. Fix the logic or update the contract explicitly.
 
 ## Gotchas
@@ -66,3 +70,4 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `openModal({ dismissible: false })` hides the close button and disables backdrop/Escape close.
 - iOS Safari can evict `localStorage`; the JSON backup/restore in Settings is the recovery path.
 - GitHub Pages occasionally reports `No artifacts named "github-pages"` because `deploy-pages` runs before the uploaded artifact is visible. The workflow sleeps 5 seconds before deploy. If it still happens, delete the duplicate artifact and rerun the failed job.
+- Accessibility: do not put `aria-label` on `.sign-card`; its SVG may contain visible text and axe reports a label/content mismatch. Keep the artwork `aria-hidden` and the action in `.sr-only`. Use `progressBar(..., { label })` for every progress bar. White text on semantic fills must use `--success-solid` / `--danger-solid` / `--warn-solid`, not the soft `--success` / `--danger` / `--warn` text tokens.

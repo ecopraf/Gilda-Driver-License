@@ -99,7 +99,7 @@ export async function render() {
         <div class="topic-row__name">${escapeHtml(topic.short || topic.label)}</div>
         <div class="topic-row__meta">${topic.seen ? `${topic.seen} domande · ${topic.wrong} errori` : 'Nessuna domanda svolta'}</div>
       </div>
-      ${progressBar(topic.accuracy ?? 0, { tone: topic.accuracy == null ? '' : topic.accuracy < 0.65 ? 'danger' : topic.accuracy < 0.85 ? 'warn' : 'success' })}
+      ${progressBar(topic.accuracy ?? 0, { tone: topic.accuracy == null ? '' : topic.accuracy < 0.65 ? 'danger' : topic.accuracy < 0.85 ? 'warn' : 'success', label: `Precisione: ${topic.label}` })}
       <div class="topic-row__pct">${topic.accuracy == null ? '—' : pct(topic.accuracy)}</div>
       <div><a class="btn btn--sm btn--soft" href="#/quiz/avvia/argomento?topic=${encodeURIComponent(topic.id)}">${topic.seen ? 'Allena' : 'Inizia'}</a></div>
     </div>`).join('');

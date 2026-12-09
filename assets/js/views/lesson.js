@@ -99,7 +99,7 @@ function mountMiniQuiz(container, questions, lesson) {
           </div>
           <span class="badge ${ratio >= 0.8 ? 'badge--success' : ratio >= 0.6 ? 'badge--warn' : 'badge--danger'}">${Math.round(ratio * 100)}%</span>
         </div>
-        ${progressBar(ratio, { tone: ratio >= 0.8 ? 'success' : ratio >= 0.6 ? 'warn' : 'danger' })}
+        ${progressBar(ratio, { tone: ratio >= 0.8 ? 'success' : ratio >= 0.6 ? 'warn' : 'danger', label: 'Padronanza dell’argomento' })}
         <p class="small" style="margin-top:14px">${ratio >= 0.8
           ? 'Ottimo: hai capito i punti chiave del modulo. Puoi passare al quiz completo per consolidare.'
           : ratio >= 0.6
@@ -125,7 +125,7 @@ function mountMiniQuiz(container, questions, lesson) {
         </div>
         <span class="badge badge--soft">Mini quiz</span>
       </div>
-      ${progressBar((index + (isAnswered ? 1 : 0)) / questions.length, { size: 'sm' })}
+      ${progressBar((index + (isAnswered ? 1 : 0)) / questions.length, { size: 'sm', label: 'Avanzamento del mini quiz' })}
       <div class="quiz-tags" style="margin-top:14px">
         <span class="badge">${escapeHtml(topicLabel(question.topic))}</span>
         <span class="badge">${difficultyLabel(question.difficulty)}</span>
@@ -240,7 +240,7 @@ export async function render({ params }) {
         <h1>${escapeHtml(lesson.title)}</h1>
         <p class="lead">${escapeHtml(lesson.subtitle)}</p>
         <div class="row" style="gap:12px;flex-wrap:wrap">
-          ${progressBar(entry.scroll || 0, { size: 'sm' })}
+          ${progressBar(entry.scroll || 0, { size: 'sm', label: 'Avanzamento di lettura' })}
           <span class="tiny muted" id="read-label">${Math.round((entry.scroll || 0) * 100)}% letto</span>
           <div class="spacer"></div>
           <button class="btn btn--sm ${completed ? 'btn--ghost' : 'btn--primary'}" id="complete-btn" type="button" ${completed ? 'disabled' : ''}>

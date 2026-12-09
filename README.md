@@ -63,6 +63,8 @@ La 1.9.0 introduce l’**apprendimento consapevole**. Ogni domanda conserva ora 
 
 La 1.9.1 aggiorna la banca ufficiale al PDF A/B del **30/10/2026**, verificato con `tools/verify_official_pdf.py`: 7.011 domande lette, 0 testi diversi, 0 risposte diverse, 0 mancanti. Il testo è identico a quello del PDF del 21/09/2026, quindi non cambiano le domande. Aggiunge l’audit del manuale esterno dell’Autoscuola Tesan in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md) e integra nel modulo 23 la parte sull’assicurazione RC: massimale, minimi di legge, certificato dematerializzato e chiarimento sul quiz ufficiale che chiede di esibire il certificato. Il manuale Tesan è datato 2017 e non viene usato come fonte normativa.
 
+La 1.10.0 introduce la verifica end-to-end e porta l’accessibilità a **zero violazioni gravi o critiche** WCAG 2.1 A/AA sulle route principali, in tema chiaro e scuro. Corregge il contrasto di badge, toast, callout e pulsanti di pericolo; aggiunge nomi accessibili a barre di avanzamento, schemi SVG e card dei segnali; rende le tabelle scorrevoli raggiungibili da tastiera. Aggiunge `npm run test:e2e` con Chromium/Playwright per navigazione, quiz, esame, timer, ripresa dopo reload, modalità offline, performance e controllo axe. La verifica PWA su iPhone/iPad è documentata in [`docs/pwa-ios-verification.md`](docs/pwa-ios-verification.md); il report qualità in [`docs/quality-report.md`](docs/quality-report.md).
+
 | Elemento | Quantità |
 |---|---:|
 | Moduli del corso | 25 |
@@ -137,7 +139,8 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   └── assets/                # credits.json, catalog.json, mappe Commons e spie
 ├── icons/                     # icone PWA e favicon
 ├── tests/                     # test con node:test
-└── tools/                     # generatori di contenuti e service worker
+├── docs/                      # audit, verifica PWA iOS e report qualità
+└── tools/                     # generatori di contenuti, service worker e suite E2E
 ```
 
 ### Scelte tecniche
@@ -162,7 +165,7 @@ python3 -m http.server 12000
 npm run serve
 ```
 
-Apri `http://localhost:12000`. Non sono richiesti `npm install`, backend, database o chiavi API.
+Apri `http://localhost:12000`. Per usare l’app non sono richiesti `npm install`, backend, database o chiavi API. `npm install` serve solo per la suite E2E di sviluppo.
 
 ## Test
 
@@ -186,9 +189,30 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - audit dei contenuti: ogni modulo ha fonti HTTPS e stato di verifica; i 25 moduli risultano riletti; le correzioni su luci, rotatorie, deroga 4,25 t, neopatentati 105 kW, punti, sosta, art. 187 e sentenza 10/2026 sono coperte da test;
 - separazione tra risposta ufficiale e spiegazione didattica: le domande ministeriali non mostrano una falsa spiegazione;
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
-- catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
+- catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
+- qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **119 test superati, 0 falliti**.
+Risultato attuale: **124 test superati, 0 falliti**.
+
+### Test end-to-end, accessibilità e performance
+
+```bash
+npm install       # solo per gli strumenti di sviluppo
+npm run test:e2e
+```
+
+La suite `tools/e2e.mjs` avvia un server statico, usa Chromium headless e verifica:
+
+- tutte le route principali su viewport mobile e desktop, senza overflow o schermate vuote;
+- navigazione, quiz rapido completo, feedback, provenienza e riepilogo;
+- esame da 30 domande, timer che avanza, ripresa dopo reload, consegna ed esito;
+- salvataggio di quiz, esame e progressi in `localStorage`;
+- funzionamento offline dopo il precache del service worker;
+- assenza di errori JavaScript e di richieste esterne;
+- accessibilità WCAG 2.1 A/AA con axe-core su 11 route, in tema chiaro e scuro;
+- budget di performance del primo caricamento.
+
+Se Chromium non è in un percorso standard, impostare `CHROMIUM_PATH`. I risultati sono nel [`docs/quality-report.md`](docs/quality-report.md).
 
 ## Pubblicazione su GitHub Pages
 

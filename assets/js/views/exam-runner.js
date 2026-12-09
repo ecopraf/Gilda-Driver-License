@@ -112,7 +112,7 @@ function runner(active) {
         <span class="badge">Vero o falso</span>
       </div>
       <div class="quiz-q">${escapeHtml(question.question)}</div>
-      ${question.image ? `<img src="${escapeHtml(question.image)}" alt="Immagine della domanda" class="quiz-image">` : ''}
+      ${question.image ? `<img src="${escapeHtml(question.image)}" alt="Immagine della domanda" class="quiz-image" loading="lazy" decoding="async">` : ''}
       <div class="quiz-options">
         <button class="answer-btn ${given === true ? 'is-selected' : ''}" data-choice="true" type="button" aria-pressed="${given === true}">
           <span class="answer-btn__key">V</span> VERO

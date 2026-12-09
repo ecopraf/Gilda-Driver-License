@@ -29,7 +29,7 @@ function lessonCard(lesson) {
         <span>${icon('clock', 13)} ${lesson.minutes} min · ${lesson.level === 1 ? 'Base' : lesson.level === 2 ? 'Intermedia' : 'Avanzata'}</span>
         ${favorite ? `<span title="Nei preferiti">${icon('bookmark', 14)}</span>` : ''}
       </div>
-      ${status.id === 'started' ? `${progressBar(scroll / 100, { size: 'sm' })}<span class="tiny muted">Riprendi dal ${scroll}%</span>` : ''}
+      ${status.id === 'started' ? `${progressBar(scroll / 100, { size: 'sm', label: 'Avanzamento del modulo' })}<span class="tiny muted">Riprendi dal ${scroll}%</span>` : ''}
     </a>`;
 }
 

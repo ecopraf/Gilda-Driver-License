@@ -13,11 +13,12 @@ function field(value) {
 
 function signCard(sign, { selected = false, compareMode = false } = {}) {
   const action = compareMode ? 'seleziona per il confronto' : 'apri la scheda';
-  return `<button class="sign-card ${compareMode ? 'sign-card--selectable' : ''} ${selected ? 'is-selected' : ''}" type="button" data-sign="${sign.id}" aria-pressed="${selected}" aria-label="${escapeHtml(sign.name)}: ${action}">
+  return `<button class="sign-card ${compareMode ? 'sign-card--selectable' : ''} ${selected ? 'is-selected' : ''}" type="button" data-sign="${sign.id}" aria-pressed="${selected}">
     ${compareMode ? `<span class="sign-card__check">${selected ? icon('check', 13) : icon('plus', 13)}</span>` : ''}
-    <div class="sign-card__art">${signVisual(sign, { size: 96 })}</div>
+    <div class="sign-card__art" aria-hidden="true">${signVisual(sign, { size: 96 })}</div>
     <div class="sign-card__name">${escapeHtml(sign.name)}</div>
     <div class="sign-card__cat">${escapeHtml(signCategoryLabel(sign.category))}</div>
+    <span class="sr-only">${action}</span>
   </button>`;
 }
 
@@ -128,7 +129,7 @@ function openVisualQuiz() {
         <span class="eyebrow">${icon('eye', 14)} Segnale ${index + 1} di ${questions.length}</span>
         <span class="badge">${answered ? (isCorrect ? 'Corretto' : 'Da rivedere') : 'Scegli la risposta'}</span>
       </div>
-      ${progressBar((index + (answered ? 1 : 0)) / questions.length, { size: 'sm' })}
+      ${progressBar((index + (answered ? 1 : 0)) / questions.length, { size: 'sm', label: 'Avanzamento del quiz visivo' })}
       <div class="visual-quiz__art">${signVisual(question.sign, { size: 200, className: 'visual-quiz__img' })}</div>
       <h3>Quale segnale è questo?</h3>
       <div class="visual-quiz__options">
