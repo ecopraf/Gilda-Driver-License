@@ -66,6 +66,12 @@
       "html": "<p>Prima di entrare guarda <strong>dentro</strong> l’anello, non solo a sinistra. Dentro hai la precedenza se c’è il segnale di dare precedenza. Poi pensa all’uscita: <strong>freccia destra</strong> prima di lasciare l’anello.</p>"
     },
     {
+      "id": "s8b",
+      "kind": "key",
+      "title": "I segnali che annunciano l’incrocio",
+      "html": "<p>Prima di arrivare all’incrocio la strada può mostrare un triangolo di pericolo con l’intersezione a T, l’intersezione a Y, una confluenza o una rotatoria. Questi segnali <strong>annunciano</strong> la situazione, ma non decidono da soli chi passa: la precedenza è stabilita da STOP, dare precedenza, semaforo, agente o, in mancanza di segnali, dalla regola della precedenza a destra.</p><ul><li><strong>Intersezione a T</strong>: la strada finisce su un’altra; non si prosegue dritto.</li><li><strong>Intersezione a Y</strong>: la strada si biforca o due strade si uniscono.</li><li><strong>Confluenza</strong>: un’altra strada si immette; controlla il lato indicato e non ostacolare chi si inserisce.</li><li><strong>Rotatoria</strong>: rallenta e guarda dentro l’anello prima di entrare.</li></ul><p><a class=\"link-arrow\" href=\"#/ripassa?category=incroci\">Apri la raccolta Incroci e precedenze</a></p>"
+    },
+    {
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",

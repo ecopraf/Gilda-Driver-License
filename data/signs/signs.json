@@ -11,6 +11,10 @@
       "label": "Segnali di precedenza"
     },
     {
+      "id": "incroci",
+      "label": "Incroci e precedenze"
+    },
+    {
       "id": "divieto",
       "label": "Segnali di divieto"
     },
@@ -41,6 +45,10 @@
     {
       "id": "luminosi",
       "label": "Segnali luminosi"
+    },
+    {
+      "id": "spie",
+      "label": "Spie e simboli del cruscotto"
     }
   ],
   "signs": [
@@ -1746,6 +1754,696 @@
         "I veicoli passare con il rosso."
       ],
       "officialImage": "assets/images/official/157.png"
+    },
+    {
+      "code": null,
+      "keywords": [
+        "incrocio",
+        "intersezione",
+        "T",
+        "precedenza"
+      ],
+      "lesson": "L18",
+      "id": "intersezione-t",
+      "category": "incroci",
+      "name": "Intersezione a T",
+      "shape": "danger",
+      "symbol": "intersectionT",
+      "meaning": "Avvisa che la strada termina su un’altra strada, formando un incrocio a T.",
+      "behavior": "Rallenta, individua la strada con diritto di precedenza e regolati con la segnaletica o con la precedenza a destra.",
+      "limits": "Di norma il segnale è posto 150 m prima dell’incrocio fuori dai centri abitati.",
+      "example": "Arrivi su una strada che finisce contro una via più importante: non puoi proseguire dritto, devi svoltare a destra o a sinistra.",
+      "mistakes": [
+        "Pensare di avere sempre la precedenza perché si arriva dal tronco della T.",
+        "Entrare nell’incrocio senza controllare il traffico proveniente da entrambi i lati."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "incrocio",
+        "intersezione",
+        "Y",
+        "biforcazione"
+      ],
+      "lesson": "L18",
+      "id": "intersezione-y",
+      "category": "incroci",
+      "name": "Intersezione a Y",
+      "shape": "danger",
+      "symbol": "intersectionY",
+      "meaning": "Avvisa che la strada si biforca o che due strade si uniscono formando una Y.",
+      "behavior": "Rallenta e scegli con anticipo il ramo che devi prendere, controllando la segnaletica e gli altri veicoli.",
+      "limits": "Il segnale è di norma 150 m prima fuori dai centri abitati.",
+      "example": "Su una strada extraurbana la carreggiata si divide in due rami: quello di sinistra porta al centro abitato, quello di destra alla tangenziale.",
+      "mistakes": [
+        "Scegliere il ramo all’ultimo momento.",
+        "Cambiare corsia senza segnalare e senza controllare l’angolo cieco."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "confluenza",
+        "immissione",
+        "destra",
+        "incrocio"
+      ],
+      "lesson": "L18",
+      "id": "confluenza-destra",
+      "category": "incroci",
+      "name": "Confluenza da destra",
+      "shape": "danger",
+      "symbol": "mergeRight",
+      "meaning": "Avvisa che un’altra strada si immette nella tua dalla destra.",
+      "behavior": "Mantieni la corsia, controlla lo specchietto e regola la velocità per facilitare l’inserimento senza frenare bruscamente.",
+      "limits": "Di norma 150 m prima della confluenza fuori dai centri abitati.",
+      "example": "Sei in autostrada e una rampa di accelerazione si unisce da destra: chi si immette deve adeguare la velocità, ma tu non devi ostacolarlo.",
+      "mistakes": [
+        "Accelerare per chiudere lo spazio a chi si immette.",
+        "Spostarti a sinistra senza controllare chi arriva dietro."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "confluenza",
+        "immissione",
+        "sinistra",
+        "incrocio"
+      ],
+      "lesson": "L18",
+      "id": "confluenza-sinistra",
+      "category": "incroci",
+      "name": "Confluenza da sinistra",
+      "shape": "danger",
+      "symbol": "mergeLeft",
+      "meaning": "Avvisa che un’altra strada si immette nella tua dalla sinistra.",
+      "behavior": "Rallenta e controlla il lato sinistro: chi si immette deve dare precedenza, ma la prudenza resta necessaria.",
+      "limits": "Di norma 150 m prima della confluenza fuori dai centri abitati.",
+      "example": "Una strada secondaria si unisce alla tua da sinistra: chi esce deve fermarsi o attendere, ma tu riduci la velocità se lo spazio è stretto.",
+      "mistakes": [
+        "Dare per scontato che l’altro si fermi.",
+        "Sorpassare proprio nel punto di confluenza."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "rotatoria",
+        "rotonda",
+        "incrocio",
+        "preavviso"
+      ],
+      "lesson": "L18",
+      "id": "rotatoria-pericolo",
+      "category": "incroci",
+      "name": "Rotatoria (preavviso)",
+      "shape": "danger",
+      "symbol": "roundaboutWarning",
+      "meaning": "Avvisa che più avanti c’è una rotatoria.",
+      "behavior": "Rallenta, guarda dentro l’anello e preparati a dare precedenza a chi è già nella rotatoria, se segnalato.",
+      "limits": "Il segnale è posto prima della rotatoria; la distanza può essere indicata da un pannello.",
+      "example": "Vedi il triangolo con le frecce circolari: riduci la velocità e scegli la corsia in base all’uscita che devi prendere.",
+      "mistakes": [
+        "Entrare in rotatoria senza guardare chi è già dentro.",
+        "Fermarsi dentro l’anello per orientarsi."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "incrocio",
+        "quattro vie",
+        "precedenza",
+        "destra"
+      ],
+      "lesson": "L18",
+      "id": "intersezione-quattro",
+      "category": "incroci",
+      "name": "Incrocio a quattro vie",
+      "shape": "danger",
+      "symbol": "crossroad",
+      "meaning": "Avvisa un incrocio tra due strade, con possibilità di veicoli provenienti da più direzioni.",
+      "behavior": "Rallenta, controlla tutte le direzioni e applica la precedenza a destra se non ci sono segnali o semafori.",
+      "limits": "Di norma 150 m prima fuori dai centri abitati.",
+      "example": "Arrivi a un incrocio senza STOP: guardi a destra, poi a sinistra e davanti, e cedi il passo a chi viene da destra.",
+      "mistakes": [
+        "Guardare solo a sinistra.",
+        "Impegnare l’incrocio se dall’altra parte non c’è spazio."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "precedenza",
+        "senso unico alternato",
+        "strettoia",
+        "cantieri"
+      ],
+      "lesson": "L03",
+      "id": "precedenza-sensi-unici-alternati",
+      "category": "precedenza",
+      "name": "Precedenza nei sensi unici alternati",
+      "shape": "priority-alternating",
+      "symbol": "alternatingArrows",
+      "meaning": "Indica quale direzione ha la precedenza in un tratto stretto a senso unico alternato.",
+      "behavior": "Se la freccia a te favorevole è quella chiara, passa; se è rossa, attendi che il traffico opposto abbia liberato il tratto.",
+      "limits": "Vale per il tratto stretto indicato; può essere temporaneo o permanente.",
+      "example": "In un cantiere con una sola corsia, il semaforo o il segnale stabilisce chi passa prima: non entrare se il tratto è occupato.",
+      "mistakes": [
+        "Entrare nel tratto stretto senza guardare il segnale.",
+        "Pensare che la freccia rossa sia solo un consiglio."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "fine",
+        "dare precedenza",
+        "precedenza",
+        "incrocio"
+      ],
+      "lesson": "L03",
+      "id": "fine-dare-precedenza",
+      "category": "precedenza",
+      "name": "Fine del dare precedenza",
+      "shape": "giveway-end",
+      "symbol": "none",
+      "meaning": "Indica la fine del tratto in cui dovevi dare precedenza.",
+      "behavior": "Da quel punto valgono le regole generali o la segnaletica successiva; resta comunque prudente.",
+      "limits": "Il segnale vale dal punto in cui è posto.",
+      "example": "Dopo una serie di incroci con dare precedenza, il segnale barrato ti avvisa che non devi più cedere il passo a ogni incrocio.",
+      "mistakes": [
+        "Pensare che il segnale dia automaticamente la precedenza.",
+        "Ignorare i segnali successivi."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia olio",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-olio",
+      "category": "spie",
+      "name": "Spia pressione olio motore",
+      "shape": "warning-light",
+      "symbol": "oilCan",
+      "lightColor": "#ef4444",
+      "meaning": "La spia rossa dell’olio segnala che la pressione dell’olio motore è insufficiente.",
+      "behavior": "Fermati appena è sicuro, spegni il motore e controlla il livello. Se la spia resta accesa, non ripartire: rischi di danneggiare il motore.",
+      "limits": "Rossa: fermarsi subito. Non basta aggiungere olio se la pressione non risale.",
+      "example": "La spia si accende in curva o in salita e il motore perde potenza: accosta e spegni.",
+      "mistakes": [
+        "Pensare che indichi solo il livello e non la pressione.",
+        "Continuare a guidare perché l’auto cammina ancora."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia batteria",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-batteria",
+      "category": "spie",
+      "name": "Spia batteria e alternatore",
+      "shape": "warning-light",
+      "symbol": "battery",
+      "lightColor": "#ef4444",
+      "meaning": "Segnala che la batteria non viene caricata correttamente dall’alternatore.",
+      "behavior": "Spegni i dispositivi non indispensabili e raggiungi un’officina. Se la spia resta accesa, la batteria si scaricherà.",
+      "limits": "Rossa: guasto all’impianto di ricarica.",
+      "example": "La spia si accende dopo l’avviamento e le luci si indeboliscono: evita di spegnere e riaccendere il motore.",
+      "mistakes": [
+        "Credere che sia sempre la batteria scarica.",
+        "Fermarsi in mezzo alla strada senza segnalare il veicolo."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia freno",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-freno",
+      "category": "spie",
+      "name": "Spia impianto frenante",
+      "shape": "warning-light",
+      "symbol": "brake",
+      "lightColor": "#ef4444",
+      "meaning": "Segnala il freno di stazionamento inserito o un’anomalia dell’impianto frenante.",
+      "behavior": "Controlla il freno a mano. Se la spia resta accesa con il freno rilasciato, fermati e fai controllare l’impianto.",
+      "limits": "Rossa: può indicare un guasto ai freni o il livello del liquido insufficiente.",
+      "example": "La spia resta accesa dopo aver abbassato il freno a mano: non continuare come se nulla fosse.",
+      "mistakes": [
+        "Confonderla con la spia dell’ABS.",
+        "Ignorarla perché i freni sembrano funzionare."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia ABS",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-abs",
+      "category": "spie",
+      "name": "Spia ABS",
+      "shape": "warning-light",
+      "symbol": "abs",
+      "lightColor": "#f59e0b",
+      "meaning": "Segnala un’anomalia del sistema antibloccaggio delle ruote.",
+      "behavior": "I freni normali restano disponibili, ma le ruote possono bloccarsi in frenata. Guida con prudenza e vai in officina.",
+      "limits": "Gialla: guasto ABS; non è un guasto totale dei freni.",
+      "example": "La spia si accende dopo una frenata brusca e resta accesa: evita le frenate violente e fai diagnosticare il sistema.",
+      "mistakes": [
+        "Pensare che i freni non funzionino più.",
+        "Fare una frenata di emergenza per “testare” il sistema."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia airbag",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-airbag",
+      "category": "spie",
+      "name": "Spia airbag",
+      "shape": "warning-light",
+      "symbol": "airbag",
+      "lightColor": "#ef4444",
+      "meaning": "Segnala un’anomalia al sistema airbag o ai pretensionatori delle cinture.",
+      "behavior": "Fai controllare il sistema in officina: in caso di urto gli airbag potrebbero non attivarsi.",
+      "limits": "Rossa: sicurezza passiva compromessa.",
+      "example": "La spia resta accesa dopo l’avviamento: evita di trasportare bambini sul sedile anteriore finché non è riparata.",
+      "mistakes": [
+        "Pensare che riguardi solo l’airbag del conducente.",
+        "Disattivare l’airbag senza seguire le istruzioni del veicolo."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia motore",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-motore",
+      "category": "spie",
+      "name": "Spia controllo motore",
+      "shape": "warning-light",
+      "symbol": "engine",
+      "lightColor": "#f59e0b",
+      "meaning": "Segnala un’anomalia nella gestione elettronica del motore o delle emissioni.",
+      "behavior": "Riduci il carico e raggiungi un’officina. Se la spia lampeggia, fermati: potrebbe esserci un guasto grave.",
+      "limits": "Gialla fissa: controllo; gialla lampeggiante: fermarsi.",
+      "example": "La spia si accende dopo un rifornimento: controlla il tappo del carburante e il libretto.",
+      "mistakes": [
+        "Continuare a guidare con la spia lampeggiante.",
+        "Credere che indichi sempre il livello dell’olio."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia temperatura",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-temperatura",
+      "category": "spie",
+      "name": "Spia temperatura liquido raffreddamento",
+      "shape": "warning-light",
+      "symbol": "thermometer",
+      "lightColor": "#ef4444",
+      "meaning": "Segnala che il motore si sta surriscaldando.",
+      "behavior": "Fermati in sicurezza, spegni il motore e lascia raffreddare. Non aprire il tappo del radiatore a caldo.",
+      "limits": "Rossa: surriscaldamento; non continuare.",
+      "example": "In coda la spia sale verso il rosso: accosta, spegni e attendi che il motore si raffreddi.",
+      "mistakes": [
+        "Aprire il tappo del radiatore con il motore caldo.",
+        "Continuare a guidare per arrivare a casa."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia carburante",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-carburante",
+      "category": "spie",
+      "name": "Spia riserva carburante",
+      "shape": "warning-light",
+      "symbol": "fuel",
+      "lightColor": "#f59e0b",
+      "meaning": "Indica che il carburante sta per finire.",
+      "behavior": "Rifornisci al più presto; evita di svuotare completamente il serbatoio, soprattutto nei diesel.",
+      "limits": "Gialla: riserva.",
+      "example": "La spia si accende e l’autonomia residua è di pochi chilometri: cerca un distributore senza deviazioni inutili.",
+      "mistakes": [
+        "Pensare che l’auto possa percorrere ancora molti chilometri.",
+        "Continuare a guidare finché il motore si spegne."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia gomme",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-gomme",
+      "category": "spie",
+      "name": "Spia pressione pneumatici",
+      "shape": "warning-light",
+      "symbol": "tire",
+      "lightColor": "#f59e0b",
+      "meaning": "Segnala che uno o più pneumatici hanno una pressione non corretta o che il sistema non funziona.",
+      "behavior": "Controlla la pressione a freddo e ripristina i valori indicati. Se la spia lampeggia, fai controllare il sensore.",
+      "limits": "Gialla: pressione o sensore; non è un guasto dei freni.",
+      "example": "La spia si accende dopo una variazione di temperatura: controlla le gomme alla prima occasione.",
+      "mistakes": [
+        "Ignorare la spia perché le gomme sembrano gonfie.",
+        "Gonfiare gli pneumatici a caldo senza rispettare i valori."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia cinture",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-cinture",
+      "category": "spie",
+      "name": "Spia cinture di sicurezza",
+      "shape": "warning-light",
+      "symbol": "seatbelt",
+      "lightColor": "#ef4444",
+      "meaning": "Ricorda di allacciare la cintura al posto del conducente o del passeggero.",
+      "behavior": "Allaccia la cintura e controlla che i passeggeri abbiano fatto lo stesso.",
+      "limits": "Rossa: sicurezza passiva; può essere accompagnata da un segnale acustico.",
+      "example": "La spia resta accesa perché lo zaino sul sedile viene rilevato come passeggero: sposta il carico.",
+      "mistakes": [
+        "Allacciare la cintura dietro la schiena per spegnere la spia.",
+        "Pensare che la cintura serva solo in autostrada."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia porte",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-porte",
+      "category": "spie",
+      "name": "Spia portiere aperte",
+      "shape": "warning-light",
+      "symbol": "door",
+      "lightColor": "#ef4444",
+      "meaning": "Segnala che una portiera, il cofano o il portellone non è chiuso correttamente.",
+      "behavior": "Fermati e chiudi il portellone o la portiera prima di ripartire.",
+      "limits": "Rossa: apertura o chiusura non corretta.",
+      "example": "La spia si accende dopo aver caricato la spesa nel bagagliaio: il portellone non è ben chiuso.",
+      "mistakes": [
+        "Ripartire con il portellone solo appoggiato.",
+        "Pensare che la spia riguardi solo le portiere laterali."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia abbaglianti",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-abbaglianti",
+      "category": "spie",
+      "name": "Spia abbaglianti",
+      "shape": "warning-light",
+      "symbol": "highBeam",
+      "lightColor": "#3b82f6",
+      "meaning": "Indica che gli abbaglianti sono accesi.",
+      "behavior": "Usali solo su strade buie e libere; spegnili quando incroci un veicolo o segui qualcuno.",
+      "limits": "Blu: abbaglianti accesi.",
+      "example": "La spia blu resta accesa dopo un sorpasso: spegni gli abbaglianti per non abbagliare chi segue.",
+      "mistakes": [
+        "Dimenticare gli abbaglianti accesi.",
+        "Usarli con la nebbia: la luce riflette e peggiora la visibilità."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia anabbaglianti",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-anabbaglianti",
+      "category": "spie",
+      "name": "Spia anabbaglianti",
+      "shape": "warning-light",
+      "symbol": "lowBeam",
+      "lightColor": "#22c55e",
+      "meaning": "Indica che gli anabbaglianti sono accesi.",
+      "behavior": "È la luce corretta per la guida notturna e con scarsa visibilità; non abbaglia gli altri.",
+      "limits": "Verde: anabbaglianti accesi.",
+      "example": "Di notte la spia verde conferma che le luci anabbaglianti sono in funzione.",
+      "mistakes": [
+        "Pensare che la spia verde indichi gli abbaglianti.",
+        "Circolare di notte con le sole luci di posizione."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia fendinebbia",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-fendinebbia",
+      "category": "spie",
+      "name": "Spia fendinebbia",
+      "shape": "warning-light",
+      "symbol": "fogLight",
+      "lightColor": "#22c55e",
+      "meaning": "Indica che i fendinebbia sono accesi.",
+      "behavior": "Usali con nebbia, neve o pioggia intensa. Il retronebbia va usato solo con visibilità inferiore a 50 m.",
+      "limits": "Verde o ambra: fendinebbia accesi.",
+      "example": "Con nebbia fitta accendi gli anteriori; il posteriore solo se la visibilità scende sotto i 50 metri.",
+      "mistakes": [
+        "Tenere accesi i retronebbia con pioggia normale.",
+        "Usare i fendinebbia come luci diurne."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia frecce",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-frecce",
+      "category": "spie",
+      "name": "Spia indicatori di direzione",
+      "shape": "warning-light",
+      "symbol": "turnSignal",
+      "lightColor": "#22c55e",
+      "meaning": "Indica che le frecce sono attive.",
+      "behavior": "Controlla che il lampeggio sia regolare; se lampeggia più velocemente, una lampadina potrebbe essere guasta.",
+      "limits": "Verde: frecce attive; lampeggio rapido = controllo.",
+      "example": "Dopo una svolta la spia continua a lampeggiare: le frecce non si sono disinserite.",
+      "mistakes": [
+        "Dimenticare la freccia accesa dopo la manovra.",
+        "Ignorare il lampeggio rapido."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia candelette",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-candelette",
+      "category": "spie",
+      "name": "Spia candelette (diesel)",
+      "shape": "warning-light",
+      "symbol": "glowPlug",
+      "lightColor": "#f59e0b",
+      "meaning": "Indica che le candelette di preriscaldamento sono in funzione o che c’è un guasto.",
+      "behavior": "Attendi che la spia si spenga prima di avviare il motore. Se resta accesa, fai controllare il sistema.",
+      "limits": "Gialla: preriscaldamento o guasto.",
+      "example": "Con il freddo la spia resta accesa qualche secondo: aspetta prima di girare la chiave.",
+      "mistakes": [
+        "Avviare subito il diesel ignorando la spia.",
+        "Pensare che sia la spia del filtro dell’olio."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia filtro antiparticolato",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-filtro",
+      "category": "spie",
+      "name": "Spia filtro antiparticolato",
+      "shape": "warning-light",
+      "symbol": "dpf",
+      "lightColor": "#f59e0b",
+      "meaning": "Segnala che il filtro antiparticolato è parzialmente intasato o che è in corso la rigenerazione.",
+      "behavior": "Percorri un tratto a velocità moderata e costante per favorire la rigenerazione. Se la spia resta accesa, vai in officina.",
+      "limits": "Gialla: rigenerazione o intasamento.",
+      "example": "Dopo molti tragitti brevi la spia si accende: fai un tratto extraurbano a velocità costante, senza fermarti subito.",
+      "mistakes": [
+        "Spegnere il motore durante la rigenerazione.",
+        "Continuare a fare solo tragitti urbani brevi."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia servosterzo",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-servosterzo",
+      "category": "spie",
+      "name": "Spia servosterzo",
+      "shape": "warning-light",
+      "symbol": "steering",
+      "lightColor": "#ef4444",
+      "meaning": "Segnala un’anomalia del servosterzo elettrico o idraulico.",
+      "behavior": "Lo sterzo può diventare più pesante: fermati e fai controllare il sistema.",
+      "limits": "Rossa: sterzo più duro; non sottovalutare.",
+      "example": "La spia si accende e lo sterzo diventa pesante in manovra: evita di proseguire su strada.",
+      "mistakes": [
+        "Pensare che sia solo un problema di comfort.",
+        "Continuare a guidare con lo sterzo molto duro."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia ESP",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-esp",
+      "category": "spie",
+      "name": "Spia controllo stabilità",
+      "shape": "warning-light",
+      "symbol": "esp",
+      "lightColor": "#f59e0b",
+      "meaning": "Indica che il controllo elettronico di stabilità è intervenuto o che c’è un guasto.",
+      "behavior": "Se lampeggia, il sistema sta correggendo la traiettoria: riduci la velocità. Se resta accesa, fai controllare il sistema.",
+      "limits": "Gialla: intervento o guasto.",
+      "example": "Su fondo scivoloso la spia lampeggia: il sistema sta aiutando a mantenere la traiettoria.",
+      "mistakes": [
+        "Pensare che l’ESP permetta di guidare più veloce.",
+        "Ignorare la spia fissa."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia lavacristalli",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-lavacristalli",
+      "category": "spie",
+      "name": "Spia liquido lavacristalli",
+      "shape": "warning-light",
+      "symbol": "washer",
+      "lightColor": "#f59e0b",
+      "meaning": "Indica che il liquido lavacristalli è insufficiente.",
+      "behavior": "Rabbocca il liquido per mantenere la visibilità; non è un guasto grave, ma non va trascurato.",
+      "limits": "Gialla: livello basso.",
+      "example": "Con il parabrezza sporco la spia ti ricorda di rabboccare il lavacristalli.",
+      "mistakes": [
+        "Usare solo acqua in inverno, con rischio di gelo.",
+        "Ignorare la scarsa visibilità."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia retronebbia",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-retronebbia",
+      "category": "spie",
+      "name": "Spia retronebbia",
+      "shape": "warning-light",
+      "symbol": "rearFog",
+      "lightColor": "#f59e0b",
+      "meaning": "Indica che il fendinebbia posteriore è acceso.",
+      "behavior": "Usalo solo quando la visibilità è inferiore a 50 metri; altrimenti abbaglia chi segue.",
+      "limits": "Ambra: retronebbia acceso.",
+      "example": "Con nebbia fitta la spia ambra conferma il retronebbia acceso; spegnilo appena la visibilità migliora.",
+      "mistakes": [
+        "Lasciarlo acceso con pioggia normale.",
+        "Confonderlo con gli abbaglianti."
+      ]
+    },
+    {
+      "code": null,
+      "keywords": [
+        "Spia posizioni",
+        "spia",
+        "cruscotto"
+      ],
+      "lesson": "L20",
+      "id": "spia-posizioni",
+      "category": "spie",
+      "name": "Spia luci di posizione",
+      "shape": "warning-light",
+      "symbol": "sideLight",
+      "lightColor": "#22c55e",
+      "meaning": "Indica che le luci di posizione sono accese.",
+      "behavior": "Le luci di posizione rendono visibile il veicolo ma non bastano per guidare di notte: usa gli anabbaglianti.",
+      "limits": "Verde: posizioni accese.",
+      "example": "Al crepuscolo accendi le posizioni, poi passa agli anabbaglianti quando la luce cala.",
+      "mistakes": [
+        "Circolare di notte con le sole posizioni.",
+        "Dimenticare le luci accese dopo la sosta."
+      ]
     }
   ]
 }

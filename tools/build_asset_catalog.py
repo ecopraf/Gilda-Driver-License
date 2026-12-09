@@ -39,7 +39,7 @@ def sign_asset(sign: dict, commons_map: dict) -> dict:
         "figureNumber": sign.get("code"),
         "acquiredAt": TODAY,
     }
-    if image and image.startswith("/assets/images/signs/"):
+    if image and image.startswith("assets/images/signs/"):
         sid = sign["id"]
         if sid in COMMONS_SPEED:
             file_name, author = COMMONS_SPEED[sid]
@@ -100,7 +100,7 @@ def sign_asset(sign: dict, commons_map: dict) -> dict:
             "license": entry["license"],
             "author": entry["author"],
             "sourceUrl": entry["sourceUrl"],
-            "used": bool(image and image.startswith("/assets/images/signs/")),
+            "used": bool(image and image.startswith("assets/images/signs/")),
         }
     return base
 
@@ -121,7 +121,7 @@ def diagram_assets() -> list[dict]:
             "id": f"diagram-{path.stem}",
             "name": path.stem.replace("-", " ").title(),
             "category": "schema-didattico",
-            "path": f"/assets/images/diagrams/{path.name}",
+            "path": f"assets/images/diagrams/{path.name}",
             "source": "Illustrazione originale Gilda Drive License",
             "author": "Gilda Drive License",
             "license": "CC0 1.0",
@@ -148,7 +148,7 @@ def question_assets(official: dict) -> list[dict]:
             "id": "figure-" + file_name.removeprefix("row-").removesuffix(".jpg"),
             "name": f"Figura del quesito ({len(ids)} domande)",
             "category": "figura-quesito",
-            "path": image,
+            "path": image.lstrip("/"),
             "source": "Listato ministeriale A/B — DomandeB.pdf; figure dichiarate di pubblico dominio dal committente",
             "author": "Ministero delle Infrastrutture e dei Trasporti (fonte); dichiarazione di pubblico dominio del committente",
             "license": "Public domain",
@@ -234,7 +234,7 @@ def main() -> None:
         ],
         "questionFigures": {
             "enabled": True,
-            "directory": "/assets/images/official",
+            "directory": "assets/images/official",
             "uniqueImages": len(figures),
             "associations": sum(item["questionCount"] for item in figures),
             "rightsStatus": "public-domain",

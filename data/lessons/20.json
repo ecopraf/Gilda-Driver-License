@@ -66,6 +66,12 @@
       "html": "<p>Fuori città, di giorno e di notte: luci accese. Di giorno bastano le luci diurne, se l’auto le ha; di notte e in galleria servono gli anabbaglianti. Con pioggia, nebbia o neve: anabbaglianti. Abbaglianti solo se non c’è nessuno davanti o di fronte. Fendinebbia posteriore solo sotto i 50 m.</p>"
     },
     {
+      "id": "s8b",
+      "kind": "key",
+      "title": "Le spie del cruscotto",
+      "html": "<p>Le spie non sono tutte uguali. Il <strong>colore</strong> dice quanto è urgente intervenire:</p><ul><li><strong>Rosso</strong>: pericolo o guasto grave. Fermati in sicurezza e controlla il libretto del veicolo.</li><li><strong>Giallo o ambra</strong>: avviso o anomalia da controllare al più presto.</li><li><strong>Verde o blu</strong>: una funzione è attiva, per esempio le luci o le frecce.</li></ul><p>Le più importanti da riconoscere sono olio, batteria, freni, ABS, airbag, motore, temperatura, pressione gomme, cinture e portiere. Una spia rossa non si ignora e non si spegne “per finta”: se resta accesa dopo il controllo, bisogna fermarsi e chiedere assistenza.</p><p><a class=\"link-arrow\" href=\"#/ripassa?category=spie\">Apri la raccolta delle spie</a></p>"
+    },
+    {
       "id": "s8",
       "kind": "summary",
       "title": "In sintesi",
