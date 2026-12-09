@@ -1,4 +1,5 @@
 import { sample, shuffle, weightedSample } from './rng.js';
+import { dueQuestionIds } from './srs.js';
 
 export const QUIZ_MODES = {
   rapido: { id: 'rapido', label: 'Quiz rapido', count: 5, description: '5 domande per scaldare la memoria.' },
@@ -10,6 +11,7 @@ export const QUIZ_MODES = {
   nuove: { id: 'nuove', label: 'Domande mai viste', count: 10, description: 'Esplora le domande che non hai ancora affrontato.' },
   adattivo: { id: 'adattivo', label: 'Allenamento adattivo', count: 10, description: 'Il sistema sceglie le domande più utili per te.' },
   segnalibri: { id: 'segnalibri', label: 'Domande salvate', count: 10, description: 'Le domande che hai messo da parte.' },
+  programmato: { id: 'programmato', label: 'Ripasso programmato', count: 10, description: 'Le domande che il piano di memoria ha programmato per oggi.' },
   ripasso: { id: 'ripasso', label: 'Ripasso mirato', count: 0, description: 'Ripeti solo le domande di una sessione.' }
 };
 
@@ -40,6 +42,9 @@ export function availableFor(bank, state, mode = 'rapido', topic = null) {
       return pool.filter((q) => !state.questionStats[q.id]?.seen).length;
     case 'segnalibri':
       return pool.filter((q) => state.questionStats[q.id]?.flagged).length;
+    case 'programmato':
+      const available = new Set(pool.map((q) => q.id));
+      return dueQuestionIds(state).filter((id) => available.has(id)).length;
     default:
       return pool.length;
   }
@@ -83,6 +88,14 @@ export function buildQuiz(bank, { mode = 'rapido', topic = null, state, count, r
     }
     case 'segnalibri': {
       questions = sample(pool.filter((q) => state.questionStats[q.id]?.flagged), target, rng);
+      break;
+    }
+    case 'programmato': {
+      const byId = new Map(pool.map((q) => [q.id, q]));
+      questions = dueQuestionIds(state)
+        .map((id) => byId.get(id))
+        .filter(Boolean)
+        .slice(0, target);
       break;
     }
     case 'adattivo': {

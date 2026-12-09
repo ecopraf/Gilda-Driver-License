@@ -1,4 +1,5 @@
 import { clamp } from './format.js';
+import { normalizeSrs } from './srs.js';
 
 export const APP_ID = 'gilda-drive-license';
 export const STATE_VERSION = 1;
@@ -45,15 +46,24 @@ function sanitizeLesson(value) {
   };
 }
 
-function sanitizeQuestionStat(value) {
+function sanitizeQuestionStat(value, now) {
   const entry = asObject(value);
+  const seen = Math.round(asNumber(entry.seen));
+  const correct = Math.round(asNumber(entry.correct));
+  const wrong = Math.round(asNumber(entry.wrong));
+  const lastSeen = asString(entry.lastSeen) || null;
+  const lastCorrect = typeof entry.lastCorrect === 'boolean' ? entry.lastCorrect : null;
   return {
-    seen: Math.round(asNumber(entry.seen)),
-    correct: Math.round(asNumber(entry.correct)),
-    wrong: Math.round(asNumber(entry.wrong)),
-    lastCorrect: typeof entry.lastCorrect === 'boolean' ? entry.lastCorrect : null,
-    lastSeen: asString(entry.lastSeen) || null,
-    flagged: asBool(entry.flagged)
+    seen,
+    correct,
+    wrong,
+    lastCorrect,
+    lastSeen,
+    flagged: asBool(entry.flagged),
+    srs: normalizeSrs(entry.srs, {
+      now,
+      fallback: seen > 0 ? { seen, correct, wrong, lastSeen, lastCorrect } : null
+    })
   };
 }
 
@@ -95,7 +105,7 @@ export function normalizeState(raw, now = Date.now()) {
 
   const questionStats = {};
   for (const [id, value] of Object.entries(asObject(data.questionStats))) {
-    if (id) questionStats[id] = sanitizeQuestionStat(value);
+    if (id) questionStats[id] = sanitizeQuestionStat(value, now);
   }
 
   const topicStats = {};

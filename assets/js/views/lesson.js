@@ -7,6 +7,7 @@ import { signVisual } from '../sign-visual.js';
 import { openSign } from './signs.js';
 import { formatDate } from '../core/date.js';
 import { clamp } from '../core/format.js';
+import { reviewLabel } from '../core/srs.js';
 
 const EXTRA_LESSON_SIGNS = {
   L01: ['autostrada', 'una-direzione', 'strada-senza-uscita'],
@@ -78,6 +79,13 @@ function mountMiniQuiz(container, questions, lesson) {
   let answered = false;
   const answers = new Map();
   let finished = false;
+  let questionStartedAt = Date.now();
+
+  function scheduleNote(question) {
+    const srs = store.state.questionStats[question.id]?.srs;
+    if (!srs) return '';
+    return `<div class="feedback__schedule">${icon('clock', 14)} Prossima revisione: <strong>${escapeHtml(reviewLabel(srs))}</strong></div>`;
+  }
 
   function draw() {
     if (finished) {
@@ -137,6 +145,7 @@ function mountMiniQuiz(container, questions, lesson) {
           <div class="feedback__head">${icon(correct ? 'check' : 'x', 18)} ${correct ? 'Risposta corretta' : 'Risposta sbagliata'}</div>
           <div class="feedback__answer">La risposta giusta è <strong>${question.answer ? 'VERO' : 'FALSO'}</strong>.</div>
           ${answerExplanation(question)}
+          ${scheduleNote(question)}
           ${question.whyWrong ? `<div class="feedback__why"><strong>Perché l’altra risposta non va bene:</strong> ${escapeHtml(question.whyWrong)}</div>` : ''}
           ${reviewLessonLink(question)}
         </div>
@@ -150,10 +159,12 @@ function mountMiniQuiz(container, questions, lesson) {
     if (choice && !answered) {
       const question = questions[index];
       const value = choice.dataset.choice === 'true';
+      const responseMs = Math.max(0, Date.now() - questionStartedAt);
       answers.set(question.id, value);
       answered = true;
-      answerQuestion(question, value === question.answer);
+      answerQuestion(question, value === question.answer, { responseMs });
       draw();
+      questionStartedAt = Date.now();
       return;
     }
     if (event.target.closest('[data-next]')) {
@@ -163,6 +174,7 @@ function mountMiniQuiz(container, questions, lesson) {
         answered = answers.has(questions[index].id);
       }
       draw();
+      questionStartedAt = Date.now();
       return;
     }
     if (event.target.closest('[data-restart]')) {
@@ -171,6 +183,7 @@ function mountMiniQuiz(container, questions, lesson) {
       finished = false;
       answers.clear();
       draw();
+      questionStartedAt = Date.now();
     }
   });
 

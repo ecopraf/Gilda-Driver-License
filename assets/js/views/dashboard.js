@@ -7,6 +7,7 @@ import {
   dailyProgress, weakTopics, recommendedLesson, studyPlan, weeklyActivity, examStats, bestExam
 } from '../core/stats.js';
 import { dayKey, formatDate, weekdayShort } from '../core/date.js';
+import { dueCount, nextDueAt, reviewLabel } from '../core/srs.js';
 import { formatElapsed, pct } from '../core/format.js';
 
 function greeting() {
@@ -58,6 +59,8 @@ export async function render() {
   const lastExam = [...state.sessions].reverse().find((session) => session.type === 'exam');
   const quizCount = state.sessions.filter((session) => session.type === 'quiz').length;
   const week = weeklyActivity(state, 7);
+  const due = dueCount(state);
+  const nextDue = nextDueAt(state);
   const info = data.sourceCounts;
 
   const stats = `
@@ -73,7 +76,7 @@ export async function render() {
       <div class="card__head">
         <div>
           <div class="card__title">Il piano di oggi</div>
-          <div class="card__sub">Tre passi scelti in base ai tuoi risultati</div>
+          <div class="card__sub">${plan.length} passi scelti in base ai tuoi risultati</div>
         </div>
         <span class="badge badge--primary">${escapeHtml(level.short)}</span>
       </div>
@@ -154,6 +157,34 @@ export async function render() {
       </a>
     </div>` : '';
 
+  const srsCard = `
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <div class="card__title">Ripasso programmato</div>
+          <div class="card__sub">La memoria si allena a intervalli</div>
+        </div>
+        ${icon('clock', 20)}
+      </div>
+      <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div class="stat__icon ${due ? 'stat__icon--warn' : 'stat__icon--success'}">${icon(due ? 'clock' : 'check', 20)}</div>
+        <div style="flex:1;min-width:180px">
+          <div class="small" style="font-weight:800">${due ? `${due} ${due === 1 ? 'domanda da rivedere' : 'domande da rivedere'} oggi` : 'Nessuna revisione in scadenza'}</div>
+          <p class="tiny muted" style="margin:4px 0 0">${due
+            ? 'Sono le domande che stai per dimenticare: ripassale ora, mentre il ricordo è ancora fresco.'
+            : nextDue
+              ? `La prossima revisione è ${reviewLabel({ dueAt: nextDue })}. Intanto puoi consolidare con un quiz.`
+              : 'Rispondi a qualche domanda: il piano di memoria costruirà le tue revisioni.'}</p>
+        </div>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">
+        ${due
+          ? `<a class="btn btn--primary" href="#/quiz/avvia/programmato">${icon('play', 16)} Ripassa ora</a>`
+          : `<a class="btn btn--primary" href="#/allenati">${icon('target', 16)} Allenati</a>`}
+        <a class="btn btn--ghost" href="#/progressi">Vedi il piano</a>
+      </div>
+    </div>`;
+
   const examCard = `
     <div class="card">
       <div class="card__head">
@@ -188,6 +219,7 @@ export async function render() {
           <div class="row" style="gap:10px;flex-wrap:wrap">
             ${rec ? `<a class="btn btn--primary" href="#/lezione/${rec.lesson.id}">${icon('play', 17)} Continua: ${escapeHtml(rec.lesson.title.length > 32 ? rec.lesson.title.slice(0, 30) + '…' : rec.lesson.title)}</a>` : ''}
             <a class="btn btn--ghost" href="#/allenati">${icon('target', 17)} Allenati</a>
+            ${due ? `<span class="badge badge--warn">${icon('clock', 12)} ${due} da ripassare</span>` : ''}
           </div>
         </div>
         <div class="hero__ring">
@@ -206,6 +238,7 @@ export async function render() {
       <div class="grid grid--2" style="align-items:start">
         ${topicsCard}
         <div class="stack">
+          ${srsCard}
           ${continueCard}
           ${examCard}
         </div>
@@ -229,7 +262,7 @@ export async function render() {
   return {
     node,
     title: 'Dashboard',
-    subtitle: `${level.name} · ${done}/${data.lessons.length} moduli`,
+    subtitle: `${level.name} · ${done}/${data.lessons.length} moduli · ${due} da ripassare`,
     cleanup: null
   };
 }

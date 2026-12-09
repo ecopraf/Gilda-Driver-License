@@ -89,6 +89,8 @@
 .feedback p{font-size:.88rem;color:var(--text-soft)}
 .feedback__answer{font-size:.84rem;font-weight:750;margin:8px 0}
 .feedback__why{font-size:.82rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.feedback__schedule{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--text-soft);margin-top:8px}
+.feedback__schedule strong{color:var(--text)}
 .answer-note{border-left:3px solid var(--accent);background:var(--surface-2);border-radius:10px;padding:10px 12px;margin-top:10px}
 .answer-note__title{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
 .answer-note p{font-size:.82rem;color:var(--muted);margin:6px 0 0}

@@ -7,6 +7,7 @@ import { topicBreakdown, overallAccuracy, levelInfo, weakTopics } from '../core/
 import { pct } from '../core/format.js';
 
 const MODE_CARDS = [
+  { mode: 'programmato', icon: 'clock', label: 'Ripasso programmato', detail: 'Le revisioni di oggi', tone: 'warn' },
   { mode: 'rapido', icon: 'play', label: 'Quiz rapido', detail: '5 domande', tone: '' },
   { mode: 'standard', icon: 'target', label: 'Quiz da 10', detail: 'Misto su tutto il programma', tone: 'accent' },
   { mode: 'lungo', icon: 'layers', label: 'Quiz da 20', detail: 'Sessione più lunga', tone: '' },
@@ -26,11 +27,26 @@ export async function render() {
   const mistakes = availableFor(data.questions, state, 'errori');
   const unseen = availableFor(data.questions, state, 'nuove');
   const flagged = availableFor(data.questions, state, 'segnalibri');
-  const counts = { errori: mistakes, nuove: unseen, segnalibri: flagged };
+  const due = availableFor(data.questions, state, 'programmato');
+  const counts = { programmato: due, errori: mistakes, nuove: unseen, segnalibri: flagged };
   const activeTopics = topics.filter((topic) => topic.seen > 0).length;
   const smartTopic = weak[0] || topics.find((topic) => !topic.seen) || topics[0];
 
-  const smartCard = mistakes > 0 ? `
+  const smartCard = due > 0 ? `
+    <div class="card" style="background:linear-gradient(135deg,var(--warn-soft),transparent);border-color:color-mix(in srgb,var(--warn) 25%,var(--line))">
+      <div class="row" style="gap:14px;align-items:flex-start;flex-wrap:wrap">
+        <div class="stat__icon stat__icon--warn">${icon('clock', 20)}</div>
+        <div style="flex:1;min-width:220px">
+          <div class="card__title">Ripasso programmato</div>
+          <p class="small muted" style="margin:4px 0 10px">Hai ${due} ${due === 1 ? 'domanda in scadenza' : 'domande in scadenza'} oggi. Il piano di memoria te le ripropone nel momento in cui rischi di dimenticarle.</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <a class="btn btn--primary" href="#/quiz/avvia/programmato">${icon('play', 16)} Ripassa ora</a>
+            ${mistakes ? `<a class="btn btn--ghost" href="#/quiz/avvia/errori">${icon('refresh', 16)} Ripassa gli errori</a>` : ''}
+          </div>
+        </div>
+        <div class="badge badge--warn" style="align-self:center">${due} in scadenza</div>
+      </div>
+    </div>` : mistakes > 0 ? `
     <div class="card" style="background:linear-gradient(135deg,var(--primary-soft),transparent);border-color:color-mix(in srgb,var(--primary) 25%,var(--line))">
       <div class="row" style="gap:14px;align-items:flex-start;flex-wrap:wrap">
         <div class="stat__icon">${icon('refresh', 20)}</div>
@@ -61,13 +77,13 @@ export async function render() {
 
   const modeCards = MODE_CARDS.map((card) => {
     const available = counts[card.mode] ?? availableFor(data.questions, state, card.mode);
-    const disabled = (card.mode === 'errori' && mistakes === 0) || (card.mode === 'nuove' && unseen === 0) || (card.mode === 'segnalibri' && flagged === 0);
+    const disabled = (card.mode === 'programmato' && due === 0) || (card.mode === 'errori' && mistakes === 0) || (card.mode === 'nuove' && unseen === 0) || (card.mode === 'segnalibri' && flagged === 0);
     return `
       <a class="mode-card ${disabled ? 'is-disabled' : ''}" href="${disabled ? '#/allenati' : `#/quiz/avvia/${card.mode}`}" ${disabled ? 'aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"' : ''}>
         <div class="mode-card__icon ${card.tone === 'danger' ? 'stat__icon--danger' : card.tone === 'success' ? 'stat__icon--success' : card.tone === 'warn' ? 'stat__icon--warn' : card.tone === 'accent' ? 'stat__icon--accent' : ''}">${icon(card.icon, 20)}</div>
         <div style="min-width:0">
           <b>${card.label}</b>
-          <span>${card.detail}${['errori', 'nuove', 'segnalibri'].includes(card.mode) ? ` · ${available} disponibili` : ''}</span>
+          <span>${card.detail}${['programmato', 'errori', 'nuove', 'segnalibri'].includes(card.mode) ? ` · ${available} disponibili` : ''}</span>
         </div>
         <div class="mode-card__go">${icon('chevron-right', 18)}</div>
       </a>`;
@@ -95,6 +111,7 @@ export async function render() {
             <span class="badge">${icon('target', 12)} ${data.questions.length} domande in banca dati</span>
             <span class="badge">${icon('check', 12)} ${accuracy == null ? '—' : pct(accuracy)} precisione</span>
             <span class="badge">${icon('book', 12)} ${activeTopics}/${topics.length} argomenti toccati</span>
+            <span class="badge ${due ? 'badge--warn' : ''}">${icon('clock', 12)} ${due} da ripassare</span>
           </div>
         </div>
         <div style="justify-self:center">
@@ -138,7 +155,7 @@ export async function render() {
   return {
     node,
     title: 'Allenati',
-    subtitle: `${level.name} · ${mistakes} errori da rivedere`,
+    subtitle: `${level.name} · ${due} da ripassare · ${mistakes} errori`,
     cleanup: null
   };
 }

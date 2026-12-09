@@ -4,6 +4,7 @@ import { buildQuiz, summarizeQuiz, QUIZ_MODES } from '../core/quiz.js';
 import { icon } from '../icons.js';
 import { el, escapeHtml, toast, progressBar, ring, sourceBadge, difficultyLabel, emptyState, reviewLessonLink, answerExplanation } from '../ui.js';
 import { formatElapsed, pct } from '../core/format.js';
+import { reviewLabel } from '../core/srs.js';
 
 function retryIds() {
   try {
@@ -20,9 +21,11 @@ function emptyView(mode, topic) {
       ? 'Hai già affrontato tutte le domande disponibili. Prova un quiz adattivo per consolidare.'
       : mode === 'segnalibri'
         ? 'Non hai ancora salvato domande. Durante un quiz tocca il segnalibro per metterle da parte.'
-        : mode === 'ripasso'
-          ? 'La sessione da ripassare non è più disponibile. Avvia un nuovo quiz.'
-          : 'Non ci sono domande disponibili per questa selezione.';
+        : mode === 'programmato'
+          ? 'Non ci sono revisioni in scadenza. Il piano di memoria ti riproporrà le domande al momento giusto: nel frattempo puoi fare un quiz misto.'
+          : mode === 'ripasso'
+            ? 'La sessione da ripassare non è più disponibile. Avvia un nuovo quiz.'
+            : 'Non ci sono domande disponibili per questa selezione.';
   return {
     node: el(`<div class="card">${emptyState({
       iconName: 'target',
@@ -50,6 +53,7 @@ export async function render({ params, query }) {
   let saved = false;
   let finished = false;
   let elapsedTimer = null;
+  let questionStartedAt = Date.now();
 
   const label = mode === 'argomento' && topic ? `Quiz · ${topicLabel(topic)}` : QUIZ_MODES[mode]?.label || 'Quiz';
 
@@ -82,6 +86,12 @@ export async function render({ params, query }) {
 
   function currentQuestion() {
     return questions[index];
+  }
+
+  function scheduleNote(question) {
+    const srs = store.state.questionStats[question.id]?.srs;
+    if (!srs) return '';
+    return `<div class="feedback__schedule">${icon('clock', 14)} Prossima revisione: <strong>${escapeHtml(reviewLabel(srs))}</strong></div>`;
   }
 
   function syncFlag() {
@@ -133,6 +143,7 @@ export async function render({ params, query }) {
             ${correct ? '' : ` · Risposta corretta: <strong>${question.answer ? 'VERO' : 'FALSO'}</strong>`}
           </div>
           ${answerExplanation(question)}
+          ${scheduleNote(question)}
           ${question.whyWrong ? `<div class="feedback__why"><strong>Perché l’altra opzione non va bene:</strong> ${escapeHtml(question.whyWrong)}</div>` : ''}
           ${reviewLessonLink(question)}
         </div>
@@ -213,9 +224,11 @@ export async function render({ params, query }) {
   function answer(value) {
     const question = currentQuestion();
     if (typeof answers.get(question.id) === 'boolean') return;
+    const responseMs = Math.max(0, Date.now() - questionStartedAt);
     answers.set(question.id, value);
-    answerQuestion(question, value === question.answer);
+    answerQuestion(question, value === question.answer, { responseMs });
     drawQuestion();
+    questionStartedAt = Date.now();
   }
 
   function next() {
@@ -225,6 +238,7 @@ export async function render({ params, query }) {
     }
     index += 1;
     drawQuestion();
+    questionStartedAt = Date.now();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 

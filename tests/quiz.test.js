@@ -68,6 +68,27 @@ test('allenamento adattivo restituisce domande uniche', () => {
   assert.equal(new Set(result.questions.map((q) => q.id)).size, 10);
 });
 
+test('il ripasso programmato seleziona solo le domande scadute', () => {
+  const bank = makeBank(10);
+  const state = defaultState();
+  const now = Date.now();
+  state.questionStats.Q001 = { seen: 1, correct: 1, wrong: 0, srs: { dueAt: new Date(now - 2000).toISOString() } };
+  state.questionStats.Q002 = { seen: 1, correct: 1, wrong: 0, srs: { dueAt: new Date(now + 60000).toISOString() } };
+  state.questionStats.Q003 = { seen: 1, correct: 0, wrong: 1, srs: { dueAt: new Date(now - 1000).toISOString() } };
+  const result = buildQuiz(bank, { mode: 'programmato', state, rng: seededRng(11) });
+  assert.deepEqual(result.questions.map((q) => q.id), ['Q001', 'Q003']);
+  assert.equal(availableFor(bank, state, 'programmato'), 2);
+});
+
+test('il ripasso programmato vuoto non inventa domande', () => {
+  const bank = makeBank(10);
+  const state = defaultState();
+  state.questionStats.Q001 = { seen: 1, correct: 1, wrong: 0, srs: { dueAt: new Date(Date.now() + 60000).toISOString() } };
+  const result = buildQuiz(bank, { mode: 'programmato', state, rng: seededRng(12) });
+  assert.deepEqual(result.questions, []);
+  assert.equal(result.fallback, true);
+});
+
 test('quando le domande non bastano restituisce quelle disponibili', () => {
   const bank = makeBank(3, ['solo']);
   const result = buildQuiz(bank, { mode: 'argomento', topic: 'solo', state: defaultState(), rng: seededRng(9) });

@@ -25,6 +25,8 @@ test('recordAnswer aggiorna domanda, argomento, attività e streak', () => {
   assert.equal(state.questionStats.Q1.correct, 1);
   assert.equal(state.questionStats.Q1.wrong, 1);
   assert.equal(state.questionStats.Q1.lastCorrect, false);
+  assert.ok(state.questionStats.Q1.srs);
+  assert.equal(state.questionStats.Q1.srs.state, 'relearning');
   assert.equal(state.topicStats.alfa.seen, 2);
   assert.equal(state.topicStats.alfa.correct, 1);
   assert.equal(state.activity['2026-01-10'].questions, 2);

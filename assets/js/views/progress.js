@@ -8,6 +8,7 @@ import {
 } from '../core/stats.js';
 import { formatDate, formatDateTime } from '../core/date.js';
 import { formatElapsed, pct } from '../core/format.js';
+import { dueCount, nextDueAt, reviewLabel, scheduledCount } from '../core/srs.js';
 
 function lineChart(sessions) {
   if (sessions.length < 2) {
@@ -69,6 +70,44 @@ export async function render() {
   const trend = sessionTrend(state, 12);
   const examList = state.sessions.filter((session) => session.type === 'exam').slice(-12).reverse();
   const quizList = state.sessions.filter((session) => session.type === 'quiz').length;
+  const due = dueCount(state);
+  const nextDue = nextDueAt(state);
+  const scheduled = scheduledCount(state);
+
+  const srsCard = `
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <div class="card__title">Ripasso programmato</div>
+          <div class="card__sub">Il piano di memoria che decide quando riproporti una domanda</div>
+        </div>
+        <span class="badge ${due ? 'badge--warn' : 'badge--success'}">${due ? `${due} in scadenza` : 'In pari'}</span>
+      </div>
+      <div class="grid grid--3" style="margin-bottom:14px">
+        <div class="card card--pad-sm" style="box-shadow:none">
+          <div class="stat__value">${due}</div>
+          <div class="stat__label">Da rivedere oggi</div>
+          <div class="stat__hint">Domande scadute</div>
+        </div>
+        <div class="card card--pad-sm" style="box-shadow:none">
+          <div class="stat__value">${scheduled}</div>
+          <div class="stat__label">Nel piano</div>
+          <div class="stat__hint">Domande con una revisione</div>
+        </div>
+        <div class="card card--pad-sm" style="box-shadow:none">
+          <div class="stat__value" style="font-size:1.15rem">${nextDue ? reviewLabel({ dueAt: nextDue }) : '—'}</div>
+          <div class="stat__label">Prossima revisione</div>
+          <div class="stat__hint">${nextDue ? 'Dopo le scadenze di oggi' : 'Nessuna programmata'}</div>
+        </div>
+      </div>
+      <p class="small muted" style="margin:0 0 12px">Una risposta sbagliata torna dopo pochi minuti; una risposta corretta allontana la prossima revisione. Le domande difficili restano più vicine, quelle sicure si diradano.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        ${due
+          ? `<a class="btn btn--primary" href="#/quiz/avvia/programmato">${icon('play', 16)} Ripassa le ${due} domande</a>`
+          : `<a class="btn btn--primary" href="#/allenati">${icon('target', 16)} Allenati</a>`}
+        <a class="btn btn--ghost" href="#/allenati">Tutti i quiz</a>
+      </div>
+    </div>`;
 
   const topicTable = topics.map((topic) => `
     <tr>
@@ -102,6 +141,8 @@ export async function render() {
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--warn">${icon('alert', 20)}</div><div><div class="stat__value">${Object.values(state.questionStats).filter((stat) => stat.lastCorrect === false).length}</div><div class="stat__label">Errori da rivedere</div><div class="stat__hint">Ultima risposta sbagliata</div></div></div></div>
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--accent">${icon('award', 20)}</div><div><div class="stat__value">${best ? `${best.correct}/${best.total}` : '—'}</div><div class="stat__label">Miglior esame</div><div class="stat__hint">${best?.passed ? 'Superato' : 'Nessun esame superato'}</div></div></div></div>
       </div>
+
+      ${srsCard}
 
       <div class="grid grid--2" style="align-items:start">
         <div class="card">
@@ -255,7 +296,7 @@ export async function render() {
   return {
     node,
     title: 'I miei progressi',
-    subtitle: `${level.name} · ${ready.score}% di preparazione · affidabilità ${ready.reliability}%`,
+    subtitle: `${level.name} · ${ready.score}% di preparazione · ${due} da ripassare`,
     cleanup: null
   };
 }

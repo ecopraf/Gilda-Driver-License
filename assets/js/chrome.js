@@ -3,6 +3,7 @@ import { store, updateSettings, updateProfile, setFlag } from './store.js';
 import { icon } from './icons.js';
 import { toast, openModal, escapeHtml } from './ui.js';
 import { lessonsDone, dailyProgress } from './core/stats.js';
+import { dueCount } from './core/srs.js';
 
 const NAV_ITEMS = [
   { href: '#/', label: 'Dashboard', icon: 'home', match: ['/', 'dashboard'] },
@@ -57,8 +58,10 @@ function navBadge(item) {
     return `<span class="nav__badge">${lessonsDone(store.state, data.lessons)}/${data.lessons.length}</span>`;
   }
   if (item.href === '#/allenati') {
+    const due = dueCount(store.state);
+    if (due) return `<span class="nav__badge" title="Domande da ripassare oggi">${due}</span>`;
     const mistakes = Object.values(store.state.questionStats).filter((stat) => stat.lastCorrect === false).length;
-    if (mistakes) return `<span class="nav__badge">${mistakes}</span>`;
+    if (mistakes) return `<span class="nav__badge" title="Errori da rivedere">${mistakes}</span>`;
   }
   return '';
 }

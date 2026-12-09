@@ -1,5 +1,6 @@
 import { dayKey, isYesterday, lastNDays } from './date.js';
 import { clamp } from './format.js';
+import { dueCount, reviewSrs } from './srs.js';
 
 export const MASTERY = {
   new: { id: 'new', label: 'Da iniziare', tone: 'muted', hint: 'Nessuna domanda svolta su questo argomento.' },
@@ -26,7 +27,7 @@ export function masteryOf(stat) {
   return MASTERY.excellent;
 }
 
-export function recordAnswer(state, question, isCorrect, ts = Date.now()) {
+export function recordAnswer(state, question, isCorrect, ts = Date.now(), { responseMs = null } = {}) {
   const qid = question.id;
   const qs = state.questionStats[qid] || { seen: 0, correct: 0, wrong: 0, lastCorrect: null, lastSeen: null, flagged: false };
   qs.seen += 1;
@@ -34,6 +35,12 @@ export function recordAnswer(state, question, isCorrect, ts = Date.now()) {
   else qs.wrong += 1;
   qs.lastCorrect = Boolean(isCorrect);
   qs.lastSeen = new Date(ts).toISOString();
+  qs.srs = reviewSrs(qs.srs, {
+    isCorrect,
+    responseMs,
+    difficulty: question.difficulty,
+    now: ts
+  });
   state.questionStats[qid] = qs;
 
   const topic = question.topic || 'altro';
@@ -241,7 +248,19 @@ export function studyPlan(state, lessons, topics) {
   const rec = recommendedLesson(state, lessons);
   const weak = weakTopics(state, topics, 1)[0];
   const daily = dailyProgress(state, state.settings.dailyGoal);
+  const due = dueCount(state);
   const plan = [];
+
+  if (due) {
+    plan.push({
+      kind: 'review',
+      icon: 'clock',
+      title: `Ripasso programmato: ${due} ${due === 1 ? 'domanda' : 'domande'}`,
+      detail: 'Sono arrivate le revisioni previste dal tuo piano di memoria.',
+      action: 'Ripassa ora',
+      href: '#/quiz/avvia/programmato'
+    });
+  }
 
   if (rec) {
     plan.push({

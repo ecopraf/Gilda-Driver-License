@@ -26,20 +26,20 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 ## Funzionalità
 
-- **Dashboard**: saluto, preparazione complessiva, lezioni completate, quiz svolti, precisione, ultimo esame, argomenti deboli, piano di studio giornaliero e accesso rapido.
+- **Dashboard**: saluto, preparazione complessiva, lezioni completate, quiz svolti, precisione, ultimo esame, argomenti deboli, **ripasso programmato**, piano di studio giornaliero e accesso rapido.
 - **Impara**: 25 moduli con introduzione, regole spiegate, concetti chiave, esempi, schemi, errori tipici, trucchi, riepilogo e mini quiz. Ogni modulo di segnaletica mostra una sezione **“Riconosci i segnali sulla strada”** con immagini reali e schede apribili. Ogni modulo dichiara **fonti e data di verifica**, con stato “Verificato” o “Fonti mappate · verifica in corso”. Ripresa dal punto interrotto, preferiti, ricerca e avanzamento.
 - **Ripassa**: 271 segnali e spie in 12 categorie, con immagine ufficiale o scaricata da Wikimedia Commons dove disponibile (266 voci illustrate: 249 SVG scaricati e 17 figure del listato), significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca. Include la raccolta **Spie e simboli del cruscotto** e la categoria **Incroci e precedenze**. Le schede sono più grandi e leggibili; ogni segnale mostra i **segnali simili**, permette il **confronto visivo fino a tre segnali** e il collegamento diretto a lezione e quiz sull’argomento.
-- **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste e adattivi. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione per le domande originali e collegamento al modulo da ripassare; per le ufficiali, etichetta **Risposta ufficiale** e collegamento al modulo, senza una falsa spiegazione. Sono incluse anche le domande con figura.
+- **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste, adattivi e **ripasso programmato**. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione per le domande originali e collegamento al modulo da ripassare; per le ufficiali, etichetta **Risposta ufficiale** e collegamento al modulo, senza una falsa spiegazione. Sono incluse anche le domande con figura.
 - **Quiz visivo**: dentro **Ripassa**, dieci segnali da riconoscere con quattro opzioni, feedback immediato, significato e comportamento. Il risultato viene registrato tra i quiz completati.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, **Risposta ufficiale** e modulo da ripassare per le domande ministeriali; ripasso mirato delle domande sbagliate.
-- **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, lezioni consigliate, storico esami e classificazione per argomento.
+- **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, **piano di ripasso programmato**, lezioni consigliate, storico esami e classificazione per argomento.
 - **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA, versione in esecuzione e fonti.
 - **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 271 segnali e spie e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
 - **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, delle spie, degli schemi e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop.
 
 ## Contenuti
 
-### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3 e 1.6.4
+### Aggiornamenti 1.6, 1.6.1, 1.6.2, 1.6.3, 1.6.4 e 1.7.0
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
@@ -50,6 +50,8 @@ La 1.6.2 è un aggiornamento di precisione normativa e didattica: recepisce la s
 La 1.6.3 rende visibile la versione in esecuzione nella barra superiore, nel footer della sidebar e nella testata di **Impostazioni**, oltre alla scheda **App e modalità offline**. Aggiunto un test che verifica la coerenza tra `package.json`, `data/config/app.json` e service worker.
 
 La 1.6.4 collega tutte le **305 domande originali** al modulo del loro argomento tramite `lessonId`, così il pulsante **Ripassa il modulo** compare sempre dopo una risposta sbagliata. Il collegamento viene ricostruito automaticamente anche per le domande importate che non lo dichiarano. Aggiunti test su tutte le 305 associazioni.
+
+La 1.7.0 introduce il **ripasso programmato a intervalli**. Ogni domanda ha ora un piano `srs` salvato dentro `questionStats`: una risposta sbagliata torna dopo 10 minuti; una corretta passa a 1 giorno, poi 3 giorni e poi a intervalli crescenti. Una risposta veloce allunga l’intervallo, una lenta o difficile lo accorcia. Il piano viene salvato, esportato e importato insieme ai progressi; i vecchi progressi vengono migrati automaticamente. Nuova modalità **Ripasso programmato**, card dedicata in Dashboard, Allenati e Progressi, e indicazione **Prossima revisione** dopo ogni risposta.
 
 | Elemento | Quantità |
 |---|---:|
@@ -97,6 +99,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │       │   ├── storage.js     # stato versionato + localStorage
 │       │   ├── stats.js       # statistiche, padronanza, prontezza
 │       │   ├── quiz.js        # estrazione domande e modalità
+│       │   ├── srs.js         # ripasso programmato a intervalli
 │       │   ├── exam.js        # simulazione, valutazione, timer
 │       │   └── import.js      # validazione e merge dei listati
 │       ├── data.js            # caricamento contenuti e indice di ricerca
@@ -158,11 +161,12 @@ npm test
 
 I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 
-- estrazione delle domande, modalità, assenza di duplicati, ripasso errori e domande mai viste;
+- estrazione delle domande, modalità, assenza di duplicati, ripasso errori, domande mai viste e ripasso programmato;
 - calcolo di corrette, errate e non risposte;
 - valutazione dell’esame con soglia esatta di 3 errori e bilanciamento Vero/Falso;
 - timer, tempo residuo, scadenza e ripresa da un inizio salvato;
 - salvataggio, normalizzazione, export/import e reset dei progressi;
+- pianificazione a intervalli: risposta sbagliata, risposta corretta, risposta veloce/lenta, migrazione dei vecchi dati, domande scadute e prossima revisione;
 - validazione e merge dei listati importati;
 - integrità della banca ufficiale: 25 argomenti, ID unici, risposte Vero/Falso, immagini esistenti, nessun duplicato testo+immagine;
 - integrità dei contenuti: 25 moduli, 305 domande originali, 271 segnali e spie, collegamenti tra mini quiz, domande originali e moduli, asset del manifest, precache del service worker;
@@ -171,7 +175,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`.
 
-Risultato attuale: **90 test superati, 0 falliti**.
+Risultato attuale: **101 test superati, 0 falliti**.
 
 ## Pubblicazione su GitHub Pages
 
@@ -256,6 +260,7 @@ Sono accettati anche i campi italiani `domanda`, `risposta`, `spiegazione`, `arg
 - Non ci sono account né sincronizzazione: i progressi restano nel browser. Cancellando i dati del sito si perdono, salvo backup esportato.
 - Su iOS il salvataggio è legato a Safari e alla schermata Home; se il sito viene rimosso dai dati o l’app viene reinstallata, usa il backup JSON.
 - Il timer usa l’orologio del dispositivo. Cambiare l’ora di sistema può alterare il tempo residuo.
+- La 1.7.0 deduce la sicurezza di una risposta dal tempo impiegato e dalla difficoltà della domanda. L’indicatore esplicito di sicurezza percepita è previsto nella 1.8.0.
 - Il simulatore riproduce **30 domande, 20 minuti, 3 errori massimi** e il bilanciamento didattico Vero/Falso, ma non è una copia certificata del generatore ministeriale. L’integrità della banca è verificata sui dati, non domanda per domanda contro il PDF.
 - Non sono inclusi aggiornamenti automatici delle norme: la data di verifica è indicata nei contenuti e nelle impostazioni.
 - Il progetto non è stato pubblicato automaticamente su Vercel in questa sessione: la configurazione è pronta, ma l’URL di produzione dipende dal deploy dell’utente.

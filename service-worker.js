@@ -1,5 +1,5 @@
 /* Generato da tools/build_sw.py — non modificare a mano */
-const VERSION = "1.6.4-3a754a2e91";
+const VERSION = "1.7.0-277be633ae";
 const CACHE = `gdl-${VERSION}`;
 const CORE = [
   "./",
@@ -1079,6 +1079,7 @@ const CORE = [
   "assets/js/core/quiz.js",
   "assets/js/core/rng.js",
   "assets/js/core/sign-study.js",
+  "assets/js/core/srs.js",
   "assets/js/core/stats.js",
   "assets/js/core/storage.js",
   "assets/js/data.js",

@@ -8,8 +8,8 @@ export function markOpen() {
   store.update((state) => touchDay(state), { silent: true });
 }
 
-export function answerQuestion(question, isCorrect) {
-  store.update((state) => recordAnswer(state, question, isCorrect));
+export function answerQuestion(question, isCorrect, { responseMs = null } = {}) {
+  store.update((state) => recordAnswer(state, question, isCorrect, Date.now(), { responseMs }));
 }
 
 export function addSession(session) {
