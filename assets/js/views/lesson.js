@@ -50,6 +50,27 @@ function sectionHTML(section, index) {
   </section>`;
 }
 
+
+function sourcesHTML(lesson) {
+  const refs = lesson.references || [];
+  if (!refs.length) return '';
+  const reviewed = lesson.audit?.status === 'reviewed';
+  const status = reviewed
+    ? `<span class="badge badge--success">Verificato al ${formatDate(lesson.audit.verifiedAt)}</span>`
+    : '<span class="badge badge--warn">Fonti mappate · verifica in corso</span>';
+  return `<section id="fonti-modulo" class="card card--flat" style="margin-top:24px">
+    <div class="row row--between" style="flex-wrap:wrap;gap:8px;align-items:center">
+      <div class="eyebrow">${icon('shield', 14)} Fonti e verifica</div>
+      ${status}
+    </div>
+    <p class="small muted" style="margin:10px 0">${escapeHtml(lesson.audit?.notes || '')}</p>
+    <ul class="small" style="margin:0;padding-left:1.1em">
+      ${refs.map((ref) => `<li><a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener">${escapeHtml(ref.label)}</a></li>`).join('')}
+    </ul>
+    <p class="tiny muted" style="margin:10px 0 0">Verifica normativa aggiornata al ${formatDate(lesson.audit?.normativeCutoff)}. Le fonti ufficiali prevalgono sempre su questo materiale didattico.</p>
+  </section>`;
+}
+
 function mountMiniQuiz(container, questions, lesson) {
   let index = 0;
   let answered = false;
@@ -232,6 +253,7 @@ export async function render({ params }) {
               </div>
             </section>` : ''}
           ${sections.map(sectionHTML).join('')}
+          ${sourcesHTML(lesson)}
           <div id="mini-quiz" class="card" style="margin-top:28px"></div>
           <div class="lesson-nav">
             ${prev ? `<a href="#/lezione/${prev.id}"><span>${icon('arrow-left', 13)} Modulo precedente</span><b>${escapeHtml(prev.title)}</b></a>` : '<span></span>'}
@@ -333,11 +355,7 @@ export async function render({ params }) {
         const element = node.querySelector(`#${CSS.escape(sectionId)}`);
         if (element && element.getBoundingClientRect().top < 140) currentId = sectionId;
       }
-      node.querySelectorAll('[data-sign-ref]').forEach((button) => {
-    button.addEventListener('click', () => openSign(button.dataset.signRef));
-  });
-
-  node.querySelectorAll('[data-scroll]').forEach((link) => {
+      node.querySelectorAll('[data-scroll]').forEach((link) => {
         link.classList.toggle('is-current', link.dataset.scroll === currentId);
       });
     });

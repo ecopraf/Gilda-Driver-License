@@ -35,8 +35,9 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - Official questions have no ministerial explanation: keep the neutral explanation and `lessonId`, and never invent a per-question reason. The 250 original questions carry full explanations.
 - Every question needs `id`, `topic`, `difficulty`, `question`, `answer` (boolean), `explanation`, `source`, `sourceVersion`. `whyWrong` is strongly recommended.
 - Official/imported questions must keep their original wording and be marked with `source: "official"`; the UI shows a “Ministeriale” badge. Do not invent an answer or alter the official answer.
-- Lessons live in `data/lessons/NN.json` with `id`, `number`, `title`, `subtitle`, `topic`, `topicLabel`, `minutes`, `level`, `updated`, `objectives`, `sections`, `miniQuiz`, `summary`. `data/lessons/index.json` must list every module.
+- Lessons live in `data/lessons/NN.json` with `id`, `order`, `part`, `topic`, `title`, `subtitle`, `minutes`, `level`, `updatedAt`, `objectives`, `sections`, `miniQuiz`, `references`, `audit`. `data/lessons/index.json` must list every module.
 - Signs live in `data/signs/signs.json` with `id`, `name`, `category`, `shape`, `symbol`, optional `text`/`value`, `officialImage`, `meaning`, `behavior`, `limits`, `example`, `mistakes`, `lesson`. Lesson views also add `EXTRA_LESSON_SIGNS` for cross-topic references. Wikimedia SVG replacements must be public domain or compatible and credited in `THIRD_PARTY_NOTICES.md`.
+- Every lesson must keep at least two HTTPS `references` and an `audit` object with `status` (`reviewed`/`sourced`), `verifiedAt`, `normativeCutoff`, `notes`. A reviewed lesson needs a date; a sourced lesson must have `verifiedAt: null`. `tests/audit.test.js` enforces this and currently requires all 25 lessons reviewed.
 - Keep the 25-topic / 4-part structure in `data/config/app.json` aligned with lesson topics and question topics.
 
 ## Tests and invariants
@@ -44,6 +45,7 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `tests/data.test.js` asserts 25 topics, 25 modules, 250 original questions, 7,011 official questions, official image paths, no duplicate official text+image, valid mini-quiz links, manifest icons and service-worker precache entries. Update it deliberately if counts change.
 - `tests/assets.test.js` asserts 826 credits, 744 public-domain figures in `assets/images/official/` (3,959 associations), sign/catalog/credit consistency, and `questionImagesEnabled: true`.
 - `tests/exam.test.js` fixes the exam contract: 30 questions, 20 minutes, max 3 errors, 4 errors = fail, unanswered = wrong.
+- `tests/audit.test.js` enforces lesson sources/audit metadata and the fixes for daytime lights, roundabout reform status and the 4.25 t alternative-fuel exception.
 - Do not weaken tests to make a change pass. Fix the logic or update the contract explicitly.
 
 ## Gotchas

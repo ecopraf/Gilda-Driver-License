@@ -32,7 +32,7 @@
       "id": "s2",
       "kind": "concept",
       "title": "Quali luci, quando",
-      "html": "<ul><li><strong>Anabbaglianti</strong>: obbligatori fuori dai centri abitati sia di giorno sia di notte; in galleria; con pioggia, nebbia o neve; anche in città quando la visibilità è ridotta.</li><li><strong>Abbaglianti</strong>: solo su strade buie e libere. Vietati quando incroci un altro veicolo o quando segui qualcuno, perché abbagliano. Vanno spenti prontamente.</li><li><strong>Fendinebbia anteriori</strong>: con nebbia, neve o pioggia intensa.</li><li><strong>Fendinebbia posteriori</strong>: solo quando la visibilità è inferiore a <strong>50 metri</strong>. Altrimenti abbagliano chi segue.</li><li><strong>Luci di posizione</strong>: rendono visibile il veicolo, ma non bastano per circolare di notte.</li><li><strong>Luci di emergenza</strong>: per segnalare un pericolo, un guasto o una sosta di emergenza. Non sono un permesso di sosta.</li></ul><p>Di notte la velocità va ridotta: il limite legale resta, ma la visibilità è minore e lo spazio di arresto deve rientrare nella distanza illuminata.</p>"
+      "html": "<ul><li><strong>Anabbaglianti</strong>: obbligatori di notte e in galleria; fuori dai centri abitati anche di giorno se il veicolo non ha luci diurne; con pioggia, nebbia o neve; anche in città quando la visibilità è ridotta.</li><li><strong>Abbaglianti</strong>: solo su strade buie e libere. Vietati quando incroci un altro veicolo o quando segui qualcuno, perché abbagliano. Vanno spenti prontamente.</li><li><strong>Fendinebbia anteriori</strong>: con nebbia, neve o pioggia intensa.</li><li><strong>Fendinebbia posteriori</strong>: solo quando la visibilità è inferiore a <strong>50 metri</strong>. Altrimenti abbagliano chi segue.</li><li><strong>Luci di posizione</strong>: rendono visibile il veicolo, ma non bastano per circolare di notte.</li><li><strong>Luci di emergenza</strong>: per segnalare un pericolo, un guasto o una sosta di emergenza. Non sono un permesso di sosta.</li></ul><p>Di notte la velocità va ridotta: il limite legale resta, ma la visibilità è minore e lo spazio di arresto deve rientrare nella distanza illuminata.</p>"
     },
     {
       "id": "s3",
@@ -84,5 +84,28 @@
     "Q-LUC-03",
     "Q-LUC-04",
     "Q-LUC-05"
-  ]
+  ],
+  "references": [
+    {
+      "label": "Codice della Strada, D.Lgs. 285/1992, artt. 151-153",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285",
+      "type": "norma"
+    },
+    {
+      "label": "Regolamento di esecuzione e attuazione del Codice della Strada, D.P.R. 495/1992",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1992-12-16;495",
+      "type": "norma"
+    },
+    {
+      "label": "Portale dell’Automobilista — manuale e quiz ufficiali",
+      "url": "https://www.portaledellautomobilista.it/",
+      "type": "istituzionale"
+    }
+  ],
+  "audit": {
+    "status": "reviewed",
+    "verifiedAt": "2026-12-08",
+    "normativeCutoff": "2026-12-08",
+    "notes": "Corretto un contrasto sulle luci diurne; verificati anabbaglianti, abbaglianti, fendinebbia e clacson."
+  }
 }

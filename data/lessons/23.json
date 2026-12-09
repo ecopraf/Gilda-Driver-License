@@ -58,7 +58,7 @@
       "id": "s6",
       "kind": "errors",
       "title": "Dove si sbaglia di più",
-      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>, salvo le specifiche eccezioni previste per i veicoli elettrici e con i requisiti di legge.</li></ul>"
+      "html": "<ul><li>«La patente B vale sempre 10 anni»: <strong>falso</strong>. La validità cambia con l’età.</li><li>«La revisione si fa ogni anno»: <strong>falso</strong>. Dopo i primi 4 anni, ogni 2.</li><li>«Il libretto è la patente»: <strong>falso</strong>. Sono documenti diversi.</li><li>«Posso guidare un furgone da 4,5 t con la patente B»: <strong>falso</strong>. Il limite generale è 3,5 t; esistono deroghe specifiche per alcuni veicoli elettrici o a combustibili alternativi fino a 4,25 t, con condizioni e annotazioni previste dalla legge.</li></ul>"
     },
     {
       "id": "s7",
@@ -79,5 +79,28 @@
     "Q-DOC-03",
     "Q-DOC-04",
     "Q-DOC-05"
-  ]
+  ],
+  "references": [
+    {
+      "label": "Codice della Strada, D.Lgs. 285/1992, artt. 80, 116-126, 180, 193",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285",
+      "type": "norma"
+    },
+    {
+      "label": "Regolamento di esecuzione e attuazione del Codice della Strada, D.P.R. 495/1992",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1992-12-16;495",
+      "type": "norma"
+    },
+    {
+      "label": "Portale dell’Automobilista — manuale e quiz ufficiali",
+      "url": "https://www.portaledellautomobilista.it/",
+      "type": "istituzionale"
+    }
+  ],
+  "audit": {
+    "status": "reviewed",
+    "verifiedAt": "2026-12-08",
+    "normativeCutoff": "2026-12-08",
+    "notes": "Verificati patente B, validità, punti, revisione e documenti; precisata la deroga 4,25 t per veicoli alternativi."
+  }
 }
