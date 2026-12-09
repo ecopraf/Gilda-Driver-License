@@ -227,6 +227,15 @@
 .sign-ref:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:color-mix(in srgb,var(--primary) 30%,var(--line));text-decoration:none}
 .sign-ref__art{width:64px;height:64px;display:grid;place-items:center;padding:3px;border-radius:10px;background:#fff}
 .sign-ref__name{font-size:.7rem;font-weight:750;line-height:1.25}
+.lesson-sources{margin-top:30px;padding-top:14px;border-top:1px solid var(--line)}
+.lesson-sources summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;color:var(--muted);font-size:.78rem;font-weight:700}
+.lesson-sources summary::-webkit-details-marker{display:none}
+.lesson-sources summary::after{content:'+';margin-left:auto;font-size:1.1rem;line-height:1;color:var(--muted);font-weight:600}
+.lesson-sources[open] summary::after{content:'−'}
+.lesson-sources summary:hover{color:var(--text)}
+.lesson-sources__label{display:inline-flex;align-items:center;gap:7px;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.lesson-sources__body{max-width:72ch;padding-top:12px}
+.lesson-sources__body ul{margin:0;padding-left:1.1em}
 .quiz-image{display:block;max-width:min(100%,420px);max-height:300px;width:auto;height:auto;object-fit:contain;margin:12px auto;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--line)}
 @media (max-width:560px){
   .lesson-signs{padding:14px}
