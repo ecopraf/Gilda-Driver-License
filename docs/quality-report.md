@@ -10,7 +10,7 @@ La 2.0.3 è in preparazione sul branch `feature/2.0.3-quality-improvements`. Son
 - confronto completo con `tools/verify_official_pdf.py`: 7.011 domande, 0 differenze;
 - metadati distinti in `data/quizzes/official.json`;
 - precisazione della categoria M1 nello scenario S31 e test dedicato;
-- E2E, accessibilità e build nella pipeline GitHub Actions (run 48510773604, job test superato);
+- E2E, accessibilità e build nella pipeline GitHub Actions (run 48511179918, job test superato);
 - checklist iOS aggiornata e audit in `docs/audit-2.0.3.md`.
 
 Restano in attesa di approvazione: metriche separate quiz/scenari, legenda del grafico sessioni, eventuali scenari S32–S34 e ripasso programmato degli scenari. La versione applicativa non è ancora stata portata a 2.0.3.
