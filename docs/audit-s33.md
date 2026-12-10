@@ -2,7 +2,7 @@
 
 Data della verifica: **10 dicembre 2026**.
 Branch: `hotfix/s33-normative-correction`.
-Stato: **in verifica, non rilasciato**.
+Stato: **rilasciato nella 2.0.4**.
 
 ## Perché serve la correzione
 
@@ -82,13 +82,11 @@ Il test `S33 distingue la scelta prudente dall’obbligo giuridico del giubbotto
 - conferma del triangolo secondo l’art. 176, comma 8;
 - assenza della vecchia formulazione “Prima di scendere devi indossare il giubbotto”.
 
-## Strategia di versionamento proposta
+## Rilascio 2.0.4
 
-La correzione non è inclusa nella 2.0.3 già pubblicata. Dopo approvazione propongo una patch **2.0.4**, con:
+La correzione è inclusa nella patch **2.0.4**, con:
 
-- bump di `package.json`, `package-lock.json`, `data/config/app.json` e service worker generato;
+- bump di `package.json`, `package-lock.json`, `data/config/app.json` e service worker `2.0.4-61caa65327`;
 - voce `2.0.4` nel changelog;
 - nuova build e deploy GitHub Pages;
 - nessuna modifica a storage, statistiche, `readiness()`, SRS, altri scenari o banca quiz.
-
-Fino a quella approvazione il branch resta separato e la versione online resta la 2.0.3.

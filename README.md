@@ -73,6 +73,8 @@ La 2.0.1 ottimizza la **Dashboard**: le card sono raggruppate in righe bilanciat
 
 La 2.0.3 separa le statistiche delle domande da quelle degli scenari, distingue nel grafico quiz, esami ministeriali, esami personalizzati e scenari con legenda accessibile, aggiunge gli scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista) e mantiene invariato il ripasso programmato delle domande. La preparazione resta calcolata solo su moduli, precisione delle domande ed esami.
 
+La 2.0.4 corregge la formulazione di S33: distingue la scelta prudente di indossare il giubbotto dall’obbligo giuridico dell’art. 162, comma 4-ter, che richiama i casi del comma 1. Nessuna modifica a statistiche, storage, SRS o banca quiz.
+
 La 2.0.2 è un aggiornamento di correttezza e affidabilità. Ribilancia le risposte corrette degli scenari tra A, B e C, mescola le alternative a ogni sessione senza mutare la banca né le statistiche e corregge due contenuti normativi: il sorpasso dei ciclisti (art. 148, comma 9-bis, L. 177/2024, su tutte le strade) e la distanza di sicurezza (i 100 m dell’art. 149, comma 2, non sono un minimo generale per tutte le auto). Aggiunge lo scenario sui limiti di potenza dei neopatentati B dal 14/12/2024 (75 kW/t e 105 kW per le M1), aggiorna i moduli 14, 15 e 23 e rende proporzionale la soglia dell’esame personalizzato: 1 errore su 10 domande, 2 su 20, 3 su 30. Il simulatore ministeriale resta 30 domande, 20 minuti e massimo 3 errori.
 
 | Elemento | Quantità |
@@ -210,7 +212,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
 - qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **154 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)).
+Risultato attuale: **154 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)); la 2.0.4 è verificata sul branch `hotfix/s33-normative-correction`.
 
 ### Test end-to-end, accessibilità e performance
 
@@ -237,7 +239,7 @@ Se Chromium non è in un percorso standard, impostare `CHROMIUM_PATH`. I risulta
 
 ## Pubblicazione su GitHub Pages
 
-La versione **2.0.3** è online dal 10 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
+La versione **2.0.4** è online dal 10 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
 
 ```text
 https://ecopraf.github.io/Gilda-Driver-License/

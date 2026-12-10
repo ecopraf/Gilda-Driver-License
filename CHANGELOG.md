@@ -1,12 +1,14 @@
 # Changelog
 
-## Non rilasciato — correzione S33
+## 2.0.4 — 10 dicembre 2026
+
+Branch: `hotfix/s33-normative-correction`.
 
 - S33: distinta la condotta prudenziale di indossare il giubbotto prima di scendere dall’obbligo giuridico dell’art. 162, comma 4-ter, che richiama i casi del comma 1 ed è esteso alle corsie di emergenza e alle piazzole.
 - Aggiunta alla situazione la visibilità buona di giorno; la spiegazione chiarisce che il giubbotto può non essere obbligatorio per legge in quella scena, ma resta la scelta sicura.
 - Confermato il triangolo secondo l’art. 176, comma 8: non richiesto in corsia di emergenza di giorno con luci di posizione funzionanti; a 100 m negli altri casi previsti.
 - Aggiornato il test di regressione S33; nessuna modifica a versione, service worker, altri scenari, banca quiz, statistiche, storage o PWA.
-- Verifica normativa su Normattiva il 10 dicembre 2026. Branch: `hotfix/s33-normative-correction`; non rilasciato.
+- Verifica normativa su Normattiva il 10 dicembre 2026. Versione applicativa 2.0.4 e service worker rigenerato.
 
 ## 2.0.3 — 10 dicembre 2026
 

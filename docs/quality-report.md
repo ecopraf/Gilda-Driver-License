@@ -1,9 +1,9 @@
-# Report qualità — versione 2.0.3
+# Report qualità — versioni 2.0.3 e 2.0.4
 
 Data: **10 dicembre 2026**.
-Branch: `feature/2.0.3-quality-improvements`.
+Branch: `feature/2.0.3-quality-improvements`; correzione S33 sul branch `hotfix/s33-normative-correction`.
 
-> **Hotfix S33 in verifica.** La 2.0.3 pubblicata contiene una formulazione migliorabile in S33: l’obbligo del giubbotto è presentato senza il rinvio ai casi del comma 1 dell’art. 162. La correzione è sul branch `hotfix/s33-normative-correction` e **non è inclusa nella versione online**; dettagli in [`docs/audit-s33.md`](audit-s33.md).
+> **2.0.4 — correzione S33.** La 2.0.3 conteneva una formulazione migliorabile: l’obbligo del giubbotto era presentato senza il rinvio ai casi del comma 1 dell’art. 162. La 2.0.4 distingue la condotta prudenziale dall’obbligo giuridico ed è inclusa nella versione online; dettagli in [`docs/audit-s33.md`](audit-s33.md).
 
 ## Stato della versione
 
@@ -14,7 +14,7 @@ La 2.0.3 è stata unita a `main` e pubblicata su GitHub Pages il 10 dicembre 202
 - **E1**: scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista), per un totale di 34;
 - **F0**: nessun sistema SRS o modifica alla pianificazione del ripasso degli scenari.
 
-La versione applicativa è **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato.
+La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** negli stessi file e il service worker `2.0.4-61caa65327`.
 
 ## Comandi
 
@@ -73,7 +73,8 @@ Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License
 - PR [#11](https://github.com/ecopraf/Gilda-Driver-License/pull/11) unita con squash commit `0ef8881`.
 - Run `main` [48533406117](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48533406117): job `test` **success**, job `deploy` **success**.
 - Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
-- Verifica post-deploy: `data/config/app.json` risponde `2.0.3`; service worker `2.0.3-369040c27c`; la dashboard mostra “v2.0.3” e “0/34 completati” per gli scenari.
+- Verifica post-deploy 2.0.3: `data/config/app.json` risponde `2.0.3`; service worker `2.0.3-369040c27c`; la dashboard mostra “v2.0.3” e “0/34 completati” per gli scenari.
+- Verifica 2.0.4: stessa pipeline, versione `2.0.4`, service worker `2.0.4-61caa65327`, S33 con la nuova formulazione.
 
 ## Provenienza della banca ufficiale
 

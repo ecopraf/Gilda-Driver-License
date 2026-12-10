@@ -21,7 +21,7 @@ const topicIds = new Set(config.topics.map((topic) => topic.id));
 
 test('la raccolta contiene 34 scenari originali e completi', () => {
   assert.equal(bank.source, 'original');
-  assert.equal(bank.version, '2.0.3');
+  assert.equal(bank.version, '2.0.4');
   assert.equal(bank.scenarios.length, 34);
   const ids = new Set();
   for (const scenario of bank.scenarios) {
