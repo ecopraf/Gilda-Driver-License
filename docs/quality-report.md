@@ -3,6 +3,8 @@
 Data: **10 dicembre 2026**.
 Branch: `feature/2.0.3-quality-improvements`.
 
+> **Hotfix S33 in verifica.** La 2.0.3 pubblicata contiene una formulazione migliorabile in S33: l’obbligo del giubbotto è presentato senza il rinvio ai casi del comma 1 dell’art. 162. La correzione è sul branch `hotfix/s33-normative-correction` e **non è inclusa nella versione online**; dettagli in [`docs/audit-s33.md`](audit-s33.md).
+
 ## Stato della versione
 
 La 2.0.3 è stata unita a `main` e pubblicata su GitHub Pages il 10 dicembre 2026. Include:
@@ -108,7 +110,7 @@ Verifica effettuata il **9–10 dicembre 2026** sulle fonti istituzionali:
 
 - **S32 — nebbia in autostrada.** Art. 153, commi 1 e 8, CdS: anabbaglianti accesi in caso di nebbia; luce posteriore per nebbia con visibilità inferiore a 50 m, se il veicolo ne è dotato. Gli abbaglianti riflettono sulla nebbia e peggiorano la visibilità. Il testo non introduce limiti numerici di velocità non previsti.
   - Normattiva: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art153>
-- **S33 — avaria in corsia di emergenza.** Art. 162, comma 4-ter, CdS: obbligo di indossare giubbotto o bretelle retroriflettenti prima di scendere, anche sulle corsie di emergenza e sulle piazzole. Art. 176, comma 8: il triangolo a 100 m serve se il veicolo non può essere spostato sulla corsia di emergenza, se si ferma in tratti privi di tali spazi, oppure sulla banchina di notte o con visibilità limitata quando le luci di posizione sono inefficienti. Nella situazione descritta — giorno, corsia di emergenza, luci di posizione funzionanti — il triangolo non è richiesto.
+- **S33 — avaria in corsia di emergenza.** Art. 162, comma 4-ter, CdS: l’obbligo di indossare giubbotto o bretelle retroriflettenti vale nei casi del comma 1 — fuori dai centri abitati, di notte con luci posteriori mancanti o inefficienti, oppure di giorno quando il veicolo non può essere scorto a sufficiente distanza — ed è esteso alle corsie di emergenza e alle piazzole. Art. 176, comma 8: il triangolo a 100 m serve se il veicolo non può essere spostato sulla corsia di emergenza, se si ferma in tratti privi di tali spazi, oppure sulla banchina di notte o con visibilità limitata quando le luci di posizione sono inefficienti. Nella situazione descritta — giorno, visibilità buona, corsia di emergenza, luci di posizione funzionanti — il triangolo non è richiesto; il giubbotto resta la scelta prudente.
   - Normattiva art. 162: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art162>
   - Normattiva art. 176: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art176>
 - **S34 — primo soccorso a un motociclista.** Art. 189 CdS: obbligo di fermarsi e prestare assistenza in caso di incidente. Indicazioni di primo soccorso: mettere in sicurezza la scena, chiamare il 112, non spostare l’infortunato senza necessità, non somministrare bevande, non togliere il casco salvo necessità indispensabile per le vie aeree e secondo le istruzioni dell’operatore. Il testo evita sia la rimozione indiscriminata del casco sia lo spostamento non necessario.
