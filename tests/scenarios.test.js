@@ -21,7 +21,7 @@ const topicIds = new Set(config.topics.map((topic) => topic.id));
 
 test('la raccolta contiene 34 scenari originali e completi', () => {
   assert.equal(bank.source, 'original');
-  assert.equal(bank.version, '2.0.3');
+  assert.equal(bank.version, '2.0.4');
   assert.equal(bank.scenarios.length, 34);
   const ids = new Set();
   for (const scenario of bank.scenarios) {
@@ -115,16 +115,22 @@ test('S32 gestisce la nebbia con anabbaglianti e retronebbia', () => {
   assert.match(scenario.choices.find((choice) => choice.id === scenario.answer).text, /retronebbia/i);
 });
 
-test('S33 mette in sicurezza l’avaria senza triangolo superfluo', () => {
+test('S33 distingue la scelta prudente dall’obbligo giuridico del giubbotto', () => {
   const scenario = bank.scenarios.find((item) => item.id === 'S33');
   assert.ok(scenario);
   assert.equal(scenario.topic, 'guida-sicura');
   assert.equal(scenario.lessonId, 'L24');
   assert.equal(scenario.answer, 'b');
-  assert.match(scenario.explanation, /art\. 162/);
+  assert.match(scenario.situation, /giornata è limpida/i);
+  assert.match(scenario.explanation, /art\. 162, comma 4-ter/);
+  assert.match(scenario.explanation, /comma 1/);
+  assert.match(scenario.explanation, /scorto a sufficiente distanza/i);
+  assert.match(scenario.explanation, /può non essere obbligatorio per legge/i);
+  assert.match(scenario.explanation, /condotta sicura/i);
   assert.match(scenario.explanation, /art\. 176, comma 8/);
   assert.match(scenario.explanation, /triangolo non è richiesto/i);
   assert.match(scenario.explanation, /112/);
+  assert.doesNotMatch(scenario.explanation, /Prima di scendere devi indossare il giubbotto/i);
   assert.match(scenario.choices.find((choice) => choice.id === scenario.answer).text, /giubbotto/i);
 });
 

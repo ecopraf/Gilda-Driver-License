@@ -1,5 +1,5 @@
 {
-  "version": "2.0.3",
+  "version": "2.0.4",
   "updatedAt": "2026-12-10",
   "source": "original",
   "title": "Scenari di guida",
@@ -696,16 +696,16 @@
       "lessonId": "L24",
       "difficulty": "medium",
       "title": "Avaria in corsia di emergenza",
-      "situation": "In autostrada il motore si spegne e riesci a fermarti nella corsia di emergenza. È giorno e le luci di posizione funzionano. Cosa fai?",
+      "situation": "In autostrada il motore si spegne e riesci a fermarti nella corsia di emergenza. È giorno, la giornata è limpida, il veicolo si vede a distanza e le luci di posizione funzionano. Cosa fai?",
       "choices": [
         { "id": "a", "text": "Scendo subito senza giubbotto, metto il triangolo dietro l’auto e resto tra le corsie a segnalare il pericolo." },
         { "id": "b", "text": "Indosso il giubbotto prima di scendere, accendo le quattro frecce, porto i passeggeri in un luogo sicuro dietro la barriera e chiamo il 112." },
         { "id": "c", "text": "Spengo tutto e resto in auto nella corsia di emergenza senza avvisare nessuno." }
       ],
       "answer": "b",
-      "explanation": "Prima di scendere devi indossare il giubbotto o le bretelle retroriflettenti (art. 162). Accendi le luci di emergenza e, se puoi farlo in sicurezza, fai scendere i passeggeri e portali dietro la barriera, lontano dalle corsie. Chiama il 112. Di giorno, con luci di posizione funzionanti, il triangolo non è richiesto sulla corsia di emergenza; serve invece a 100 metri se il veicolo resta in carreggiata o se di notte o con scarsa visibilità le luci di posizione non funzionano (art. 176, comma 8). Non sostare tra le corsie.",
+      "explanation": "Indossare il giubbotto prima di scendere è la scelta prudente e la risposta corretta. L’obbligo giuridico dell’art. 162, comma 4-ter, vale nei casi del comma 1: fuori dai centri abitati, di notte con luci posteriori mancanti o inefficienti, oppure di giorno quando il veicolo non può essere scorto a sufficiente distanza. Vale anche se il veicolo si trova sulle corsie di emergenza o sulle piazzole di sosta. Qui la giornata è limpida e il veicolo si vede a distanza: il giubbotto può non essere obbligatorio per legge, ma indossarlo resta la condotta sicura, perché in autostrada basta poco per diventare meno visibili. Accendi le luci di emergenza e, se puoi farlo in sicurezza, fai scendere i passeggeri e portali dietro la barriera, lontano dalle corsie. Chiama il 112. Di giorno, con luci di posizione funzionanti, il triangolo non è richiesto sulla corsia di emergenza; serve invece a 100 metri se il veicolo resta in carreggiata o se di notte o con scarsa visibilità le luci di posizione non funzionano (art. 176, comma 8). Non sostare tra le corsie.",
       "whyWrong": {
-        "a": "Senza giubbotto sei poco visibile; in questa situazione il triangolo non è richiesto e restare tra le corsie è pericoloso.",
+        "a": "Senza giubbotto aumenti il rischio di non essere visto; in questa situazione il triangolo non è richiesto e restare tra le corsie è pericoloso.",
         "c": "Le luci di emergenza e il giubbotto servono; restare in auto senza segnalare aumenta il rischio."
       },
       "rule": "Codice della Strada, artt. 162 e 176, comma 8",
