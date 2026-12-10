@@ -165,6 +165,8 @@ Il runner E2E usa anche `chromium.executablePath()` come fallback, oltre ai perc
 
 La suite E2E include ora il controllo dei progressi con quattro tipologie di sessione, legenda e accessibilità del grafico. Il deploy non può partire se il job `test` fallisce.
 
+Verifica reale: run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747) del 10/12/2026, commit `1c5b359`. Il job `test` è passato con **154 test**, E2E completo e performance CI a 120 ms DCL. Il job `deploy` è stato saltato correttamente perché il branch non è `main`.
+
 ## H. Checklist iPhone/iPad
 
 Aggiornata `docs/pwa-ios-verification.md`:
@@ -187,5 +189,5 @@ Aggiornati README, quality report, checklist iOS, CHANGELOG e questo audit. La v
 1. `npm test`: 154 test superati, 0 falliti.
 2. `npm run test:e2e`: tutte le suite superate, inclusa la nuova verifica Progressi.
 3. `npm run build`: artefatto statico creato in `dist/`.
-4. GitHub Actions: job `test` con unit, E2E e build; deploy solo da `main`.
+4. GitHub Actions run `48530025747`: job `test` superato; `deploy` saltato perché il branch non è `main`.
 5. Verifica manuale iOS: ancora da eseguire su dispositivo fisico.

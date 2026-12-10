@@ -5,7 +5,7 @@ Branch: `feature/2.0.3-quality-improvements`.
 
 ## Stato della versione
 
-La 2.0.3 è completa sul branch e pronta per il merge dopo i controlli automatici. Include:
+La 2.0.3 è completa sul branch, verificata in CI e pronta per il merge. Non è stata unita a `main` né pubblicata (F0). Include:
 
 - **C1**: statistiche delle domande separate da quelle degli scenari, senza modificare `readiness()` e senza reinterpretare i dati storici;
 - **D1**: un solo grafico cronologico con punti colorati per Quiz, Esame ministeriale, Esame personalizzato e Scenari, legenda, tooltip e descrizione accessibile;
@@ -55,6 +55,16 @@ Aggiunti o aggiornati nella 2.0.3:
 - accessibilità WCAG 2.1 A/AA con axe-core su 13 route, in tema chiaro e scuro.
 
 Esito E2E locale del 10 dicembre 2026: **tutti i controlli superati**, con **1.156 risorse** in precache.
+
+### Verifica CI
+
+Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747), commit `1c5b359`, del 10 dicembre 2026:
+
+- job `test`: **success**;
+- `npm test`: **154 test superati, 0 falliti**;
+- E2E completo: tutte le suite superate, inclusa la verifica del grafico a quattro tipologie;
+- performance CI: 120 ms DCL, 80 richieste, 6.088 KB;
+- job `deploy`: **skipped** perché il branch non è `main`.
 
 ## Provenienza della banca ufficiale
 
@@ -119,7 +129,7 @@ Misura locale su Chromium headless, viewport mobile, server Python senza compres
 
 | Metrica | Valore |
 |---|---:|
-| DOMContentLoaded | 150 ms |
+| DOMContentLoaded | 150 ms locale · 120 ms CI |
 | Richieste iniziali | 80 |
 | Payload iniziale | 6.088 KB |
 | Richieste esterne | 0 |

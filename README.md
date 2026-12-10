@@ -210,7 +210,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
 - qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **154 test superati, 0 falliti**.
+Risultato attuale: **154 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)).
 
 ### Test end-to-end, accessibilità e performance
 
