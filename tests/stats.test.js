@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   recordAnswer, recordConfidence, recordSession, masteryOf, accuracyOf, overallAccuracy, lessonsDone, completion,
   readiness, levelInfo, weakTopics, recommendedLesson, dailyProgress, examStats, bestExam,
-  totalAnswered, touchDay, MASTERY
+  totalAnswered, touchDay, MASTERY, scenarioSummary, sessionTrend, sessionTypeLabel, SESSION_TYPES
 } from '../assets/js/core/stats.js';
 import { defaultState } from '../assets/js/core/storage.js';
 import { dayKey } from '../assets/js/core/date.js';
@@ -269,4 +269,71 @@ test('recordSession mantiene lo storico entro il limite', () => {
 test('le etichette dei livelli di padronanza sono definite', () => {
   assert.equal(MASTERY.new.label, 'Da iniziare');
   assert.equal(MASTERY.excellent.label, 'Ottima preparazione');
+});
+
+test('scenarioSummary separa le metriche degli scenari dalle domande', () => {
+  const state = defaultState();
+  assert.deepEqual(scenarioSummary(state, 34), {
+    seen: 0, correct: 0, wrong: 0, accuracy: null, completed: 0, total: 34, remaining: 34
+  });
+  state.scenarioStats = {
+    S01: { seen: 2, correct: 1, wrong: 1 },
+    S02: { seen: 1, correct: 1, wrong: 0 },
+    S03: { seen: 0, correct: 0, wrong: 0 }
+  };
+  assert.deepEqual(scenarioSummary(state, 34), {
+    seen: 3, correct: 2, wrong: 1, accuracy: 2 / 3, completed: 2, total: 34, remaining: 32
+  });
+  state.scenarioStats.S04 = { seen: 1, correct: 0, wrong: 1 };
+  assert.equal(scenarioSummary(state, 34).accuracy, 0.5);
+  assert.equal(scenarioSummary(state, 34).completed, 3);
+  assert.equal(scenarioSummary(state, 0).remaining, 0);
+});
+
+test('sessionTypeLabel riconosce le quattro tipologie e i dati incompleti', () => {
+  assert.equal(sessionTypeLabel('quiz'), 'Quiz');
+  assert.equal(sessionTypeLabel('exam'), 'Esame ministeriale');
+  assert.equal(sessionTypeLabel('custom-exam'), 'Esame personalizzato');
+  assert.equal(sessionTypeLabel('scenario'), 'Scenari');
+  assert.equal(sessionTypeLabel('altro'), 'Sessione');
+  assert.deepEqual(Object.values(SESSION_TYPES).map((type) => type.id), ['quiz', 'exam', 'custom', 'scenario']);
+});
+
+test('sessionTrend mantiene tipo e ordine cronologico', () => {
+  const state = defaultState();
+  state.sessions = [
+    { id: 'Q1', type: 'quiz', at: '2026-01-01T10:00:00.000Z', correct: 4, total: 5 },
+    { id: 'E1', type: 'exam', at: '2026-01-02T10:00:00.000Z', correct: 27, total: 30 },
+    { id: 'C1', type: 'custom-exam', at: '2026-01-03T10:00:00.000Z', correct: 9, total: 10 },
+    { id: 'S1', type: 'scenario', at: '2026-01-04T10:00:00.000Z', correct: 3, total: 5 }
+  ];
+  const trend = sessionTrend(state, 12);
+  assert.deepEqual(trend.map((row) => row.type), ['quiz', 'exam', 'custom-exam', 'scenario']);
+  assert.equal(trend[1].ratio, 0.9);
+  assert.equal(sessionTrend(state, 2).length, 2);
+  assert.deepEqual(sessionTrend(defaultState()), []);
+});
+
+test('le metriche quiz e scenari restano indipendenti', () => {
+  const state = defaultState();
+  state.questionStats = {
+    Q1: { seen: 2, correct: 1, wrong: 1 },
+    Q2: { seen: 2, correct: 2, wrong: 0 }
+  };
+  assert.equal(overallAccuracy(state), 0.75);
+  assert.equal(scenarioSummary(state, 34).accuracy, null);
+  state.scenarioStats = {
+    S01: { seen: 2, correct: 0, wrong: 2 },
+    S02: { seen: 1, correct: 1, wrong: 0 }
+  };
+  assert.equal(overallAccuracy(state), 0.75);
+  assert.equal(scenarioSummary(state, 34).accuracy, 1 / 3);
+  state.scenarioStats.S99 = { seen: 'x', correct: 'y', wrong: null };
+  assert.equal(scenarioSummary(state, 34).seen, 3);
+  assert.equal(scenarioSummary(state, 34).correct, 1);
+  assert.equal(scenarioSummary(state, 34).remaining, 32);
+  delete state.scenarioStats;
+  assert.deepEqual(scenarioSummary(state, 34), {
+    seen: 0, correct: 0, wrong: 0, accuracy: null, completed: 0, total: 34, remaining: 34
+  });
 });

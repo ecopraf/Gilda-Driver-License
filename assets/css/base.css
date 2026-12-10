@@ -6,6 +6,7 @@
   --accent:#0b6379; --accent-soft:#e6f7fb; --success:#0a7357; --success-soft:#e6f7f1;
   --danger:#be123c; --danger-soft:#fdecef; --warn:#8a4f00; --warn-soft:#fff4e2;
   --success-solid:#0a7357; --danger-solid:#be123c; --warn-solid:#8a4f00;
+  --chart-quiz:#4f46e5; --chart-exam:#0a7357; --chart-custom:#8a4f00; --chart-scenario:#0b6379;
   --shadow-sm:0 1px 2px rgba(16,24,40,.05),0 6px 18px -12px rgba(16,24,40,.18);
   --shadow-md:0 2px 4px rgba(16,24,40,.04),0 18px 40px -22px rgba(16,24,40,.28);
   --shadow-lg:0 30px 70px -30px rgba(24,20,80,.45);
@@ -19,6 +20,7 @@
   --primary:#8b83ff; --primary-strong:#a5a0ff; --primary-solid:#4f46e5; --primary-soft:rgba(139,131,255,.14); --violet:#a78bfa;
   --accent:#38bdf8; --accent-soft:rgba(56,189,248,.12); --success:#34d399; --success-soft:rgba(52,211,153,.12);
   --danger:#fb7185; --danger-soft:rgba(251,113,133,.12); --warn:#fbbf24; --warn-soft:rgba(251,191,36,.12);
+  --chart-quiz:#8b83ff; --chart-exam:#34d399; --chart-custom:#fbbf24; --chart-scenario:#38bdf8;
   --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 6px 18px -12px rgba(0,0,0,.6);
   --shadow-md:0 2px 4px rgba(0,0,0,.3),0 18px 40px -22px rgba(0,0,0,.8);
   --shadow-lg:0 30px 70px -30px rgba(0,0,0,.9);

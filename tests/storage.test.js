@@ -47,6 +47,18 @@ test('normalizeState gestisce dati corrotti e valori fuori scala', () => {
   assert.equal(state.streak.best, 7);
 });
 
+test('normalizeState conserva i progressi 2.0.2 senza scenarioStats', () => {
+  const state = normalizeState({
+    profile: { name: 'Gilda', onboarded: true },
+    questionStats: { Q1: { seen: 3, correct: 2, wrong: 1 } },
+    sessions: [{ id: 'q1', type: 'quiz', total: 5, correct: 4, wrong: 1, at: '2026-12-01T10:00:00.000Z' }]
+  });
+  assert.equal(state.profile.name, 'Gilda');
+  assert.equal(state.questionStats.Q1.seen, 3);
+  assert.equal(state.sessions.length, 1);
+  assert.deepEqual(state.scenarioStats, {});
+});
+
 test('salva e ricarica i progressi', () => {
   const storage = memoryStorage();
   const store = createStore({ storage, now: () => 1000 });
@@ -66,6 +78,9 @@ test('esporta e importa un backup completo', () => {
   store.update((state) => {
     state.profile.name = 'Gilda';
     state.sessions.push({ id: 's1', type: 'quiz', total: 5, correct: 4, at: new Date().toISOString() });
+    state.scenarioStats.S01 = {
+      seen: 2, correct: 1, wrong: 1, lastCorrect: false, lastChoice: 'b', lastSeen: new Date().toISOString()
+    };
     state.questionStats.Q1 = {
       seen: 1, correct: 1, wrong: 0, lastCorrect: true, flagged: false, lastSeen: new Date().toISOString(),
       confidenceCounts: { low: 1, medium: 0, high: 2 },
@@ -83,11 +98,13 @@ test('esporta e importa un backup completo', () => {
   assert.deepEqual(parsed.state.questionStats.Q1.confidenceCounts, { low: 1, medium: 0, high: 2 });
   assert.equal(parsed.state.questionStats.Q1.confidenceLog.length, 1);
   assert.equal(parsed.state.questionStats.Q1.slowCount, 1);
+  assert.equal(parsed.state.scenarioStats.S01.seen, 2);
 
   const other = createStore({ storage: memoryStorage() });
   const result = other.importText(text);
   assert.equal(result.ok, true);
   assert.equal(other.state.profile.name, 'Gilda');
+  assert.equal(other.state.scenarioStats.S01.correct, 1);
   assert.equal(other.state.sessions.length, 1);
   assert.equal(other.state.questionStats.Q1.srs.state, 'learning');
   assert.deepEqual(other.state.questionStats.Q1.confidenceCounts, { low: 1, medium: 0, high: 2 });

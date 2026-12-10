@@ -4,7 +4,8 @@ import { icon } from '../icons.js';
 import { el, ring, progressBar, statTile, topicRow, escapeHtml, sourceBadge } from '../ui.js';
 import {
   readiness, levelInfo, lessonsDone, completion, overallAccuracy, totalAnswered,
-  dailyProgress, weakTopics, recommendedLesson, studyPlan, weeklyActivity, examStats, bestExam
+  dailyProgress, weakTopics, recommendedLesson, studyPlan, weeklyActivity, examStats, bestExam,
+  scenarioSummary
 } from '../core/stats.js';
 import { dayKey, formatDate, weekdayShort } from '../core/date.js';
 import { dueCount, nextDueAt, reviewLabel } from '../core/srs.js';
@@ -65,12 +66,13 @@ export async function render() {
   const info = data.sourceCounts;
   const mistakeInsight = recurringMistakes(state, data.questionsById, data.topics, { limit: 3 });
   const scenarioSessions = state.sessions.filter((session) => session.type === 'scenario').length;
+  const scenarios = scenarioSummary(state, data.scenarios.length);
 
   const stats = `
     <div class="grid grid--4">
       ${statTile({ iconName: 'book', value: `${done}<span class="muted" style="font-size:.85rem;font-weight:700">/${data.lessons.length}</span>`, label: 'Lezioni completate', hint: pct(comp) + ' del corso' })}
       ${statTile({ iconName: 'target', value: String(quizCount), label: 'Quiz completati', hint: `${answered} domande affrontate`, tone: 'accent' })}
-      ${statTile({ iconName: 'check', value: accuracy == null ? '—' : pct(accuracy), label: 'Risposte corrette', hint: accuracy == null ? 'Inizia con un quiz' : 'Media complessiva', tone: 'success' })}
+      ${statTile({ iconName: 'check', value: accuracy == null ? '—' : pct(accuracy), label: 'Precisione sulle domande', hint: accuracy == null ? 'Inizia con un quiz' : 'Quiz, mini quiz ed esami · scenari esclusi', tone: 'success' })}
       ${statTile({ iconName: 'award', value: lastExam ? `${lastExam.correct}/${lastExam.total}` : '—', label: 'Ultimo esame', hint: lastExam ? (lastExam.passed ? 'Superato' : 'Non superato') : 'Nessuna simulazione', tone: lastExam ? (lastExam.passed ? 'success' : 'warn') : '' })}
     </div>`;
 
@@ -200,9 +202,11 @@ export async function render() {
       </div>
       <p class="small muted" style="margin-bottom:10px">Leggi la scena, scegli cosa faresti e scopri subito il perché. Ogni scenario è collegato al modulo che spiega la regola.</p>
       <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:12px">
-        <span class="badge">${data.scenarios.length} scenari</span>
+        <span class="badge">${scenarios.completed}/${scenarios.total} completati</span>
+        <span class="badge">${scenarios.accuracy == null ? '—' : pct(scenarios.accuracy)} precisione</span>
         <span class="badge">${scenarioSessions} sessioni</span>
       </div>
+      <p class="tiny muted" style="margin:0 0 12px">${scenarios.seen ? `${scenarios.seen} risposte sugli scenari. Questa precisione è separata da quella delle domande e non entra nella preparazione.` : 'Le metriche degli scenari sono separate da quelle delle domande.'}</p>
       <a class="btn btn--primary btn--sm" href="#/scenari">${icon('play', 14)} Allenati con gli scenari</a>
     </div>`;
 

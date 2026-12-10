@@ -12,7 +12,7 @@ La banca dati unisce due fonti, sempre indicate nell’interfaccia:
 | Domande didattiche originali | 305 (12-13 per argomento) | **Didattica originale** | Spiegazione completa e motivo per cui l’alternativa è errata |
 | Eventuale listato importato dall’utente | variabile | **Ministeriale** o **Importata** | In base ai campi del file |
 
-Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **30/10/2026**. Il confronto con il PDF del 21/09/2026 ha dato testo identico: l’aggiornamento riguarda la data, non il contenuto. L’audit del manuale esterno dell’Autoscuola Tesan è in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md).
+Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. La pagina dei listati è aggiornata al **30/10/2026**; il PDF italiano attualmente collegato ha metadati del **29/10/2026**. Il testo normalizzato è identico a quello del PDF `210926` (metadati 17/09/2026): l’aggiornamento riguarda la data, non il contenuto. L’audit del manuale esterno dell’Autoscuola Tesan è in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md).
 
 ### Diritti delle figure dei quesiti
 
@@ -28,20 +28,20 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 
 - **Dashboard**: saluto, preparazione complessiva, lezioni completate, quiz svolti, precisione, ultimo esame, argomenti deboli, **errori ricorrenti**, **ripasso programmato**, piano di studio giornaliero e accesso rapido.
 - **Impara**: 25 moduli con introduzione, regole spiegate, concetti chiave, esempi, schemi, errori tipici, trucchi, riepilogo e mini quiz. Ogni modulo di segnaletica mostra una sezione **“Riconosci i segnali sulla strada”** con immagini reali e schede apribili. Ogni modulo dichiara **fonti e data di verifica**, con stato “Verificato” o “Fonti mappate · verifica in corso”. Ripresa dal punto interrotto, preferiti, ricerca e avanzamento.
-- **Scenari**: 31 situazioni reali in 25 argomenti. Ogni scenario propone una scena, tre scelte e una spiegazione immediata del perché la risposta corretta è sicura; il modulo collegato permette di ripassare la regola. Le alternative vengono mescolate a ogni sessione, mantenendo invariata la risposta corretta. Le sessioni da cinque scenari alimentano precisione, argomenti e ripasso.
+- **Scenari**: 34 situazioni reali in 25 argomenti. Ogni scenario propone una scena, tre scelte e una spiegazione immediata del perché la risposta corretta è sicura; il modulo collegato permette di ripassare la regola. Le alternative vengono mescolate a ogni sessione, mantenendo invariata la risposta corretta. Le sessioni da cinque scenari alimentano le metriche degli scenari e gli argomenti; la precisione sulle domande resta separata.
 - **Ripassa**: 271 segnali e spie in 12 categorie, con immagine ufficiale o scaricata da Wikimedia Commons dove disponibile (266 voci illustrate: 249 SVG scaricati e 17 figure del listato), significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca. Include la raccolta **Spie e simboli del cruscotto** e la categoria **Incroci e precedenze**. Le schede sono più grandi e leggibili; ogni segnale mostra i **segnali simili**, permette il **confronto visivo fino a tre segnali** e il collegamento diretto a lezione e quiz sull’argomento.
 - **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste, adattivi e **ripasso programmato**. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione per le domande originali e collegamento al modulo da ripassare; per le ufficiali, etichetta **Risposta ufficiale** e collegamento al modulo, senza una falsa spiegazione. Dopo una risposta corretta puoi indicare **quanto ti sentivi sicura**: il ripasso si accorcia o si allontana di conseguenza. Sono incluse anche le domande con figura.
 - **Quiz visivo**: dentro **Ripassa**, dieci segnali da riconoscere con quattro opzioni, feedback immediato, significato e comportamento. Il risultato viene registrato tra i quiz completati.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette, **Risposta ufficiale** e modulo da ripassare per le domande ministeriali; ripasso mirato delle domande sbagliate.
 - **Esame personalizzato**: scegli argomento, numero di domande (10, 20 o 30), durata (10, 15, 20 o 30 minuti) ed eventualmente le domande didattiche. La soglia è proporzionale: 1 errore su 10 domande, 2 su 20, 3 su 30. Il timer e il riepilogo sono gli stessi, ma la prova non sostituisce la simulazione ministeriale.
-- **Progressi**: completamento del corso, precisione, errori, andamento delle sessioni, miglior esito storico, media ponderata delle simulazioni recenti, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, **errori ricorrenti**, **piano di ripasso programmato**, lezioni consigliate, storico esami e classificazione per argomento.
+- **Progressi**: completamento del corso, precisione sulle domande, metriche separate degli scenari, errori, andamento delle sessioni, miglior esito storico, media ponderata delle simulazioni recenti, argomenti forti e deboli, livello di preparazione, **affidabilità della stima**, **errori ricorrenti**, **piano di ripasso programmato**, lezioni consigliate, storico esami e classificazione per argomento.
 - **Impostazioni**: nome, obiettivo giornaliero, tema chiaro/scuro/automatico, backup JSON, importazione/esportazione progressi, reset con conferma, gestione della banca dati, stato PWA, versione in esecuzione e fonti.
 - **Crediti immagini**: pagina `#/crediti` con riepilogo per licenza, tabella dei 271 segnali e spie e link a `credits.json`; 9 schemi didattici originali esportati in SVG.
 - **PWA**: manifest, service worker, icone, cache delle risorse, delle lezioni, dei segnali, delle spie, degli schemi, degli scenari e della banca dati. Installabile su iPhone/iPad tramite Safari e su desktop. Gli aggiornamenti del service worker vengono applicati con un ricaricamento automatico, tranne durante quiz, esame o scenari in corso.
 
 ## Contenuti
 
-### Aggiornamenti dalla 1.6 alla 2.0.2
+### Aggiornamenti dalla 1.6 alla 2.0.3
 
 La 1.6 ha aggiunto 11 sezioni di approfondimento nei moduli esistenti: corsie di accelerazione e decelerazione, sorpasso di utenti a due ruote e tram, incroci a raso e a livelli, carico sul tetto e massa massima, ABS/ESP e pneumatici invernali, gruppi dei seggiolini, rimorchio e patente B96/BE, distrazione e omissione di soccorso, movieri e pannelli integrativi con freccia o sagoma. La banca didattica è passata da 250 a 275 domande originali.
 
@@ -59,17 +59,19 @@ La 1.8.0 aggiunge l’**indicatore esplicito di sicurezza**. Dopo una risposta c
 
 La 1.8.1 rende più attendibile la **preparazione all’esame**. Il 20% del punteggio non usa più il miglior esame storico, ma una media ponderata delle ultime 5 simulazioni, con più peso alle più recenti, insieme alla percentuale di esami superati. Con meno di 3 simulazioni la stima è dichiarata provvisoria e il livello massimo non viene assegnato: servono almeno 3 simulazioni recenti, 2 superate e una media recente di almeno 27/30. Il miglior risultato storico resta visibile come record personale, separato dalla preparazione attuale.
 
-La 1.8.2 allinea la banca ufficiale al PDF A/B del **21/09/2026**, verificato il 09/12/2026 contro la pagina dei listati aggiornata al 30/10/2026. Tutti i **7.011** testi e le risposte del JSON coincidono con il PDF: non ci sono domande mancanti, testi diversi o risposte invertite. L’aggiornamento è quindi di tracciabilità, non di contenuto. Il nuovo strumento `tools/verify_official_pdf.py` ripete il confronto e restituisce errore se il JSON e il PDF divergono.
+La 1.8.2 allinea la banca ufficiale al PDF A/B `210926` (metadati **17/09/2026**), verificato il 09/12/2026 contro la pagina dei listati aggiornata al 30/10/2026. Tutti i **7.011** testi e le risposte del JSON coincidono con il PDF: non ci sono domande mancanti, testi diversi o risposte invertite. L’aggiornamento è quindi di tracciabilità, non di contenuto. Il nuovo strumento `tools/verify_official_pdf.py` ripete il confronto e restituisce errore se il JSON e il PDF divergono.
 
 La 1.9.0 introduce l’**apprendimento consapevole**. Ogni domanda conserva ora i conteggi delle valutazioni **Poco / Abbastanza / Molto**, uno storico compatto delle ultime 8 valutazioni, il numero di risposte corrette ma lente e i tempi di risposta. La sicurezza può essere indicata anche dopo una risposta sbagliata: non cambia il ripasso a 10 minuti, ma aiuta a distinguere un errore di distrazione da una regola non capita. Nuovo motore `insights.js` che calcola una priorità di fragilità per ogni domanda, nuova sezione **Domande fragili** in Progressi, due modalità **Domande fragili** e **Ripasso intelligente** in Allenati, e collegamento al ripasso intelligente anche in Dashboard. Il ripasso intelligente mette in testa scadenze, errori, insicurezze e domande lente, poi completa la sessione con domande adattive.
 
-La 1.9.1 aggiorna la banca ufficiale al PDF A/B del **30/10/2026**, verificato con `tools/verify_official_pdf.py`: 7.011 domande lette, 0 testi diversi, 0 risposte diverse, 0 mancanti. Il testo è identico a quello del PDF del 21/09/2026, quindi non cambiano le domande. Aggiunge l’audit del manuale esterno dell’Autoscuola Tesan in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md) e integra nel modulo 23 la parte sull’assicurazione RC: massimale, minimi di legge, certificato dematerializzato e chiarimento sul quiz ufficiale che chiede di esibire il certificato. Il manuale Tesan è datato 2017 e non viene usato come fonte normativa.
+La 1.9.1 verifica la banca ufficiale contro il PDF italiano corrente, pubblicato con la pagina aggiornata al **30/10/2026** e con metadati del **29/10/2026**: 7.011 domande lette, 0 testi diversi, 0 risposte diverse, 0 mancanti. Il testo è identico a quello del PDF `210926` (metadati 17/09/2026), quindi non cambiano le domande. Aggiunge l’audit del manuale esterno dell’Autoscuola Tesan in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md) e integra nel modulo 23 la parte sull’assicurazione RC: massimale, minimi di legge, certificato dematerializzato e chiarimento sul quiz ufficiale che chiede di esibire il certificato. Il manuale Tesan è datato 2017 e non viene usato come fonte normativa.
 
 La 1.10.0 introduce la verifica end-to-end e porta l’accessibilità a **zero violazioni gravi o critiche** WCAG 2.1 A/AA sulle route principali, in tema chiaro e scuro. Corregge il contrasto di badge, toast, callout e pulsanti di pericolo; aggiunge nomi accessibili a barre di avanzamento, schemi SVG e card dei segnali; rende le tabelle scorrevoli raggiungibili da tastiera. Aggiunge `npm run test:e2e` con Chromium/Playwright per navigazione, quiz, esame, timer, ripresa dopo reload, modalità offline, performance e controllo axe. La verifica PWA su iPhone/iPad è documentata in [`docs/pwa-ios-verification.md`](docs/pwa-ios-verification.md); il report qualità in [`docs/quality-report.md`](docs/quality-report.md).
 
-La 2.0.0 aggiunge tre strumenti per trasformare la regola in una scelta. **Scenari** propone 30 situazioni reali (31 dalla 2.0.2), con tre alternative e una spiegazione immediata; ogni scenario è collegato al modulo che spiega la regola. **Esame personalizzato** permette di scegliere argomento, 10/20/30 domande e 10/15/20/30 minuti, mantenendo la soglia dei 3 errori (oggi proporzionale) e il timer dell’esame. **Errori ricorrenti** aggrega gli sbagli per argomento in Dashboard e Progressi, così le lacune diventano un piano di ripasso concreto. Le nuove sessioni sono salvate separatamente da quiz ed esami, non alterano il conteggio delle simulazioni ministeriali e partecipano a precisione e argomenti. Aggiunti test unitari per scenari, errori ricorrenti ed esame personalizzato, test E2E per entrambi i flussi e controllo axe sulle nuove route.
+La 2.0.0 aggiunge tre strumenti per trasformare la regola in una scelta. **Scenari** propone 30 situazioni reali (31 dalla 2.0.2, 34 dalla 2.0.3), con tre alternative e una spiegazione immediata; ogni scenario è collegato al modulo che spiega la regola. **Esame personalizzato** permette di scegliere argomento, 10/20/30 domande e 10/15/20/30 minuti, mantenendo la soglia dei 3 errori (oggi proporzionale) e il timer dell’esame. **Errori ricorrenti** aggrega gli sbagli per argomento in Dashboard e Progressi, così le lacune diventano un piano di ripasso concreto. Le nuove sessioni sono salvate separatamente da quiz ed esami, non alterano il conteggio delle simulazioni ministeriali e partecipano a precisione e argomenti. Aggiunti test unitari per scenari, errori ricorrenti ed esame personalizzato, test E2E per entrambi i flussi e controllo axe sulle nuove route.
 
 La 2.0.1 ottimizza la **Dashboard**: le card sono raggruppate in righe bilanciate, senza colonne vuote tra le sezioni; su mobile il piano di oggi va a capo correttamente e la barra superiore non taglia più il titolo.
+
+La 2.0.3 separa le statistiche delle domande da quelle degli scenari, distingue nel grafico quiz, esami ministeriali, esami personalizzati e scenari con legenda accessibile, aggiunge gli scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista) e mantiene invariato il ripasso programmato delle domande. La preparazione resta calcolata solo su moduli, precisione delle domande ed esami.
 
 La 2.0.2 è un aggiornamento di correttezza e affidabilità. Ribilancia le risposte corrette degli scenari tra A, B e C, mescola le alternative a ogni sessione senza mutare la banca né le statistiche e corregge due contenuti normativi: il sorpasso dei ciclisti (art. 148, comma 9-bis, L. 177/2024, su tutte le strade) e la distanza di sicurezza (i 100 m dell’art. 149, comma 2, non sono un minimo generale per tutte le auto). Aggiunge lo scenario sui limiti di potenza dei neopatentati B dal 14/12/2024 (75 kW/t e 105 kW per le M1), aggiorna i moduli 14, 15 e 23 e rende proporzionale la soglia dell’esame personalizzato: 1 errore su 10 domande, 2 su 20, 3 su 30. Il simulatore ministeriale resta 30 domande, 20 minuti e massimo 3 errori.
 
@@ -88,12 +90,12 @@ La 2.0.2 è un aggiornamento di correttezza e affidabilità. Ribilancia le rispo
 | Voci con schema originale | 5 (simboli senza file separato) |
 | Schemi didattici originali | 9 SVG CC0 |
 | Categorie | 12 |
-| Scenari di guida | 31 |
+| Scenari di guida | 34 |
 | Simulazioni d’esame | illimitate, generate casualmente |
 
 Il catalogo è stato esteso a **271 voci**. Le immagini delle voci principali sono state scaricate da **Wikimedia Commons** (in prevalenza CC BY-SA 3.0 e pubblico dominio) e sono tracciate in `data/assets/sign-map.json`; tutte le **28 spie del cruscotto** hanno ora un SVG tecnico dedicato in `assets/images/spie-cruscotto/`, con crediti in `data/assets/credits-dashboard-icons.json`. Restano 5 simboli con schema SVG originale. Le spie sono spiegate con colore, comportamento, esempi ed errori tipici.
 
-I contenuti normativi sono verificati al **9 dicembre 2026**; il listato ufficiale è aggiornato al **30 ottobre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
+I contenuti normativi sono verificati al **10 dicembre 2026**; la pagina del listato ufficiale è aggiornata al **30 ottobre 2026** e il PDF corrente ha metadati del **29 ottobre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
 
 ## Architettura
 
@@ -148,7 +150,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   │   ├── bank.json          # 305 domande originali
 │   │   └── official.json      # 7.011 domande ufficiali + metadati
 │   ├── signs/signs.json       # 271 segnali e spie, 12 categorie
-│   ├── scenarios/scenarios.json # 31 scenari in 25 argomenti
+│   ├── scenarios/scenarios.json # 34 scenari in 25 argomenti
 │   └── assets/                # credits.json, catalog.json, mappe Commons e spie
 ├── icons/                     # icone PWA e favicon
 ├── tests/                     # test con node:test
@@ -202,13 +204,13 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - audit dei contenuti: ogni modulo ha fonti HTTPS e stato di verifica; i 25 moduli risultano riletti; le correzioni su luci, rotatorie, deroga 4,25 t, neopatentati 105 kW, punti, sosta, art. 187 e sentenza 10/2026 sono coperte da test;
 - separazione tra risposta ufficiale e spiegazione didattica: le domande ministeriali non mostrano una falsa spiegazione;
 - apprendimento visivo: similarità tra segnali, generazione di quiz visivi con quattro opzioni uniche e gestione del pool ridotto;
-- scenari: 31 situazioni complete, distribuzione delle risposte A/B/C, copertura dei 25 argomenti, estrazione senza duplicati, mescolamento delle alternative, filtro per argomento, registrazione delle risposte e riepilogo;
+- scenari: 34 situazioni complete, distribuzione delle risposte A/B/C, copertura dei 25 argomenti, estrazione senza duplicati, mescolamento delle alternative, filtro per argomento, registrazione delle risposte e riepilogo;
 - errori ricorrenti: aggregazione per argomento, ordinamento e suggerimento di ripasso;
 - esame personalizzato: conteggi, durate, soglia proporzionale (1/2/3 errori), valutazione e salvataggio separato;
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
 - qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **145 test superati, 0 falliti**.
+Risultato attuale: **154 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)).
 
 ### Test end-to-end, accessibilità e performance
 
@@ -224,6 +226,7 @@ La suite `tools/e2e.mjs` avvia un server statico, usa Chromium headless e verifi
 - esame da 30 domande, timer che avanza, ripresa dopo reload, consegna ed esito;
 - scenari: cinque situazioni, feedback, spiegazione e salvataggio;
 - esame personalizzato: 10 domande, timer, esito e salvataggio separato;
+- progressi: metriche degli scenari separate, grafico con quattro tipologie e legenda accessibile;
 - salvataggio di quiz, esame, scenari e progressi in `localStorage`;
 - funzionamento offline dopo il precache del service worker;
 - assenza di errori JavaScript e di richieste esterne;
@@ -258,7 +261,7 @@ Per ottenere l'URL senza trattini `https://ecopraf.github.io/GildaDriverLicense/
 
 ## Deploy su Vercel
 
-Il progetto è un sito statico puro: non serve una build.
+Il progetto è un sito statico puro: per lo sviluppo non serve una build. La pipeline usa `npm run build` per creare l’artefatto `dist/` da pubblicare, escludendo test e strumenti di sviluppo.
 
 ```bash
 npm i -g vercel
@@ -288,7 +291,7 @@ python3 tools/verify_official_pdf.py /percorso/Conseguimento+A-B+italiano.pdf
 ```
 
 3. Se il confronto segnala differenze, rigenera il JSON con lo script di importazione, oppure importa un JSON già pronto da **Impostazioni → Banca dati delle domande**.
-4. Mantieni `source: "official"` per le domande ministeriali e `sourceVersion` con la data del listato.
+4. Mantieni `source: "official"` per le domande ministeriali e `sourceVersion` con la data del listato. Aggiorna anche `sourcePageUpdatedAt`, `sourceDocument`, `sourceDocumentDate`, `sourceDocumentUrl`, `sourceDocumentSha256` e i conteggi in `verification`.
 5. Esegui `npm test` e rigenera il precache con `python3 tools/build_sw.py`.
 
 Formato minimo accettato dall’importazione:

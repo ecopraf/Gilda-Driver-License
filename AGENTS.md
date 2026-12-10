@@ -2,16 +2,18 @@
 
 ## What this is
 
-Static, no-build webapp for the Italian Patente B theory exam. Vanilla HTML/CSS/ES modules. No backend, no auth, no paid APIs. Progress is stored in `localStorage` under `gdl.state.v1`; an imported question bank lives in IndexedDB.
+Static webapp for the Italian Patente B theory exam. Development needs no build; `npm run build` creates the deployable `dist/` artifact. Vanilla HTML/CSS/ES modules. No backend, no auth, no paid APIs. Progress is stored in `localStorage` under `gdl.state.v1`; an imported question bank lives in IndexedDB.
 
 Question figures from the ministerial PDF are **public domain per the project owner's declaration of 2026-12-08**. They live in `assets/images/official/`, `data/config/app.json` sets `questionImagesEnabled: true`, and the full 7,011-question official bank is active. The declaration is recorded in `THIRD_PARTY_NOTICES.md`, `data/assets/credits.json` and the credits page.
 
 ## Commands
 
 ```bash
+npm ci                        # dev dependencies for the E2E suite
 npm test                      # node:test suites in tests/
-npm install                   # dev dependencies for the E2E suite only
+npx playwright-core install --with-deps chromium
 npm run test:e2e              # Chromium E2E, axe accessibility, offline and performance
+npm run build                 # create dist/ without tests or tools
 python3 -m http.server 12000  # local static server (required; file:// breaks ES modules)
 npm run serve                 # same server via package.json
 python3 tools/build_sw.py     # regenerate service-worker.js precache list
@@ -32,14 +34,14 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - `assets/js/core/scenarios.js` — picks five scenarios, shuffles alternatives per session while preserving answer IDs, records answers in `state.scenarioStats` and summarizes the session. `core/mistakes.js` aggregates repeated wrong answers by topic for Dashboard/Progressi. `views/scenarios.js` is the runner and `views/custom-exam.js` builds personalized exams.
 - `assets/js/core/insights.js` — pure fragility model. `fragilityOf` scores a question from last error, accuracy, lapses, low confidence, slow correct answers and SRS interval; `fragileQuestions` ranks the fragile ones; `confidenceStats` aggregates rating counts. `quiz.js` uses it for the `fragili` and `intelligente` modes. Keep DOM out of this folder.
 - `assets/js/icons.js` / `diagrams.js` — UI icons and lesson diagrams. `tools/export_diagrams.mjs` writes the 9 diagrams to `assets/images/diagrams/`.
-- `tools/` — content generators, `build_sw.py`, `build_asset_catalog.py` (credits/catalog), `export_diagrams.mjs`, `verify_official_pdf.py` (compares every official text and answer with the ministerial A/B PDF) and `e2e.mjs` (Playwright/Chromium smoke, accessibility and offline suite). Generated `service-worker.js` must not be hand-edited.
+- `tools/` — content generators, `build_sw.py`, `build_site.mjs` (production `dist/`), `build_asset_catalog.py` (credits/catalog), `export_diagrams.mjs`, `verify_official_pdf.py` (compares every official text and answer with the ministerial A/B PDF) and `e2e.mjs` (Playwright/Chromium smoke, accessibility and offline suite). Generated `service-worker.js` must not be hand-edited.
 - `data/assets/credits.json` is the source of truth for asset provenance and licences. There is no local-only reference directory: the 744 figures are public assets.
-- `docs/pwa-ios-verification.md` records the automated PWA/offline check and the manual iPhone/iPad checklist. `docs/quality-report.md` records axe and performance results.
+- `docs/pwa-ios-verification.md` records the automated PWA/offline check and the manual iPhone/iPad checklist. `docs/quality-report.md` records axe and performance results. `docs/audit-2.0.3.md` holds the 2.0.3 audit, the implemented C1/D1/E1 decisions and the deferred F0 proposal.
 - `docs/audit-manuale-tesan.md` records the audit of the external 2017 Autoscuola Tesan manual. It is a didactic comparison only, never a normative source. L23 now covers RCA massimale, the 6,450,000/1,300,000 minimums and the dematerialized certificate; keep the quiz nuance that the official list still asks to exhibit the insurance certificate.
 
 ## Content rules
 
-- The bundled bank has 7,011 **official** questions from the A/B list updated 30/10/2026 (`data/quizzes/official.json`, `source: "official"`) and 305 **original didactic** questions (`data/quizzes/bank.json`, `source: "original"`). All 7,316 are active. Never label the original ones as official.
+- The bundled bank has 7,011 **official** questions from the A/B page updated 30/10/2026; the current PDF has metadata 29/10/2026 (`data/quizzes/official.json`, `source: "official"`) and 305 **original didactic** questions (`data/quizzes/bank.json`, `source: "original"`). All 7,316 are active. Never label the original ones as official.
 - Official questions have no ministerial explanation: keep the neutral explanation and `lessonId`, and never invent a per-question reason. The 305 original questions carry full explanations.
 - Every question needs `id`, `topic`, `difficulty`, `question`, `answer` (boolean), `explanation`, `source`, `sourceVersion`. `whyWrong` is strongly recommended.
 - Official/imported questions must keep their original wording and be marked with `source: "official"`; the UI shows a “Ministeriale” badge. Do not invent an answer or alter the official answer.
@@ -50,17 +52,17 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 
 ## Tests and invariants
 
-- `tests/data.test.js` asserts 25 topics, 25 modules, 305 original questions, 7,011 official questions, the 30/10/2026 source version, official image paths, no duplicate official text+image, valid mini-quiz links, manifest icons and service-worker precache entries. Update it deliberately if counts change.
+- `tests/data.test.js` asserts 25 topics, 25 modules, 305 original questions, 7,011 official questions, the 30/10/2026 page version, the 29/10/2026 PDF metadata, verification counts, official image paths, no duplicate official text+image, valid mini-quiz links, manifest icons and service-worker precache entries. Update it deliberately if counts change.
 - `tools/verify_official_pdf.py <pdf>` requires `pypdf`, compares all 7,011 texts and answers with the current A/B PDF, and exits non-zero on any mismatch. It does not download the PDF and does not re-crop images.
-- `tests/insights.test.js` fixes fragility categories, fragile filtering/order, and confidence aggregation. `tests/stats.test.js` covers slow-answer counts and confidence history. `tests/quiz.test.js` covers the `fragili` and `intelligente` pools.
+- `tests/insights.test.js` fixes fragility categories, fragile filtering/order, and confidence aggregation. `tests/stats.test.js` covers slow-answer counts, confidence history, scenario/question metric separation, session labels and chronological trend order. `tests/quiz.test.js` covers the `fragili` and `intelligente` pools.
 - `tests/assets.test.js` asserts 1,024 credits, 744 public-domain figures in `assets/images/official/` (3,959 associations), sign/catalog/credit consistency, and `questionImagesEnabled: true`.
 - `assets/js/core/stats.js` computes readiness from course completion (40%), overall quiz accuracy (40%) and a recency-weighted average of the last five exams plus recent pass rate (20%). With fewer than 3 exams the exam component is scaled as provisional; level 4 requires at least 3 recent exams, 2 passed, a recent weighted average of at least 27/30 and at least 60% recent passes. `bestExam` remains a historical record only and must not drive readiness or level 4.
-- `tests/exam.test.js` fixes the official exam contract: 30 questions, 20 minutes, max 3 errors, 4 errors = fail, unanswered = wrong. `tests/custom-exam.test.js` covers the proportional custom thresholds and `tests/scenarios.test.js` covers the 31-scenario bank, A/B/C distribution and alternative shuffling.
+- `tests/exam.test.js` fixes the official exam contract: 30 questions, 20 minutes, max 3 errors, 4 errors = fail, unanswered = wrong. `tests/custom-exam.test.js` covers the proportional custom thresholds and `tests/scenarios.test.js` covers the 34-scenario bank, A/B/C distribution, alternative shuffling and the S32–S34 normative checks.
 - `tests/audit.test.js` enforces lesson sources/audit metadata and the fixes for daytime lights, roundabout reform status and the 4.25 t alternative-fuel exception.
 - `tests/sign-study.test.js` covers similar-sign ranking and visual-quiz generation (10 questions, 4 unique options, correct option present, small-pool fallback).
-- `data/scenarios/scenarios.json` contains 31 original scenarios covering all 25 topics; they are didactic, never labeled official. Each has a scene, three choices, one correct answer, an explanation and a `lessonId`. Correct answers are distributed 10 A / 10 B / 11 C. Alternatives are shuffled per session without changing the JSON or the answer ID. Custom exams use the official pool by default and can opt into original questions; their error threshold is proportional (`customExamMaxErrors`: 1/2/3 for 10/20/30 questions) and they are stored as `custom-exam`, not `exam`.
+- `data/scenarios/scenarios.json` contains 34 original scenarios covering all 25 topics; they are didactic, never labeled official. Each has a scene, three choices, one correct answer, an explanation and a `lessonId`. Correct answers are distributed 11 A / 11 B / 12 C. Alternatives are shuffled per session without changing the JSON or the answer ID. S32 covers fog, S33 emergency-lane breakdown and S34 motorcycle first aid; S34 must not recommend helmet removal or unnecessary movement. Custom exams use the official pool by default and can opt into original questions; their error threshold is proportional (`customExamMaxErrors`: 1/2/3 for 10/20/30 questions) and they are stored as `custom-exam`, not `exam`.
 - `tests/dashboard-icons.test.js` checks the 28 dashboard SVGs, their Commons mapping and attribution, and the `signs.json` → `credits.json` → `catalog.json` chain.
-- `tests/quality.test.js` checks the PWA manifest, `index.html` accessibility/PWA requirements, full service-worker precache coverage and static size budgets. `npm run test:e2e` runs axe on 13 routes in light and dark themes; serious/critical violations must stay at zero. New 2.0.0 suites: `tests/scenarios.test.js`, `tests/mistakes.test.js`, `tests/custom-exam.test.js`.
+- `tests/quality.test.js` checks the PWA manifest, `index.html` accessibility/PWA requirements, full service-worker precache coverage, static size budgets and the CI contract (`npm test`, Playwright E2E, `npm run build`, deploy only from `main`). `npm run test:e2e` runs axe on 13 routes in light and dark themes; serious/critical violations must stay at zero. New 2.0.0 suites: `tests/scenarios.test.js`, `tests/mistakes.test.js`, `tests/custom-exam.test.js`.
 - Do not weaken tests to make a change pass. Fix the logic or update the contract explicitly.
 
 ## Gotchas
@@ -71,5 +73,5 @@ Run `python3 tools/build_sw.py` after adding, renaming, or deleting any asset un
 - The exam timer is timestamp-based and persisted in `sessionStorage`; reloading resumes it, closing the tab loses it.
 - `openModal({ dismissible: false })` hides the close button and disables backdrop/Escape close.
 - iOS Safari can evict `localStorage`; the JSON backup/restore in Settings is the recovery path.
-- GitHub Pages occasionally reports `No artifacts named "github-pages"` because `deploy-pages` runs before the uploaded artifact is visible. The workflow sleeps 5 seconds before deploy. If it still happens, delete the duplicate artifact and rerun the failed job.
+- GitHub Pages deploys the `dist/` artifact produced by `npm run build`; the workflow runs unit tests and E2E before deploy. `workflow_dispatch` on a non-main branch runs tests but skips deploy because of the `github.ref == 'refs/heads/main'` condition.
 - Accessibility: do not put `aria-label` on `.sign-card`; its SVG may contain visible text and axe reports a label/content mismatch. Keep the artwork `aria-hidden` and the action in `.sr-only`. Use `progressBar(..., { label })` for every progress bar. White text on semantic fills must use `--success-solid` / `--danger-solid` / `--warn-solid`, not the soft `--success` / `--danger` / `--warn` text tokens.

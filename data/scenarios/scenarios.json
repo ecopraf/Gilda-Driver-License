@@ -1,9 +1,9 @@
 {
-  "version": "2.0.2",
-  "updatedAt": "2026-12-09",
+  "version": "2.0.3",
+  "updatedAt": "2026-12-10",
   "source": "original",
   "title": "Scenari di guida",
-  "notice": "31 scenari didattici originali: non sono domande del listato ministeriale. Servono a collegare le regole a situazioni reali; le alternative vengono mescolate a ogni sessione.",
+  "notice": "34 scenari didattici originali: non sono domande del listato ministeriale. Servono a collegare le regole a situazioni reali; le alternative vengono mescolate a ogni sessione.",
   "scenarios": [
     {
       "id": "S01",
@@ -652,14 +652,14 @@
       "lessonId": "L23",
       "difficulty": "medium",
       "title": "L’auto della neopatentata",
-      "situation": "Hai conseguito la patente B il 20 gennaio 2025. Valuti due auto ipotetiche: l’Auto A ha potenza massima 100 kW e tara 1.400 kg; l’Auto B ha potenza massima 110 kW e tara 1.500 kg. Quale puoi guidare nei primi tre anni?",
+      "situation": "Hai conseguito la patente B il 20 gennaio 2025. Valuti due autovetture ipotetiche di categoria M1: l’Auto A ha potenza massima 100 kW e tara 1.400 kg; l’Auto B ha potenza massima 110 kW e tara 1.500 kg. Quale puoi guidare nei primi tre anni?",
       "choices": [
         { "id": "a", "text": "Nessuna delle due: il limite è di 75 kW di potenza massima." },
         { "id": "b", "text": "Anche l’Auto B: ha circa 73 kW/t, quindi il tetto di 105 kW non conta." },
         { "id": "c", "text": "Solo l’Auto A: ha circa 71 kW/t e 100 kW, quindi rispetta entrambi i limiti." }
       ],
       "answer": "c",
-      "explanation": "Per le patenti B conseguite dal 14 dicembre 2024, nei primi tre anni non si possono guidare autoveicoli con potenza specifica superiore a 75 kW/t; per i veicoli M1, anche elettrici o ibridi plug-in, c’è anche un limite di potenza massima di 105 kW. L’Auto A ha 100 / 1,4 ≈ 71,4 kW/t e 100 kW: va bene. L’Auto B ha 110 / 1,5 ≈ 73,3 kW/t, ma supera i 105 kW: non va bene. Le limitazioni non si applicano ai veicoli per persone invalide con la persona a bordo, né quando a fianco c’è un istruttore di età non superiore a 65 anni con patente idonea da almeno dieci anni.",
+      "explanation": "Per le patenti B conseguite dal 14 dicembre 2024, nei primi tre anni non si possono guidare autoveicoli con potenza specifica superiore a 75 kW/t; per i veicoli di categoria M1, anche elettrici o ibridi plug-in, c’è anche un limite di potenza massima di 105 kW. L’Auto A ha 100 / 1,4 ≈ 71,4 kW/t e 100 kW: va bene. L’Auto B ha 110 / 1,5 ≈ 73,3 kW/t, ma supera i 105 kW: non va bene. Le limitazioni non si applicano ai veicoli per persone invalide con la persona a bordo, né quando a fianco c’è un istruttore di età non superiore a 65 anni con patente idonea da almeno dieci anni.",
       "whyWrong": {
         "a": "75 kW/t è un limite di potenza specifica, non di potenza massima: l’Auto A rientra.",
         "b": "Il rapporto è sotto 75 kW/t, ma per le M1 resta il tetto di 105 kW: 110 kW lo supera."
@@ -667,6 +667,72 @@
       "rule": "Codice della Strada, art. 117, comma 2-bis (L. 177/2024)",
       "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=24G00199&art.dataPubblicazioneGazzetta=2024-11-29&art.flagTipoArticolo=0&art.idArticolo=7&art.idGruppo=3&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
       "tags": ["neopatentati", "potenza", "patente B", "105 kW", "75 kW/t"]
+    },
+    {
+      "id": "S32",
+      "topic": "luci",
+      "lessonId": "L20",
+      "difficulty": "medium",
+      "title": "Nebbia fitta in autostrada",
+      "situation": "Sei in autostrada e la nebbia riduce la visibilità a circa 30 metri. Il veicolo ha gli anabbaglianti, i fendinebbia anteriori e il retronebbia. Cosa fai?",
+      "choices": [
+        { "id": "a", "text": "Accendo gli anabbaglianti e il retronebbia posteriore, riduco la velocità e aumento la distanza di sicurezza." },
+        { "id": "b", "text": "Accendo gli abbaglianti per vedere più lontano e mantengo la velocità consentita." },
+        { "id": "c", "text": "Tengo accese solo le luci di posizione e seguo da vicino le luci posteriori del veicolo che mi precede." }
+      ],
+      "answer": "a",
+      "explanation": "Con nebbia e visibilità di 30 metri, quindi sotto i 50 metri, devi usare la luce posteriore per nebbia se il veicolo ne è dotato (art. 153, comma 8). Tieni accesi gli anabbaglianti; gli abbaglianti non aiutano perché la luce riflette sulle goccioline e peggiora la visibilità. Riduci la velocità, aumenta la distanza e non seguire da vicino le luci posteriori altrui: la nebbia inganna sulle distanze. I fendinebbia anteriori possono integrare l’illuminazione, ma non sostituiscono la prudenza.",
+      "whyWrong": {
+        "b": "Gli abbaglianti riflettono sulla nebbia e riducono la visibilità; la velocità va adeguata.",
+        "c": "Le luci di posizione da sole non bastano e seguire da vicino le luci altrui è pericoloso."
+      },
+      "rule": "Codice della Strada, art. 153, commi 1 e 8",
+      "sourceUrl": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art153",
+      "tags": ["nebbia", "retronebbia", "abbaglianti", "distanza", "autostrada"]
+    },
+    {
+      "id": "S33",
+      "topic": "guida-sicura",
+      "lessonId": "L24",
+      "difficulty": "medium",
+      "title": "Avaria in corsia di emergenza",
+      "situation": "In autostrada il motore si spegne e riesci a fermarti nella corsia di emergenza. È giorno e le luci di posizione funzionano. Cosa fai?",
+      "choices": [
+        { "id": "a", "text": "Scendo subito senza giubbotto, metto il triangolo dietro l’auto e resto tra le corsie a segnalare il pericolo." },
+        { "id": "b", "text": "Indosso il giubbotto prima di scendere, accendo le quattro frecce, porto i passeggeri in un luogo sicuro dietro la barriera e chiamo il 112." },
+        { "id": "c", "text": "Spengo tutto e resto in auto nella corsia di emergenza senza avvisare nessuno." }
+      ],
+      "answer": "b",
+      "explanation": "Prima di scendere devi indossare il giubbotto o le bretelle retroriflettenti (art. 162). Accendi le luci di emergenza e, se puoi farlo in sicurezza, fai scendere i passeggeri e portali dietro la barriera, lontano dalle corsie. Chiama il 112. Di giorno, con luci di posizione funzionanti, il triangolo non è richiesto sulla corsia di emergenza; serve invece a 100 metri se il veicolo resta in carreggiata o se di notte o con scarsa visibilità le luci di posizione non funzionano (art. 176, comma 8). Non sostare tra le corsie.",
+      "whyWrong": {
+        "a": "Senza giubbotto sei poco visibile; in questa situazione il triangolo non è richiesto e restare tra le corsie è pericoloso.",
+        "c": "Le luci di emergenza e il giubbotto servono; restare in auto senza segnalare aumenta il rischio."
+      },
+      "rule": "Codice della Strada, artt. 162 e 176, comma 8",
+      "sourceUrl": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art176",
+      "tags": ["autostrada", "corsia di emergenza", "giubbotto", "triangolo", "112"]
+    },
+    {
+      "id": "S34",
+      "topic": "guida-sicura",
+      "lessonId": "L24",
+      "difficulty": "hard",
+      "title": "Motociclista a terra",
+      "situation": "Sei la prima persona ad arrivare su un motociclista caduto. È cosciente e respira, ma è a terra sulla carreggiata. Cosa fai?",
+      "choices": [
+        { "id": "a", "text": "Gli tolgo subito il casco per controllare meglio il viso e lo aiuto ad alzarsi." },
+        { "id": "b", "text": "Lo sposto subito fuori dalla strada e gli faccio bere un po’ d’acqua." },
+        { "id": "c", "text": "Metto in sicurezza la scena, chiamo il 112 e, se non c’è un pericolo immediato, lo lascio nella posizione in cui si trova, senza togliergli il casco se non è indispensabile, parlandogli e coprendolo." }
+      ],
+      "answer": "c",
+      "explanation": "Prima di tutto metti in sicurezza la scena e chiama il 112. Non spostare l’infortunato se non c’è un pericolo immediato: un movimento sbagliato può aggravare un trauma alla colonna. Non togliere il casco, salvo che sia indispensabile per liberare le vie aeree e secondo le istruzioni dell’operatore. Resta con lui, controlla respiro e coscienza, coprilo e riferisci al 112 ogni cambiamento. Non dargli da bere.",
+      "whyWrong": {
+        "a": "Togliere il casco e alzarlo può aggravare un trauma cervicale; il casco si rimuove solo se indispensabile e con le indicazioni del 112.",
+        "b": "Spostarlo senza necessità e dargli acqua può essere pericoloso; prima si mette in sicurezza la scena e si chiamano i soccorsi."
+      },
+      "rule": "Codice della Strada, art. 189; indicazioni di primo soccorso",
+      "sourceUrl": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art189",
+      "tags": ["primo soccorso", "motociclista", "casco", "112", "incidente"]
     }
   ]
 }

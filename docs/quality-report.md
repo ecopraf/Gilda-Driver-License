@@ -1,29 +1,45 @@
-# Report qualità — versione 2.0.2
+# Report qualità — versione 2.0.3
 
-Data: **9 dicembre 2026**.
+Data: **10 dicembre 2026**.
+Branch: `feature/2.0.3-quality-improvements`.
+
+## Stato della versione
+
+La 2.0.3 è completa sul branch, verificata in CI e pronta per il merge. Non è stata unita a `main` né pubblicata (F0). Include:
+
+- **C1**: statistiche delle domande separate da quelle degli scenari, senza modificare `readiness()` e senza reinterpretare i dati storici;
+- **D1**: un solo grafico cronologico con punti colorati per Quiz, Esame ministeriale, Esame personalizzato e Scenari, legenda, tooltip e descrizione accessibile;
+- **E1**: scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista), per un totale di 34;
+- **F0**: nessun sistema SRS o modifica alla pianificazione del ripasso degli scenari.
+
+La versione applicativa è **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato.
 
 ## Comandi
 
 ```bash
 npm test          # test logici e statici con node:test
 npm run test:e2e  # browser end-to-end, accessibilità e performance
+npm run build     # artefatto statico in dist/
 ```
 
 ## Test automatici
 
 `npm test` copre logica dei quiz, estrazione senza duplicati, valutazione dell’esame, timer, storage, import/export, ripasso programmato, fragilità, scenari, errori ricorrenti, esame personalizzato, integrità dei contenuti, manifest, service worker e budget di performance.
 
-Risultato: **145 test superati, 0 falliti**.
+Risultato locale: **154 test superati, 0 falliti**.
 
-Aggiunti o aggiornati nella 2.0.2:
+Aggiunti o aggiornati nella 2.0.3:
 
-- 31 scenari, identificativi `a/b/c` coerenti, tre alternative per scenario e nessun ID duplicato;
-- distribuzione delle risposte corrette: 10 A, 10 B, 11 C;
-- mescolamento delle alternative senza mutare la banca né la risposta corretta;
-- regressioni su S05 (ciclisti, 1,5 m su tutte le strade), S06 (100 m non generali, spazio di arresto) e S31 (75 kW/t e 105 kW);
-- coerenza dei moduli 14, 15 e 23 con le correzioni normative;
-- soglia personalizzata 1/2/3 errori per 10/20/30 domande, più casi adattati;
-- verifica che 10 domande con 1 errore siano superate e con 2 errori no.
+- `scenarioSummary(state, totalScenarios)` con risposte, corrette, errate, accuratezza, scenari distinti completati e rimanenti;
+- test per nessuna sessione, storico misto, denominatori zero e dati incompleti;
+- etichette “Precisione sulle domande” e “scenari esclusi” verificate nella UI;
+- quattro tipologie di sessione riconosciute e ordine cronologico del grafico;
+- 34 scenari, identificativi `a/b/c` coerenti, tre alternative per scenario e nessun ID duplicato;
+- distribuzione delle risposte corrette: **11 A, 11 B, 12 C**;
+- test specifici su S32, S33 e S34, inclusa la protezione da comportamenti pericolosi in S34;
+- coerenza tra `package.json`, `data/config/app.json` e service worker.
+
+### Test end-to-end
 
 `npm run test:e2e` avvia un server statico e usa Chromium headless per verificare:
 
@@ -33,15 +49,44 @@ Aggiunti o aggiornati nella 2.0.2:
 - esame completo: 30 domande, timer che avanza, ripresa dopo reload, consegna, esito e salvataggio;
 - scenari: cinque situazioni, una risposta corretta e una errata, spiegazione, riepilogo, ripetizione degli scenari sbagliati e salvataggio delle due sessioni;
 - esame personalizzato: soglie mostrate per 10/20/30 domande, 10 domande, timer, esito e salvataggio separato;
+- progressi: metriche degli scenari separate, quattro punti colorati nel grafico, legenda con le quattro tipologie e `aria-label` verificato;
 - modalità offline dopo il precache del service worker;
 - performance del primo caricamento e assenza di richieste esterne;
 - accessibilità WCAG 2.1 A/AA con axe-core su 13 route, in tema chiaro e scuro.
 
-Esito E2E: **tutti i controlli superati**.
+Esito E2E locale del 10 dicembre 2026: **tutti i controlli superati**, con **1.156 risorse** in precache.
+
+### Verifica CI
+
+Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747), commit `1c5b359`, del 10 dicembre 2026:
+
+- job `test`: **success**;
+- `npm test`: **154 test superati, 0 falliti**;
+- E2E completo: tutte le suite superate, inclusa la verifica del grafico a quattro tipologie;
+- performance CI: 120 ms DCL, 80 richieste, 6.088 KB;
+- job `deploy`: **skipped** perché il branch non è `main`.
+
+## Provenienza della banca ufficiale
+
+Verifica del **10 dicembre 2026**:
+
+| Elemento | Valore |
+|---|---|
+| Pagina listati | aggiornata al 30/10/2026 |
+| PDF corrente | `Conseguimento A-B Italiano.pdf`, metadati 29/10/2026, 586 pagine |
+| PDF storico | `210926_Conseguimento A-B italiano.pdf`, metadati 17/09/2026 |
+| Quesiti nel JSON | 7.011 |
+| Quesiti letti dal PDF corrente | 7.011 |
+| Testi/risposte/mancanti | 0 / 0 / 0 |
+| Testo normalizzato dei due PDF | identico |
+
+I metadati completi sono in `data/quizzes/official.json`; il confronto è ripetibile con `python3 tools/verify_official_pdf.py <pdf>`.
 
 ## Controlli normativi
 
-Verifica effettuata il **9 dicembre 2026** sulle fonti istituzionali:
+### Banca ministeriale e correzioni già verificate
+
+Verifica effettuata il **9–10 dicembre 2026** sulle fonti istituzionali:
 
 - **Art. 148, comma 9-bis, Codice della Strada**, come sostituito dalla **Legge 25 novembre 2024, n. 177**: il sorpasso dei velocipedi richiede un adeguato distanziamento laterale e, ove le condizioni della strada lo consentano, almeno 1,5 metri. La formulazione non limita la regola alle strade extraurbane.
   - Normattiva: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art148>
@@ -52,19 +97,29 @@ Verifica effettuata il **9 dicembre 2026** sulle fonti istituzionali:
   - Normattiva, art. 117: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art117>
 - Comunicato MIT del 14 dicembre 2024 sull’entrata in vigore della Legge 177/2024: <https://www.mit.gov.it/comunicazione/news/sicurezza-stradale-e-vigore-il-decreto-con-modifiche-al-codice-della-strada>
 
-## Modifiche della 2.0.2
+### Nuovi scenari 2.0.3
 
-- **Scenari**: 31 situazioni; risposte corrette distribuite 10 A, 10 B, 11 C; alternative mescolate a ogni sessione con identificativi originali conservati per risposta, spiegazione e statistiche.
-- **S05**: regola dei 1,5 m applicata a tutte le strade, non solo alle extraurbane.
-- **S06**: eliminata l’affermazione dei 100 m come minimo generale; spiegati distanza di sicurezza, spazio di frenata, spazio di arresto e regola pratica dei secondi.
-- **S31**: nuovo scenario sui limiti di potenza dei neopatentati B dal 14/12/2024, con due auto ipotetiche e calcolo del rapporto kW/t.
-- **Moduli 14, 15 e 23**: corretti o integrati per non contraddire gli scenari e le norme vigenti.
-- **Esame personalizzato**: soglia centralizzata `customExamMaxErrors`; 1 errore su 10 domande, 2 su 20, 3 su 30; interfaccia, runner e riepilogo mostrano la soglia applicata. La simulazione ministeriale resta invariata: 30 domande, 20 minuti, massimo 3 errori.
-- **Compatibilità**: nessuna modifica alla banca ministeriale, al formato dei dati salvati o al conteggio delle simulazioni ministeriali; le prove personalizzate restano `custom-exam`.
+- **S32 — nebbia in autostrada.** Art. 153, commi 1 e 8, CdS: anabbaglianti accesi in caso di nebbia; luce posteriore per nebbia con visibilità inferiore a 50 m, se il veicolo ne è dotato. Gli abbaglianti riflettono sulla nebbia e peggiorano la visibilità. Il testo non introduce limiti numerici di velocità non previsti.
+  - Normattiva: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art153>
+- **S33 — avaria in corsia di emergenza.** Art. 162, comma 4-ter, CdS: obbligo di indossare giubbotto o bretelle retroriflettenti prima di scendere, anche sulle corsie di emergenza e sulle piazzole. Art. 176, comma 8: il triangolo a 100 m serve se il veicolo non può essere spostato sulla corsia di emergenza, se si ferma in tratti privi di tali spazi, oppure sulla banchina di notte o con visibilità limitata quando le luci di posizione sono inefficienti. Nella situazione descritta — giorno, corsia di emergenza, luci di posizione funzionanti — il triangolo non è richiesto.
+  - Normattiva art. 162: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art162>
+  - Normattiva art. 176: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art176>
+- **S34 — primo soccorso a un motociclista.** Art. 189 CdS: obbligo di fermarsi e prestare assistenza in caso di incidente. Indicazioni di primo soccorso: mettere in sicurezza la scena, chiamare il 112, non spostare l’infortunato senza necessità, non somministrare bevande, non togliere il casco salvo necessità indispensabile per le vie aeree e secondo le istruzioni dell’operatore. Il testo evita sia la rimozione indiscriminata del casco sia lo spostamento non necessario.
+  - Normattiva art. 189: <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art189>
+  - Ministero della Salute, 112/118 e primo soccorso: <https://www.salute.gov.it/new/it/tema/112-118-e-pronto-soccorso/il-numero-118-e-il-numero-di-emergenza-unico-europeo-112>
+
+## Compatibilità e persistenza
+
+- Nessuna modifica allo schema di `gdl.state.v1`, a `questionStats`, `scenarioStats`, `topicStats`, `sessions`, export o import.
+- `scenarioSummary` è una funzione derivata: i vecchi salvataggi senza `scenarioStats` restituiscono zeri e `accuracy: null`.
+- `readiness()` non è stata modificata: continua a usare moduli, precisione delle domande ed esami.
+- Gli scenari continuano ad aggiornare `scenarioStats` e `topicStats`; la precisione generale delle domande resta separata.
+- I nuovi scenari non richiedono migrazioni: chi ha già progressi conserva tutto.
+- F0 non aggiunge campi di pianificazione agli scenari.
 
 ## Esito accessibilità
 
-Violazioni **serious** o **critical**: **0** su tutte le route testate, in tema chiaro e scuro.
+Violazioni **serious** o **critical**: **0** su tutte le route testate, in tema chiaro e scuro, inclusa la nuova vista Progressi con il grafico a quattro tipologie.
 
 Restano attive le correzioni delle versioni precedenti: contrasto di feedback, badge, toast e callout; nomi accessibili per barre di avanzamento, brand, card dei segnali e schemi SVG; tabelle scorrevoli raggiungibili da tastiera; immagini dell’esame caricate in modo lazy.
 
@@ -74,32 +129,33 @@ Misura locale su Chromium headless, viewport mobile, server Python senza compres
 
 | Metrica | Valore |
 |---|---:|
-| DOMContentLoaded | 135 ms |
+| DOMContentLoaded | 150 ms locale · 120 ms CI |
 | Richieste iniziali | 80 |
-| Payload iniziale | 6.077 KB |
+| Payload iniziale | 6.088 KB |
 | Richieste esterne | 0 |
 | Immagini senza `alt` | 0 |
 
 La voce più pesante è `data/quizzes/official.json` (circa 4,8 MB non compressi). Su GitHub Pages/Vercel la compressione HTTP riduce il trasferimento; dopo il primo caricamento la banca è nel precache e l’app funziona offline.
 
-## File principali modificati
+## File principali modificati nella 2.0.3
 
+- `assets/js/core/stats.js`
+- `assets/js/views/dashboard.js`
+- `assets/js/views/progress.js`
+- `assets/css/base.css`
+- `assets/css/views.css`
 - `data/scenarios/scenarios.json`
-- `assets/js/core/scenarios.js`
-- `assets/js/views/scenarios.js`
-- `assets/js/core/exam.js`
-- `assets/js/views/custom-exam.js`
-- `assets/js/views/exam-runner.js`
-- `assets/js/views/exam.js`
-- `data/lessons/14.json`, `data/lessons/15.json`, `data/lessons/23.json`
-- `tests/scenarios.test.js`, `tests/custom-exam.test.js`
+- `tests/stats.test.js`
+- `tests/scenarios.test.js`
 - `tools/e2e.mjs`
-- `README.md`, `AGENTS.md`, `docs/quality-report.md`
+- `README.md`, `AGENTS.md`, `CHANGELOG.md`, `docs/quality-report.md`, `docs/audit-2.0.3.md`, `docs/pwa-ios-verification.md`
+- `.github/workflows/pages.yml`, `tools/build_site.mjs`, `.gitignore`
 - `package.json`, `package-lock.json`, `data/config/app.json`, `service-worker.js`
 
 ## Problemi aperti e limiti
 
-- La suite E2E usa Chromium, non Safari iOS. La verifica su iPhone/iPad fisico resta descritta in [`pwa-ios-verification.md`](pwa-ios-verification.md).
+- La suite E2E usa Chromium, non Safari iOS. La verifica su iPhone/iPad fisico resta descritta in [`pwa-ios-verification.md`](pwa-ios-verification.md) e **non è dichiarata superata**.
 - I tempi misurati sono locali e non sostituiscono Lighthouse o dati reali di rete su dispositivo.
 - La banca ufficiale viene caricata all’avvio: un caricamento differito resta un possibile miglioramento futuro.
-- Non sono state trovate altre contraddizioni normative nei 31 scenari; i contenuti restano didattici e non sostituiscono il listato ministeriale.
+- F0 è una scelta deliberata: il ripasso degli scenari resta manuale, senza SRS.
+- I 34 scenari sono didattici e non sostituiscono il listato ministeriale.

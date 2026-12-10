@@ -23,12 +23,20 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: Test
+          node-version: '22'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Unit and static tests
         run: npm test
+      - name: Install Chromium for E2E
+        run: npx playwright-core install --with-deps chromium
+      - name: Browser E2E, accessibility and PWA checks
+        run: npm run test:e2e
 
   deploy:
     needs: test
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -36,29 +44,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build production artifact
+        run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Prepare static site
-        run: |
-          mkdir -p dist
-          rsync -a \
-            --exclude='.git' \
-            --exclude='dist' \
-            --exclude='.github' \
-            --exclude='node_modules' \
-            --exclude='tests' \
-            --exclude='tools' \
-            --exclude='AGENTS.md' \
-            --exclude='README.md' \
-            ./ dist/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - name: Wait for artifact availability
-        run: sleep 5
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

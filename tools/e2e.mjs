@@ -14,6 +14,7 @@ const routes = ['#/', '#/impara', '#/lezione/L01', '#/lezione/L23', '#/ripassa',
 function findChromium() {
   const candidates = [
     process.env.CHROMIUM_PATH,
+    chromium.executablePath(),
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
     '/usr/bin/google-chrome',
@@ -318,6 +319,50 @@ async function testCustomExam(browser) {
   console.log('✓ esame personalizzato: argomenti, 10 domande, timer, esito e salvataggio');
 }
 
+async function testProgressInsights(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('gdl.state.v1'));
+    state.sessions = [
+      { id: 'quiz-1', type: 'quiz', at: '2026-12-01T10:00:00.000Z', total: 5, correct: 4, wrong: 1 },
+      { id: 'exam-1', type: 'exam', at: '2026-12-02T10:00:00.000Z', total: 30, correct: 27, wrong: 3, passed: true },
+      { id: 'custom-1', type: 'custom-exam', at: '2026-12-03T10:00:00.000Z', total: 10, correct: 9, wrong: 1 },
+      { id: 'scenario-1', type: 'scenario', at: '2026-12-04T10:00:00.000Z', total: 5, correct: 3, wrong: 2 }
+    ];
+    state.scenarioStats = {
+      S01: { seen: 1, correct: 1, wrong: 0, lastSeen: '2026-12-04T10:00:00.000Z', lastCorrect: true, lastChoice: 'a' },
+      S02: { seen: 1, correct: 0, wrong: 1, lastSeen: '2026-12-04T10:01:00.000Z', lastCorrect: false, lastChoice: 'b' }
+    };
+    localStorage.setItem('gdl.state.v1', JSON.stringify(state));
+  });
+  await openApp(page, '#/progressi');
+  const text = await page.locator('#view').innerText();
+  assert.match(text, /Precisione sulle domande/);
+  assert.match(text, /scenari esclusi/i);
+  assert.match(text, /Scenari di guida/);
+  assert.match(text, /Metriche separate/);
+  assert.match(text, /2\/34/);
+  assert.match(text, /50%/);
+  assert.equal(await page.locator('.chart__dot--quiz').count(), 1, 'punto quiz assente');
+  assert.equal(await page.locator('.chart__dot--exam').count(), 1, 'punto esame assente');
+  assert.equal(await page.locator('.chart__dot--custom').count(), 1, 'punto esame personalizzato assente');
+  assert.equal(await page.locator('.chart__dot--scenario').count(), 1, 'punto scenario assente');
+  const legend = await page.locator('.legend').innerText();
+  for (const label of ['Quiz', 'Esame ministeriale', 'Esame personalizzato', 'Scenari']) {
+    assert.match(legend, new RegExp(label));
+  }
+  const aria = await page.locator('.chart[role="img"]').getAttribute('aria-label');
+  assert.match(aria, /tipologia/i);
+  await assertA11y(page, 'progressi con grafico tipologie');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ progressi: metriche scenari separate, grafico a quattro tipologie e legenda accessibile');
+}
+
 async function testOffline(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'allow' });
   const page = await context.newPage();
@@ -396,6 +441,7 @@ try {
   await testExam(browser);
   await testScenarios(browser);
   await testCustomExam(browser);
+  await testProgressInsights(browser);
   await testOffline(browser);
   await testPerformance(browser);
   console.log('\nE2E completato.');

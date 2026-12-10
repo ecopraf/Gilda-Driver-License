@@ -138,6 +138,39 @@ export function overallAccuracy(state) {
   return seen ? correct / seen : null;
 }
 
+export const SESSION_TYPES = {
+  quiz: { id: 'quiz', label: 'Quiz' },
+  exam: { id: 'exam', label: 'Esame ministeriale' },
+  'custom-exam': { id: 'custom', label: 'Esame personalizzato' },
+  scenario: { id: 'scenario', label: 'Scenari' }
+};
+
+export function sessionTypeLabel(type) {
+  return SESSION_TYPES[type]?.label || 'Sessione';
+}
+
+export function scenarioSummary(state, totalScenarios = 0) {
+  let seen = 0;
+  let correct = 0;
+  let completed = 0;
+  for (const stat of Object.values(state.scenarioStats || {})) {
+    const attempts = Number(stat?.seen) || 0;
+    seen += attempts;
+    correct += Number(stat?.correct) || 0;
+    if (attempts > 0) completed += 1;
+  }
+  const total = Math.max(0, Number(totalScenarios) || 0);
+  return {
+    seen,
+    correct,
+    wrong: Math.max(0, seen - correct),
+    accuracy: seen ? correct / seen : null,
+    completed,
+    total,
+    remaining: Math.max(0, total - completed)
+  };
+}
+
 export function lessonsDone(state, lessons) {
   return lessons.filter((lesson) => state.lessons[lesson.id]?.status === 'done').length;
 }
