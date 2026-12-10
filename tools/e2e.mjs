@@ -14,6 +14,7 @@ const routes = ['#/', '#/impara', '#/lezione/L01', '#/lezione/L23', '#/ripassa',
 function findChromium() {
   const candidates = [
     process.env.CHROMIUM_PATH,
+    chromium.executablePath(),
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
     '/usr/bin/google-chrome',

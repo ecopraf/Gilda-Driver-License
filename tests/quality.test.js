@@ -73,3 +73,17 @@ test('la verifica PWA iOS è documentata', () => {
   assert.match(doc, /Aggiungi alla schermata Home/);
   assert.match(doc, /localStorage/);
 });
+
+test('la pipeline esegue unit test, E2E e build prima del deploy', () => {
+  const workflow = read('.github/workflows/pages.yml');
+  assert.match(workflow, /npm ci/);
+  assert.match(workflow, /npm test/);
+  assert.match(workflow, /playwright-core install --with-deps chromium/);
+  assert.match(workflow, /npm run test:e2e/);
+  assert.match(workflow, /npm run build/);
+  assert.match(workflow, /needs: test/);
+  assert.match(workflow, /github\.ref == 'refs\/heads\/main'/);
+  const pkg = json('package.json');
+  assert.equal(pkg.scripts.build, 'node tools/build_site.mjs');
+  assert.ok(existsSync(join(root, 'tools/build_site.mjs')));
+});

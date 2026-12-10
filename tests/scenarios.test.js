@@ -107,6 +107,8 @@ test('S31 copre i limiti di potenza dei neopatentati', () => {
   assert.ok(scenario);
   assert.equal(scenario.topic, 'documenti');
   assert.equal(scenario.lessonId, 'L23');
+  assert.match(scenario.situation, /categoria M1/);
+  assert.match(scenario.explanation, /categoria M1/);
   assert.match(scenario.explanation, /75 kW\/t/);
   assert.match(scenario.explanation, /105 kW/);
   assert.match(scenario.choices.find((choice) => choice.id === scenario.answer).text, /Auto A/);

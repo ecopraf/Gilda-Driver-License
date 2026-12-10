@@ -652,14 +652,14 @@
       "lessonId": "L23",
       "difficulty": "medium",
       "title": "L’auto della neopatentata",
-      "situation": "Hai conseguito la patente B il 20 gennaio 2025. Valuti due auto ipotetiche: l’Auto A ha potenza massima 100 kW e tara 1.400 kg; l’Auto B ha potenza massima 110 kW e tara 1.500 kg. Quale puoi guidare nei primi tre anni?",
+      "situation": "Hai conseguito la patente B il 20 gennaio 2025. Valuti due autovetture ipotetiche di categoria M1: l’Auto A ha potenza massima 100 kW e tara 1.400 kg; l’Auto B ha potenza massima 110 kW e tara 1.500 kg. Quale puoi guidare nei primi tre anni?",
       "choices": [
         { "id": "a", "text": "Nessuna delle due: il limite è di 75 kW di potenza massima." },
         { "id": "b", "text": "Anche l’Auto B: ha circa 73 kW/t, quindi il tetto di 105 kW non conta." },
         { "id": "c", "text": "Solo l’Auto A: ha circa 71 kW/t e 100 kW, quindi rispetta entrambi i limiti." }
       ],
       "answer": "c",
-      "explanation": "Per le patenti B conseguite dal 14 dicembre 2024, nei primi tre anni non si possono guidare autoveicoli con potenza specifica superiore a 75 kW/t; per i veicoli M1, anche elettrici o ibridi plug-in, c’è anche un limite di potenza massima di 105 kW. L’Auto A ha 100 / 1,4 ≈ 71,4 kW/t e 100 kW: va bene. L’Auto B ha 110 / 1,5 ≈ 73,3 kW/t, ma supera i 105 kW: non va bene. Le limitazioni non si applicano ai veicoli per persone invalide con la persona a bordo, né quando a fianco c’è un istruttore di età non superiore a 65 anni con patente idonea da almeno dieci anni.",
+      "explanation": "Per le patenti B conseguite dal 14 dicembre 2024, nei primi tre anni non si possono guidare autoveicoli con potenza specifica superiore a 75 kW/t; per i veicoli di categoria M1, anche elettrici o ibridi plug-in, c’è anche un limite di potenza massima di 105 kW. L’Auto A ha 100 / 1,4 ≈ 71,4 kW/t e 100 kW: va bene. L’Auto B ha 110 / 1,5 ≈ 73,3 kW/t, ma supera i 105 kW: non va bene. Le limitazioni non si applicano ai veicoli per persone invalide con la persona a bordo, né quando a fianco c’è un istruttore di età non superiore a 65 anni con patente idonea da almeno dieci anni.",
       "whyWrong": {
         "a": "75 kW/t è un limite di potenza specifica, non di potenza massima: l’Auto A rientra.",
         "b": "Il rapporto è sotto 75 kW/t, ma per le M1 resta il tetto di 105 kW: 110 kW lo supera."

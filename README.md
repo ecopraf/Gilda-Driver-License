@@ -12,7 +12,7 @@ La banca dati unisce due fonti, sempre indicate nell’interfaccia:
 | Domande didattiche originali | 305 (12-13 per argomento) | **Didattica originale** | Spiegazione completa e motivo per cui l’alternativa è errata |
 | Eventuale listato importato dall’utente | variabile | **Ministeriale** o **Importata** | In base ai campi del file |
 
-Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. Il PDF è aggiornato al **30/10/2026**. Il confronto con il PDF del 21/09/2026 ha dato testo identico: l’aggiornamento riguarda la data, non il contenuto. L’audit del manuale esterno dell’Autoscuola Tesan è in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md).
+Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. La pagina dei listati è aggiornata al **30/10/2026**; il PDF italiano attualmente collegato ha metadati del **29/10/2026**. Il testo normalizzato è identico a quello del PDF `210926` (metadati 17/09/2026): l’aggiornamento riguarda la data, non il contenuto. L’audit del manuale esterno dell’Autoscuola Tesan è in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md).
 
 ### Diritti delle figure dei quesiti
 
@@ -59,11 +59,11 @@ La 1.8.0 aggiunge l’**indicatore esplicito di sicurezza**. Dopo una risposta c
 
 La 1.8.1 rende più attendibile la **preparazione all’esame**. Il 20% del punteggio non usa più il miglior esame storico, ma una media ponderata delle ultime 5 simulazioni, con più peso alle più recenti, insieme alla percentuale di esami superati. Con meno di 3 simulazioni la stima è dichiarata provvisoria e il livello massimo non viene assegnato: servono almeno 3 simulazioni recenti, 2 superate e una media recente di almeno 27/30. Il miglior risultato storico resta visibile come record personale, separato dalla preparazione attuale.
 
-La 1.8.2 allinea la banca ufficiale al PDF A/B del **21/09/2026**, verificato il 09/12/2026 contro la pagina dei listati aggiornata al 30/10/2026. Tutti i **7.011** testi e le risposte del JSON coincidono con il PDF: non ci sono domande mancanti, testi diversi o risposte invertite. L’aggiornamento è quindi di tracciabilità, non di contenuto. Il nuovo strumento `tools/verify_official_pdf.py` ripete il confronto e restituisce errore se il JSON e il PDF divergono.
+La 1.8.2 allinea la banca ufficiale al PDF A/B `210926` (metadati **17/09/2026**), verificato il 09/12/2026 contro la pagina dei listati aggiornata al 30/10/2026. Tutti i **7.011** testi e le risposte del JSON coincidono con il PDF: non ci sono domande mancanti, testi diversi o risposte invertite. L’aggiornamento è quindi di tracciabilità, non di contenuto. Il nuovo strumento `tools/verify_official_pdf.py` ripete il confronto e restituisce errore se il JSON e il PDF divergono.
 
 La 1.9.0 introduce l’**apprendimento consapevole**. Ogni domanda conserva ora i conteggi delle valutazioni **Poco / Abbastanza / Molto**, uno storico compatto delle ultime 8 valutazioni, il numero di risposte corrette ma lente e i tempi di risposta. La sicurezza può essere indicata anche dopo una risposta sbagliata: non cambia il ripasso a 10 minuti, ma aiuta a distinguere un errore di distrazione da una regola non capita. Nuovo motore `insights.js` che calcola una priorità di fragilità per ogni domanda, nuova sezione **Domande fragili** in Progressi, due modalità **Domande fragili** e **Ripasso intelligente** in Allenati, e collegamento al ripasso intelligente anche in Dashboard. Il ripasso intelligente mette in testa scadenze, errori, insicurezze e domande lente, poi completa la sessione con domande adattive.
 
-La 1.9.1 aggiorna la banca ufficiale al PDF A/B del **30/10/2026**, verificato con `tools/verify_official_pdf.py`: 7.011 domande lette, 0 testi diversi, 0 risposte diverse, 0 mancanti. Il testo è identico a quello del PDF del 21/09/2026, quindi non cambiano le domande. Aggiunge l’audit del manuale esterno dell’Autoscuola Tesan in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md) e integra nel modulo 23 la parte sull’assicurazione RC: massimale, minimi di legge, certificato dematerializzato e chiarimento sul quiz ufficiale che chiede di esibire il certificato. Il manuale Tesan è datato 2017 e non viene usato come fonte normativa.
+La 1.9.1 verifica la banca ufficiale contro il PDF italiano corrente, pubblicato con la pagina aggiornata al **30/10/2026** e con metadati del **29/10/2026**: 7.011 domande lette, 0 testi diversi, 0 risposte diverse, 0 mancanti. Il testo è identico a quello del PDF `210926` (metadati 17/09/2026), quindi non cambiano le domande. Aggiunge l’audit del manuale esterno dell’Autoscuola Tesan in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md) e integra nel modulo 23 la parte sull’assicurazione RC: massimale, minimi di legge, certificato dematerializzato e chiarimento sul quiz ufficiale che chiede di esibire il certificato. Il manuale Tesan è datato 2017 e non viene usato come fonte normativa.
 
 La 1.10.0 introduce la verifica end-to-end e porta l’accessibilità a **zero violazioni gravi o critiche** WCAG 2.1 A/AA sulle route principali, in tema chiaro e scuro. Corregge il contrasto di badge, toast, callout e pulsanti di pericolo; aggiunge nomi accessibili a barre di avanzamento, schemi SVG e card dei segnali; rende le tabelle scorrevoli raggiungibili da tastiera. Aggiunge `npm run test:e2e` con Chromium/Playwright per navigazione, quiz, esame, timer, ripresa dopo reload, modalità offline, performance e controllo axe. La verifica PWA su iPhone/iPad è documentata in [`docs/pwa-ios-verification.md`](docs/pwa-ios-verification.md); il report qualità in [`docs/quality-report.md`](docs/quality-report.md).
 
@@ -93,7 +93,7 @@ La 2.0.2 è un aggiornamento di correttezza e affidabilità. Ribilancia le rispo
 
 Il catalogo è stato esteso a **271 voci**. Le immagini delle voci principali sono state scaricate da **Wikimedia Commons** (in prevalenza CC BY-SA 3.0 e pubblico dominio) e sono tracciate in `data/assets/sign-map.json`; tutte le **28 spie del cruscotto** hanno ora un SVG tecnico dedicato in `assets/images/spie-cruscotto/`, con crediti in `data/assets/credits-dashboard-icons.json`. Restano 5 simboli con schema SVG originale. Le spie sono spiegate con colore, comportamento, esempi ed errori tipici.
 
-I contenuti normativi sono verificati al **9 dicembre 2026**; il listato ufficiale è aggiornato al **30 ottobre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
+I contenuti normativi sono verificati al **10 dicembre 2026**; la pagina del listato ufficiale è aggiornata al **30 ottobre 2026** e il PDF corrente ha metadati del **29 ottobre 2026**. Riferimenti principali: Codice della Strada e Regolamento di esecuzione, Ministero delle Infrastrutture e dei Trasporti, Portale dell’Automobilista.
 
 ## Architettura
 
@@ -208,7 +208,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
 - qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **145 test superati, 0 falliti**.
+Risultato attuale: **146 test superati, 0 falliti**.
 
 ### Test end-to-end, accessibilità e performance
 
@@ -258,7 +258,7 @@ Per ottenere l'URL senza trattini `https://ecopraf.github.io/GildaDriverLicense/
 
 ## Deploy su Vercel
 
-Il progetto è un sito statico puro: non serve una build.
+Il progetto è un sito statico puro: per lo sviluppo non serve una build. La pipeline usa `npm run build` per creare l’artefatto `dist/` da pubblicare, escludendo test e strumenti di sviluppo.
 
 ```bash
 npm i -g vercel
@@ -288,7 +288,7 @@ python3 tools/verify_official_pdf.py /percorso/Conseguimento+A-B+italiano.pdf
 ```
 
 3. Se il confronto segnala differenze, rigenera il JSON con lo script di importazione, oppure importa un JSON già pronto da **Impostazioni → Banca dati delle domande**.
-4. Mantieni `source: "official"` per le domande ministeriali e `sourceVersion` con la data del listato.
+4. Mantieni `source: "official"` per le domande ministeriali e `sourceVersion` con la data del listato. Aggiorna anche `sourcePageUpdatedAt`, `sourceDocument`, `sourceDocumentDate`, `sourceDocumentUrl`, `sourceDocumentSha256` e i conteggi in `verification`.
 5. Esegui `npm test` e rigenera il precache con `python3 tools/build_sw.py`.
 
 Formato minimo accettato dall’importazione:

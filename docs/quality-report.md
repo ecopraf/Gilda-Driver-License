@@ -1,6 +1,19 @@
-# Report qualità — versione 2.0.2
+# Report qualità — versione 2.0.2 e audit 2.0.3
 
-Data: **9 dicembre 2026**.
+Data: **10 dicembre 2026**.
+
+## Stato 2.0.3 (bozza, non pubblicata)
+
+La 2.0.3 è in preparazione sul branch `feature/2.0.3-quality-improvements`. Sono già stati eseguiti:
+
+- verifica della pagina ministeriale e dei due PDF A/B (corrente 29/10/2026 e storico `210926` 17/09/2026);
+- confronto completo con `tools/verify_official_pdf.py`: 7.011 domande, 0 differenze;
+- metadati distinti in `data/quizzes/official.json`;
+- precisazione della categoria M1 nello scenario S31 e test dedicato;
+- E2E, accessibilità e build nella pipeline GitHub Actions;
+- checklist iOS aggiornata e audit in `docs/audit-2.0.3.md`.
+
+Restano in attesa di approvazione: metriche separate quiz/scenari, legenda del grafico sessioni, eventuali scenari S32–S34 e ripasso programmato degli scenari. La versione applicativa non è ancora stata portata a 2.0.3.
 
 ## Comandi
 
@@ -13,7 +26,7 @@ npm run test:e2e  # browser end-to-end, accessibilità e performance
 
 `npm test` copre logica dei quiz, estrazione senza duplicati, valutazione dell’esame, timer, storage, import/export, ripasso programmato, fragilità, scenari, errori ricorrenti, esame personalizzato, integrità dei contenuti, manifest, service worker e budget di performance.
 
-Risultato: **145 test superati, 0 falliti**.
+Risultato: **146 test superati, 0 falliti**.
 
 Aggiunti o aggiornati nella 2.0.2:
 
@@ -37,7 +50,23 @@ Aggiunti o aggiornati nella 2.0.2:
 - performance del primo caricamento e assenza di richieste esterne;
 - accessibilità WCAG 2.1 A/AA con axe-core su 13 route, in tema chiaro e scuro.
 
-Esito E2E: **tutti i controlli superati**.
+Esito E2E locale del 10 dicembre 2026: **tutti i controlli superati**, con 1.156 risorse in precache.
+
+## Provenienza della banca ufficiale
+
+Verifica del **10 dicembre 2026**:
+
+| Elemento | Valore |
+|---|---|
+| Pagina listati | aggiornata al 30/10/2026 |
+| PDF corrente | `Conseguimento A-B Italiano.pdf`, metadati 29/10/2026, 586 pagine |
+| PDF storico | `210926_Conseguimento A-B italiano.pdf`, metadati 17/09/2026 |
+| Quesiti nel JSON | 7.011 |
+| Quesiti letti dal PDF corrente | 7.011 |
+| Testi/risposte/mancanti | 0 / 0 / 0 |
+| Testo normalizzato dei due PDF | identico |
+
+I metadati completi sono in `data/quizzes/official.json`; il confronto è ripetibile con `python3 tools/verify_official_pdf.py <pdf>`.
 
 ## Controlli normativi
 
@@ -74,9 +103,9 @@ Misura locale su Chromium headless, viewport mobile, server Python senza compres
 
 | Metrica | Valore |
 |---|---:|
-| DOMContentLoaded | 135 ms |
+| DOMContentLoaded | 141 ms |
 | Richieste iniziali | 80 |
-| Payload iniziale | 6.077 KB |
+| Payload iniziale | 6.078 KB |
 | Richieste esterne | 0 |
 | Immagini senza `alt` | 0 |
 
@@ -94,7 +123,8 @@ La voce più pesante è `data/quizzes/official.json` (circa 4,8 MB non compressi
 - `data/lessons/14.json`, `data/lessons/15.json`, `data/lessons/23.json`
 - `tests/scenarios.test.js`, `tests/custom-exam.test.js`
 - `tools/e2e.mjs`
-- `README.md`, `AGENTS.md`, `docs/quality-report.md`
+- `README.md`, `AGENTS.md`, `CHANGELOG.md`, `docs/quality-report.md`, `docs/audit-2.0.3.md`, `docs/pwa-ios-verification.md`
+- `.github/workflows/pages.yml`, `tools/build_site.mjs`, `tools/e2e.mjs`, `.gitignore`
 - `package.json`, `package-lock.json`, `data/config/app.json`, `service-worker.js`
 
 ## Problemi aperti e limiti
@@ -103,3 +133,4 @@ La voce più pesante è `data/quizzes/official.json` (circa 4,8 MB non compressi
 - I tempi misurati sono locali e non sostituiscono Lighthouse o dati reali di rete su dispositivo.
 - La banca ufficiale viene caricata all’avvio: un caricamento differito resta un possibile miglioramento futuro.
 - Non sono state trovate altre contraddizioni normative nei 31 scenari; i contenuti restano didattici e non sostituiscono il listato ministeriale.
+- Le proposte C–F dell’audit 2.0.3 non sono state implementate: attendono approvazione prima di modificare statistiche, grafico o banca scenari.
