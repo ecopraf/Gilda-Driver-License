@@ -152,8 +152,17 @@
 .chart__line{fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .chart__area{fill:url(#chartFill);opacity:.5}
 .chart__dot{fill:var(--surface);stroke:var(--primary);stroke-width:2}
+.chart__dot--quiz{stroke:var(--chart-quiz)}
+.chart__dot--exam{stroke:var(--chart-exam)}
+.chart__dot--custom{stroke:var(--chart-custom)}
+.chart__dot--scenario{stroke:var(--chart-scenario)}
+.chart-key{width:9px;height:9px;border-radius:3px;display:inline-block;flex:0 0 auto}
+.chart-key--quiz{background:var(--chart-quiz)}
+.chart-key--exam{background:var(--chart-exam)}
+.chart-key--custom{background:var(--chart-custom)}
+.chart-key--scenario{background:var(--chart-scenario)}
 .chart__label{fill:var(--muted);font-size:9px;font-weight:600}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--muted);font-weight:650}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--muted);font-weight:650;margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
 

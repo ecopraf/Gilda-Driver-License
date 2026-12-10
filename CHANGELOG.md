@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.3 — in preparazione
+## 2.0.3 — 10 dicembre 2026
 
 Branch: `feature/2.0.3-quality-improvements`.
 
@@ -22,12 +22,24 @@ Branch: `feature/2.0.3-quality-improvements`.
 - Aggiornata la checklist PWA iOS con verifiche automatiche, manuali e ancora da eseguire.
 - Aggiunto `docs/audit-2.0.3.md` con analisi di statistiche, grafico, copertura scenari e ripasso.
 
-### In attesa di approvazione
+### Statistiche e grafico
 
-- Metriche separate quiz/scenari.
-- Legenda e colori per tipologia nel grafico sessioni.
-- Eventuali nuovi scenari S32–S34.
-- Ripasso programmato degli scenari.
+- C1: “Precisione sulle domande” distinta dalle metriche degli scenari; nuova `scenarioSummary` con risposte, accuratezza, scenari completati e rimanenti.
+- Card Scenari in Dashboard e card dedicata in Progressi; `readiness()` invariata e nessuna migrazione dei dati.
+- D1: un solo grafico cronologico con punti colorati per Quiz, Esame ministeriale, Esame personalizzato e Scenari, legenda, tooltip e descrizione accessibile.
+
+### Scenari
+
+- E1: aggiunti S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista).
+- 34 scenari totali; risposte corrette distribuite 11 A / 11 B / 12 C.
+- S34 evita la rimozione indiscriminata del casco e lo spostamento non necessario dell’infortunato.
+- F0: nessun SRS o modifica alla pianificazione del ripasso degli scenari.
+
+### Qualità
+
+- 154 test unitari e statici superati; E2E completo con nuova verifica di Progressi, legenda e accessibilità.
+- Build statica in `dist/`; deploy GitHub Pages solo dopo unit test, E2E e build.
+- Verifica manuale iOS ancora da eseguire su dispositivo fisico.
 
 ## 2.0.2 — 9 dicembre 2026
 

@@ -4,7 +4,7 @@ Data: **10 dicembre 2026**.
 Baseline: `a7e3cb2` (`main`, versione 2.0.2).
 Branch di lavoro: `feature/2.0.3-quality-improvements`.
 
-Questo documento separa ciò che è stato verificato e corretto da ciò che richiede una decisione prima di modificare statistiche o banca scenari.
+Questo documento registra le verifiche eseguite, le decisioni approvate e lo stato finale della 2.0.3.
 
 ## Esito sintetico
 
@@ -12,14 +12,14 @@ Questo documento separa ciò che è stato verificato e corretto da ciò che rich
 |---|---|---|
 | A. Tracciabilità banca ministeriale | **Corretto** | Metadati pagina/PDF/verifica distinti; confronto reale eseguito |
 | B. Precisione S31 | **Corretto** | Aggiunta esplicita della categoria M1 e test |
-| C. Statistiche quiz/scenari | **Proposta, non implementata** | Richiede approvazione: cambia etichette e aggiunge metriche |
-| D. Grafico sessioni | **Proposta, non implementato** | Richiede approvazione: cambia resa visiva |
-| E. Copertura scenari | **Analisi, nessun nuovo scenario** | 3 candidati motivati, da approvare |
-| F. Ripasso scenari | **Proposta, non implementata** | Rischio regressione; richiede approvazione |
-| G. E2E in CI | **Implementato nel workflow** | Unit + E2E + build prima del deploy |
+| C. Statistiche quiz/scenari | **Implementato C1** | Etichette chiare, `scenarioSummary`, card separata; `readiness()` invariata |
+| D. Grafico sessioni | **Implementato D1** | Punti colorati per quattro tipologie, legenda, tooltip, descrizione accessibile |
+| E. Copertura scenari | **Implementato E1** | S32, S33 e S34 aggiunti; 34 scenari totali |
+| F. Ripasso scenari | **Rinviato F0** | Nessun SRS o modifica alla pianificazione |
+| G. E2E in CI | **Implementato** | Unit + E2E + build prima del deploy |
 | H. Checklist iOS | **Aggiornata** | Distingue automatico, manuale e da eseguire |
-| I. Audit contenuti | **Eseguito sui 31 scenari** | Nessuna nuova criticità oltre a S31/M1 |
-| L. Documentazione | **Aggiornata come bozza 2.0.3** | Versione applicativa non ancora dichiarata 2.0.3 |
+| I. Audit contenuti | **Eseguito sui 34 scenari** | Verificati anche i tre nuovi scenari |
+| L. Documentazione | **Aggiornata a 2.0.3** | Versione applicativa dichiarata 2.0.3 |
 
 ## A. Tracciabilità della banca ministeriale
 
@@ -51,11 +51,11 @@ Confronto con `tools/verify_official_pdf.py`:
 - `verifiedAt`: `2026-12-10`
 - `verification`: conteggi, differenze, PDF precedente e hash
 
-Il numero di 7.011 quesiti è quindi verificato, non dichiarato. La distinzione tra data pagina (30/10/2026), data PDF (29/10/2026) e data verifica (10/12/2026) è ora esplicita.
+Il numero di 7.011 quesiti è quindi verificato, non dichiarato. La distinzione tra data pagina (30/10/2026), data PDF (29/10/2026) e data verifica (10/12/2026) è esplicita.
 
 ## B. S31 — categoria M1
 
-Lo scenario ora dice:
+Lo scenario dice:
 
 > Valuti due autovetture ipotetiche di categoria M1...
 
@@ -66,92 +66,87 @@ e la spiegazione parla di “veicoli di categoria M1”. I calcoli restano:
 
 Aggiunto un test che richiede “categoria M1” nella situazione e nella spiegazione.
 
-## C. Statistiche: proposta da approvare
+## C. Statistiche: C1 implementato
 
-### Situazione attuale verificata
+### Prima della modifica
 
-- `overallAccuracy(state)` usa `questionStats`, alimentato da quiz, mini quiz dei moduli ed esami. **Non include gli scenari.**
-- Gli scenari aggiornano `scenarioStats` e `topicStats` tramite `recordScenarioAnswer`; partecipano quindi agli argomenti, ma non alla precisione delle domande.
-- `readiness()` usa: moduli completati (40%), precisione delle domande (40%), simulazioni recenti (20%). Gli scenari non entrano nella precisione quiz.
-- La Dashboard mostra “Risposte corrette” con hint “Media complessiva”: è ambiguo, perché non include gli scenari.
-- Progressi mostra “Precisione” con `${answered} risposte`: anche qui non è chiaro l’universo di riferimento.
-- La card “Scenari” mostra il numero di sessioni, non il numero di scenari distinti completati.
+- `overallAccuracy(state)` usava `questionStats`, alimentato da quiz, mini quiz dei moduli ed esami. **Non includeva gli scenari.**
+- Gli scenari aggiornavano `scenarioStats` e `topicStats` tramite `recordScenarioAnswer`; partecipavano agli argomenti, ma non alla precisione delle domande.
+- `readiness()` usava moduli completati (40%), precisione delle domande (40%) e simulazioni recenti (20%).
+- La Dashboard mostrava “Risposte corrette” con hint “Media complessiva”: ambiguo, perché non includeva gli scenari.
+- Progressi mostrava “Precisione” con `${answered} risposte`, senza chiarire l’universo di riferimento.
+- La card “Scenari” mostrava il numero di sessioni, non gli scenari distinti completati.
 
-### Proposta minima, senza cambiare la logica didattica
+### Dopo la modifica
 
-1. Rinominare le etichette in **“Precisione sulle domande”** con hint **“Quiz, mini quiz ed esami · scenari esclusi”**.
-2. Mantenere `overallAccuracy` invariata: nessun scenario nella precisione delle domande.
-3. Aggiungere una funzione pura `scenarioSummary(state, totalScenarios)`:
+1. Etichette rinominate in **“Precisione sulle domande”** con hint **“Quiz, mini quiz ed esami · scenari esclusi”**.
+2. `overallAccuracy` è invariata: nessuno scenario nella precisione delle domande.
+3. Aggiunta la funzione pura `scenarioSummary(state, totalScenarios)`:
    - `seen`: risposte date;
    - `correct`, `wrong`;
    - `accuracy`: `correct / seen`, `null` se `seen === 0`;
    - `completed`: scenari distinti con `seen > 0`;
    - `remaining`: `totalScenarios - completed`.
-4. Mostrare questi valori nella card Scenari di Dashboard e in una card dedicata di Progressi.
-5. Non usare il numero di sessioni come numero di scenari completati.
-6. Aggiungere test per: nessuna sessione, solo quiz, solo scenari, storico misto, dati incompleti, denominatori zero.
+4. I valori sono mostrati nella card Scenari di Dashboard e in una card dedicata di Progressi.
+5. Il numero di sessioni non è più usato come numero di scenari completati.
+6. Test aggiunti per: nessuna sessione, storico misto, denominatori zero e dati incompleti.
 
-Questa proposta non cancella dati, non cambia il formato dello storage e non modifica `readiness()`.
+`readiness()` non è stata modificata. Non ci sono migrazioni né modifiche al formato dello storage.
 
-## D. Grafico sessioni: proposta da approvare
+## D. Grafico sessioni: D1 implementato
 
-Il grafico in `assets/js/views/progress.js` usa `sessionTrend(state, 12)`, che include quiz, esami, esami personalizzati e scenari, ma disegna una sola linea e una sola area. Le tipologie non sono riconoscibili.
+Il grafico in `assets/js/views/progress.js` usa `sessionTrend(state, 12)`, che include quiz, esami, esami personalizzati e scenari.
 
-Proposta conservativa:
+Modifiche:
 
-- mantenere una sola sequenza cronologica e la linea complessiva;
-- colorare i punti per tipologia (Quiz, Esame ministeriale, Esame personalizzato, Scenari);
-- aggiungere legenda accessibile con gli stessi colori;
-- includere la tipologia nel `<title>` del punto e nell’`aria-label`;
-- su mobile, mantenere la legenda in due righe e le etichette data ogni due punti;
-- non introdurre librerie grafiche.
+- una sola sequenza cronologica e una sola linea complessiva;
+- punti colorati per tipologia: Quiz, Esame ministeriale, Esame personalizzato, Scenari;
+- legenda accessibile con gli stessi colori;
+- tipologia nel `<title>` del punto e nell’`aria-label` dell’SVG;
+- `<desc>` che spiega il significato del grafico;
+- etichette data ogni due punti quando le sessioni sono più di otto;
+- nessuna libreria grafica aggiunta.
 
-In alternativa, se la legenda rende il grafico troppo denso, aggiungere filtri per tipologia. Non è stata implementata nessuna delle due varianti.
+I colori sono token CSS (`--chart-quiz`, `--chart-exam`, `--chart-custom`, `--chart-scenario`) con varianti per il tema scuro.
 
-## E. Copertura scenari: analisi e candidati
+## E. Copertura scenari: E1 implementato
 
 ### Matrice attuale
 
-31 scenari su 25 argomenti:
+34 scenari su 25 argomenti:
 
 | Scenario per argomento | Argomenti | Totale |
 |---|---|---:|
-| 3 | guida-sicura (S08, S17, S23) | 1 |
-| 2 | distanza (S06, S16), incroci (S02, S15), sicurezza (S09, S10), documenti (S18, S31) | 4 |
-| 1 | strade, pericolo, precedenza-segnali, divieto, sosta, obbligo, orizzontale, semafori, indicazione, cantieri, pannelli, norme, velocita, sorpasso, direzione, precedenza, ingombro, luci, equipaggiamento, ambiente | 20 |
+| 5 | guida-sicura (S08, S17, S23, S33, S34) | 1 |
+| 2 | distanza (S06, S16), incroci (S02, S15), sicurezza (S09, S10), documenti (S18, S31), luci (S13, S32) | 5 |
+| 1 | strade, pericolo, precedenza-segnali, divieto, sosta, obbligo, orizzontale, semafori, indicazione, cantieri, pannelli, norme, velocita, sorpasso, direzione, precedenza, ingombro, equipaggiamento, ambiente | 19 |
 
-### Lacune prioritarie
+### Nuovi scenari
 
-- **Luci/visibilità**: S13 copre la galleria, non la nebbia o il retronebbia.
-- **Primo soccorso**: S17 copre il comportamento dopo un incidente, non gli interventi immediati.
-- **Emergenza in autostrada**: nessuno scenario su avaria, corsia di emergenza, triangolo e giubbotto.
-- **Sorpasso**: S05 copre il ciclista; S28 copre la linea continua, ma non esiste uno scenario che unisca linea continua e distanza laterale.
-- **Velocità**: S07 copre i limiti dei neopatentati; manca un caso di velocità ridotta con pioggia o scarsa visibilità.
+| ID | Argomento / modulo | Titolo | Risposta corretta |
+|---|---|---|---|
+| S32 | luci / L20 | Nebbia fitta in autostrada | A |
+| S33 | guida-sicura / L24 | Avaria in corsia di emergenza | B |
+| S34 | guida-sicura / L24 | Motociclista a terra | C |
 
-### Candidati proposti (non implementati)
+La distribuzione passa da **10 A / 10 B / 11 C** a **11 A / 11 B / 12 C**.
 
-| ID | Argomento / modulo | Titolo | Valore didattico | Risposta corretta proposta |
-|---|---|---|---|---|
-| S32 | luci / L20 | Nebbia fitta in autostrada | Anabbaglianti, retronebbia solo con visibilità < 50 m, divieto di abbaglianti, velocità e distanza | A |
-| S33 | guida-sicura / L24 | Avaria in corsia di emergenza | Quattro frecce, giubbotto prima di scendere, triangolo a 100 m quando richiesto, chiamata al 112 | B |
-| S34 | guida-sicura / L24 | Motociclista a terra | Chiamare il 112, mettere in sicurezza, non togliere il casco se non indispensabile, non somministrare bevande | C |
+### Verifica normativa
 
-Le tre risposte corrette proposte porterebbero la distribuzione da 10/10/11 a 11/11/12, mantenendo l’equilibrio. Prima di implementarle vanno verificati i dettagli normativi e il testo delle alternative.
+- **S32**: art. 153, commi 1 e 8, CdS. Anabbaglianti in caso di nebbia; luce posteriore per nebbia con visibilità inferiore a 50 m, se presente. Gli abbaglianti riflettono sulla nebbia. Il testo non introduce limiti numerici di velocità non previsti.
+  - <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art153>
+- **S33**: art. 162, comma 4-ter, CdS per giubbotto o bretelle prima di scendere, anche in corsia di emergenza; art. 176, comma 8, per il triangolo a 100 m nei casi previsti. Nella situazione descritta — giorno, corsia di emergenza, luci di posizione funzionanti — il triangolo non è richiesto.
+  - <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art162>
+  - <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art176>
+- **S34**: art. 189 CdS per l’obbligo di fermarsi e prestare assistenza; indicazioni di primo soccorso per mettere in sicurezza la scena, chiamare il 112, non spostare l’infortunato senza necessità, non somministrare bevande e non togliere il casco salvo necessità indispensabile per le vie aeree e secondo le istruzioni dell’operatore. Il testo evita la rimozione indiscriminata del casco e lo spostamento non necessario.
+  - <https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art189>
+  - <https://www.salute.gov.it/new/it/tema/112-118-e-pronto-soccorso/il-numero-118-e-il-numero-di-emergenza-unico-europeo-112>
 
-## F. Ripasso scenari: proposta da approvare
+## F. Ripasso scenari: F0
 
-`scenarioStats` conserva `seen`, `correct`, `wrong`, `lastSeen`, `lastCorrect` e `lastChoice`, ma non un intervallo di ripasso. Il ripasso attuale degli scenari è manuale: il riepilogo permette di ripetere solo gli scenari sbagliati nella sessione appena conclusa.
+`scenarioStats` conserva `seen`, `correct`, `wrong`, `lastSeen`, `lastCorrect` e `lastChoice`, ma non un intervallo di ripasso. Il ripasso attuale degli scenari resta manuale: il riepilogo permette di ripetere solo gli scenari sbagliati nella sessione appena conclusa.
 
-Proposta semplice, se approvata:
-
-- aggiungere a `scenarioStats` un campo `dueAt` o `nextReviewAt`, con migrazione retrocompatibile;
-- risposta errata: prossima revisione a breve (per esempio 10 minuti);
-- risposta corretta dopo errore: intervallo crescente (1 giorno, 3 giorni, 7 giorni);
-- risposta corretta ripetuta: intervallo più lungo;
-- scenario mai affrontato: resta nella lista di apprendimento;
-- nessuna duplicazione nella stessa sessione.
-
-Non è un sistema SRS completo e non va implementato senza test di migrazione e senza verificare l’impatto su esportazione/importazione. Per questo resta **rinviato**.
+Per la 2.0.3 non viene introdotto alcun campo `dueAt`/`nextReviewAt`, nessuna migrazione e nessuna modifica a export/import. Un eventuale ripasso programmato degli scenari resta una proposta per una versione successiva.
 
 ## G. E2E nella pipeline
 
@@ -166,9 +161,9 @@ Modifiche implementate:
 - `npm run build` per creare `dist/`;
 - deploy con `needs: test` e condizione `github.ref == 'refs/heads/main'`, così un `workflow_dispatch` su un branch esegue i test ma non pubblica.
 
-Il runner E2E ora usa anche `chromium.executablePath()` come fallback, oltre ai percorsi di sistema. La build statica è in `tools/build_site.mjs` e produce `dist/` escludendo test e strumenti.
+Il runner E2E usa anche `chromium.executablePath()` come fallback, oltre ai percorsi di sistema. La build statica è in `tools/build_site.mjs` e produce `dist/` escludendo test e strumenti.
 
-Verifica reale: run GitHub Actions [48511179918](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48511179918) del 10/12/2026. Il job `test` è passato in 1m42s (installazione dipendenze, 146 test, installazione Chromium, E2E completo). Il job `deploy` è stato saltato correttamente perché il branch non è `main`.
+La suite E2E include ora il controllo dei progressi con quattro tipologie di sessione, legenda e accessibilità del grafico. Il deploy non può partire se il job `test` fallisce.
 
 ## H. Checklist iPhone/iPad
 
@@ -181,17 +176,16 @@ Aggiornata `docs/pwa-ios-verification.md`:
 
 ## I. Audit contenuti
 
-Revisione dei 31 scenari, delle alternative, delle spiegazioni, dei collegamenti ai moduli e dei riferimenti normativi. Non sono emerse nuove contraddizioni oltre a S31/M1. S05 e S06 restano corretti secondo la 2.0.2. I candidati E non sono stati inseriti, quindi non ci sono nuovi testi da validare.
+Revisione dei 34 scenari, delle alternative, delle spiegazioni, dei collegamenti ai moduli e dei riferimenti normativi. S05 e S06 restano corretti secondo la 2.0.2; S31 è corretto per la categoria M1; S32, S33 e S34 sono stati aggiunti con verifica normativa dedicata. I nuovi test controllano anche che S34 non suggerisca la rimozione del casco o lo spostamento non necessario.
 
 ## L. Documentazione e versione
 
-Aggiornati README, quality report, checklist iOS e questo audit. La versione applicativa resta **2.0.2** finché C, D, E e F non vengono approvati e implementati: dichiarare 2.0.3 ora sarebbe prematuro. La bozza di changelog è in `CHANGELOG.md`.
+Aggiornati README, quality report, checklist iOS, CHANGELOG e questo audit. La versione applicativa è **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e `service-worker.js`.
 
-## Decisioni richieste prima del merge
+## Controlli prima del merge
 
-1. Approvare o modificare le etichette e le metriche separate della sezione C.
-2. Scegliere tra punti colorati con legenda e filtri per il grafico della sezione D.
-3. Approvare i tre candidati S32–S34 o indicare quali implementare.
-4. Decidere se il ripasso scenari della sezione F entra nella 2.0.3 o resta rinviato.
-
-Nessun merge su `main`, nessun deploy e nessun bump a 2.0.3 sono stati eseguiti.
+1. `npm test`: 154 test superati, 0 falliti.
+2. `npm run test:e2e`: tutte le suite superate, inclusa la nuova verifica Progressi.
+3. `npm run build`: artefatto statico creato in `dist/`.
+4. GitHub Actions: job `test` con unit, E2E e build; deploy solo da `main`.
+5. Verifica manuale iOS: ancora da eseguire su dispositivo fisico.

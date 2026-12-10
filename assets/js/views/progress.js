@@ -4,7 +4,8 @@ import { icon } from '../icons.js';
 import { el, escapeHtml, ring, progressBar, masteryBadge, emptyState, sourceBadge } from '../ui.js';
 import {
   readiness, levelInfo, lessonsDone, completion, overallAccuracy, totalAnswered,
-  topicBreakdown, weakTopics, suggestedReview, sessionTrend, examStats, bestExam, MASTERY
+  topicBreakdown, weakTopics, suggestedReview, sessionTrend, examStats, bestExam, MASTERY,
+  SESSION_TYPES, scenarioSummary
 } from '../core/stats.js';
 import { formatDate, formatDateTime } from '../core/date.js';
 import { formatElapsed, pct } from '../core/format.js';
@@ -33,27 +34,36 @@ function lineChart(sessions) {
   const gridLines = [0, 0.25, 0.5, 0.75, 1].map((value) => `
     <line class="chart__grid" x1="${pad.left}" y1="${y(value)}" x2="${pad.left + innerW}" y2="${y(value)}"/>
     <text class="chart__label" x="${pad.left - 8}" y="${y(value) + 3}" text-anchor="end">${Math.round(value * 100)}%</text>`).join('');
+  const legend = Object.values(SESSION_TYPES).map((type) => `
+    <span><i class="chart-key chart-key--${type.id}" aria-hidden="true"></i>${type.label}</span>`).join('');
 
   return `
-    <svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Evoluzione della precisione nelle ultime sessioni">
-      <defs>
-        <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#4f46e5" stop-opacity=".35"/>
-          <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      ${gridLines}
-      <polygon class="chart__area" points="${area}"/>
-      <polyline class="chart__line" points="${line}"/>
-      ${sessions.map((session, i) => `
-        <circle class="chart__dot" cx="${x(i)}" cy="${y(session.ratio)}" r="4">
-          <title>${formatDate(session.at)}: ${session.correct}/${session.total} (${Math.round(session.ratio * 100)}%)</title>
-        </circle>`).join('')}
-      ${sessions.map((session, i) => {
-        if (sessions.length > 8 && i % 2 !== 0) return '';
-        return `<text class="chart__label" x="${x(i)}" y="${height - 12}" text-anchor="middle">${new Date(session.at).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })}</text>`;
-      }).join('')}
-    </svg>`;
+    <div>
+      <svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Evoluzione della precisione nelle ultime sessioni. I punti sono colorati per tipologia: quiz, esame ministeriale, esame personalizzato e scenari.">
+        <desc>Grafico cronologico della percentuale di risposte corrette. Ogni punto indica una sessione; il colore distingue la tipologia.</desc>
+        <defs>
+          <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4f46e5" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        <polygon class="chart__area" points="${area}"/>
+        <polyline class="chart__line" points="${line}"/>
+        ${sessions.map((session, i) => {
+          const meta = SESSION_TYPES[session.type] || SESSION_TYPES.quiz;
+          return `
+            <circle class="chart__dot chart__dot--${meta.id}" cx="${x(i)}" cy="${y(session.ratio)}" r="4.5">
+              <title>${meta.label} · ${formatDate(session.at)}: ${session.correct}/${session.total} (${Math.round(session.ratio * 100)}%)</title>
+            </circle>`;
+        }).join('')}
+        ${sessions.map((session, i) => {
+          if (sessions.length > 8 && i % 2 !== 0) return '';
+          return `<text class="chart__label" x="${x(i)}" y="${height - 12}" text-anchor="middle">${new Date(session.at).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })}</text>`;
+        }).join('')}
+      </svg>
+      <div class="legend" aria-label="Legenda delle tipologie di sessione">${legend}</div>
+    </div>`;
 }
 
 export async function render() {
@@ -73,6 +83,7 @@ export async function render() {
   const examList = state.sessions.filter((session) => session.type === 'exam').slice(-12).reverse();
   const quizList = state.sessions.filter((session) => session.type === 'quiz').length;
   const scenarioSessions = state.sessions.filter((session) => session.type === 'scenario').length;
+  const scenarios = scenarioSummary(state, data.scenarios.length);
   const mistakes = recurringMistakes(state, data.questionsById, data.topics, { limit: 5 });
   const due = dueCount(state);
   const nextDue = nextDueAt(state);
@@ -118,6 +129,38 @@ export async function render() {
           ? `<a class="btn btn--primary" href="#/quiz/avvia/programmato">${icon('play', 16)} Ripassa le ${due} domande</a>`
           : `<a class="btn btn--primary" href="#/allenati">${icon('target', 16)} Allenati</a>`}
         <a class="btn btn--ghost" href="#/allenati">Tutti i quiz</a>
+      </div>
+    </div>`;
+
+  const scenarioCard = `
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <div class="card__title">Scenari di guida</div>
+          <div class="card__sub">Metriche separate da quelle delle domande</div>
+        </div>
+        <span class="badge badge--primary">${scenarios.completed}/${scenarios.total}</span>
+      </div>
+      <div class="grid grid--3" style="margin-bottom:12px">
+        <div class="card card--pad-sm" style="box-shadow:none">
+          <div class="stat__value">${scenarios.completed}</div>
+          <div class="stat__label">Scenari completati</div>
+          <div class="stat__hint">Su ${scenarios.total} · ${scenarios.remaining} da vedere</div>
+        </div>
+        <div class="card card--pad-sm" style="box-shadow:none">
+          <div class="stat__value">${scenarios.accuracy == null ? '—' : pct(scenarios.accuracy)}</div>
+          <div class="stat__label">Precisione scenari</div>
+          <div class="stat__hint">${scenarios.correct} corrette su ${scenarios.seen}</div>
+        </div>
+        <div class="card card--pad-sm" style="box-shadow:none">
+          <div class="stat__value">${scenarioSessions}</div>
+          <div class="stat__label">Sessioni svolte</div>
+          <div class="stat__hint">Da cinque scenari ciascuna</div>
+        </div>
+      </div>
+      <p class="small muted" style="margin:0 0 12px">Gli scenari allenano la scelta pratica. Non entrano nella precisione sulle domande né nel punteggio di preparazione: restano un indicatore separato.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <a class="btn btn--primary btn--sm" href="#/scenari">${icon('play', 14)} Allenati con gli scenari</a>
       </div>
     </div>`;
 
@@ -256,7 +299,7 @@ export async function render() {
           <div class="row" style="gap:8px;flex-wrap:wrap">
             <span class="badge badge--primary">${done}/${data.lessons.length} moduli</span>
             <span class="badge">${quizList} quiz</span>
-            <span class="badge">${scenarioSessions} scenari</span>
+            <span class="badge">${scenarios.completed}/${scenarios.total} scenari</span>
             <span class="badge">${exams.total} simulazioni</span>
             <span class="badge">${answered} domande svolte</span>
           </div>
@@ -265,13 +308,15 @@ export async function render() {
 
       <div class="grid grid--4">
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon">${icon('book', 20)}</div><div><div class="stat__value">${pct(comp)}</div><div class="stat__label">Corso completato</div><div class="stat__hint">${done} moduli su ${data.lessons.length}</div></div></div></div>
-        <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--success">${icon('check', 20)}</div><div><div class="stat__value">${accuracy == null ? '—' : pct(accuracy)}</div><div class="stat__label">Precisione</div><div class="stat__hint">${answered} risposte</div></div></div></div>
+        <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--success">${icon('check', 20)}</div><div><div class="stat__value">${accuracy == null ? '—' : pct(accuracy)}</div><div class="stat__label">Precisione sulle domande</div><div class="stat__hint">${answered} risposte · scenari esclusi</div></div></div></div>
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--accent">${icon('target', 20)}</div><div><div class="stat__value">${quizList}</div><div class="stat__label">Quiz completati</div><div class="stat__hint">${scenarioSessions} sessioni scenario</div></div></div></div>
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--warn">${icon('alert', 20)}</div><div><div class="stat__value">${Object.values(state.questionStats).filter((stat) => stat.lastCorrect === false).length}</div><div class="stat__label">Errori da rivedere</div><div class="stat__hint">Ultima risposta sbagliata</div></div></div></div>
         <div class="card card--pad-sm"><div class="stat"><div class="stat__icon stat__icon--accent">${icon('award', 20)}</div><div><div class="stat__value">${best ? `${best.correct}/${best.total}` : '—'}</div><div class="stat__label">Miglior esame</div><div class="stat__hint">${best?.passed ? 'Superato' : 'Nessun esame superato'}</div></div></div></div>
       </div>
 
       ${srsCard}
+
+      ${scenarioCard}
 
       <div class="grid grid--2" style="align-items:start">
         ${confidenceCard}
@@ -304,8 +349,9 @@ export async function render() {
               ${progressBar(ready.lessonPart / 100, { size: 'sm', label: 'Percorso del corso' })}
             </div>
             <div>
-              <div class="row row--between"><span class="small">Precisione nei quiz</span><span class="small"><strong>${ready.accuracyPart}%</strong> · peso 40%</span></div>
+              <div class="row row--between"><span class="small">Precisione sulle domande</span><span class="small"><strong>${ready.accuracyPart}%</strong> · peso 40%</span></div>
               ${progressBar(ready.accuracyPart / 100, { size: 'sm', label: 'Precisione delle risposte' })}
+              <p class="tiny muted" style="margin:8px 0 0">Quiz, mini quiz ed esami. Gli scenari sono conteggiati a parte e non entrano in questo punteggio.</p>
             </div>
             <div>
               <div class="row row--between"><span class="small">Simulazioni recenti</span><span class="small"><strong>${ready.examPart}%</strong> · peso 20%</span></div>

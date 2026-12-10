@@ -19,10 +19,10 @@ const lessons = read('data/lessons/index.json').files.map((file) => read(`data/l
 const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 const topicIds = new Set(config.topics.map((topic) => topic.id));
 
-test('la raccolta contiene 31 scenari originali e completi', () => {
+test('la raccolta contiene 34 scenari originali e completi', () => {
   assert.equal(bank.source, 'original');
-  assert.equal(bank.version, '2.0.2');
-  assert.equal(bank.scenarios.length, 31);
+  assert.equal(bank.version, '2.0.3');
+  assert.equal(bank.scenarios.length, 34);
   const ids = new Set();
   for (const scenario of bank.scenarios) {
     assert.ok(scenario.id && !ids.has(scenario.id), `id duplicato: ${scenario.id}`);
@@ -46,7 +46,7 @@ test('la raccolta contiene 31 scenari originali e completi', () => {
 test('le risposte corrette sono distribuite tra A, B e C', () => {
   const counts = { a: 0, b: 0, c: 0 };
   for (const scenario of bank.scenarios) counts[scenario.answer] += 1;
-  assert.deepEqual(counts, { a: 10, b: 10, c: 11 });
+  assert.deepEqual(counts, { a: 11, b: 11, c: 12 });
 });
 
 test('gli scenari coprono tutti i 25 argomenti', () => {
@@ -100,6 +100,48 @@ test('S06 non presenta i 100 metri come minimo generale per tutte le auto', () =
   assert.match(scenario.explanation, /spazio di arresto/);
   assert.match(scenario.explanation, /non un limite numerico generale/);
   assert.ok(!scenario.choices.some((choice) => /almeno 100 metri/.test(choice.text)));
+});
+
+test('S32 gestisce la nebbia con anabbaglianti e retronebbia', () => {
+  const scenario = bank.scenarios.find((item) => item.id === 'S32');
+  assert.ok(scenario);
+  assert.equal(scenario.topic, 'luci');
+  assert.equal(scenario.lessonId, 'L20');
+  assert.equal(scenario.answer, 'a');
+  assert.match(scenario.explanation, /50 metri/);
+  assert.match(scenario.explanation, /art\. 153/);
+  assert.match(scenario.explanation, /retronebbia|luce posteriore per nebbia/i);
+  assert.match(scenario.choices.find((choice) => choice.id === scenario.answer).text, /anabbaglianti/i);
+  assert.match(scenario.choices.find((choice) => choice.id === scenario.answer).text, /retronebbia/i);
+});
+
+test('S33 mette in sicurezza l’avaria senza triangolo superfluo', () => {
+  const scenario = bank.scenarios.find((item) => item.id === 'S33');
+  assert.ok(scenario);
+  assert.equal(scenario.topic, 'guida-sicura');
+  assert.equal(scenario.lessonId, 'L24');
+  assert.equal(scenario.answer, 'b');
+  assert.match(scenario.explanation, /art\. 162/);
+  assert.match(scenario.explanation, /art\. 176, comma 8/);
+  assert.match(scenario.explanation, /triangolo non è richiesto/i);
+  assert.match(scenario.explanation, /112/);
+  assert.match(scenario.choices.find((choice) => choice.id === scenario.answer).text, /giubbotto/i);
+});
+
+test('S34 non rimuove il casco né sposta l’infortunato senza necessità', () => {
+  const scenario = bank.scenarios.find((item) => item.id === 'S34');
+  assert.ok(scenario);
+  assert.equal(scenario.topic, 'guida-sicura');
+  assert.equal(scenario.lessonId, 'L24');
+  assert.equal(scenario.answer, 'c');
+  const correct = scenario.choices.find((choice) => choice.id === scenario.answer).text;
+  assert.match(correct, /112/);
+  assert.match(correct, /senza togliergli il casco/i);
+  assert.match(correct, /pericolo immediato/i);
+  assert.match(scenario.explanation, /non spostare/i);
+  assert.match(scenario.explanation, /non togliere il casco/i);
+  assert.match(scenario.explanation, /indispensabile/i);
+  assert.ok(scenario.choices.filter((choice) => choice.id !== scenario.answer).every((choice) => /casco|sposto|bere/i.test(choice.text)));
 });
 
 test('S31 copre i limiti di potenza dei neopatentati', () => {
