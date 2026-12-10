@@ -19,7 +19,7 @@ Questo documento registra le verifiche eseguite, le decisioni approvate e lo sta
 | G. E2E in CI | **Implementato** | Unit + E2E + build prima del deploy |
 | H. Checklist iOS | **Aggiornata** | Distingue automatico, manuale e da eseguire |
 | I. Audit contenuti | **Eseguito sui 34 scenari** | Verificati anche i tre nuovi scenari |
-| L. Documentazione | **Aggiornata a 2.0.3** | Versione applicativa dichiarata 2.0.3 |
+| L. Documentazione e deploy | **Completati** | Versione 2.0.3 pubblicata su GitHub Pages |
 
 ## A. Tracciabilità della banca ministeriale
 
@@ -167,6 +167,13 @@ La suite E2E include ora il controllo dei progressi con quattro tipologie di ses
 
 Verifica reale: run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747) del 10/12/2026, commit `1c5b359`. Il job `test` è passato con **154 test**, E2E completo e performance CI a 120 ms DCL. Il job `deploy` è stato saltato correttamente perché il branch non è `main`.
 
+## G-bis. Merge e deploy
+
+- PR [#11](https://github.com/ecopraf/Gilda-Driver-License/pull/11) unita con squash commit `0ef8881`.
+- Run `main` [48533406117](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48533406117): job `test` superato, job `deploy` superato.
+- Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
+- Verifica post-deploy: versione `2.0.3`, service worker `2.0.3-369040c27c`, dashboard con “v2.0.3” e “0/34 completati”.
+
 ## H. Checklist iPhone/iPad
 
 Aggiornata `docs/pwa-ios-verification.md`:
@@ -184,10 +191,11 @@ Revisione dei 34 scenari, delle alternative, delle spiegazioni, dei collegamenti
 
 Aggiornati README, quality report, checklist iOS, CHANGELOG e questo audit. La versione applicativa è **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e `service-worker.js`.
 
-## Controlli prima del merge
+## Controlli finali
 
 1. `npm test`: 154 test superati, 0 falliti.
 2. `npm run test:e2e`: tutte le suite superate, inclusa la nuova verifica Progressi.
 3. `npm run build`: artefatto statico creato in `dist/`.
 4. GitHub Actions run `48530025747`: job `test` superato; `deploy` saltato perché il branch non è `main`.
-5. Verifica manuale iOS: ancora da eseguire su dispositivo fisico.
+5. Merge PR #11 e run `main` `48533406117`: test e deploy superati; produzione verificata alla 2.0.3.
+6. Verifica manuale iOS: ancora da eseguire su dispositivo fisico.

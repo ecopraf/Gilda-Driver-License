@@ -5,7 +5,7 @@ Branch: `feature/2.0.3-quality-improvements`.
 
 ## Stato della versione
 
-La 2.0.3 è completa sul branch, verificata in CI e pronta per il merge. Non è stata unita a `main` né pubblicata (F0). Include:
+La 2.0.3 è stata unita a `main` e pubblicata su GitHub Pages il 10 dicembre 2026. Include:
 
 - **C1**: statistiche delle domande separate da quelle degli scenari, senza modificare `readiness()` e senza reinterpretare i dati storici;
 - **D1**: un solo grafico cronologico con punti colorati per Quiz, Esame ministeriale, Esame personalizzato e Scenari, legenda, tooltip e descrizione accessibile;
@@ -65,6 +65,13 @@ Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License
 - E2E completo: tutte le suite superate, inclusa la verifica del grafico a quattro tipologie;
 - performance CI: 120 ms DCL, 80 richieste, 6.088 KB;
 - job `deploy`: **skipped** perché il branch non è `main`.
+
+### Merge e deploy
+
+- PR [#11](https://github.com/ecopraf/Gilda-Driver-License/pull/11) unita con squash commit `0ef8881`.
+- Run `main` [48533406117](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48533406117): job `test` **success**, job `deploy` **success**.
+- Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
+- Verifica post-deploy: `data/config/app.json` risponde `2.0.3`; service worker `2.0.3-369040c27c`; la dashboard mostra “v2.0.3” e “0/34 completati” per gli scenari.
 
 ## Provenienza della banca ufficiale
 
