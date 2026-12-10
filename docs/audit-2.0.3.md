@@ -168,6 +168,8 @@ Modifiche implementate:
 
 Il runner E2E ora usa anche `chromium.executablePath()` come fallback, oltre ai percorsi di sistema. La build statica è in `tools/build_site.mjs` e produce `dist/` escludendo test e strumenti.
 
+Verifica reale: run GitHub Actions [48510773604](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48510773604) del 10/12/2026. Il job `test` è passato in 1m46s (installazione dipendenze, 146 test, installazione Chromium, E2E completo). Il job `deploy` è stato saltato correttamente perché il branch non è `main`.
+
 ## H. Checklist iPhone/iPad
 
 Aggiornata `docs/pwa-ios-verification.md`:
