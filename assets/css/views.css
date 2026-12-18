@@ -251,7 +251,8 @@
 .lesson-signs__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px;margin-top:14px}
 .sign-ref{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 7px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:inherit;text-align:center;min-height:112px;transition:transform .16s var(--ease),box-shadow .16s,border-color .16s}
 .sign-ref:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:color-mix(in srgb,var(--primary) 30%,var(--line));text-decoration:none}
-.sign-ref__art{width:64px;height:64px;display:grid;place-items:center;padding:3px;border-radius:10px;background:#fff}
+.sign-ref__art{width:64px;height:64px;display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center;padding:3px;border-radius:10px;background:#fff;overflow:hidden}
+.sign-ref__art .sign-img,.sign-ref__art .sign-svg{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
 .sign-ref__name{font-size:.7rem;font-weight:750;line-height:1.25}
 .lesson-sources{margin-top:30px;padding-top:14px;border-top:1px solid var(--line)}
 .lesson-sources summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;color:var(--muted);font-size:.78rem;font-weight:700}

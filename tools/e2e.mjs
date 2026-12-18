@@ -426,6 +426,49 @@ async function testPerformance(browser) {
   console.log(`✓ performance: ${Math.round(metrics.domContentLoaded)} ms DCL, ${metrics.resources} richieste, ${Math.round(metrics.encodedBytes / 1024)} KB`);
 }
 
+async function testLessonSignThumbnails(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  const issues = [];
+  for (let index = 1; index <= 25; index += 1) {
+    const id = `L${String(index).padStart(2, '0')}`;
+    await openApp(page, `#/lezione/${id}`);
+    if (await page.locator('#segnali-modulo').count()) {
+      await page.locator('#segnali-modulo').scrollIntoViewIfNeeded();
+      await page.evaluate(() => {
+        for (const image of document.querySelectorAll('.sign-ref__art img')) image.loading = 'eager';
+      });
+      await page.waitForFunction(() => [...document.querySelectorAll('.sign-ref__art img')].every((img) => img.complete));
+    }
+    const rows = await page.evaluate(() => [...document.querySelectorAll('.sign-ref')].map((button) => {
+      const art = button.querySelector('.sign-ref__art');
+      const media = art?.querySelector('img, svg');
+      if (!art || !media) return null;
+      const artBox = art.getBoundingClientRect();
+      const mediaBox = media.getBoundingClientRect();
+      return {
+        name: button.querySelector('.sign-ref__name')?.textContent?.trim() || 'senza nome',
+        overflowTop: Math.max(0, artBox.top - mediaBox.top),
+        overflowLeft: Math.max(0, artBox.left - mediaBox.left),
+        overflowBottom: Math.max(0, mediaBox.bottom - artBox.bottom),
+        overflowRight: Math.max(0, mediaBox.right - artBox.right)
+      };
+    }).filter(Boolean));
+    for (const row of rows) {
+      if (Math.max(row.overflowTop, row.overflowLeft, row.overflowBottom, row.overflowRight) > 1) {
+        issues.push(`${id} ${row.name}`);
+      }
+    }
+  }
+  assert.deepEqual(issues, [], `miniature fuori dal riquadro: ${issues.join(', ')}`);
+  assert.deepEqual(errors, [], 'errori JavaScript nelle miniature dei moduli');
+  await context.close();
+  console.log('✓ miniature dei segnali contenute nei moduli');
+}
+
 const executablePath = findChromium();
 if (!executablePath) {
   console.error('Chromium non trovato. Imposta CHROMIUM_PATH o installa Chromium/Chrome.');
@@ -436,6 +479,7 @@ const server = await startServer();
 const browser = await chromium.launch({ executablePath, headless: true, args: ['--no-sandbox'] });
 try {
   await testRoutes(browser);
+  await testLessonSignThumbnails(browser);
   await testDesktop(browser);
   await testQuiz(browser);
   await testExam(browser);
