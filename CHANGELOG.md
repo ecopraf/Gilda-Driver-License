@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.1.0 — 18 dicembre 2026
+
+Branch: `feature/editorial-explanations`.
+
+### Aggiunto
+
+- Banca separata `data/quizzes/explanations.json` con **202 spiegazioni didattiche editoriali** per le domande ufficiali dei moduli **L14 — Distanza di sicurezza** (133) e **L17 — Norme sulla precedenza** (69).
+- Ogni spiegazione contiene testo specifico, riferimenti al Codice della Strada, stato `verified`, fonte `editorial` e data di revisione.
+- Caricamento opzionale in `assets/js/data.js`: le spiegazioni vengono unite alle domande ufficiali per ID, senza modificare `answer`, `question` o gli altri campi del listato.
+- Interfaccia: badge **non ministeriale**, riferimenti normativi e nota che la risposta VERO/FALSO resta quella ufficiale. Il pulsante **Ripassa il modulo** e il collegamento `lessonId` restano invariati.
+- Sezione **Impostazioni → Banca dati** aggiornata con il conteggio delle spiegazioni e i moduli coperti.
+
+### Test
+
+- `tests/explanations.test.js`: copertura esatta delle 202 domande L14/L17, schema, riferimenti, stato, assenza di segnaposto e integrità della risposta ufficiale.
+- `tests/ui.test.js`: rendering della spiegazione editoriale con badge e riferimenti.
+- `tools/e2e.mjs`: quiz di ripasso con una domanda L14 e una L17, verifica del badge, dei riferimenti e del pulsante del modulo.
+
+### Rilascio
+
+- Versione applicativa **2.1.0**, service worker `2.1.0-ac795d832b` (rigenerato dopo le ultime modifiche a CSS, JavaScript e dati).
+- Nessuna modifica a risposte ufficiali, banca originale, scenari, statistiche, storage, SRS o timer d’esame.
+
 ## 2.0.5 — 18 dicembre 2026
 
 Branch: `hotfix/lesson-sign-thumbnails`.

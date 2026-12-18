@@ -1,0 +1,1834 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18",
+  "scope": [
+    "L14",
+    "L17"
+  ],
+  "source": "editorial",
+  "notice": "Spiegazioni didattiche redatte sui riferimenti del Codice della Strada indicati. Non sono spiegazioni ministeriali e non sostituiscono il listato ufficiale.",
+  "explanations": {
+    "OFF-22523": {
+      "text": "Anche a bassa velocità, una portiera che si apre o una persona che scende all’improvviso può farti perdere il controllo. Passare vicino a un’auto con persone a bordo resta pericoloso.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22524": {
+      "text": "Il pericolo non c’è solo quando una portiera è già aperta: può aprirsi proprio mentre passi. Per questo devi mantenere spazio laterale.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22525": {
+      "text": "Anche se il conducente e alcuni passeggeri sono già scesi, altri possono essere ancora a bordo o muoversi intorno all’auto: il rischio resta.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22526": {
+      "text": "Il pericolo non dipende solo dall’alta velocità: a bassa velocità hai meno spazio e meno tempo per reagire a una portiera o a un pedone.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22527": {
+      "text": "La distanza di sicurezza serve proprio a fermarti in tempo se il veicolo davanti frena o si arresta improvvisamente.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22528": {
+      "text": "Più vai veloce, più spazio percorri prima di fermarti: la velocità del tuo veicolo è un fattore centrale.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22529": {
+      "text": "Se i tuoi riflessi sono lenti, il tempo di reazione aumenta e con esso lo spazio percorso prima di frenare.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22530": {
+      "text": "In traffico intenso o imprevedibile devi aumentare la distanza, perché il veicolo davanti può rallentare o fermarsi all’improvviso.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22531": {
+      "text": "Salite, discese e dossi cambiano lo spazio di frenata e la visibilità: la distanza va adattata all’andamento della strada.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22532": {
+      "text": "Pioggia, neve, nebbia e ghiaccio riducono l’aderenza e aumentano lo spazio necessario: con cattivo tempo devi allontanarti di più.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22533": {
+      "text": "Un veicolo pesante o con freni meno efficienti ha bisogno di più spazio rispetto a un’auto leggera: conta il mezzo che guidi.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22534": {
+      "text": "Freni, pneumatici e sospensioni influiscono sullo spazio di arresto: un veicolo inefficiente richiede più distanza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22535": {
+      "text": "Un carico pesante aumenta l’inerzia e allunga lo spazio di frenata: con il bagagliaio pieno devi lasciare più spazio.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22536": {
+      "text": "Con una sgombraneve in azione la distanza minima è di 20 metri, per evitare di finire sotto il mezzo o di essere colpiti dal materiale proiettato.",
+      "normRefs": [
+        "art. 149, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22537": {
+      "text": "Anche con la spanditrice di sale in azione la distanza minima è di 20 metri.",
+      "normRefs": [
+        "art. 149, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22538": {
+      "text": "La velocità del veicolo che precede conta: se rallenta, devi avere spazio sufficiente per fermarti senza tamponarlo.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22539": {
+      "text": "Freni efficienti riducono lo spazio di frenata; freni usurati o surriscaldati lo allungano.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22540": {
+      "text": "Pneumatici lisci o sgonfi riducono l’aderenza e allungano lo spazio di frenata.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22541": {
+      "text": "Fuori dai centri abitati, quando il divieto di sorpasso riguarda solo alcune categorie, tra quei veicoli va mantenuta una distanza di almeno 100 metri, salvo le strade con due o più corsie per senso di marcia.",
+      "normRefs": [
+        "art. 149, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22542": {
+      "text": "Il tipo di alimentazione non cambia lo spazio di arresto: contano velocità, aderenza, freni e reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22543": {
+      "text": "La cilindrata non è un fattore della distanza di sicurezza: un’auto grande non frena necessariamente prima o dopo.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22544": {
+      "text": "La potenza del motore non determina la distanza di sicurezza: conta il comportamento dinamico del veicolo, non i cavalli.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22545": {
+      "text": "L’ampiezza della carreggiata non cambia lo spazio necessario per fermarti.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22546": {
+      "text": "La larghezza del tuo veicolo non incide sulla distanza dal veicolo che precede.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22547": {
+      "text": "Ogni conducente deve rispettare la distanza dal veicolo davanti; non hai l’obbligo di controllare chi ti segue.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22548": {
+      "text": "Con la sgombraneve la distanza minima è 20 metri, non 10. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22549": {
+      "text": "Con la spanditrice di sale la distanza minima è 20 metri, non 15.",
+      "normRefs": [
+        "art. 149, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22550": {
+      "text": "Il limite di 100 metri non è di 10 metri: vale nei casi previsti dall’art. 149, comma 2.",
+      "normRefs": [
+        "art. 149, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22551": {
+      "text": "Fuori città non esiste un valore fisso di 70 metri: la distanza dipende da velocità, traffico e condizioni.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22552": {
+      "text": "Non basta eguagliare lo spazio di frenatura: devi aggiungere il tempo di reazione e un margine di sicurezza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22553": {
+      "text": "La distanza di visibilità è lo spazio che riesci a vedere; la distanza di sicurezza serve a fermarti e non coincide con essa.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22554": {
+      "text": "La distanza di sicurezza va rispettata a qualsiasi velocità, anche sotto i 50 km/h.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22555": {
+      "text": "La marcia innestata non cambia lo spazio di arresto: conta la velocità e l’aderenza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22556": {
+      "text": "Stanchezza, malattia o assunzione di farmaci possono allungare il tempo di reazione: devi aumentare la distanza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22557": {
+      "text": "La distanza di sicurezza serve a evitare il tamponamento del veicolo che ti precede.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22558": {
+      "text": "La larghezza del veicolo davanti non incide sulla distanza: conta la sua velocità e il tuo spazio di arresto.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22559": {
+      "text": "Il numero di corsie non è un fattore della distanza di sicurezza; conta il traffico e la velocità.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22560": {
+      "text": "Il servosterzo non cambia lo spazio di arresto: aiuta a sterzare, non a frenare.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22561": {
+      "text": "Il tipo di veicolo che segue non determina la distanza da quello davanti.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22562": {
+      "text": "Il limite di velocità sul retro del veicolo che precede non è un criterio per la distanza di sicurezza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22563": {
+      "text": "La distanza di sicurezza non è fissa: cambia con velocità, aderenza, carico e condizioni.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22564": {
+      "text": "Va rispettata sempre, non solo sopra una certa velocità. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22565": {
+      "text": "L’aderenza degli pneumatici è un fattore decisivo: gomme consumate o fondo scivoloso allungano lo spazio di frenata.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22566": {
+      "text": "Il tempo di reazione è il tempo tra percepire il pericolo e iniziare a frenare; lo spazio percorso in quel tempo fa parte della distanza di sicurezza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22567": {
+      "text": "Nelle forti discese la distanza va aumentata, ma non esiste un obbligo fisso di 100 metri per tutte le auto.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22568": {
+      "text": "Con la neve serve più spazio, ma non c’è un minimo fisso di 100 metri: adatta la distanza alla scarsa aderenza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22569": {
+      "text": "Il freno di stazionamento non è il freno di servizio e non determina la distanza di sicurezza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22570": {
+      "text": "La corsia di emergenza non è una corsia di marcia: non è previsto un aumento fisso della distanza solo perché la percorri.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22571": {
+      "text": "Non esiste una regola fissa «spazio di frenatura + 20 metri»: la distanza dipende da velocità e condizioni.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22572": {
+      "text": "Lo spazio di reazione è quello percorso dal momento in cui percepisci il pericolo a quando inizi effettivamente a frenare.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22573": {
+      "text": "La distanza di sicurezza serve a evitare il tamponamento del veicolo che precede.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22574": {
+      "text": "La distanza di sicurezza comprende anche lo spazio di frenata, quindi può essere maggiore del solo spazio di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22575": {
+      "text": "La distanza di sicurezza non serve a evitare lo scontro frontale: quello dipende dalla posizione sulla carreggiata e dalla visibilità.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22576": {
+      "text": "La distanza di sicurezza non serve a evitare lo scontro laterale: serve a fermarti dietro al veicolo che precede.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22577": {
+      "text": "La distanza di sicurezza non può essere inferiore allo spazio percorso durante il tempo di reazione: prima di frenare il veicolo continua ad avanzare.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22578": {
+      "text": "A 30 km/h si percorrono circa 8,3 metri al secondo: 9 metri è il valore indicativo usato dal quiz.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22579": {
+      "text": "A 50 km/h si percorrono circa 13,9 metri al secondo: 14 metri è il valore indicativo.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22580": {
+      "text": "A 100 km/h si percorrono circa 27,8 metri al secondo: 28 metri è il valore indicativo.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22581": {
+      "text": "A 150 km/h si percorrono circa 41,7 metri al secondo: 42 metri è il valore indicativo.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22582": {
+      "text": "A 130 km/h si percorrono circa 36,1 metri al secondo: 36 metri è il valore indicativo.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22583": {
+      "text": "A 30 km/h servono circa 9 metri, non 2: 2 metri sono troppo pochi anche per il solo tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22584": {
+      "text": "A 50 km/h servono circa 14 metri, non 5. È un valore indicativo: con pioggia o fondo scivoloso serve più spazio.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22585": {
+      "text": "A 100 km/h servono circa 28 metri, non 15. È un valore indicativo: con pioggia o fondo scivoloso serve più spazio.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22586": {
+      "text": "A 130 km/h servono circa 36 metri, non 20. È un valore indicativo: con pioggia o fondo scivoloso serve più spazio.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22587": {
+      "text": "A 150 km/h servono circa 42 metri, non 25. È un valore indicativo: con pioggia o fondo scivoloso serve più spazio.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22588": {
+      "text": "La distrazione riduce l’attenzione e allunga il tempo di reazione: è una causa frequente di incidenti.",
+      "normRefs": [
+        "art. 140 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22589": {
+      "text": "Accendere o usare il cellulare distoglie lo sguardo e la mente dalla strada.",
+      "normRefs": [
+        "art. 140 CdS",
+        "art. 173 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22590": {
+      "text": "Anche accendersi una sigaretta richiede attenzione e può farti distrarre.",
+      "normRefs": [
+        "art. 140 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22591": {
+      "text": "Cercare i comandi della radio o di un apparecchio elettronico è una distrazione tipica.",
+      "normRefs": [
+        "art. 140 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22592": {
+      "text": "Il cellulare è una delle distrazioni più pericolose: non è vero che non influisce.",
+      "normRefs": [
+        "art. 140 CdS",
+        "art. 173 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22593": {
+      "text": "Anche pochi secondi di distrazione sono pericolosi: a 100 km/h in 2 secondi percorri circa 56 metri.",
+      "normRefs": [
+        "art. 140 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22594": {
+      "text": "A 50 km/h: 50.000 m / 3.600 s ≈ 13,9 m in un secondo, quindi circa 14 metri.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22595": {
+      "text": "A 100 km/h: 100.000 / 3.600 ≈ 27,8 m, quindi circa 28 metri.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22596": {
+      "text": "A 130 km/h: 130.000 / 3.600 ≈ 36,1 m, quindi circa 36 metri.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22597": {
+      "text": "A 150 km/h: 150.000 / 3.600 ≈ 41,7 m, quindi circa 42 metri.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22598": {
+      "text": "A 150 km/h si percorrono circa 42 metri, non 20. È un valore indicativo: con pioggia o fondo scivoloso serve più spazio.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22599": {
+      "text": "A 50 km/h si percorrono circa 14 metri, non 4. È un valore indicativo: con pioggia o fondo scivoloso serve più spazio.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22600": {
+      "text": "A 100 km/h si percorrono circa 28 metri, non 10. È un valore indicativo: con pioggia o fondo scivoloso serve più spazio.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22601": {
+      "text": "A 130 km/h si percorrono circa 36 metri, non 15. È un valore indicativo: con pioggia o fondo scivoloso serve più spazio.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22602": {
+      "text": "Lo spazio di frenatura è quello percorso da quando inizi a frenare fino all’arresto.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22603": {
+      "text": "Lo spazio di frenatura cresce con il quadrato della velocità: raddoppiando la velocità diventa quattro volte maggiore.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22604": {
+      "text": "Triplicando la velocità, lo spazio di frenatura diventa nove volte maggiore (3²).",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22605": {
+      "text": "Quadruplicando la velocità, lo spazio di frenatura diventa sedici volte maggiore (4²).",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22606": {
+      "text": "Lo spazio di frenatura dipende dalla velocità: non è indipendente.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22607": {
+      "text": "Raddoppiando la velocità lo spazio di frenatura quadruplica, non raddoppia.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22608": {
+      "text": "Con poca aderenza tra pneumatico e asfalto il veicolo scivola e ha bisogno di più spazio per fermarsi.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22609": {
+      "text": "La neve riduce l’aderenza e allunga lo spazio di frenata. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22610": {
+      "text": "L’acqua riduce l’aderenza e può causare aquaplaning: lo spazio di frenata aumenta.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22611": {
+      "text": "In discesa la forza di gravità spinge il veicolo e allunga lo spazio di frenata.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22612": {
+      "text": "In salita la gravità aiuta a rallentare e riduce lo spazio di frenata.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22613": {
+      "text": "I riflessi pronti riducono lo spazio di reazione, non lo spazio di frenatura.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22614": {
+      "text": "Se le ruote si bloccano perdi aderenza e controllo: lo spazio di frenata aumenta, non diminuisce.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22615": {
+      "text": "Sul tratto in discesa di un dosso la gravità aumenta lo spazio di frenata.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22616": {
+      "text": "In salita lo spazio di frenata diminuisce, non aumenta. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22617": {
+      "text": "In discesa lo spazio di frenata aumenta, non diminuisce. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22618": {
+      "text": "Lo spazio totale di arresto è la somma dello spazio di reazione e dello spazio di frenata.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22619": {
+      "text": "Più alta è la velocità, maggiore è lo spazio totale di arresto.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22620": {
+      "text": "Pneumatici usurati riducono l’aderenza e aumentano lo spazio totale di arresto.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22621": {
+      "text": "Asfalto bagnato, sporco o dissestato riduce l’aderenza e aumenta lo spazio totale.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22622": {
+      "text": "L’usura dei pneumatici influisce eccome: riduce l’aderenza. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22623": {
+      "text": "Le condizioni dell’asfalto influiscono sull’aderenza e quindi sullo spazio di arresto.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22624": {
+      "text": "Lo spazio totale non è solo lo spazio di reazione: comprende anche la frenata.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22625": {
+      "text": "Lo spazio totale non è solo lo spazio di frenata: comprende anche la reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22626": {
+      "text": "Lo spazio totale dipende dalla velocità: cresce con essa. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22627": {
+      "text": "Aumentando la velocità aumenta lo spazio totale di arresto. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22628": {
+      "text": "La neve riduce l’aderenza e aumenta lo spazio totale. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22629": {
+      "text": "Il fango riduce l’aderenza e aumenta lo spazio totale. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22630": {
+      "text": "Pneumatici usurati allungano lo spazio totale di arresto. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22631": {
+      "text": "Pneumatici in buone condizioni riducono lo spazio di arresto; non lo aumentano.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22632": {
+      "text": "Se la velocità diminuisce, lo spazio totale di arresto diminuisce, non aumenta.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22633": {
+      "text": "L’asfalto ruvido migliora l’aderenza e riduce lo spazio di arresto.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22634": {
+      "text": "La concentrazione riduce il tempo di reazione e aiuta a mantenere la distanza giusta.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22635": {
+      "text": "La velocità è uno dei fattori principali della distanza di sicurezza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22636": {
+      "text": "Il carico aumenta l’inerzia e allunga lo spazio di frenata. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22637": {
+      "text": "Aderenza e condizioni dei pneumatici determinano quanta strada serve per fermarsi.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22639": {
+      "text": "Il numero di corsie non cambia lo spazio di arresto. Contano invece velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22640": {
+      "text": "La dimensione del veicolo che precede non è un criterio della distanza di sicurezza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22641": {
+      "text": "Il numero di marce non influisce sulla distanza di sicurezza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22642": {
+      "text": "Il numero di ruote non è un criterio della distanza di sicurezza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22643": {
+      "text": "Il servosterzo aiuta a sterzare, non a frenare: non cambia la distanza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22644": {
+      "text": "Benzina, gasolio o GPL non cambiano lo spazio di arresto: contano velocità, aderenza e freni.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22645": {
+      "text": "Le condizioni di salute possono rallentare i riflessi e aumentare lo spazio di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22646": {
+      "text": "Attenzione e concentrazione riducono il tempo di reazione. La distanza va adattata a velocità, aderenza, carico e tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22647": {
+      "text": "In colonna aumenta la distanza per evitare tamponamenti a catena se il traffico si blocca.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22648": {
+      "text": "La potenza del veicolo che precede non determina la distanza: conta la sua velocità e il tuo spazio di arresto.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22649": {
+      "text": "Il freno a mano non è il freno di servizio e non è un criterio della distanza di sicurezza.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22650": {
+      "text": "La presenza di veicoli che seguono non cambia la distanza da tenere da quello davanti.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22651": {
+      "text": "La distanza di sicurezza va mantenuta da tutti i veicoli, non solo dai quadricicli.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22652": {
+      "text": "Prima di sorpassare devi mantenere la distanza di sicurezza e verificare di avere spazio sufficiente.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22653": {
+      "text": "Se non capisci cosa farà il conducente davanti, aumenta la distanza per avere più tempo di reagire.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22654": {
+      "text": "La distanza deve permetterti di fermarti in tempo se il veicolo davanti si ferma.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22655": {
+      "text": "La distanza non può essere inferiore allo spazio percorso durante il tempo di reazione.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-22656": {
+      "text": "La distanza di sicurezza non coincide con lo spazio di frenatura: deve comprendere anche la reazione e un margine.",
+      "normRefs": [
+        "art. 149, comma 1 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-21789": {
+      "text": "Il segnale raffigurato è un segnale di indicazione per un’area attrezzata di sosta e scarico per autocaravan; non indica una strada riservata alle autocaravan.",
+      "normRefs": [
+        "art. 39 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-21790": {
+      "text": "Il segnale non raffigura un impianto di pesatura: indica un’area attrezzata per la sosta e lo scarico delle autocaravan.",
+      "normRefs": [
+        "art. 39 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-21791": {
+      "text": "Il segnale non avverte di buche: è un segnale di indicazione per un’area di sosta e scarico per autocaravan.",
+      "normRefs": [
+        "art. 39 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-21792": {
+      "text": "Il segnale non preavvisa una cunetta: indica un’area attrezzata per autocaravan.",
+      "normRefs": [
+        "art. 39 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23042": {
+      "text": "Il tram circola su rotaia e, salvo diversa segnalazione, ha la precedenza sugli altri veicoli.",
+      "normRefs": [
+        "art. 145, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23044": {
+      "text": "O deve attraversare i binari: deve attendere il tram e lasciare che A, proveniente da destra, si porti al centro dell’incrocio.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23045": {
+      "text": "Il tram passa per primo perché ha la precedenza sui veicoli su gomma.",
+      "normRefs": [
+        "art. 145, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23046": {
+      "text": "M, proveniente dalla strada laterale, deve dare la precedenza a O, che arriva dalla sua destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23048": {
+      "text": "A svolta a sinistra e deve dare precedenza a O, che proviene dal senso opposto.",
+      "normRefs": [
+        "art. 145, comma 2 CdS",
+        "art. 154 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23049": {
+      "text": "O deve attendere il tram e A, non M: M è più lontano e deve a sua volta cedere a O.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23050": {
+      "text": "O non deve attendere tutti: dopo tram e A può proseguire; M deve cedergli.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23051": {
+      "text": "A deve dare precedenza al tram e anche a M, che proviene dal senso opposto mentre A svolta a sinistra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS",
+        "art. 154 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23052": {
+      "text": "O deve cedere al tram e ad A, non a M; M deve attendere O. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23053": {
+      "text": "B percorre la strada principale e non ha segnali di dare precedenza: passa prima degli altri due.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23054": {
+      "text": "Dopo B passa H: H ha la precedenza su C, che proviene dalla sua sinistra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23056": {
+      "text": "B è sulla strada principale e non deve cedere a C o H. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23057": {
+      "text": "C deve dare precedenza a H, che arriva dalla sua destra. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23058": {
+      "text": "H non passa per primo: prima passa B, che è sulla strada principale.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23059": {
+      "text": "B e C non passano insieme: B ha la precedenza su C; C deve attendere.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23061": {
+      "text": "Il fatto che H sia un autobus non gli dà precedenza: contano la posizione e la segnaletica.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23062": {
+      "text": "C non passa per primo: deve cedere a B e a H. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23228": {
+      "text": "A ha il segnale di dare precedenza e deve attendere C e R, che percorrono la strada prioritaria.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23229": {
+      "text": "L’ordine è C, R, A, H: C e R sono sulla strada prioritaria, poi A e H con il dare precedenza.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23230": {
+      "text": "H ha il segnale di dare precedenza e deve attendere C, R e A.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23231": {
+      "text": "H è l’ultimo: ha il segnale di dare precedenza e deve lasciare passare C, R e A.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23232": {
+      "text": "R deve attendere C, che proviene dalla sua destra. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23233": {
+      "text": "C passa per primo: per R, C proviene da destra, quindi R deve cedergli.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23234": {
+      "text": "L’ordine corretto è C, R, A, H, non C, R, H, A. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23235": {
+      "text": "C non deve attendere H: H ha il segnale di dare precedenza. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23236": {
+      "text": "A non deve attendere H: H deve cedere ad A. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23237": {
+      "text": "R non deve attendere H e A: R passa prima di loro; H e A devono cedere.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23238": {
+      "text": "C non deve attendere R, A e H: C passa per primo; R gli cede.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23239": {
+      "text": "R non deve attendere H: H ha il segnale di dare precedenza. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23250": {
+      "text": "B ha il segnale di dare precedenza e deve cedere a tutti gli altri.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23251": {
+      "text": "T è un tram e ha la precedenza; passa per primo. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23252": {
+      "text": "B ha il segnale di dare precedenza ed è l’ultimo. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23253": {
+      "text": "P ha il segnale di dare precedenza e deve attendere T e G. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23254": {
+      "text": "L’ordine è T, G, P, B: tram prima, poi G senza segnali, poi P e B con dare precedenza.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23255": {
+      "text": "G deve attendere il transito di T: il tram ha la precedenza sugli altri veicoli.",
+      "normRefs": [
+        "art. 145, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23256": {
+      "text": "T non deve attendere G: il tram ha la precedenza. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23260": {
+      "text": "L’ordine corretto è T, G, P, B, non T, P, G, B. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23261": {
+      "text": "Dopo T passa G, non P: P deve attendere anche G. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23360": {
+      "text": "B deve dare precedenza a S, che proviene dalla sua destra. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23361": {
+      "text": "L’ordine è S, B, L, D: S ha la destra libera; B passa dopo S; L e D si cedono secondo la destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23362": {
+      "text": "B e L non passano insieme: B ha la precedenza su L; D e L non passano contemporaneamente.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23363": {
+      "text": "S e D non passano insieme: D deve attendere S, B e L. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23364": {
+      "text": "D transita prima di F: D ha la precedenza su F, che proviene dalla sua sinistra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23365": {
+      "text": "L’ordine è R, D, F: R ha la destra libera; D ha la precedenza su F; il filobus non ha precedenza speciale.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23366": {
+      "text": "Il filobus non è un tram: è un veicolo su gomma e non ha la precedenza per il solo fatto di essere legato alla linea aerea.",
+      "normRefs": [
+        "art. 145, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23367": {
+      "text": "L’ordine non è F, R, D: R passa per primo e D prima di F. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23368": {
+      "text": "T è l’ultimo: deve attendere il transito di R, B e D. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23369": {
+      "text": "L’ordine è R, B, D, T: R ha la destra libera; gli altri si cedono secondo la destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23370": {
+      "text": "D non passa prima di B: B ha la precedenza su D. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23371": {
+      "text": "L’ordine è N, A, R: N non ha segnali; A e R hanno il dare precedenza; tra loro A è a destra di R.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23372": {
+      "text": "A e R hanno il segnale di dare precedenza e devono, se necessario, fermarsi per lasciare passare N.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23373": {
+      "text": "A passa dopo N e prima di R: N ha la precedenza, R deve cedere ad A.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23374": {
+      "text": "L’ordine non è A, N, R: N passa per primo. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23375": {
+      "text": "L’ordine non è N, R, A: A ha la precedenza su R. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23376": {
+      "text": "T è un tram: ha la precedenza e passa per primo. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23377": {
+      "text": "L’ordine è T, P, M: dopo il tram passa P, che è a destra di M; M attende.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23378": {
+      "text": "M è l’ultimo: deve attendere il transito di T e di P. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23379": {
+      "text": "Il servizio pubblico non dà precedenza a M: contano la posizione e la segnaletica.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23380": {
+      "text": "L’ordine non è T, M, P: dopo T passa P, non M. La precedenza si decide con la segnaletica e, se manca, con la regola della destra.",
+      "normRefs": [
+        "art. 145, comma 2 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-23381": {
+      "text": "T passa per primo anche se M è in servizio pubblico: il tram ha la precedenza.",
+      "normRefs": [
+        "art. 145, comma 3 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-20958": {
+      "text": "La striscia continua delimita la corsia di emergenza; non è una zona di parcheggio a tempo.",
+      "normRefs": [
+        "art. 176 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-20959": {
+      "text": "La corsia di emergenza non si può superare per il traffico intenso; la striscia continua vieta il superamento.",
+      "normRefs": [
+        "art. 176 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-20960": {
+      "text": "Non è riservata alla svolta a destra: è per emergenze, sosta di soccorso e situazioni previste.",
+      "normRefs": [
+        "art. 176 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-20961": {
+      "text": "Non è una corsia di decelerazione: serve per emergenze e arresti.",
+      "normRefs": [
+        "art. 176 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    },
+    "OFF-20962": {
+      "text": "È vietata a tutti i veicoli a motore per la marcia normale, motocicli compresi; non è una corsia di transito.",
+      "normRefs": [
+        "art. 176 CdS"
+      ],
+      "status": "verified",
+      "source": "editorial",
+      "reviewedAt": "2026-12-18"
+    }
+  }
+}

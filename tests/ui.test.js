@@ -12,6 +12,21 @@ test('le domande ministeriali mostrano la risposta ufficiale, non una finta spie
   assert.doesNotMatch(html, /Domanda del listato ministeriale/);
 });
 
+test('le domande ufficiali con spiegazione editoriale mostrano il badge e i riferimenti', () => {
+  const html = answerExplanation({
+    source: 'official',
+    explanation: 'Testo generico del listato.',
+    editorialExplanation: 'La distanza deve permettere l’arresto tempestivo.',
+    normRefs: ['art. 149, comma 1 CdS']
+  });
+  assert.match(html, /Spiegazione didattica/);
+  assert.match(html, /non ministeriale/);
+  assert.match(html, /arresto tempestivo/);
+  assert.match(html, /art\. 149/);
+  assert.match(html, /risposta VERO\/FALSO è quella ufficiale/);
+  assert.doesNotMatch(html, /Testo generico del listato/);
+});
+
 test('le domande originali mostrano la spiegazione didattica', () => {
   const html = answerExplanation({
     source: 'original',

@@ -1,8 +1,10 @@
-# Report qualità — versioni 2.0.3, 2.0.4 e 2.0.5
+# Report qualità — versioni 2.0.3, 2.0.4, 2.0.5 e 2.1.0
 
-Data: **10 dicembre 2026**; aggiornamento 2.0.5: **18 dicembre 2026**.
-Branch: `feature/2.0.3-quality-improvements`; correzione S33 sul branch `hotfix/s33-normative-correction`; miniature dei moduli sul branch `hotfix/lesson-sign-thumbnails`.
+Data: **10 dicembre 2026**; aggiornamento 2.0.5 e 2.1.0: **18 dicembre 2026**.
+Branch: `feature/2.0.3-quality-improvements`; correzione S33 sul branch `hotfix/s33-normative-correction`; miniature dei moduli sul branch `hotfix/lesson-sign-thumbnails`; spiegazioni editoriali sul branch `feature/editorial-explanations`.
 
+> **2.1.0 — spiegazioni editoriali.** La 2.1.0 aggiunge 202 spiegazioni didattiche non ministeriali per le domande ufficiali di L14 e L17, con riferimenti normativi, senza modificare risposte, punteggi o timer. Dettagli in [`docs/audit-2.1.0.md`](audit-2.1.0.md).
+>
 > **2.0.5 — miniature dei segnali.** La 2.0.5 corregge le immagini alte che uscivano dal riquadro nella “Segnaletica del modulo” e aggiunge un controllo E2E su tutti i 25 moduli. Dettagli in [`docs/audit-2.0.5.md`](audit-2.0.5.md).
 >
 > **2.0.4 — correzione S33.** La 2.0.3 conteneva una formulazione migliorabile: l’obbligo del giubbotto era presentato senza il rinvio ai casi del comma 1 dell’art. 162. La 2.0.4 distingue la condotta prudenziale dall’obbligo giuridico ed è inclusa nella versione online; dettagli in [`docs/audit-s33.md`](audit-s33.md).
@@ -16,7 +18,7 @@ La 2.0.3 è stata unita a `main` e pubblicata su GitHub Pages il 10 dicembre 202
 - **E1**: scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista), per un totale di 34;
 - **F0**: nessun sistema SRS o modifica alla pianificazione del ripasso degli scenari.
 
-La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** negli stessi file e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`.
+La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`. La 2.1.0 usa **2.1.0** e il service worker `2.1.0-ac795d832b`.
 
 ## Comandi
 
@@ -30,7 +32,7 @@ npm run build     # artefatto statico in dist/
 
 `npm test` copre logica dei quiz, estrazione senza duplicati, valutazione dell’esame, timer, storage, import/export, ripasso programmato, fragilità, scenari, errori ricorrenti, esame personalizzato, integrità dei contenuti, manifest, service worker e budget di performance.
 
-Risultato locale: **154 test superati, 0 falliti**.
+Risultato locale: **159 test superati, 0 falliti** (2.1.0).
 
 Aggiunti o aggiornati nella 2.0.3:
 
@@ -58,7 +60,7 @@ Aggiunti o aggiornati nella 2.0.3:
 - performance del primo caricamento e assenza di richieste esterne;
 - accessibilità WCAG 2.1 A/AA con axe-core su 13 route, in tema chiaro e scuro.
 
-Esito E2E locale del 10 dicembre 2026: **tutti i controlli superati**, con **1.156 risorse** in precache.
+Esito E2E locale del 18 dicembre 2026: **tutti i controlli superati**, con **1.157 risorse** in precache. Performance locale 2.1.0: **119 ms DCL, 81 richieste, 6.152 KB**.
 
 ### Verifica CI
 
@@ -78,6 +80,7 @@ Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License
 - Verifica post-deploy 2.0.3: `data/config/app.json` risponde `2.0.3`; service worker `2.0.3-369040c27c`; la dashboard mostra “v2.0.3” e “0/34 completati” per gli scenari.
 - Verifica 2.0.4: stessa pipeline, versione `2.0.4`, service worker `2.0.4-61caa65327`, S33 con la nuova formulazione.
 - Verifica 2.0.5: versione `2.0.5`, service worker `2.0.5-c29f31f09d`, miniature dei 25 moduli senza overflow.
+- Verifica 2.1.0: versione `2.1.0`, service worker `2.1.0-ac795d832b`, 202 spiegazioni editoriali su L14/L17, 159 test unitari e nuovo controllo E2E.
 
 ## Provenienza della banca ufficiale
 

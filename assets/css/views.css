@@ -104,8 +104,13 @@
 .confidence--done strong{color:var(--text)}
 @media (max-width:520px){.confidence__options{grid-template-columns:1fr 1fr 1fr}.confidence__btn{padding:7px 6px}.confidence__btn span{font-size:.6rem}}
 .answer-note{border-left:3px solid var(--accent);background:var(--surface-2);border-radius:10px;padding:10px 12px;margin-top:10px}
-.answer-note__title{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.answer-note__title{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.answer-note__title .badge{text-transform:none;letter-spacing:0;white-space:nowrap}
 .answer-note p{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.answer-note--editorial{border-left-color:var(--primary);background:var(--primary-soft)}
+.answer-note--editorial .answer-note__title{color:var(--primary)}
+.answer-note__refs{font-size:.76rem!important;color:var(--text-soft)!important}
+.answer-note__meta{font-size:.72rem!important;font-style:italic}
 .quiz-footer{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
 .bookmark-btn.is-on{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
 .quiz-image{display:block;max-width:100%;border-radius:12px;margin:10px 0}

@@ -154,7 +154,7 @@ export async function render() {
         <div class="section-head" style="margin-top:0">
           <div>
             <h2> scegli il tuo allenamento</h2>
-            <p>Dal quiz veloce alla sessione completa, con spiegazioni immediate.</p>
+            <p>Dal quiz veloce alla sessione completa, con feedback immediato e spiegazioni quando disponibili.</p>
           </div>
         </div>
         <div class="grid grid--auto">${modeCards}</div>

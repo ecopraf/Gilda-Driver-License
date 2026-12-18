@@ -17,6 +17,7 @@ export const data = {
   officialQuestions: [],
   examQuestions: [],
   officialMeta: null,
+  explanationMeta: null,
   scenarios: [],
   scenarioById: new Map(),
   scenarioMeta: null,
@@ -30,6 +31,14 @@ async function fetchJSON(url) {
   const response = await fetch(url, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Impossibile caricare ${url} (${response.status})`);
   return response.json();
+}
+
+async function fetchOptionalJSON(url, fallback) {
+  try {
+    return await fetchJSON(url);
+  } catch {
+    return fallback;
+  }
 }
 
 function titleCase(value) {
@@ -70,11 +79,12 @@ function countSources(questions) {
 }
 
 export async function loadData() {
-  const [config, index, bank, officialBank, signData, assetCatalog, scenarioData] = await Promise.all([
+  const [config, index, bank, officialBank, explanationBank, signData, assetCatalog, scenarioData] = await Promise.all([
     fetchJSON('./data/config/app.json'),
     fetchJSON('./data/lessons/index.json'),
     fetchJSON('./data/quizzes/bank.json'),
     fetchJSON('./data/quizzes/official.json'),
+    fetchOptionalJSON('./data/quizzes/explanations.json', { explanations: {} }),
     fetchJSON('./data/signs/signs.json'),
     fetchJSON('./data/assets/catalog.json'),
     fetchJSON('./data/scenarios/scenarios.json')
@@ -87,7 +97,20 @@ export async function loadData() {
   data.parts = config.parts || [];
   data.lessons = lessons;
   data.lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
-  const officialQuestions = officialBank.questions || [];
+  const explanations = explanationBank.explanations || {};
+  const withEditorialExplanation = (question) => {
+    const entry = explanations[question.id];
+    if (!entry?.text) return question;
+    return {
+      ...question,
+      editorialExplanation: entry.text,
+      explanationSource: entry.source || 'editorial',
+      explanationStatus: entry.status || 'draft',
+      normRefs: Array.isArray(entry.normRefs) ? entry.normRefs : [],
+      explanationReviewedAt: entry.reviewedAt || null
+    };
+  };
+  const officialQuestions = (officialBank.questions || []).map(withEditorialExplanation);
   const originalQuestions = bank.questions || [];
   const questionImagesEnabled = config.questionImagesEnabled !== false;
   const publicQuestions = (questions) => questionImagesEnabled
@@ -107,6 +130,17 @@ export async function loadData() {
     imagesEnabled: questionImagesEnabled,
     title: officialBank.title || 'Listato ufficiale patente A/B',
     notice: officialBank.notice || ''
+  };
+  const editorialCount = activeOfficial.filter((question) => question.editorialExplanation).length;
+  data.explanationMeta = {
+    version: explanationBank.version || null,
+    updatedAt: explanationBank.updatedAt || null,
+    scope: explanationBank.scope || [],
+    source: explanationBank.source || 'editorial',
+    notice: explanationBank.notice || '',
+    count: Object.keys(explanations).length,
+    activeCount: editorialCount,
+    coverage: activeOfficial.length ? editorialCount / activeOfficial.length : 0
   };
   data.builtinQuestions = [...activeOfficial, ...activeOriginal];
   data.bankMeta = {
@@ -234,6 +268,7 @@ export function bankInfo() {
         }
       : null,
     counts: data.sourceCounts,
+    explanations: data.explanationMeta,
     total: data.questions.length
   };
 }

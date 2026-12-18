@@ -212,6 +212,18 @@ export function confidencePicker(srs, { correct = true } = {}) {
 
 export function answerExplanation(question) {
   const source = String(question?.source || 'original');
+  const editorial = String(question?.editorialExplanation || '').trim();
+  if (editorial) {
+    const refs = (Array.isArray(question?.normRefs) ? question.normRefs : [])
+      .map((ref) => String(ref || '').trim())
+      .filter(Boolean);
+    return `<div class="answer-note answer-note--editorial">
+      <div class="answer-note__title">${icon('book-open', 14)} Spiegazione didattica <span class="badge badge--soft">non ministeriale</span></div>
+      <p>${escapeHtml(editorial)}</p>
+      ${refs.length ? `<p class="answer-note__refs"><strong>Riferimenti:</strong> ${refs.map(escapeHtml).join(' · ')}</p>` : ''}
+      <p class="answer-note__meta">La risposta VERO/FALSO è quella ufficiale del listato ministeriale.</p>
+    </div>`;
+  }
   if (source === 'official' || source === 'ministeriale' || source === 'ufficiale') {
     return `<div class="answer-note">
       <div class="answer-note__title">${icon('shield', 14)} Risposta ufficiale</div>

@@ -288,7 +288,7 @@ export async function render({ params, query }) {
   return {
     node,
     title: label,
-    subtitle: `${questions.length} domande · ${mode === 'argomento' && topic ? topicLabel(topic) : 'spiegazioni immediate'}`,
+    subtitle: `${questions.length} ${questions.length === 1 ? 'domanda' : 'domande'} · ${mode === 'argomento' && topic ? topicLabel(topic) : 'feedback immediato'}`,
     cleanup() {
       clearInterval(elapsedTimer);
       window.removeEventListener('keydown', onKey);

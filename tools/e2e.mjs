@@ -469,6 +469,36 @@ async function testLessonSignThumbnails(browser) {
   console.log('✓ miniature dei segnali contenute nei moduli');
 }
 
+async function testEditorialExplanations(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await page.evaluate(() => sessionStorage.setItem('gdl.retry.ids', JSON.stringify(['OFF-22527', 'OFF-23042'])));
+  await openApp(page, '#/quiz/avvia/ripasso');
+
+  for (const [index, lessonId] of ['L14', 'L17'].entries()) {
+    await page.click('[data-choice="true"]');
+    await page.waitForSelector('.answer-note--editorial');
+    const feedback = await page.locator('.feedback').innerText();
+    assert.match(feedback, /Spiegazione didattica/i);
+    assert.match(feedback, /non ministeriale/i);
+    assert.match(feedback, /Riferimenti:/);
+    assert.match(feedback, /Ripassa il modulo/);
+    assert.equal(await page.locator(`.feedback a[href="#/lezione/${lessonId}"]`).count(), 1, `manca il modulo ${lessonId}`);
+    if (index === 0) await assertA11y(page, 'spiegazione editoriale');
+    await page.click('[data-next]');
+    if (index === 0) await page.waitForSelector('.quiz-q');
+  }
+
+  await page.waitForSelector('#quiz-summary .card');
+  assert.match(await page.locator('#quiz-summary').innerText(), /corrette su 2/);
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ spiegazioni editoriali, badge non ministeriale e link ai moduli');
+}
+
 const executablePath = findChromium();
 if (!executablePath) {
   console.error('Chromium non trovato. Imposta CHROMIUM_PATH o installa Chromium/Chrome.');
@@ -480,6 +510,7 @@ const browser = await chromium.launch({ executablePath, headless: true, args: ['
 try {
   await testRoutes(browser);
   await testLessonSignThumbnails(browser);
+  await testEditorialExplanations(browser);
   await testDesktop(browser);
   await testQuiz(browser);
   await testExam(browser);

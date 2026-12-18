@@ -1,5 +1,5 @@
 /* Generato da tools/build_sw.py — non modificare a mano */
-const VERSION = "2.0.5-c29f31f09d";
+const VERSION = "2.1.0-ac795d832b";
 const CACHE = `gdl-${VERSION}`;
 const CORE = [
   "./",
@@ -1148,6 +1148,7 @@ const CORE = [
   "data/lessons/25.json",
   "data/lessons/index.json",
   "data/quizzes/bank.json",
+  "data/quizzes/explanations.json",
   "data/quizzes/official.json",
   "data/scenarios/scenarios.json",
   "data/signs/signs.json",
