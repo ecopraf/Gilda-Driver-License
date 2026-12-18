@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.0.5 — 10 dicembre 2026
+
+Branch: `hotfix/lesson-sign-thumbnails`.
+
+### Corretto
+
+- Miniature della “Segnaletica del modulo”: le immagini più alte che larghe non escono più dal riquadro e non coprono più il nome del segnale.
+- Causa: la riga implicita della griglia `.sign-ref__art` cresceva sull’altezza intrinseca dell’immagine; `height:100%` si risolveva sulla riga, non sul riquadro.
+- Correzione: riga e colonna della griglia a `100%`, `overflow:hidden` e media a `100%` con `object-fit:contain`.
+- Interessati e verificati: L03, L04, L07, L08, L09, L10, L11 e L18, oltre a tutti gli altri moduli.
+
+### Test
+
+- Nuovo controllo E2E su tutti i 25 moduli a 390×844: nessuna immagine o SVG oltre il riquadro.
+- Audit desktop e mobile completato con 0 overflow.
+
+### Rilascio
+
+- Versione applicativa **2.0.5**, service worker `2.0.5-c29f31f09d`.
+- Nessuna modifica a contenuti didattici, banca quiz, scenari, statistiche, storage o logica applicativa.
+
 ## 2.0.4 — 10 dicembre 2026
 
 Branch: `hotfix/s33-normative-correction`.

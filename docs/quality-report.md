@@ -1,8 +1,10 @@
-# Report qualità — versioni 2.0.3 e 2.0.4
+# Report qualità — versioni 2.0.3, 2.0.4 e 2.0.5
 
 Data: **10 dicembre 2026**.
-Branch: `feature/2.0.3-quality-improvements`; correzione S33 sul branch `hotfix/s33-normative-correction`.
+Branch: `feature/2.0.3-quality-improvements`; correzione S33 sul branch `hotfix/s33-normative-correction`; miniature dei moduli sul branch `hotfix/lesson-sign-thumbnails`.
 
+> **2.0.5 — miniature dei segnali.** La 2.0.5 corregge le immagini alte che uscivano dal riquadro nella “Segnaletica del modulo” e aggiunge un controllo E2E su tutti i 25 moduli. Dettagli in [`docs/audit-2.0.5.md`](audit-2.0.5.md).
+>
 > **2.0.4 — correzione S33.** La 2.0.3 conteneva una formulazione migliorabile: l’obbligo del giubbotto era presentato senza il rinvio ai casi del comma 1 dell’art. 162. La 2.0.4 distingue la condotta prudenziale dall’obbligo giuridico ed è inclusa nella versione online; dettagli in [`docs/audit-s33.md`](audit-s33.md).
 
 ## Stato della versione
@@ -14,7 +16,7 @@ La 2.0.3 è stata unita a `main` e pubblicata su GitHub Pages il 10 dicembre 202
 - **E1**: scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista), per un totale di 34;
 - **F0**: nessun sistema SRS o modifica alla pianificazione del ripasso degli scenari.
 
-La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** negli stessi file e il service worker `2.0.4-61caa65327`.
+La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** negli stessi file e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`.
 
 ## Comandi
 
@@ -75,6 +77,7 @@ Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License
 - Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
 - Verifica post-deploy 2.0.3: `data/config/app.json` risponde `2.0.3`; service worker `2.0.3-369040c27c`; la dashboard mostra “v2.0.3” e “0/34 completati” per gli scenari.
 - Verifica 2.0.4: stessa pipeline, versione `2.0.4`, service worker `2.0.4-61caa65327`, S33 con la nuova formulazione.
+- Verifica 2.0.5: versione `2.0.5`, service worker `2.0.5-c29f31f09d`, miniature dei 25 moduli senza overflow.
 
 ## Provenienza della banca ufficiale
 
