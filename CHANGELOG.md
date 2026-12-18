@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.5 — 10 dicembre 2026
+## 2.0.5 — 18 dicembre 2026
 
 Branch: `hotfix/lesson-sign-thumbnails`.
 

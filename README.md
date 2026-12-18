@@ -241,7 +241,7 @@ Se Chromium non è in un percorso standard, impostare `CHROMIUM_PATH`. I risulta
 
 ## Pubblicazione su GitHub Pages
 
-La versione **2.0.5** è online dal 10 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
+La versione **2.0.5** è online dal 18 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
 
 ```text
 https://ecopraf.github.io/Gilda-Driver-License/

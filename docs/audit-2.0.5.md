@@ -1,6 +1,6 @@
 # Audit 2.0.5 — miniature dei segnali nei moduli
 
-Data: **10 dicembre 2026**.
+Data: **18 dicembre 2026**.
 Branch: `hotfix/lesson-sign-thumbnails`.
 
 ## Problema segnalato

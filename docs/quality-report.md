@@ -1,6 +1,6 @@
 # Report qualità — versioni 2.0.3, 2.0.4 e 2.0.5
 
-Data: **10 dicembre 2026**.
+Data: **10 dicembre 2026**; aggiornamento 2.0.5: **18 dicembre 2026**.
 Branch: `feature/2.0.3-quality-improvements`; correzione S33 sul branch `hotfix/s33-normative-correction`; miniature dei moduli sul branch `hotfix/lesson-sign-thumbnails`.
 
 > **2.0.5 — miniature dei segnali.** La 2.0.5 corregge le immagini alte che uscivano dal riquadro nella “Segnaletica del modulo” e aggiunge un controllo E2E su tutti i 25 moduli. Dettagli in [`docs/audit-2.0.5.md`](audit-2.0.5.md).
