@@ -71,6 +71,7 @@ L18 resta interamente sul confronto con il listato: non aveva voci `module-link`
 - `npm test`: 163 test superati, 0 falliti.
 - `npm run check:explanations`: 7.011 spiegazioni, 0 scoperte, 0 orfane, 0 `module-link`.
 - `npm run test:e2e`: route, quiz, esame, scenari, PWA offline, accessibilità e performance.
+- Deploy GitHub Pages [50467815165](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50467815165) completato; produzione `2.3.0` con 676 verificate e 0 `module-link`.
 - Il test E2E sulle spiegazioni usa ora una voce sintetica e una voce verificata di L06.
 
 ## Limiti dichiarati
