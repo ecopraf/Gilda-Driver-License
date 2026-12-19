@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.6.0 — 19 dicembre 2026
+
+Branch: `main`.
+
+### Aggiunto
+
+- **L04 — Segnali di divieto** interamente verificato: 495 spiegazioni specifiche.
+- **L06 — Segnali di obbligo** interamente verificato: 429 spiegazioni specifiche.
+- La banca passa a **3.116 `verified`** e **3.895 `synthetic`**, con **zero `module-link`**.
+- Sette moduli interamente verificati: L02, L04, L06, L09, L14, L17, L18.
+- Test aggiornati a 3.116 verificate.
+- Documentazione 2.6.0 in `docs/audit-2.6.0.md`.
+
+### Note
+
+- Nessuna spiegazione è ministeriale e nessuna modifica la risposta VERO/FALSO ufficiale.
+- Le 3.895 sintetiche restano confronti automatici e sono etichettate **da verificare**.
+- Versione applicativa **2.6.0**; service worker rigenerato.
+
 ## 2.5.0 — 19 dicembre 2026
 
 Branch: `main`.

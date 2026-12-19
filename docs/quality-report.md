@@ -1,6 +1,6 @@
-# Report qualità — versioni 2.0.3–2.5.0
+# Report qualità — versioni 2.0.3–2.6.0
 
-Data: **10 dicembre 2026**; aggiornamenti 2.0.5 e 2.1.0: **18 dicembre 2026**; aggiornamenti 2.2.0, 2.3.0, 2.4.0 e 2.5.0: **19 dicembre 2026**.
+Data: **10 dicembre 2026**; aggiornamenti 2.0.5 e 2.1.0: **18 dicembre 2026**; aggiornamenti 2.2.0, 2.3.0, 2.4.0, 2.5.0 e 2.6.0: **19 dicembre 2026**.
 Branch: `main`.
 
 > **2.5.0 — L02 e L09 interamente verificati. Deploy GitHub Pages [50502048547](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50502048547) completato con successo sul commit `f512723`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.** La 2.5.0 converte in `verified` **660 domande di L02** e **586 di L09**. La banca passa a **2.240 spiegazioni verificate** e **4.771 sintetiche**, con **zero `module-link`**. Dettagli in [`docs/audit-2.5.0.md`](audit-2.5.0.md).
@@ -26,7 +26,7 @@ La 2.0.3 è stata unita a `main` e pubblicata su GitHub Pages il 10 dicembre 202
 - **E1**: scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista), per un totale di 34;
 - **F0**: nessun sistema SRS o modifica alla pianificazione del ripasso degli scenari.
 
-La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`. La 2.1.0 usa **2.1.0** e il service worker `2.1.0-ac795d832b`. La 2.2.0 usa **2.2.0** e il service worker `2.2.0-db6e0c9086`; la 2.3.0 usa **2.3.0** e il service worker `2.3.0-7a695c0394`; la 2.4.0 usa **2.4.0** e il service worker `2.4.0-46c8abede4`; la 2.5.0 usa **2.5.0** e il service worker `2.5.0-61a537e434`.
+La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`. La 2.1.0 usa **2.1.0** e il service worker `2.1.0-ac795d832b`. La 2.2.0 usa **2.2.0** e il service worker `2.2.0-db6e0c9086`; la 2.3.0 usa **2.3.0** e il service worker `2.3.0-7a695c0394`; la 2.4.0 usa **2.4.0** e il service worker `2.4.0-46c8abede4`; la 2.5.0 usa **2.5.0** e il service worker `2.5.0-61a537e434`; la 2.6.0 usa **2.6.0** e il service worker `2.6.0-0e3ab67545`.
 
 ## Comandi
 
@@ -40,7 +40,7 @@ npm run build     # artefatto statico in dist/
 
 `npm test` copre logica dei quiz, estrazione senza duplicati, valutazione dell’esame, timer, storage, import/export, ripasso programmato, fragilità, scenari, errori ricorrenti, esame personalizzato, integrità dei contenuti, manifest, service worker e budget di performance.
 
-Risultato locale: **163 test superati, 0 falliti** (2.5.0).
+Risultato locale: **163 test superati, 0 falliti** (2.6.0).
 
 Aggiunti o aggiornati nella 2.0.3:
 
@@ -69,7 +69,7 @@ Aggiunti o aggiornati nella 2.0.3:
 - accessibilità WCAG 2.1 A/AA con axe-core su 13 route, in tema chiaro e scuro;
 - spiegazioni editoriali: verificate L14/L17, sintetiche e ripasso guidato, con badge, riferimenti e modulo collegato.
 
-Esito E2E locale del 19 dicembre 2026: **tutti i controlli superati**, con **1.159 risorse** in precache. Performance locale 2.5.0: **125 ms DCL, 81 richieste, 6.097 KB**.
+Esito E2E locale del 19 dicembre 2026: **tutti i controlli superati**, con **1.159 risorse** in precache. Performance locale 2.6.0: **123 ms DCL, 81 richieste, 6.097 KB**.
 
 ### Verifica CI
 
@@ -92,6 +92,7 @@ Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License
 - Verifica 2.1.0: versione `2.1.0`, service worker `2.1.0-ac795d832b`, 202 spiegazioni editoriali su L14/L17, 159 test unitari e nuovo controllo E2E.
 - Verifica 2.2.0: versione `2.2.0`, service worker `2.2.0-db6e0c9086`, 7.011 spiegazioni editoriali (202 verificate, 6.335 sintetiche, 474 ripassi guidati), 163 test unitari e controllo orfani.
 - Verifica 2.3.0: versione `2.3.0`, service worker `2.3.0-7a695c0394`, 7.011 spiegazioni editoriali (676 verificate, 6.335 sintetiche, 0 ripassi guidati), 163 test unitari e controllo orfani. Deploy GitHub Pages [50467815165](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50467815165) completato con successo sul commit `9ae4257`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.
+- Verifica 2.6.0: versione `2.6.0`, service worker `2.6.0-0e3ab67545`, 7.011 spiegazioni editoriali (3.116 verificate, 3.895 sintetiche, 0 ripassi guidati), 163 test unitari, L04 e L06 interamente verificati.
 - Verifica 2.5.0: versione `2.5.0`, service worker `2.5.0-61a537e434`, 7.011 spiegazioni editoriali (2.240 verificate, 4.771 sintetiche, 0 ripassi guidati), 163 test unitari, L02 e L09 interamente verificati.
 - Verifica 2.4.0: versione `2.4.0`, service worker `2.4.0-46c8abede4`, 7.011 spiegazioni editoriali (1.018 verificate, 5.993 sintetiche, 0 ripassi guidati), 163 test unitari, tutti i 25 moduli coperti da almeno una spiegazione verificata. Deploy GitHub Pages [50469844647](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50469844647) completato con successo sul commit `edf3be9`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.
 
@@ -158,7 +159,7 @@ Misura locale su Chromium headless, viewport mobile, server Python senza compres
 
 | Metrica | Valore |
 |---|---:|
-| DOMContentLoaded | 125 ms locale · 120 ms CI |
+| DOMContentLoaded | 123 ms locale · 120 ms CI |
 | Richieste iniziali | 81 |
 | Payload iniziale | 6.097 KB |
 | Richieste esterne | 0 |

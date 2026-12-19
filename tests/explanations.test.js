@@ -66,15 +66,15 @@ test('ogni voce ha testo, stato, metodo e riferimenti coerenti', () => {
   }
 });
 
-test('le 2240 spiegazioni verificate sono preservate e non alterano la risposta', () => {
+test('le 3116 spiegazioni verificate sono preservate e non alterano la risposta', () => {
   const verified = entries.filter(([, entry]) => entry.status === 'verified');
-  assert.equal(verified.length, 2240);
+  assert.equal(verified.length, 3116);
   for (const [id, entry] of verified) {
     assert.ok(!Object.hasOwn(entry, 'answer'), `${id}: la spiegazione non deve ridefinire la risposta`);
     assert.ok(officialById.has(id), `${id}: domanda inesistente`);
   }
-  assert.equal(explanations.coverage.verified, 2240);
-  assert.equal(explanations.coverage.synthetic, entries.length - 2240);
+  assert.equal(explanations.coverage.verified, 3116);
+  assert.equal(explanations.coverage.synthetic, entries.length - 3116);
   assert.equal(explanations.coverage.moduleLink, 0);
   assert.equal(entries.filter(([, entry]) => entry.method === 'module-link').length, 0);
   const verifiedLessons = new Set(verified.map(([id]) => officialById.get(id).lessonId));
