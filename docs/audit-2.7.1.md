@@ -94,6 +94,7 @@ le formule generiche e non modifica nulla.
   FALSO con formula positiva.
 - `npm run build`: build statica completata.
 - `npm run test:e2e`: navigazione, quiz, esame, offline, accessibilità e PWA.
+- Deploy GitHub Pages [50547915782](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50547915782) completato con successo sul commit `d44c624`; produzione verificata con `app.json` 2.7.1 e 0 sintetiche, 0 sintesi di modulo, 0 descrizioni generiche.
 
 ## Limiti
 
