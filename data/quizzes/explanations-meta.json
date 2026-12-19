@@ -33,9 +33,9 @@
   "coverage": {
     "official": 7011,
     "explained": 7011,
-    "verified": 1018,
-    "synthetic": 5993,
-    "retrieved": 5993,
+    "verified": 2240,
+    "synthetic": 4771,
+    "retrieved": 4771,
     "moduleLink": 0
   }
 }

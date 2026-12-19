@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.5.0 — 19 dicembre 2026
+
+Branch: `main`.
+
+### Aggiunto
+
+- **L02 — Segnali di pericolo** interamente verificato: 660 spiegazioni specifiche.
+- **L09 — Segnali di indicazione** interamente verificato: 586 spiegazioni specifiche.
+- La banca passa a **2.240 `verified`** e **4.771 `synthetic`**, con **zero `module-link`**.
+- L02 e L09 non hanno più voci sintetiche.
+- Test aggiornati a 2.240 verificate.
+- Documentazione 2.5.0 in `docs/audit-2.5.0.md`.
+
+### Note
+
+- Nessuna spiegazione è ministeriale e nessuna modifica la risposta VERO/FALSO ufficiale.
+- Le 4.771 sintetiche restano confronti automatici e sono etichettate **da verificare**.
+- Versione applicativa **2.5.0**; service worker rigenerato.
+
 ## 2.4.0 — 19 dicembre 2026
 
 Branch: `main`.
