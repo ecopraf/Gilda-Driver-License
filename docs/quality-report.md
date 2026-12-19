@@ -90,7 +90,7 @@ Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License
 - Verifica 2.1.0: versione `2.1.0`, service worker `2.1.0-ac795d832b`, 202 spiegazioni editoriali su L14/L17, 159 test unitari e nuovo controllo E2E.
 - Verifica 2.2.0: versione `2.2.0`, service worker `2.2.0-db6e0c9086`, 7.011 spiegazioni editoriali (202 verificate, 6.335 sintetiche, 474 ripassi guidati), 163 test unitari e controllo orfani.
 - Verifica 2.3.0: versione `2.3.0`, service worker `2.3.0-7a695c0394`, 7.011 spiegazioni editoriali (676 verificate, 6.335 sintetiche, 0 ripassi guidati), 163 test unitari e controllo orfani. Deploy GitHub Pages [50467815165](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50467815165) completato con successo sul commit `9ae4257`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.
-- Verifica 2.4.0: versione `2.4.0`, service worker `2.4.0-46c8abede4`, 7.011 spiegazioni editoriali (1.018 verificate, 5.993 sintetiche, 0 ripassi guidati), 163 test unitari, tutti i 25 moduli coperti da almeno una spiegazione verificata.
+- Verifica 2.4.0: versione `2.4.0`, service worker `2.4.0-46c8abede4`, 7.011 spiegazioni editoriali (1.018 verificate, 5.993 sintetiche, 0 ripassi guidati), 163 test unitari, tutti i 25 moduli coperti da almeno una spiegazione verificata. Deploy GitHub Pages [50469844647](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50469844647) completato con successo sul commit `edf3be9`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.
 
 ## Provenienza della banca ufficiale
 

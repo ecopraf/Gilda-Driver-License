@@ -81,6 +81,7 @@ Tutti i **25 moduli** hanno ora almeno una spiegazione verificata. L18 è intera
 - `npm test`: 163 test superati, 0 falliti.
 - `npm run check:explanations`: 7.011 spiegazioni, 0 scoperte, 0 orfane, 0 `module-link`.
 - `npm run test:e2e`: route, quiz, esame, scenari, PWA offline, accessibilità e performance.
+- Deploy GitHub Pages [50469844647](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50469844647) completato; produzione `2.4.0` con 1.018 verificate e 0 `module-link`.
 - Test aggiuntivo: tutti i 25 moduli devono avere almeno una spiegazione verificata.
 
 ## Limiti dichiarati
