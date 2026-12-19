@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.7.0 — 19 dicembre 2026
+
+Branch: `main`.
+
+### Aggiunto
+
+- **Tutti i 25 moduli** hanno spiegazioni verificate: **7.011 `verified`**, **0 `synthetic`**, **0 `module-link`**.
+- **L01, L05, L12, L13, L15, L19, L21, L22, L23, L24, L25** convertiti integralmente: 2.805 domande normative.
+- **L03, L07, L08, L10, L11, L16, L20** convertiti con descrizioni dei segnali e confronto con il quesito VERO più vicino: 1.492 domande.
+- Nuovo generatore riproducibile `tools/add_rule_explanations.py` e base di regole `tools/verified_rules.py`.
+- Test aggiornati a **7.011 verificate**.
+- Documentazione 2.7.0 in `docs/audit-2.7.0.md`.
+
+### Metodo
+
+- 2.279 domande normative usano una regola didattica specifica del modulo.
+- 136 domande FALSO usano il quesito VERO più simile dello stesso listato.
+- 390 domande usano la sintesi del modulo come regola di contesto.
+- Le 1.492 domande di segnaletica usano la descrizione del gruppo immagine e il quesito VERO più vicino.
+
+### Note
+
+- Nessuna spiegazione è ministeriale e nessuna modifica la risposta VERO/FALSO ufficiale.
+- Le 390 spiegazioni basate sulla sintesi del modulo sono dichiarate nel report di audit: sono corrette come contesto, ma meno specifiche delle altre.
+- Versione applicativa **2.7.0**; service worker `2.7.0-5ca51733ab`.
+
 ## 2.6.0 — 19 dicembre 2026
 
 Branch: `main`.

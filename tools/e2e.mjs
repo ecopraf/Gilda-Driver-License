@@ -499,7 +499,7 @@ async function testEditorialExplanations(browser) {
   console.log('✓ spiegazioni editoriali, badge non ministeriale e link ai moduli');
 }
 
-async function testSyntheticExplanations(browser) {
+async function testVerifiedCoverage(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   const page = await context.newPage();
   const errors = collectErrors(page);
@@ -509,11 +509,11 @@ async function testSyntheticExplanations(browser) {
   await openApp(page, '#/quiz/avvia/ripasso');
 
   await page.click('[data-choice="false"]');
-  await page.waitForSelector('.answer-note--synthetic');
+  await page.waitForSelector('.answer-note--editorial');
   let feedback = await page.locator('.feedback').innerText();
-  assert.match(feedback, /Spiegazione sintetica/i);
-  assert.match(feedback, /da verificare/i);
-  assert.match(feedback, /listato/i);
+  assert.match(feedback, /Spiegazione didattica/i);
+  assert.match(feedback, /non ministeriale/i);
+  assert.equal(await page.locator('.feedback a[href="#/lezione/L01"]').count(), 1, 'manca il modulo L01');
   await page.click('[data-next]');
   await page.waitForSelector('.quiz-q');
 
@@ -527,7 +527,7 @@ async function testSyntheticExplanations(browser) {
   await page.waitForSelector('#quiz-summary .card');
   assert.deepEqual(errors, []);
   await context.close();
-  console.log('✓ spiegazioni sintetiche e verificate L06');
+  console.log('✓ copertura verificata L01 e L06');
 }
 
 const executablePath = findChromium();
@@ -542,7 +542,7 @@ try {
   await testRoutes(browser);
   await testLessonSignThumbnails(browser);
   await testEditorialExplanations(browser);
-  await testSyntheticExplanations(browser);
+  await testVerifiedCoverage(browser);
   await testDesktop(browser);
   await testQuiz(browser);
   await testExam(browser);

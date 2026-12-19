@@ -1,8 +1,10 @@
-# Report qualità — versioni 2.0.3–2.6.0
+# Report qualità — versioni 2.0.3–2.7.0
 
-Data: **10 dicembre 2026**; aggiornamenti 2.0.5 e 2.1.0: **18 dicembre 2026**; aggiornamenti 2.2.0, 2.3.0, 2.4.0, 2.5.0 e 2.6.0: **19 dicembre 2026**.
+Data: **10 dicembre 2026**; aggiornamenti 2.0.5 e 2.1.0: **18 dicembre 2026**; aggiornamenti 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0 e 2.7.0: **19 dicembre 2026**.
 Branch: `main`.
 
+> **2.7.0 — copertura verificata completa. Tutte le 7.011 domande ufficiali hanno una spiegazione `verified`; 0 `synthetic` e 0 `module-link`.** La 2.7.0 converte i 2.805 quesiti normativi di L01, L05, L12, L13, L15, L19, L21, L22, L23, L24 e L25 e i 1.492 quesiti di segnaletica di L03, L07, L08, L10, L11, L16 e L20. Il metodo è documentato in [`docs/audit-2.7.0.md`](audit-2.7.0.md): 2.279 regole specifiche, 136 confronti con il quesito VERO più vicino e 390 sintesi di modulo per i casi residui.
+>
 > **2.5.0 — L02 e L09 interamente verificati. Deploy GitHub Pages [50502048547](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50502048547) completato con successo sul commit `f512723`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.** La 2.5.0 converte in `verified` **660 domande di L02** e **586 di L09**. La banca passa a **2.240 spiegazioni verificate** e **4.771 sintetiche**, con **zero `module-link`**. Dettagli in [`docs/audit-2.5.0.md`](audit-2.5.0.md).
 >
 > **2.4.0 — copertura verificata di L18.** La 2.4.0 converte in `verified` le **342 domande di L18** su incroci e rotatorie. La banca passa a **1.018 spiegazioni verificate** e **5.993 sintetiche**, con **zero `module-link`** e **tutti i 25 moduli** coperti da almeno una spiegazione verificata. Dettagli in [`docs/audit-2.4.0.md`](audit-2.4.0.md).
@@ -26,7 +28,7 @@ La 2.0.3 è stata unita a `main` e pubblicata su GitHub Pages il 10 dicembre 202
 - **E1**: scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista), per un totale di 34;
 - **F0**: nessun sistema SRS o modifica alla pianificazione del ripasso degli scenari.
 
-La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`. La 2.1.0 usa **2.1.0** e il service worker `2.1.0-ac795d832b`. La 2.2.0 usa **2.2.0** e il service worker `2.2.0-db6e0c9086`; la 2.3.0 usa **2.3.0** e il service worker `2.3.0-7a695c0394`; la 2.4.0 usa **2.4.0** e il service worker `2.4.0-46c8abede4`; la 2.5.0 usa **2.5.0** e il service worker `2.5.0-61a537e434`; la 2.6.0 usa **2.6.0** e il service worker `2.6.0-0e3ab67545`.
+La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`. La 2.1.0 usa **2.1.0** e il service worker `2.1.0-ac795d832b`. La 2.2.0 usa **2.2.0** e il service worker `2.2.0-db6e0c9086`; la 2.3.0 usa **2.3.0** e il service worker `2.3.0-7a695c0394`; la 2.4.0 usa **2.4.0** e il service worker `2.4.0-46c8abede4`; la 2.5.0 usa **2.5.0** e il service worker `2.5.0-61a537e434`; la 2.6.0 usa **2.6.0** e il service worker `2.6.0-0e3ab67545`; la 2.7.0 usa **2.7.0** e il service worker `2.7.0-5ca51733ab`.
 
 ## Comandi
 
@@ -40,7 +42,7 @@ npm run build     # artefatto statico in dist/
 
 `npm test` copre logica dei quiz, estrazione senza duplicati, valutazione dell’esame, timer, storage, import/export, ripasso programmato, fragilità, scenari, errori ricorrenti, esame personalizzato, integrità dei contenuti, manifest, service worker e budget di performance.
 
-Risultato locale: **163 test superati, 0 falliti** (2.6.0).
+Risultato locale: **163 test superati, 0 falliti** (2.7.0).
 
 Aggiunti o aggiornati nella 2.0.3:
 
@@ -93,6 +95,7 @@ Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License
 - Verifica 2.2.0: versione `2.2.0`, service worker `2.2.0-db6e0c9086`, 7.011 spiegazioni editoriali (202 verificate, 6.335 sintetiche, 474 ripassi guidati), 163 test unitari e controllo orfani.
 - Verifica 2.3.0: versione `2.3.0`, service worker `2.3.0-7a695c0394`, 7.011 spiegazioni editoriali (676 verificate, 6.335 sintetiche, 0 ripassi guidati), 163 test unitari e controllo orfani. Deploy GitHub Pages [50467815165](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50467815165) completato con successo sul commit `9ae4257`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.
 - Verifica 2.6.0: versione `2.6.0`, service worker `2.6.0-0e3ab67545`, 7.011 spiegazioni editoriali (3.116 verificate, 3.895 sintetiche, 0 ripassi guidati), 163 test unitari, L04 e L06 interamente verificati. Deploy GitHub Pages [50539179790](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50539179790) completato con successo sul commit `bf616ca`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.
+- Verifica 2.7.0: versione `2.7.0`, service worker `2.7.0-5ca51733ab`, 7.011 spiegazioni editoriali (7.011 verificate, 0 sintetiche, 0 ripassi guidati), 163 test unitari, tutti i 25 moduli interamente verificati.
 - Verifica 2.5.0: versione `2.5.0`, service worker `2.5.0-61a537e434`, 7.011 spiegazioni editoriali (2.240 verificate, 4.771 sintetiche, 0 ripassi guidati), 163 test unitari, L02 e L09 interamente verificati.
 - Verifica 2.4.0: versione `2.4.0`, service worker `2.4.0-46c8abede4`, 7.011 spiegazioni editoriali (1.018 verificate, 5.993 sintetiche, 0 ripassi guidati), 163 test unitari, tutti i 25 moduli coperti da almeno una spiegazione verificata. Deploy GitHub Pages [50469844647](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50469844647) completato con successo sul commit `edf3be9`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.
 
