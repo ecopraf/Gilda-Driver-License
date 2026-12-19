@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OFFICIAL = ROOT / "data" / "quizzes" / "official.json"
 EXPLANATIONS = ROOT / "data" / "quizzes" / "explanations.json"
 EXPLANATIONS_META = ROOT / "data" / "quizzes" / "explanations-meta.json"
+VERIFIED_ADDITIONS = ROOT / "data" / "quizzes" / "explanations-verified-additions.json"
 LESSONS = ROOT / "data" / "lessons"
 
 
@@ -80,6 +81,7 @@ def build() -> None:
     official = json.loads(OFFICIAL.read_text(encoding="utf-8"))
     previous = json.loads(EXPLANATIONS.read_text(encoding="utf-8")) if EXPLANATIONS.exists() else {}
     verified = {key: value for key, value in previous.get("explanations", {}).items() if value.get("status") == "verified"}
+    additions = json.loads(VERIFIED_ADDITIONS.read_text(encoding="utf-8")) if VERIFIED_ADDITIONS.exists() else {}
     refs = lesson_references()
     explanations: dict[str, dict] = {}
     synthetic = 0
@@ -97,6 +99,18 @@ def build() -> None:
     for question in official["questions"]:
         qid = question["id"]
         lesson = question.get("lessonId", "")
+        if qid in additions:
+            addition = additions[qid]
+            explanations[qid] = {
+                "text": addition["text"],
+                "normRefs": [refs.get(lesson, "Codice della Strada")],
+                "status": "verified",
+                "source": "editorial",
+                "reviewedAt": addition.get("reviewedAt", "2026-12-19"),
+            }
+            kept += 1
+            continue
+
         if qid in verified:
             explanations[qid] = verified[qid]
             kept += 1
@@ -176,7 +190,8 @@ def build() -> None:
         "notice": (
             "Spiegazioni didattiche editoriali, non ministeriali. Le voci verified sono state "
             "riviste manualmente; le voci synthetic confrontano la frase con affermazioni corrette "
-            "del listato oppure rimandano al modulo. La risposta VERO/FALSO resta quella ufficiale."
+            "del listato. Il ripasso guidato resta solo come fallback tecnico. La risposta "
+            "VERO/FALSO resta quella ufficiale."
         ),
         "coverage": {
             "official": len(official["questions"]),

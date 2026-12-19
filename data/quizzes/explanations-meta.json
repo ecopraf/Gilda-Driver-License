@@ -29,13 +29,13 @@
     "L25"
   ],
   "source": "editorial",
-  "notice": "Spiegazioni didattiche editoriali, non ministeriali. Le voci verified sono state riviste manualmente; le voci synthetic confrontano la frase con affermazioni corrette del listato oppure rimandano al modulo. La risposta VERO/FALSO resta quella ufficiale.",
+  "notice": "Spiegazioni didattiche editoriali, non ministeriali. Le voci verified sono state riviste manualmente; le voci synthetic confrontano la frase con affermazioni corrette del listato. Il ripasso guidato resta solo come fallback tecnico. La risposta VERO/FALSO resta quella ufficiale.",
   "coverage": {
     "official": 7011,
     "explained": 7011,
-    "verified": 202,
-    "synthetic": 6809,
+    "verified": 676,
+    "synthetic": 6335,
     "retrieved": 6335,
-    "moduleLink": 474
+    "moduleLink": 0
   }
 }

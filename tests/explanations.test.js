@@ -66,15 +66,17 @@ test('ogni voce ha testo, stato, metodo e riferimenti coerenti', () => {
   }
 });
 
-test('le 202 spiegazioni verificate sono preservate e non alterano la risposta', () => {
+test('le 676 spiegazioni verificate sono preservate e non alterano la risposta', () => {
   const verified = entries.filter(([, entry]) => entry.status === 'verified');
-  assert.equal(verified.length, 202);
+  assert.equal(verified.length, 676);
   for (const [id, entry] of verified) {
     assert.ok(!Object.hasOwn(entry, 'answer'), `${id}: la spiegazione non deve ridefinire la risposta`);
     assert.ok(officialById.has(id), `${id}: domanda inesistente`);
   }
-  assert.equal(explanations.coverage.verified, 202);
-  assert.equal(explanations.coverage.synthetic, entries.length - 202);
+  assert.equal(explanations.coverage.verified, 676);
+  assert.equal(explanations.coverage.synthetic, entries.length - 676);
+  assert.equal(explanations.coverage.moduleLink, 0);
+  assert.equal(entries.filter(([, entry]) => entry.method === 'module-link').length, 0);
   assert.equal(
     explanations.coverage.retrieved + explanations.coverage.moduleLink,
     explanations.coverage.synthetic,

@@ -518,17 +518,16 @@ async function testSyntheticExplanations(browser) {
   await page.waitForSelector('.quiz-q');
 
   await page.click('[data-choice="true"]');
-  await page.waitForSelector('.answer-note--guided');
+  await page.waitForSelector('.answer-note--editorial');
   feedback = await page.locator('.feedback').innerText();
-  assert.match(feedback, /Ripasso guidato/i);
-  assert.match(feedback, /apri il modulo/i);
-  assert.match(feedback, /in preparazione/i);
+  assert.match(feedback, /Spiegazione didattica/i);
+  assert.match(feedback, /non ministeriale/i);
   assert.equal(await page.locator('.feedback a[href="#/lezione/L06"]').count(), 1, 'manca il modulo L06');
   if (await page.locator('[data-next]').count()) await page.click('[data-next]');
   await page.waitForSelector('#quiz-summary .card');
   assert.deepEqual(errors, []);
   await context.close();
-  console.log('✓ spiegazioni sintetiche e ripasso guidato');
+  console.log('✓ spiegazioni sintetiche e verificate L06');
 }
 
 const executablePath = findChromium();

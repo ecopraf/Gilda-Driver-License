@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.3.0 — 19 dicembre 2026
+
+Branch: `main`.
+
+### Aggiunto
+
+- **474 nuove spiegazioni verificate**: tutti i quesiti che nella 2.2.0 rimandavano al modulo hanno ora una spiegazione specifica.
+- La banca passa a **676 `verified`** (202 storiche L14/L17 + 474 nuove) e **6.335 `synthetic`** con confronto nel listato.
+- **Zero `module-link` residui**: il ripasso guidato resta solo come fallback tecnico nell’interfaccia.
+- Nuovo file sorgente `data/quizzes/explanations-verified-additions.json`, applicato in modo riproducibile da `tools/generate_explanations.py`.
+- Copertura verificata per L01–L13, L15–L16 e L19–L25; L14/L17 restano le 202 voci storiche. L18 resta interamente `retrieval`.
+- Test aggiornati a 676 verificate, con controllo esplicito di `moduleLink: 0`.
+- E2E aggiornato: una voce sintetica e una voce verificata di L06.
+- Documentazione 2.3.0 in `docs/audit-2.3.0.md`.
+
+### Note
+
+- Nessuna spiegazione è ministeriale e nessuna modifica la risposta VERO/FALSO ufficiale.
+- Le 6.335 sintetiche restano confronti automatici e sono etichettate **da verificare**.
+- Versione applicativa **2.3.0**; service worker rigenerato.
+
 ## 2.2.0 — 19 dicembre 2026
 
 Branch: `main`.

@@ -1,0 +1,1898 @@
+{
+  "OFF-23817": {
+    "text": "In caso di ingombro per avaria, il conducente deve presegnalare la zona e informare l’organo di polizia. Non può limitarsi a chiamare senza rendere visibile il pericolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23818": {
+    "text": "Con un carico caduto e non removibile bisogna presegnalare la zona e informare la polizia. I soli segnali manuali non sostituiscono l’informazione all’organo di polizia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23866": {
+    "text": "La corsia di emergenza è riservata a polizia, soccorso e emergenze. I pedoni possono percorrerla solo per raggiungere i punti di chiamata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23892": {
+    "text": "In caso di ingorgo, se la corsia di emergenza manca o non basta, chi occupa la prima corsia di destra deve accostarsi il più possibile alla striscia di sinistra per lasciare libero il varco ai mezzi di soccorso.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23893": {
+    "text": "In ingorgo si può usare la corsia di emergenza solo per uscire dall’autostrada, a partire dal cartello di preavviso posto a 500 metri dallo svincolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23904": {
+    "text": "In autostrada non si dà passaggio a un automobilista fermo in corsia di emergenza: la sosta in quella corsia è pericolosa e vietata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23911": {
+    "text": "Un animale domestico può essere trasportato se è sistemato in modo da non impedire la guida e da non costituire pericolo per gli occupanti e per gli altri utenti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23927": {
+    "text": "Il carico deve lasciare visibili luci, segnalazioni, targhe e i segnali fatti con il braccio. Non deve nascondere ciò che serve per comunicare con gli altri utenti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23930": {
+    "text": "Il carico non può superare la sagoma massima stabilita per il veicolo. Oltre quel limite servono le procedure dei trasporti eccezionali.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23933": {
+    "text": "Sugli autoveicoli il carico può sporgere lateralmente fino a 30 centimetri dalle luci di posizione, restando comunque entro la sagoma massima.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23935": {
+    "text": "Se il carico sporge oltre la sagoma, il conducente deve adottare tutte le cautele necessarie per evitare pericolo agli altri utenti della strada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23939": {
+    "text": "La sporgenza longitudinale fino a tre decimi della lunghezza del veicolo va segnalata con uno o due pannelli quadrangolari a strisce bianche e rosse.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23952": {
+    "text": "Di regola un veicolo può trainare o essere trainato da un solo veicolo. I trasporti eccezionali possono prevedere più unità con specifica autorizzazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23953": {
+    "text": "Un autoveicolo può trainare un veicolo che non è un rimorchio se questo è guasto o privo di organi essenziali e non può circolare autonomamente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23956": {
+    "text": "Nel traino di emergenza con collegamento non conforme ai requisiti di solidità è prevista una sanzione con sottrazione di 2 punti dalla patente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23964": {
+    "text": "Un ciclista che sta per manovrare valuta con difficoltà la velocità dei veicoli che sopraggiungono, soprattutto se deve guardare indietro o cambiare traiettoria.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23966": {
+    "text": "Un ciclista anziano può girarsi per controllare la strada con difficoltà e lentezza. Il conducente deve rallentare e dargli spazio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23967": {
+    "text": "I bambini in bicicletta sono utenti vulnerabili anche se procedono lentamente: la bassa velocità non elimina il rischio di cadute o manovre improvvise.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23968": {
+    "text": "I ciclisti non viaggiano in sicurezza solo perché gli automobilisti sono esperti: cadute e sbandamenti dovuti al fondo irregolare restano imprevedibili.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23969": {
+    "text": "Un ciclista che procede lentamente non valuta facilmente la velocità di un’autovettura in avvicinamento, soprattutto sulle strade extraurbane.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23970": {
+    "text": "I ciclomotoristi molto giovani hanno spesso poca esperienza. Il conducente deve ricordare questo rischio e aumentare la prudenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23971": {
+    "text": "La svolta a sinistra di un ciclomotore può attraversare la traiettoria di più colonne di veicoli più veloci: è una manovra particolarmente rischiosa.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23972": {
+    "text": "Il conducente deve valutare la distanza dal ciclomotorista che sta svoltando tenendo conto della propria velocità e dello spazio di frenata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23973": {
+    "text": "Il conducente deve prevedere manovre improvvise altrui, come il procedere a zig-zag di un ciclomotore, e mantenere una distanza prudente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23975": {
+    "text": "Vicino a ciclisti e ciclomotoristi bisogna evitare deviazioni trasversali, anche modeste, perché possono far perdere l’equilibrio e provocare una caduta.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23976": {
+    "text": "Rispettare le norme non basta: il conducente deve anche prevedere le possibili imprudenze del ciclomotorista che gli sta accanto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23980": {
+    "text": "Un ciclomotore a tre ruote che procede lentamente è un potenziale pericolo per un’auto veloce, soprattutto se effettua manovre improvvise.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23981": {
+    "text": "La velocità di una macchina agricola che procede lentamente è difficile da valutare con precisione, soprattutto per chi arriva a velocità sostenuta.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23982": {
+    "text": "La presenza di veicoli con velocità molto diverse aumenta il rischio di collisioni: non è un fattore di sicurezza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23984": {
+    "text": "La collisione tra veicoli di masse molto diverse è più pericolosa perché l’energia e la differenza di massa aggravano le conseguenze.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23985": {
+    "text": "Guidando un’auto piccola bisogna valutare il maggiore rischio di tamponamento o collisione con veicoli di massa superiore.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23986": {
+    "text": "Una massa maggiore non garantisce sicurezza agli altri veicoli: aumenta l’energia coinvolta nell’urto e i danni per chi è più leggero.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23987": {
+    "text": "Più le masse dei veicoli sono differenziate, più aumenta il rischio in caso di collisione. Non è un elemento di sicurezza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23988": {
+    "text": "Grandi differenze di prestazioni e di masse tra i veicoli peggiorano la sicurezza stradale, perché rendono più probabili e più gravi le collisioni.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23989": {
+    "text": "Il SUV è alto e pesante: pedoni, ciclisti e auto piccole sono più esposti. Il conducente deve guidare con la massima prudenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23990": {
+    "text": "I paraurti sporgenti e rafforzati di un SUV possono causare danni gravi ai veicoli più piccoli in caso di impatto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23991": {
+    "text": "Il SUV è impegnativo in città e richiede particolare attenzione nelle manovre di emergenza per massa, altezza e ingombro.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23995": {
+    "text": "Veicoli industriali e autobus hanno una massa molto maggiore. Il conducente deve valutarne costantemente la potenziale pericolosità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23998": {
+    "text": "Anche se il veicolo offre un buon campo visivo, il conducente deve controllare attentamente l’area antistante e quella laterale.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23999": {
+    "text": "Il poggiatesta o alcuni elementi della carrozzeria possono ridurre il campo visivo e impedire di avvistare altri utenti della strada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24000": {
+    "text": "Sul parabrezza e sui vetri laterali anteriori non si possono applicare pellicole adesive che riducono la visibilità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24001": {
+    "text": "Pedoni e bambini possono finire fuori dal campo visivo di un SUV a causa delle dimensioni e dell’altezza del mezzo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24004": {
+    "text": "L’altezza del SUV non garantisce la visibilità degli ostacoli bassi: bambini e pedoni possono restare nascosti davanti al veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24006": {
+    "text": "Un autocarro fermo al semaforo può nascondere pedoni e ciclisti con la propria sagoma. Il conducente deve prevederne la presenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24007": {
+    "text": "La visuale limitata davanti all’autocarro rende pericolosa la fermata in colonna quando ci sono pedoni o mezzi a due ruote.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24008": {
+    "text": "Il campo visivo degli autocarri non permette di controllare in sicurezza tutta la zona immediatamente antistante e laterale.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24009": {
+    "text": "Passare a distanza ravvicinata davanti a un autocarro fermo è pericoloso: il conducente può non vedere il pedone.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24010": {
+    "text": "Alla ripartenza dopo il semaforo, pedoni e ciclisti che affiancano l’autocarro possono non essere avvistati dal conducente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24013": {
+    "text": "Il giubbotto retroriflettente serve a essere visti nel traffico; non protegge da rischi chimici, calore, fuoco o elettricità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24014": {
+    "text": "A bordo basta un giubbotto o un paio di bretelle retroriflettenti, non uno per ogni posto disponibile.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24016": {
+    "text": "Il giubbotto retroriflettente serve a rendere visibile chi è fuori dal veicolo, non a chiedere aiuto agli automobilisti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24017": {
+    "text": "Il giubbotto serve in tutti i casi di sosta o emergenza previsti dalla legge, non soltanto quando si sostituisce una ruota.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24023": {
+    "text": "Un carico penzolante può nascondere gli indicatori di direzione del veicolo che precede e rendere difficile capire che sta svoltando.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24034": {
+    "text": "Trainando un veicolo guasto con servosterzo, lo sterzo può diventare molto faticoso da manovrare perché il servizio non è alimentato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24035": {
+    "text": "Prima di trainare un rimorchio bisogna verificare che luci e dispositivi di segnalazione funzionino regolarmente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24037": {
+    "text": "I rimorchi staccati dalla motrice devono avere un’assicurazione che copra anche il rischio statico, cioè i danni causati da fermo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24038": {
+    "text": "I rimorchi trainati da autovetture sono di norma muniti di freno ad inerzia, che aziona i freni quando il rimorchio spinge sulla motrice.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24039": {
+    "text": "Ogni rimorchio deve avere una targa propria, distinta da quella del veicolo trainante.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24041": {
+    "text": "Il collegamento elettrico tra motrice e rimorchio è necessario per far funzionare luci e segnalazioni del rimorchio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24044": {
+    "text": "Nel traino con quattro ruote a terra non si inserisce la quarta marcia: bisogna seguire le istruzioni del costruttore per evitare danni al cambio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24049": {
+    "text": "Anche per trainare un rimorchio leggero è necessario effettuare il collegamento elettrico con la motrice.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24065": {
+    "text": "Il pannello può essere posto sui veicoli guasti trainati quando le luci di emergenza non funzionano, per segnalarne la presenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24078": {
+    "text": "Nei caravan in movimento non è possibile alloggiare: le cinture non rendono sicuro stare nel vano abitativo durante la circolazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24079": {
+    "text": "Il rimorchio è dotato di un dispositivo di sicurezza che, in caso di sganciamento accidentale, aziona automaticamente il freno di stazionamento.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24080": {
+    "text": "Dopo un lungo periodo di inattività, i freni ad inerzia possono aver perso efficienza a causa della ruggine; vanno controllati prima di partire.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24084": {
+    "text": "In frenata il carico tende a spostarsi in avanti per inerzia, non all’indietro.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24085": {
+    "text": "In accelerazione il carico tende a spostarsi all’indietro per inerzia, non in avanti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24086": {
+    "text": "L’ABS dell’autovettura non impedisce di agganciare un rimorchio privo di impianto frenante, purché il complesso rispetti i limiti di legge.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24091": {
+    "text": "Gli specchietti esterni non devono sporgere oltre 20 centimetri dalla sagoma del veicolo, misurati nel punto di maggiore larghezza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24092": {
+    "text": "Per i rimorchi frenati fino a 3,5 tonnellate il rapporto di traino non deve superare 1, entro i limiti tecnici del veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24093": {
+    "text": "Per un rimorchio sprovvisto di qualsiasi dispositivo di frenatura il rapporto di traino massimo è 0,5.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24094": {
+    "text": "Quando il gancio di traino non è utilizzato, la parte che sporge dalla sagoma posteriore deve essere sfilata, smontata o ripiegata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24095": {
+    "text": "I rimorchi T.A.T.S. sono destinati al trasporto di attrezzature per il tempo libero, non di merci oggetto di commercio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24097": {
+    "text": "In autostrada con tre o più corsie, i complessi di veicoli lunghi oltre 7 metri possono usare solo le due corsie più vicine al bordo destro.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24099": {
+    "text": "Anche i rimorchi di massa inferiore a 750 chilogrammi devono essere immatricolati per poter circolare.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24102": {
+    "text": "Il rimorchio non è legato per sempre alla motrice del collaudo: può essere agganciato a un altro veicolo compatibile.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24103": {
+    "text": "Trainando caravan o rimorchi T.A.T.S. è obbligatorio anche lo specchietto retrovisore destro, oltre a quello sinistro.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24105": {
+    "text": "Le imbarcazioni trasportate non possono sporgere 50 centimetri per lato: valgono i limiti di sagoma e la sporgenza laterale di 30 centimetri.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24108": {
+    "text": "La segnalazione luminosa di pericolo non si tiene accesa per invitare gli altri ad aumentare la distanza; per il trasporto di animali valgono le regole specifiche.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24109": {
+    "text": "La targa della motrice resta sulla motrice. Il rimorchio deve avere la propria targa, senza spostare quella del veicolo trainante.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24118": {
+    "text": "Con un rimorchio, soprattutto se carico, la capacità di accelerazione e ripresa del veicolo diminuisce sensibilmente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24119": {
+    "text": "Prima di qualsiasi manovra con il rimorchio bisogna accertarsi che non ci siano persone o cose nel raggio di manovra del complesso.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24120": {
+    "text": "In curva il rimorchio tende a stringere perché percorre una traiettoria con raggio inferiore a quello della motrice.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24121": {
+    "text": "Il movimento del liquido nei serbatoi del rimorchio durante frenate, accelerazioni e cambi di direzione è una delle principali cause di instabilità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24123": {
+    "text": "Il rimorchio non segue sempre la stessa traccia della motrice: in curva stringe la traiettoria e può invadere la corsia interna.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24124": {
+    "text": "Durante la marcia il ruotino pivottante di manovra deve essere sollevato, non poggiato al suolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24125": {
+    "text": "I sensori di parcheggio non impediscono di agganciare un rimorchio; aiutano solo a rilevare ostacoli in manovra.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24127": {
+    "text": "Le parti meccaniche in movimento degli organi di traino devono essere pulite e lubrificate per funzionare correttamente e durare nel tempo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25148": {
+    "text": "I veicoli Euro 4 rispettano limiti di emissione più severi degli Euro 0, quindi emettono meno gas inquinanti, non più.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25150": {
+    "text": "Modificare motore o marmitta può alterare emissioni e rumore ed esporre a pesanti sanzioni amministrative.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25152": {
+    "text": "Il liquido antigelo non va scaricato in fognatura perché può non essere biodegradabile e inquinare l’ambiente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25153": {
+    "text": "Una batteria abbandonata su strada o terreno può rilasciare sostanze inquinanti e danneggiare il suolo e le falde acquifere.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25154": {
+    "text": "Chi acquista una batteria nuova può consegnare quella esausta al rivenditore, che la ritira senza costi aggiuntivi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25155": {
+    "text": "Per demolire o rottamare un veicolo bisogna consegnarlo a un centro di raccolta o a un autodemolitore autorizzato, che lo mette in sicurezza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25156": {
+    "text": "L’olio motore usato può irritare la pelle: va maneggiato con cautela ed evitando un contatto prolungato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25158": {
+    "text": "L’abbandono di oli, liquidi e altri rifiuti pericolosi è sanzionato: vanno conferiti nei centri autorizzati.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25159": {
+    "text": "La demolizione non va fatta solo dal concessionario della casa costruttrice: è sufficiente un centro autorizzato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25160": {
+    "text": "Danneggiare opere e impianti stradali è vietato e può creare pericolo per la circolazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25165": {
+    "text": "Gli avvisatori acustici non sono vietati su tutte le strade: il clacson si usa solo nei casi e nei modi previsti dal Codice della Strada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25218": {
+    "text": "L’ABS evita il bloccaggio delle ruote e permette di mantenere il controllo della traiettoria anche durante una frenata di emergenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25243": {
+    "text": "Se un chiodo si conficca in uno pneumatico tubeless e la pressione tiene, si può proseguire con cautela fino al più vicino punto di riparazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25244": {
+    "text": "Gli pneumatici tubeless non si riparano solo con bombolette: la riparazione va fatta correttamente, valutando il danno.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25245": {
+    "text": "Gli pneumatici tubeless, in caso di foratura, tendono a sgonfiarsi lentamente perché l’aria esce dal foro senza camera d’aria.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25248": {
+    "text": "Gli pneumatici gonfiati con azoto vanno mantenuti alla pressione prevista dal costruttore, non a una pressione inferiore.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25249": {
+    "text": "Gli pneumatici chiodati possono essere usati solo nel periodo dell’anno stabilito, non tutto l’anno.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25251": {
+    "text": "Chi usa catene da neve non omologate è sanzionabile come se ne fosse sprovvisto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25256": {
+    "text": "Per sostituire una ruota conviene scegliere un terreno orizzontale e stabile, così il veicolo non scivola dal martinetto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25257": {
+    "text": "Prima di sostituire una ruota bisogna azionare il freno di stazionamento e inserire la prima marcia o la retromarcia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25258": {
+    "text": "Prima di sollevare il veicolo è opportuno allentare leggermente i bulloni, perché a ruota sollevata è più difficile svitarli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25259": {
+    "text": "Non bisogna mai mettersi sotto il veicolo sostenuto solo dal martinetto: può cedere o spostarsi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25260": {
+    "text": "Dopo aver inserito la ruota di scorta, i bulloni si stringono leggermente a veicolo sollevato e si completano dopo averlo abbassato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25261": {
+    "text": "Prima di sostituire una ruota è opportuno far scendere tutti i passeggeri e farli attendere fuori dalla carreggiata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25263": {
+    "text": "Il martinetto va posizionato nei punti di sollevamento previsti dal costruttore, non in un punto qualsiasi del longherone.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25265": {
+    "text": "Il ruotino di scorta è limitato di norma a 80 km/h, o alla velocità indicata dal costruttore: non consente di raggiungere 120 km/h.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25266": {
+    "text": "Il ruotino non vieta di trasportare passeggeri: impone però di rispettare i limiti di velocità e le istruzioni del costruttore.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25267": {
+    "text": "Con l’ABS in azione bisogna continuare a premere con forza il pedale del freno senza allentare la pressione, lasciando che il sistema moduli la frenata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25271": {
+    "text": "Dopo il lavaggio del veicolo è opportuno provare i freni, perché l’acqua può ridurre temporaneamente l’efficienza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25276": {
+    "text": "Dopo un incidente, se c’è rischio di incendio è opportuno spegnere il quadro elettrico girando la chiave di accensione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25280": {
+    "text": "L’interruttore inerziale blocca l’afflusso di carburante in caso di urto e riduce il rischio di incendio, non lo aumenta.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25281": {
+    "text": "Con un principio d’incendio su un veicolo a GPL non si smonta il serbatoio: bisogna allontanarsi e chiamare i soccorsi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25282": {
+    "text": "Oggetti sotto il sedile del conducente possono scivolare e intralciare i pedali: è meglio non sistemarli lì.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25284": {
+    "text": "Il dispositivo che impedisce l’apertura delle portiere posteriori dall’interno è utile quando viaggiano bambini.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25285": {
+    "text": "Il climatizzatore può deumidificare l’abitacolo e sbrinare rapidamente il parabrezza anche in inverno.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25287": {
+    "text": "Il navigatore va programmato a veicolo fermo: farlo in movimento distrae e aumenta il rischio di incidente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25288": {
+    "text": "I pannelli a messaggio variabile possono avere anche valore prescrittivo, oltre a fornire indicazioni di pericolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25289": {
+    "text": "Se l’acqua sollevata dal veicolo che precede sporca il parabrezza, bisogna rallentare e aumentare la distanza, non sorpassare subito.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25291": {
+    "text": "Vetri trasparenti e puliti migliorano la visibilità esterna e riducono l’abbagliamento e i riflessi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25292": {
+    "text": "Le spazzole del tergicristallo vanno controllate e sostituite quando sono consumate, per mantenere una buona visibilità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25293": {
+    "text": "Il serbatoio del lavacristallo deve contenere liquido detergente per pulire i vetri quando serve.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25294": {
+    "text": "Un parabrezza rotto o lesionato non si ripara con nastro adesivo: va sostituito per garantire sicurezza e visibilità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25295": {
+    "text": "Se il parabrezza è coperto di polvere bisogna usare lavacristallo e tergicristallo, non il disappannamento.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25298": {
+    "text": "Bisogna controllare anche i fianchi degli pneumatici, perché tagli, bolle o danni possono provocare scoppi improvvisi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25301": {
+    "text": "Invertire periodicamente la posizione degli pneumatici è consigliato per uniformare l’usura, non è vietato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25305": {
+    "text": "Gli impianti frenanti dei veicoli leggeri sono spesso dotati di servofreno, che riduce lo sforzo sul pedale.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25306": {
+    "text": "In frenata l’energia cinetica del veicolo si trasforma in calore grazie all’attrito tra pastiglie e dischi o tra ganasce e tamburi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25327": {
+    "text": "Freni squilibrati causano una frenata irregolare e un’usura non omogenea dei battistrada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25337": {
+    "text": "Su discese ripide non si usa il freno a mano parzialmente: si usa una marcia bassa e il freno motore, evitando il surriscaldamento dei freni.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25338": {
+    "text": "La sostituzione delle pastiglie dei freni non è una manutenzione ordinaria alla portata di qualunque conducente: richiede competenza e controllo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25348": {
+    "text": "Le sospensioni possono diventare inefficienti per usura o per urti troppo forti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25358": {
+    "text": "Non esiste un intervallo fisso di 30.000 km per sostituire le sospensioni: vanno controllate in base a usura e comportamento del veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25360": {
+    "text": "Anche i materiali elastici delle sospensioni possono danneggiarsi per gli urti subiti durante la marcia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25361": {
+    "text": "Le sospensioni richiedono verifiche e manutenzione anche durante la garanzia: non sono esenti da controlli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25362": {
+    "text": "Le sospensioni contribuiscono alla dirigibilità e alla tenuta di strada del veicolo, insieme agli organi di direzione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25363": {
+    "text": "La rottura di una sola sospensione compromette l’equilibrio e la guidabilità del veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25369": {
+    "text": "Gli ammortizzatori vanno controllati e sostituiti quando inefficienti, non sono esenti da manutenzione fino alla fine della garanzia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25370": {
+    "text": "Il sovraccarico sollecita gli ammortizzatori anche con una guida prudente e può accelerarne l’usura.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25371": {
+    "text": "Aumentare la pressione dei pneumatici di mezzo bar non risolve il sovraccarico e non protegge gli ammortizzatori.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25385": {
+    "text": "Anche gli ammortizzatori a circuito sigillato vanno controllati e sostituiti quando perdono efficienza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25386": {
+    "text": "Se il servosterzo non funziona, lo sterzo diventa pesante e richiede più forza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25387": {
+    "text": "Con un pneumatico forato lo sterzo tende a tirare dalla parte della ruota danneggiata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25392": {
+    "text": "La convergenza delle ruote influisce sulla precisione della sterzata e sull’usura dei pneumatici.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25393": {
+    "text": "Se lo sterzo vibra è opportuno far controllare la bilanciatura delle ruote anteriori.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25394": {
+    "text": "Il servosterzo aiuta a mantenere il controllo della traiettoria anche in caso di foratura di un pneumatico.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25398": {
+    "text": "La rottura del servosterzo si manifesta con uno sterzo pesante e faticoso, non con maggiore facilità di manovra.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25399": {
+    "text": "Il volante va impugnato nella parte esterna, con le mani in posizione 9-3 o 10-2, non sotto le razze.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25401": {
+    "text": "Cattive condizioni di sospensioni e ammortizzatori peggiorano la precisione della sterzata e la tenuta di strada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25412": {
+    "text": "I veicoli elettrici non hanno impianto di scarico con silenziatore: non esiste un confronto di manutenzione con i motori a scoppio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25414": {
+    "text": "Un tubo di scarico forato non va riparato con lana di vetro e nastro isolante: va sostituito correttamente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25415": {
+    "text": "La sostituzione del tubo di scarico va fatta correttamente, rivolgendosi a un’officina autorizzata, senza interventi improvvisati.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25417": {
+    "text": "La manomissione dell’impianto di scarico è sanzionata anche se si circola solo nei centri urbani.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24318": {
+    "text": "Chi altera o ostacola il normale funzionamento della cintura di sicurezza, anche se la indossa, è soggetto a sanzioni.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24319": {
+    "text": "Senza cintura, in caso di frenata improvvisa il corpo può essere proiettato in avanti contro il parabrezza o l’abitacolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24320": {
+    "text": "Gli airbag frontali e laterali non sostituiscono le cinture: senza cintura il corpo può essere colpito dall’airbag in apertura.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24325": {
+    "text": "La presenza dell’airbag non elimina l’obbligo di indossare le cinture durante la marcia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24326": {
+    "text": "Il poggiatesta sostiene la testa e riduce il rischio del colpo di frusta in caso di tamponamento.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24327": {
+    "text": "Il poggiatesta è efficace solo se regolato correttamente in altezza e inclinazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24329": {
+    "text": "Il poggiatesta è un dispositivo di sicurezza, non un elemento estetico.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24332": {
+    "text": "Gli istruttori di guida sono esentati dall’uso della cintura durante lo svolgimento della professione, per poter assistere l’allievo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24333": {
+    "text": "Il postino non è esentato dall’obbligo della cintura durante l’attività lavorativa.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24335": {
+    "text": "Chi guida con il foglio rosa è tenuto a indossare la cintura come qualsiasi altro conducente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24345": {
+    "text": "Le cinture di sicurezza vanno controllate periodicamente per verificare usura ed efficienza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24353": {
+    "text": "L’obbligo della cintura vale anche a velocità inferiore a 30 km/h: la sicurezza non dipende solo dalla velocità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24354": {
+    "text": "Le cinture sono obbligatorie anche sui posti posteriori, non solo consigliate.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24356": {
+    "text": "I veicoli dotati di airbag non sono esentati dall’uso delle cinture.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24358": {
+    "text": "Le persone obese non possono usare strumenti che tengono la cintura staccata dal corpo: servono eventuali adattamenti omologati.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24359": {
+    "text": "L’arrotolatore della cintura non può essere disattivato o modificato dal conducente, nemmeno se crea fastidio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24360": {
+    "text": "Le cinture sono utili anche in città: la maggior parte degli incidenti avviene a velocità moderate.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24361": {
+    "text": "Non esiste un’esenzione per i tragitti brevi sotto il chilometro: la cintura va sempre allacciata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24362": {
+    "text": "Un bambino non può essere trasportato in braccio a un adulto con la cintura: serve un sistema di ritenuta omologato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24372": {
+    "text": "I bambini devono essere assicurati a sistemi di ritenuta omologati, non semplicemente tenuti a portata di braccio sui sedili anteriori.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24373": {
+    "text": "Un bambino non può viaggiare in braccio a un adulto sul sedile anteriore: serve un seggiolino o un adattatore omologato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24374": {
+    "text": "La cintura adulta non sostituisce il sistema di ritenuta per un bambino di 1,30 metri: serve un seggiolino o un rialzo adeguato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24375": {
+    "text": "I seggiolini per bambini devono essere omologati secondo le norme, non di costruzione artigianale o approvati da un esperto ASL.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24376": {
+    "text": "L’airbag è un cuscino gonfiabile di nylon o altro materiale sintetico che si apre in caso di urto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24378": {
+    "text": "L’airbag può essere pericoloso se si attiva mentre chi lo occupa non indossa la cintura, perché il corpo non è trattenuto nella posizione corretta.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24380": {
+    "text": "L’airbag può essere disattivato in alcuni casi, ad esempio per il sedile passeggero quando si installa un seggiolino rivolto all’indietro.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24385": {
+    "text": "L’airbag non va gonfiato periodicamente: è un dispositivo sigillato che si attiva solo in caso di urto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24386": {
+    "text": "L’airbag è utile anche nei percorsi urbani, non soltanto in quelli extraurbani.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24388": {
+    "text": "L’airbag può essere montato anche su vetture con meno di quattro porte.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24389": {
+    "text": "Il conducente non può tarare con un comando la soglia di attivazione dell’airbag: il sistema è configurato dal costruttore.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24390": {
+    "text": "Il casco subisce un processo di invecchiamento dovuto all’esposizione alla luce e al calore.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24394": {
+    "text": "Il casco serve a ridurre gli effetti di eventuali urti alla testa.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24399": {
+    "text": "Un casco che ha subito un forte urto va sostituito anche se la calotta esterna non mostra deformazioni.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24400": {
+    "text": "Solventi presenti in vernici o colle possono compromettere la robustezza della calotta esterna del casco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24403": {
+    "text": "Il casco va indossato anche per spostamenti brevi e a bassa velocità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24406": {
+    "text": "La visiera del casco deve garantire una visione chiara in tutte le condizioni di luce e illuminazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24415": {
+    "text": "Il casco non conserva per venti anni le sue caratteristiche protettive: va sostituito quando è invecchiato o danneggiato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24416": {
+    "text": "Il casco integrale può essere usato anche nei centri urbani ad alta densità di circolazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24418": {
+    "text": "L’obbligo del casco non dipende dall’età o dagli anni di esperienza di guida.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24419": {
+    "text": "Non esiste un’esenzione dall’uso del casco quando la temperatura supera i trenta gradi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24420": {
+    "text": "La visiera non peggiora la visibilità: se è in buone condizioni protegge gli occhi e va usata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24421": {
+    "text": "La calotta del casco non si ripara con nastro adesivo, nemmeno per rotture inferiori a tre centimetri.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24435": {
+    "text": "Esistono specifici stivali ad uso motociclistico; le calzature da caccia, pesca o alpinismo non offrono la stessa protezione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24439": {
+    "text": "I guanti specifici per motociclisti offrono sensibilità sui comandi e una presa più sicura, oltre a proteggere le mani.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24440": {
+    "text": "I guanti da motociclista possono avere imbottiture e materiali diversi a seconda della stagione e dell’uso.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24441": {
+    "text": "Anche d’estate è opportuno indossare guanti specifici: proteggono da abrasioni e urti, non solo dal freddo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24446": {
+    "text": "I guanti motociclistici si riconoscono dalla certificazione e dalle protezioni, non dal colore nero o da un logo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24449": {
+    "text": "I guanti da motociclista non servono solo contro il freddo: proteggono le mani in caso di caduta anche in estate.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24451": {
+    "text": "Le giacche da motociclista hanno inserti rigidi protettivi in corrispondenza di spalle, gomiti e schiena.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24468": {
+    "text": "Per circolare è obbligatoria la polizza RCA, non la kasko: la kasko è una copertura facoltativa per il proprio veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24469": {
+    "text": "Le targhe devono essere applicate saldamente e nella posizione corretta, senza modifiche o piegature.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24473": {
+    "text": "Gli autoveicoli usati per le esercitazioni di guida devono avere i pannelli retroriflettenti con la lettera P davanti e dietro.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24474": {
+    "text": "Le targhe non possono essere piegate o adattate: devono restare integre e leggibili.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24485": {
+    "text": "La patente AM richiede il superamento dell’esame teorico e di quello pratico, non viene rilasciata solo per età.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24627": {
+    "text": "La sospensione della patente può essere disposta anche per chi falsifica o contraffà i documenti assicurativi del veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24640": {
+    "text": "La patente a punti prevede la decurtazione di punti quando si commettono determinate infrazioni al Codice della Strada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24643": {
+    "text": "Le violazioni commesse nei primi tre anni dal rilascio della patente B comportano il doppio dei punti previsti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24651": {
+    "text": "Il corso di recupero consente di recuperare 6 punti, non 9, e il limite massimo resta 30 punti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25007": {
+    "text": "La RCA copre i danni subiti dai terzi trasportati quando il veicolo è autorizzato al trasporto di persone.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25009": {
+    "text": "Il risarcimento diretto si applica ai sinistri con danni al veicolo e lesioni di lieve entità al conducente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25010": {
+    "text": "La procedura di risarcimento diretto non si applica quando sono coinvolti più di due veicoli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25033": {
+    "text": "Le polizze per furto, incendio, atti vandalici, eventi naturali o kasko sono facoltative, non obbligatorie.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25034": {
+    "text": "Nelle polizze furto o incendio il risarcimento non può superare il valore del veicolo al momento dell’evento.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25035": {
+    "text": "Se il veicolo viene rubato all’estero, per attivare l’assicurazione bisogna ripetere la denuncia anche in Italia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25037": {
+    "text": "La polizza incendio non richiede un meccanismo staccabatteria automatico: è una copertura facoltativa con condizioni proprie.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25039": {
+    "text": "Le polizze incendio coprono di norma anche gli incendi accidentali, non soltanto quelli dolosi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25047": {
+    "text": "La formula bonus malus si applica anche ai motocicli, oltre che alle autovetture.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31015": {
+    "text": "La percezione di un pericolo e il tempo di reazione del conducente dipendono anche dalle condizioni ambientali, come luce, pioggia o traffico.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31016": {
+    "text": "L’ansia riduce la capacità di mantenere l’attenzione sui pericoli e può rallentare le reazioni.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31019": {
+    "text": "Una conversazione animata a bordo distrae il conducente e può peggiorare il comportamento di guida.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31021": {
+    "text": "Passeggeri che schiamazzano possono disturbare la concentrazione del conducente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31024": {
+    "text": "Il conducente non deve mai sopravvalutare la propria abilità: la prudenza serve anche agli esperti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31025": {
+    "text": "Le norme di circolazione servono a garantire maggiore sicurezza per tutti gli utenti della strada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31034": {
+    "text": "I sensi umani non riescono a cogliere tutti gli stimoli presenti nell’ambiente: per questo la guida richiede attenzione e controllo continuo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31035": {
+    "text": "Le emozioni influenzano l’attenzione e possono modificare il modo in cui il conducente percepisce i rischi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31036": {
+    "text": "A volte il conducente si espone a situazioni più rischiose di quelle che è in grado di gestire, soprattutto se sottovaluta il pericolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31037": {
+    "text": "Il conducente non può distogliere lo sguardo dalla strada quando ritiene che non ci sia pericolo imminente: deve mantenere sempre il controllo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31038": {
+    "text": "Fermarsi a un incrocio non autorizza a usare il cellulare: il conducente deve restare attento al traffico e ai pedoni.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31045": {
+    "text": "Il conducente non deve accogliere gli inviti dei passeggeri a guidare più velocemente: la velocità va scelta in base alle condizioni.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31050": {
+    "text": "Il rispetto delle norme è importante per la sicurezza, non solo per evitare una sanzione economica.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31053": {
+    "text": "Il divieto di sorpasso non può essere ignorato dopo dieci minuti di coda: resta valido finché esiste il segnale o la condizione che lo impone.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31054": {
+    "text": "La posizione sulla carreggiata è una norma fondamentale, non secondaria, e va rispettata sempre.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31056": {
+    "text": "L’alcol non migliora l’attenzione: dopo un liquore ad alta gradazione i riflessi e la valutazione del rischio peggiorano.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31057": {
+    "text": "Sintonizzare manualmente l’autoradio distrae dalla strada, anche se è un’operazione abituale.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-31060": {
+    "text": "Con 0,5 grammi per litro di alcol nel sangue la capacità di concentrazione non migliora: diminuiscono attenzione e riflessi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18485": {
+    "text": "L’ente proprietario della strada può imporre una velocità minima obbligatoria su una determinata corsia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18495": {
+    "text": "La corsia è una parte della carreggiata destinata alla marcia dei veicoli, non una strada a scorrimento veloce.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18531": {
+    "text": "Il salvagente è un’isola pedonale di rifugio, non una persona preposta al primo soccorso.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18552": {
+    "text": "I ciclomotori non devono essere muniti di cambio manuale per essere definiti tali.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18574": {
+    "text": "La guida dei quadricicli non leggeri non è consentita a quattordici anni: richiede un’età e una patente superiori.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18577": {
+    "text": "Non è consentito sostituire il motore del quadriciclo leggero per superare i 45 km/h: cambierebbe la categoria del veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18605": {
+    "text": "Gli autocaravan (camper) sono veicoli per il tempo libero e l’abitazione, non veicoli destinati ai lavori agricoli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18647": {
+    "text": "L’autoveicolo è un veicolo a motore per il trasporto di persone o cose; non è sinonimo di qualunque veicolo per merci.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18658": {
+    "text": "L’autovettura è destinata al trasporto di persone; il veicolo blindato per valori ha una classificazione diversa.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18662": {
+    "text": "I rimorchi e i semirimorchi sono veicoli privi di motore, destinati a essere trainati da un altro veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18679": {
+    "text": "In fila bisogna guardare anche lontano, oltre il veicolo che precede, per anticipare rallentamenti e situazioni di traffico.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18687": {
+    "text": "Con scarsa visibilità o polvere sollevata non bisogna sorpassare subito: bisogna rallentare e aumentare la distanza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18691": {
+    "text": "Nei centri abitati ci sono più pedoni, ciclisti e veicoli: servono maggiore attenzione, prudenza e tolleranza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18706": {
+    "text": "Le competizioni sportive con veicoli su aree pubbliche richiedono un’autorizzazione, non sono libere.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18714": {
+    "text": "Se il veicolo perde olio, il conducente deve agire subito per evitare pericoli e danni agli altri utenti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18715": {
+    "text": "In caso di forti perdite di olio o carburante bisogna avvisare immediatamente l’ente proprietario della strada o la polizia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18716": {
+    "text": "Un veicolo a due ruote può trasportare un animale domestico in gabbia, purché non sporga oltre 50 centimetri.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18717": {
+    "text": "Sopra le pozzanghere bisogna procedere a bassa velocità per evitare perdita di aderenza e schizzi pericolosi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18725": {
+    "text": "In coda non si accelera bruscamente né si cambia corsia ripetutamente: sono manovre pericolose e scorrette.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18726": {
+    "text": "Oltre alle norme, il conducente deve mantenere un rapporto corretto e tollerante con gli altri utenti della strada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18728": {
+    "text": "Il conducente deve tutelare la propria sicurezza e quella degli altri utenti della strada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18731": {
+    "text": "Anche nei rallentamenti il conducente deve essere paziente e tollerante, senza manovre aggressive.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18733": {
+    "text": "Se c’è dubbio sulla precedenza, il conducente non può pretendere di passare per primo: deve essere prudente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18736": {
+    "text": "La potenza del veicolo non autorizza a negare la precedenza a chi ne ha diritto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18737": {
+    "text": "Anche il conducente di un veicolo pesante deve evitare comportamenti che causano insofferenza negli altri.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18740": {
+    "text": "Il conducente non deve manifestare impazienza se il veicolo davanti procede lentamente: deve mantenere la calma e la distanza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18741": {
+    "text": "Anche un incidente a bassa velocità può causare gravi problemi fisici a pedoni, ciclisti e motociclisti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18742": {
+    "text": "Bisogna controllare spesso gli specchietti per accorgersi di ciclisti e motociclisti che sopraggiungono.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18749": {
+    "text": "Il motociclo non può fare slalom tra i veicoli fermi al semaforo: è una manovra pericolosa e vietata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18750": {
+    "text": "Il motociclo non può parcheggiare sul marciapiede se non ci sono appositi spazi di posteggio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18767": {
+    "text": "Con le persone anziane che attraversano non bisogna avvicinarsi troppo: potrebbero spaventarsi e fare movimenti pericolosi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18807": {
+    "text": "I bambini al semaforo devono attraversare seguendo il segnale pedonale, non aspettando un gesto di consenso degli automobilisti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18825": {
+    "text": "I posteggi riservati ai taxi non possono essere occupati da veicoli diversi dai taxi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24317": {
+    "text": "Il simbolo raffigurato non regola il pretensionatore delle cinture: il pretensionatore non è regolabile dal conducente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24766": {
+    "text": "Per la denuncia all’assicurazione il conducente può usare gli appositi moduli prestampati forniti dalla propria compagnia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24768": {
+    "text": "Dopo un incidente non è obbligatorio coprire il veicolo con un telo di plastica; bisogna invece mettere in sicurezza la scena.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24770": {
+    "text": "Dopo un incidente non è obbligatorio collocare subito il veicolo sul marciapiede: prima si soccorrono le persone e si segnala il pericolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24772": {
+    "text": "La manutenzione della pompa di iniezione non va eseguita personalmente dal conducente: richiede officina e competenze specifiche.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24776": {
+    "text": "I freni squilibrati vanno messi a punto: non si corregge l’anomalia agendo sullo sterzo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24777": {
+    "text": "Su strada sdrucciolevole non bisogna premere a fondo il pedale del freno: serve una frenata modulata, con l’ausilio dell’ABS se presente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24778": {
+    "text": "Non è consentito modificare le impostazioni elettroniche della centralina per aumentare le prestazioni del veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24786": {
+    "text": "Su una strada innevata l’aderenza è generalmente maggiore che sul ghiaccio, che è molto più scivoloso.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24793": {
+    "text": "In un tunnel in caso di incendio bisogna abbandonare il veicolo e seguire la segnaletica verso le vie di fuga o i luoghi protetti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24799": {
+    "text": "I motocicli hanno una sagoma frontale ridotta e sono meno visibili a distanza rispetto agli autoveicoli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24808": {
+    "text": "Dove vige l’obbligo di catene, in caso di nevicata i veicoli a due ruote non sono autorizzati a circolare.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24809": {
+    "text": "I motocicli non sono più facilmente percepibili solo perché rumorosi: la loro sagoma ridotta li rende spesso meno visibili.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24811": {
+    "text": "Di notte i veicoli a due ruote devono usare i proiettori anabbaglianti, non gli abbaglianti accesi in ogni caso.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24812": {
+    "text": "L’abbigliamento del motociclista incide sulla visibilità: capi chiari e inserti retroriflettenti aiutano a essere visti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24827": {
+    "text": "Se il conducente accusa stanchezza deve fermarsi alla piazzola di sosta più vicina e riposare.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24846": {
+    "text": "Un’alimentazione pesante ed eccessiva è sconsigliata prima di guidare perché può ridurre l’attenzione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24847": {
+    "text": "I cibi di difficile digestione possono diminuire l’attenzione e aumentare i tempi di reazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24849": {
+    "text": "L’alcol può provocare euforia e portare a sottovalutare i pericoli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24852": {
+    "text": "Anche chi guida un veicolo senza motore, come una bicicletta, è soggetto a sanzioni se supera il limite di alcol.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24871": {
+    "text": "In una ferita sanguinante non bisogna rimuovere i corpi estranei conficcati: si rischia di aggravare il sanguinamento.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24895": {
+    "text": "Lo stato di shock può manifestarsi con frasi senza senso, confusione o comportamento anomalo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24906": {
+    "text": "Se il ferito è incosciente bisogna verificare se respira, controllando il torace o l’addome con una mano.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24907": {
+    "text": "Un ferito incosciente può essere spostato solo se si è certi che non abbia traumi alla colonna vertebrale.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24908": {
+    "text": "Se il ferito incosciente respira con difficoltà, bisogna liberare naso e bocca da ostruzioni.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24909": {
+    "text": "Bisogna controllare spesso le condizioni del ferito incosciente fino all’arrivo dell’ambulanza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24928": {
+    "text": "Se sull’ustionato ci sono ancora fiamme, bisogna spegnerle soffocandole, ad esempio con una coperta.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24929": {
+    "text": "Se i vestiti sono attaccati alla pelle bruciata, è consigliabile non rimuoverli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24930": {
+    "text": "Per ridurre il dolore delle ustioni si può usare acqua fredda, se possibile.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24934": {
+    "text": "Non bisogna disinfettare le bruciature con alcol: può aggravare il danno alla pelle.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24939": {
+    "text": "In caso di incidente non bisogna limitarsi ad aspettare i soccorsi: bisogna mettere in sicurezza e aiutare, nei limiti delle proprie capacità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24940": {
+    "text": "La prima cosa non è chiedere nome e cognome, ma mettere in sicurezza la scena e chiamare i soccorsi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20037": {
+    "text": "Il segnale raffigurato è circolare con fondo blu e simbolo bianco: appartiene ai segnali di obbligo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20155": {
+    "text": "Il segnale è un segnale di obbligo, non di divieto: ha forma circolare e fondo blu.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20278": {
+    "text": "Il segnale raffigurato è un segnale di obbligo (rotatoria), non un segnale di divieto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20280": {
+    "text": "Il segnale di rotatoria si colloca prima dell’incrocio per annunciare la rotatoria; non va posto sulla colonnina luminosa centrale.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20285": {
+    "text": "Il segnale di rotatoria è un segnale di obbligo: impone di percorrere la rotatoria nel senso indicato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20295": {
+    "text": "Il segnale raffigurato è circolare con fondo blu e simbolo bianco: è un segnale di obbligo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20438": {
+    "text": "Il segnale di arresto, posto a distanza dal posto di blocco, viene ripetuto all’altezza del punto in cui bisogna fermarsi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20453": {
+    "text": "Il segnale di arresto non indica il punto di imbarco sui pontili dei traghetti: per quei luoghi valgono segnalazioni specifiche.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20052": {
+    "text": "Il segnale raffigurato è un segnale di obbligo: ha forma circolare, fondo blu e simbolo bianco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20060": {
+    "text": "Il segnale è un obbligo, non un divieto: è circolare con fondo blu.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20061": {
+    "text": "Il segnale raffigurato è un segnale di obbligo, non un segnale di corsia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20064": {
+    "text": "Il segnale impone un comportamento, ma non esclude la possibilità che arrivino veicoli provenienti di fronte.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20073": {
+    "text": "Il segnale raffigurato è un segnale di obbligo: forma circolare, fondo blu e simbolo bianco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20080": {
+    "text": "Il segnale è un obbligo, non un divieto: è circolare con fondo blu.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20095": {
+    "text": "Il segnale raffigurato è un segnale di obbligo: forma circolare, fondo blu e simbolo bianco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20103": {
+    "text": "Il segnale raffigurato è un segnale di obbligo, non di divieto: ha forma circolare e fondo blu.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20122": {
+    "text": "Il segnale raffigurato è circolare con fondo blu e simbolo bianco: è un segnale di obbligo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20130": {
+    "text": "Il segnale è un obbligo, non un divieto: è circolare con fondo blu.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20138": {
+    "text": "Il segnale raffigurato è un segnale di obbligo: forma circolare, fondo blu e simbolo bianco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20161": {
+    "text": "Il segnale raffigurato è un segnale di obbligo: forma circolare, fondo blu e simbolo bianco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20170": {
+    "text": "Il segnale è un obbligo, non un divieto: è circolare con fondo blu.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20187": {
+    "text": "Il segnale raffigurato è un segnale di obbligo: forma circolare, fondo blu e simbolo bianco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20268": {
+    "text": "Il segnale di passaggio obbligatorio a destra o a sinistra consente di superare l’ostacolo da ambedue i lati.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20273": {
+    "text": "Il segnale raffigurato è un segnale di obbligo, non di divieto: ha forma circolare e fondo blu.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20338": {
+    "text": "Il segnale con le catene da neve impone di montarle, non di toglierle.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20341": {
+    "text": "Il segnale raffigurato è un segnale di obbligo: forma circolare, fondo blu e simbolo bianco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20409": {
+    "text": "Il segnale di divieto di transito non consente il passaggio ai veicoli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18897": {
+    "text": "Il segnale di dosso preavvisa un rialzo della carreggiata e può essere usato anche per i dossi artificiali.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18900": {
+    "text": "Il segnale raffigurato è un segnale di pericolo, non di obbligo: ha forma triangolare con bordo rosso.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18902": {
+    "text": "Il segnale raffigurato è un segnale di pericolo, non di precedenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19040": {
+    "text": "Con le semibarriere chiuse non si può transitare tra una barra e l’altra, nemmeno dopo aver controllato: bisogna attendere l’apertura.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19049": {
+    "text": "Se il veicolo si ferma sui binari per avaria, il conducente deve adottare ogni iniziativa utile per evitare l’incidente, a partire dal far allontanare le persone e segnalare il pericolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19052": {
+    "text": "I cavalletti a strisce bianche e rosse indicano che il passaggio è chiuso: non si può attraversare.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19070": {
+    "text": "In presenza del segnale bisogna rallentare per poter arrestare il veicolo prima dell’attraversamento ferroviario, se necessario.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19075": {
+    "text": "Con i cavalletti a strisce bianche e rosse il passaggio a livello è sbarrato: non si attraversa.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19152": {
+    "text": "Il segnale non impone di usare il clacson per far spostare i pedoni: il conducente deve rallentare e dare loro la precedenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19205": {
+    "text": "In discesa non si usano continuamente i freni: bisogna usare una marcia bassa e il freno motore per non surriscaldarli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19302": {
+    "text": "Il segnale richiama l’attenzione sulla possibile presenza di bambini e sui loro comportamenti imprudenti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19303": {
+    "text": "Il segnale è di pericolo e invita a prudenza: non vieta il transito ai bambini non accompagnati.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19378": {
+    "text": "Il segnale di strada sdrucciolevole consiglia di rallentare, non di accelerare: accelerare riduce l’aderenza disponibile.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19461": {
+    "text": "Il segnale vieta di gettare sigarette accese o materiale infiammabile: possono provocare un incendio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20466": {
+    "text": "Il segnale raffigurato appartiene ai segnali di precedenza e regola chi deve dare la precedenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20539": {
+    "text": "Il segnale raffigurato appartiene ai segnali di precedenza e regola chi deve dare la precedenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20567": {
+    "text": "Il segnale raffigurato è un segnale di precedenza, non di divieto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20582": {
+    "text": "Il segnale raffigurato appartiene ai segnali di precedenza e regola chi deve dare la precedenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20620": {
+    "text": "Il segnale raffigurato appartiene ai segnali di precedenza e regola chi deve dare la precedenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20632": {
+    "text": "Il segnale raffigurato appartiene ai segnali di precedenza e regola chi deve dare la precedenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20668": {
+    "text": "Il segnale raffigurato appartiene ai segnali di precedenza e regola chi deve dare la precedenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19513": {
+    "text": "Il segnale vieta il transito a tutti i veicoli, senza eccezioni.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19520": {
+    "text": "Il segnale raffigurato è il divieto di transito: vieta il passaggio a tutti i veicoli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19538": {
+    "text": "Il segnale vieta solo alcune categorie di veicoli, non tutta la circolazione: le altre categorie possono transitare.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19544": {
+    "text": "Il segnale raffigurato è un divieto specifico, non il divieto di transito generale.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19592": {
+    "text": "Il segnale raffigurato è un segnale di divieto e impone una limitazione alla circolazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19618": {
+    "text": "Il segnale vieta le segnalazioni acustiche, cioè l’uso del clacson.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19624": {
+    "text": "Il segnale raffigurato è un divieto e non preavvisa una caserma dei vigili del fuoco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19667": {
+    "text": "Il segnale raffigurato è un segnale di divieto e impone una limitazione alla circolazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19672": {
+    "text": "Il segnale vieta il transito ai tandem, cioè alle biciclette a due posti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19696": {
+    "text": "Il segnale vieta il transito ai carretti a mano, cioè ai veicoli a trazione umana.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19726": {
+    "text": "Il divieto vale tutti i giorni, salvo diversa indicazione di un pannello integrativo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19765": {
+    "text": "Il divieto riguarda una categoria diversa: non vieta i trattori stradali per semirimorchi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19776": {
+    "text": "Il divieto riguarda i veicoli con merci pericolose, non i veicoli con furgone frigorifero.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19778": {
+    "text": "Il carburante contenuto nel serbatoio del veicolo non costituisce trasporto di materiale infiammabile vietato dal segnale.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19793": {
+    "text": "Il segnale vieta il trasporto di merci pericolose; una cisterna vuota e bonificata non trasporta tali merci.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19826": {
+    "text": "Il segnale vieta il sorpasso ai veicoli pesanti, non impone una distanza minima tra autocarri.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19910": {
+    "text": "Il segnale non consente la sosta nemmeno esponendo il tagliando del parchimetro.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19929": {
+    "text": "Il segnale vieta l’abbandono prolungato del veicolo nello stesso posto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-19948": {
+    "text": "In assenza di pannelli integrativi il divieto vale per tutte le ventiquattro ore.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20002": {
+    "text": "Il segnale non consente la sosta con il tagliando del parchimetro.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21994": {
+    "text": "Il segnale preavvisa un semaforo ordinario, non quello che regola i ponti mobili o girevoli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23631": {
+    "text": "Per guidare bisogna avere con sé patente, carta di circolazione e certificato assicurativo, tutti in corso di validità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23636": {
+    "text": "Prima di partire bisogna individuare e comprendere i comandi, le leve e i pulsanti necessari per guidare in sicurezza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23642": {
+    "text": "L’arresto è l’interruzione della marcia dovuta alle esigenze della circolazione, come il semaforo rosso.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23651": {
+    "text": "Durante la fermata il conducente non deve bloccare il normale flusso del traffico.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23721": {
+    "text": "Nelle zone di sosta il veicolo va collocato secondo le indicazioni della segnaletica.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23722": {
+    "text": "Se gli spazi di sosta sono delimitati, il veicolo va sistemato dentro uno stallo senza invadere quelli vicini.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23756": {
+    "text": "La doppia fila non è consentita nemmeno per pochi minuti con le luci di emergenza accese.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23777": {
+    "text": "Se una norma vieta la sosta, il divieto vale anche senza un cartello che lo ripeta.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18834": {
+    "text": "I ciclisti possono avere leggeri sbandamenti: chi li sorpassa deve lasciare spazio laterale e tenere conto di questa instabilità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18839": {
+    "text": "Una donna incinta che attraversa non va messa fretta: bisogna darle il tempo di completare l’attraversamento in sicurezza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18843": {
+    "text": "Con una donna in gravidanza che attraversa non bisogna avvicinarsi troppo: potrebbe spaventarsi e fare movimenti pericolosi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-18845": {
+    "text": "Chi spinge una carrozzina per bambini attraversa di solito lentamente: bisogna dargli tempo e spazio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20724": {
+    "text": "La striscia continua non può essere sostituita da chiodi o catadiottri posti a 50 centimetri.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20794": {
+    "text": "La segnaletica delimita un’area in cui le autovetture possono entrare, ad esempio per la sosta, rispettando le regole.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24202": {
+    "text": "Il simbolo ricorda di accendere le luci anabbaglianti, non di spegnere le luci di posizione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24309": {
+    "text": "Il simbolo raffigurato non individua l’estintore di bordo: indica un altro dispositivo o comando.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20971": {
+    "text": "Nei semafori verticali il rosso è in alto; in quelli orizzontali è a sinistra.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21033": {
+    "text": "Il triangolo giallo non impone ai motocicli di rallentare: il semaforo regola una situazione diversa.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21048": {
+    "text": "Le luci raffigurate si accendono subito prima dell’abbassamento delle semibarriere del passaggio a livello.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21093": {
+    "text": "I semafori raffigurati non sono quelli usati negli accessi ai ponti mobili.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21383": {
+    "text": "Il segnale contiene lo schema della rotatoria e ne indica la direzione di percorrenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21497": {
+    "text": "Il segnale non vieta il transito a tutti i veicoli: indica un servizio o un’area con regole proprie.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21500": {
+    "text": "Il segnale non limita il transito ai soli residenti: indica un’altra situazione o servizio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21510": {
+    "text": "Il segnale non obbliga a togliere le catene: indica una prescrizione diversa.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21529": {
+    "text": "Il segnale non preavvisa un lungo rettilineo: indica un’altra situazione o un servizio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21574": {
+    "text": "Il segnale preavvisa un ufficio di informazioni turistico-alberghiere.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21595": {
+    "text": "Il segnale non vieta il transito ai bambini non accompagnati: è un segnale di indicazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21752": {
+    "text": "Il segnale raffigurato è un segnale di indicazione, non di obbligo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21778": {
+    "text": "Il segnale indica la vicinanza di una grande stazione ferroviaria con possibilità di trasportare autovetture al seguito del viaggiatore.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21779": {
+    "text": "Il segnale si trova vicino all’accesso per caricare le autovetture sul treno.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-20902": {
+    "text": "La segnaletica non vieta di transitarci sopra: indica una delimitazione o una predisposizione della carreggiata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21848": {
+    "text": "Il segnale preavvisa eventuali depositi temporanei di materiali o macchinari, tipici dei cantieri.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21859": {
+    "text": "La barriera raffigurata può essere usata nei passaggi a livello quando le sbarre sono guaste.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21866": {
+    "text": "Il cono può delimitare zone di lavoro di breve durata e segnalare un ostacolo temporaneo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21872": {
+    "text": "Il cono non è il dispositivo usato sulle strade con abbondanti nevicate: per la neve si usano altri delineatori.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21966": {
+    "text": "Il delineatore non segnala salite e discese: delimita il bordo della strada o una curva.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-21103": {
+    "text": "Il semaforo raffigurato non regola il transito nei pontili per l’imbarco sulle navi traghetto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22217": {
+    "text": "Il segnale prevede lo spostamento del veicolo o il suo blocco tramite ganasce, ad esempio per sosta vietata o rimozione forzata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22660": {
+    "text": "In autostrada non si riduce la distanza di sicurezza: una frenata improvvisa del veicolo che precede è sempre possibile.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22706": {
+    "text": "L’uso corretto della strada richiede il rispetto delle norme e della comune prudenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22817": {
+    "text": "In prossimità di incroci regolati da vigili o semafori i veicoli possono circolare per file parallele, se la segnaletica lo consente.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22950": {
+    "text": "Su una strada a forte pendenza, se il passaggio è difficile, di regola si arresta e se necessario fa retromarcia il conducente che scende.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22958": {
+    "text": "Se uno dei due conducenti è vicino a una piazzola di scambio, spetta a lui accostare e lasciar passare l’altro.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22963": {
+    "text": "Bisogna attenersi alle segnalazioni di pericolo e alle prescrizioni luminose dei veicoli della polizia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23003": {
+    "text": "Gli specchi retrovisori vanno regolati dopo aver sistemato il sedile di guida, perché la posizione degli occhi cambia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23021": {
+    "text": "Gli autocaravan devono avere gli specchi retrovisori: non possono ometterli perché ingombranti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23023": {
+    "text": "Gli specchi esterni non possono essere sostituiti con modelli di tipo diverso, anche se più grandi: devono essere conformi e omologati.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23024": {
+    "text": "Non si può circolare senza specchi retrovisori, nemmeno a 50 km/h con le luci di emergenza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22359": {
+    "text": "Viaggiare ad alta velocità aumenta il consumo di carburante e le emissioni inquinanti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22363": {
+    "text": "In curva non si tiene la frizione abbassata: bisogna mantenere il controllo e la trazione del veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22388": {
+    "text": "La velocità va regolata in base alle condizioni della strada e del traffico, non a quella dei veicoli che seguono.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22392": {
+    "text": "Bisogna tenere una velocità che consenta di fermarsi o intervenire in sicurezza in caso di imprevisto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22434": {
+    "text": "In caso di traffico misto, con veicoli lenti e veloci o pedoni e animali, bisogna ridurre la velocità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22444": {
+    "text": "Su strada viscida per acqua, neve, ghiaccio, foglie o fango bisogna diminuire la velocità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22457": {
+    "text": "Non si rallenta automaticamente per ogni segnale di indicazione: la velocità si riduce quando le condizioni o i limiti lo richiedono.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22473": {
+    "text": "Anche chi ha la precedenza deve moderare la velocità: un’andatura troppo alta può configurare un concorso di colpa.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22506": {
+    "text": "I passaggi a livello vanno affrontati a velocità moderata, non elevata: bisogna poter fermarsi in sicurezza.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22507": {
+    "text": "Non si affronta un passaggio a livello ad alta velocità per sfondare le barriere: bisogna fermarsi in tempo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22521": {
+    "text": "Passare molto vicino a un’auto parcheggiata con persone a bordo è pericoloso per la possibile apertura improvvisa delle portiere.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22522": {
+    "text": "Le auto parcheggiate possono nascondere un disabile in carrozzella o un pedone con passeggino in procinto di attraversare.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23037": {
+    "text": "Durante l’inserimento nella circolazione bisogna usare gli specchi e anche uno sguardo diretto, per controllare l’angolo cieco.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23038": {
+    "text": "Gli specchi dei veicoli a due ruote sono regolabili: le vibrazioni non giustificano un fissaggio senza regolazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23481": {
+    "text": "Il conducente sorpassato non deve gareggiare in velocità con chi lo sta sorpassando.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23524": {
+    "text": "Prima di rientrare a destra dopo il sorpasso bisogna controllare negli specchietti la posizione del veicolo sorpassato.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23590": {
+    "text": "Chi guida un veicolo molto lento deve fermarsi appena possibile per far defluire il traffico.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23592": {
+    "text": "Il conducente sorpassato non deve portarsi al centro della carreggiata per impedire il sorpasso.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-23596": {
+    "text": "Un veicolo con caravan può essere sorpassato in discesa se le condizioni lo consentono; non esiste un divieto assoluto.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-22773": {
+    "text": "In caso di traffico intenso bisogna uniformare la propria velocità a quella della corrente di traffico della corsia occupata.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24128": {
+    "text": "Gli organi di traino non devono avere giochi, deformazioni o incrinature: compromettono la sicurezza del traino.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24129": {
+    "text": "Gli organi di traino devono permettere sufficienti oscillazioni verticali tra motrice e rimorchio per compensare i dislivelli della strada.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24132": {
+    "text": "Gli organi di traino vanno lubrificati periodicamente; non vanno solo sgrassati con detergenti o benzina.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24134": {
+    "text": "Anche per un rimorchio leggero è necessario il collegamento elettrico tra motrice e rimorchio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24137": {
+    "text": "Il carico del rimorchio va sistemato in modo che non si sposti, rovesci, cada o sfreghi durante la marcia.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24139": {
+    "text": "Se il rimorchio resta inattivo a lungo, è consigliabile sollevare gli pneumatici da terra con appositi sostegni sotto il telaio.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24144": {
+    "text": "Anche con gli anabbaglianti si può abbagliare se le lampade sono montate male o non sono omologate.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24146": {
+    "text": "Di giorno su strada extraurbana non bastano le luci di posizione: bisogna accendere gli anabbaglianti.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24168": {
+    "text": "I catadiottri sono dispositivi che riflettono la luce senza emetterla.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24176": {
+    "text": "I catadiottri indicano la presenza e l’ingombro dei veicoli su cui sono applicati.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24179": {
+    "text": "I catadiottri rendono più visibile un veicolo guasto quando le luci di posizione posteriori non funzionano.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-24278": {
+    "text": "Il simbolo raffigurato non individua il bocchettone del liquido tergicristalli: indica un altro fluido o comando.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25065": {
+    "text": "Gli apparecchi elettrici come radio, luci e lunotto termico assorbono energia e fanno aumentare i consumi di carburante.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25069": {
+    "text": "Tenere i finestrini chiusi, soprattutto ad alta velocità, riduce la resistenza aerodinamica e i consumi.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25070": {
+    "text": "Per consumare meno è preferibile scegliere, quando possibile, strade pianeggianti e scorrevoli.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25075": {
+    "text": "I veicoli ibridi non inquinano di più: l’uso del motore elettrico riduce consumi ed emissioni rispetto a un veicolo solo termico.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25079": {
+    "text": "L’uso eccessivo del clacson aumenta l’inquinamento acustico.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25084": {
+    "text": "Le portiere vanno chiuse con delicatezza, non con forza: sbatterle aumenta il rumore e può danneggiarle.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25093": {
+    "text": "Controllare i freni che producono rumore aumenta la sicurezza e può ridurre la rumorosità del veicolo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25098": {
+    "text": "Nelle curve percorse a forte velocità lo strisciamento dei pneumatici aumenta la rumorosità.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25099": {
+    "text": "I rimorchi vuoti che sobbalzano possono essere causa di rumore.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25101": {
+    "text": "Per ridurre l’inquinamento bisogna evitare di tenere inserita una marcia bassa più del necessario.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25110": {
+    "text": "Uno stile di guida che limita i consumi riduce anche l’inquinamento dell’aria.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25114": {
+    "text": "Anche i veicoli Euro 0 producono emissioni: l’inquinamento atmosferico non è mai nullo.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25126": {
+    "text": "Un veicolo che emette troppi gas inquinanti può essere sanzionato, con possibile ritiro della carta di circolazione.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25139": {
+    "text": "Per risparmiare carburante e ridurre l’inquinamento è consigliabile usare il climatizzatore solo quando serve.",
+    "reviewedAt": "2026-12-19"
+  },
+  "OFF-25141": {
+    "text": "Premere più volte a fondo l’acceleratore per scaldare il motore aumenta consumi ed emissioni: bisogna partire gradualmente.",
+    "reviewedAt": "2026-12-19"
+  }
+}
