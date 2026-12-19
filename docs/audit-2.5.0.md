@@ -66,6 +66,7 @@ L02 e L09 passano da 14 e 10 spiegazioni verificate a **660 e 586**: non hanno p
 - `npm run check:explanations`: 7.011 spiegazioni, 0 scoperte, 0 orfane, 0 `module-link`.
 - `npm run test:e2e`: route, quiz, esame, scenari, PWA offline, accessibilità e performance.
 - Test: tutti i 25 moduli devono avere almeno una spiegazione verificata.
+- Deploy GitHub Pages [50502048547](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50502048547) completato; produzione `2.5.0` con 2.240 verificate e 0 `module-link`.
 
 ## Limiti dichiarati
 

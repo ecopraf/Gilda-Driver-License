@@ -3,7 +3,7 @@
 Data: **10 dicembre 2026**; aggiornamenti 2.0.5 e 2.1.0: **18 dicembre 2026**; aggiornamenti 2.2.0, 2.3.0, 2.4.0 e 2.5.0: **19 dicembre 2026**.
 Branch: `main`.
 
-> **2.5.0 — L02 e L09 interamente verificati.** La 2.5.0 converte in `verified` **660 domande di L02** e **586 di L09**. La banca passa a **2.240 spiegazioni verificate** e **4.771 sintetiche**, con **zero `module-link`**. Dettagli in [`docs/audit-2.5.0.md`](audit-2.5.0.md).
+> **2.5.0 — L02 e L09 interamente verificati. Deploy GitHub Pages [50502048547](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50502048547) completato con successo sul commit `f512723`; produzione verificata con HTTP 200 e `coverage.moduleLink = 0`.** La 2.5.0 converte in `verified` **660 domande di L02** e **586 di L09**. La banca passa a **2.240 spiegazioni verificate** e **4.771 sintetiche**, con **zero `module-link`**. Dettagli in [`docs/audit-2.5.0.md`](audit-2.5.0.md).
 >
 > **2.4.0 — copertura verificata di L18.** La 2.4.0 converte in `verified` le **342 domande di L18** su incroci e rotatorie. La banca passa a **1.018 spiegazioni verificate** e **5.993 sintetiche**, con **zero `module-link`** e **tutti i 25 moduli** coperti da almeno una spiegazione verificata. Dettagli in [`docs/audit-2.4.0.md`](audit-2.4.0.md).
 >
