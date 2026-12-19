@@ -1,5 +1,29 @@
 # Changelog
 
+
+## 2.7.1 — 20 dicembre 2026
+
+Branch: `main`.
+
+### Migliorato
+
+- **390 spiegazioni** che usavano la sintesi del modulo ricevono una regola specifica.
+- **123 spiegazioni di segnaletica** con la formula generica «non ha il significato indicato» ricevono la descrizione del gruppo immagine.
+- Nessuna spiegazione usa più le formule `Regola del modulo` o `non ha il significato indicato`.
+- Restano **7.011 spiegazioni verificate**, **0 sintetiche** e **0 ripassi guidati**.
+
+### Aggiunto
+
+- `tools/fallback_rules.py`: regole e descrizioni per i casi residui.
+- `tools/improve_fallbacks.py`: script riproducibile che applica le regole alle aggiunte 2.7.0.
+- Documentazione 2.7.1 in `docs/audit-2.7.1.md`.
+
+### Note
+
+- Le spiegazioni restano editoriali, non ministeriali; la risposta VERO/FALSO ufficiale non cambia.
+- Versione applicativa **2.7.1**; service worker `2.7.1-237702d154`.
+
+
 ## 2.7.0 — 19 dicembre 2026
 
 Branch: `main`.

@@ -1,5 +1,5 @@
 /* Generato da tools/build_sw.py — non modificare a mano */
-const VERSION = "2.7.0-5ca51733ab";
+const VERSION = "2.7.1-237702d154";
 const CACHE = `gdl-${VERSION}`;
 const CORE = [
   "./",

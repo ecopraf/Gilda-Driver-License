@@ -184,7 +184,7 @@ def build() -> None:
     scope = sorted({question.get("lessonId") for question in official["questions"] if question.get("lessonId")})
     payload = {
         "version": "2.0.0",
-        "updatedAt": "2026-12-19",
+        "updatedAt": "2026-12-20",
         "scope": scope,
         "source": "editorial",
         "notice": (

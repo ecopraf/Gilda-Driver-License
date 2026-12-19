@@ -79,6 +79,8 @@ La 2.0.4 corregge la formulazione di S33: distingue la scelta prudente di indoss
 
 La 2.0.5 corregge le miniature dei segnali nei moduli: le immagini più alte che larghe restano dentro il riquadro e non coprono più il nome. Il controllo E2E visita tutti i 25 moduli e verifica le dimensioni di ogni miniatura.
 
+La 2.7.1 rifinisce la qualità delle spiegazioni: converte le **390 voci che usavano ancora la sintesi del modulo** e le **123 voci di segnaletica con descrizione generica** in regole specifiche. Restano **7.011 spiegazioni verificate**, **0 sintetiche**, **0 ripassi guidati**, ma senza più formule generiche. Le regole sono in `tools/fallback_rules.py` e lo script riproducibile è `tools/improve_fallbacks.py`. Dettagli in [`docs/audit-2.7.1.md`](docs/audit-2.7.1.md).
+
 La 2.7.0 completa la conversione di **tutti i moduli**: le 2.805 domande normative di L01, L05, L12, L13, L15, L19, L21, L22, L23, L24 e L25 ricevono spiegazioni verificate; le 1.492 domande dei moduli di segnaletica erano già state convertite nella stessa release. La banca passa a **7.011 spiegazioni verificate**, **0 sintetiche** e **0 ripassi guidati**. Dettagli e limiti del metodo in [`docs/audit-2.7.0.md`](docs/audit-2.7.0.md).
 
 La 2.6.0 converte integralmente **L04 — Segnali di divieto** (495 domande) e **L06 — Segnali di obbligo** (429 domande). La banca passa a **3.116 spiegazioni verificate** e **3.895 sintetiche**, con **zero ripassi guidati**. L04, L06, L02 e L09 non hanno più voci sintetiche. Dettagli in [`docs/audit-2.6.0.md`](docs/audit-2.6.0.md).
@@ -172,7 +174,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   │   ├── official.json      # 7.011 domande ufficiali + metadati
 │   │   ├── explanations.json  # 7.011 spiegazioni editoriali collegate per ID
 │   │   ├── explanations-meta.json # conteggi per il caricamento differito
-│   │   └── explanations-verified-additions.json # 6.809 spiegazioni verificate 2.3.0–2.7.0
+│   │   └── explanations-verified-additions.json # 6.809 spiegazioni verificate 2.3.0–2.7.1
 │   ├── signs/signs.json       # 271 segnali e spie, 12 categorie
 │   ├── scenarios/scenarios.json # 34 scenari in 25 argomenti
 │   └── assets/                # credits.json, catalog.json, mappe Commons e spie
@@ -234,7 +236,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
 - qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **163 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)); la 2.0.4 è verificata sul branch `hotfix/s33-normative-correction`; la 2.0.5 è verificata dal nuovo test E2E sulle miniature; la 2.1.0 aggiunge 5 test unitari sulle spiegazioni e un controllo E2E su L14 e L17; la 2.2.0 aggiunge la copertura completa, il controllo orfani e i test sui tre livelli editoriali; la 2.3.0 converte i 474 ripassi guidati in spiegazioni verificate e porta la copertura a 676 verificate e 0 guidate; la 2.4.0 converte le 342 domande di L18 e porta la copertura a 1.018 verificate, con tutti i 25 moduli coperti; la 2.5.0 converte integralmente L02 e L09 e porta la copertura a 2.240 verificate; la 2.6.0 converte integralmente L04 e L06 e porta la copertura a 3.116 verificate; la 2.7.0 completa tutti i moduli e porta la copertura a 7.011 verificate, con zero sintetiche.
+Risultato attuale: **163 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)); la 2.0.4 è verificata sul branch `hotfix/s33-normative-correction`; la 2.0.5 è verificata dal nuovo test E2E sulle miniature; la 2.1.0 aggiunge 5 test unitari sulle spiegazioni e un controllo E2E su L14 e L17; la 2.2.0 aggiunge la copertura completa, il controllo orfani e i test sui tre livelli editoriali; la 2.3.0 converte i 474 ripassi guidati in spiegazioni verificate e porta la copertura a 676 verificate e 0 guidate; la 2.4.0 converte le 342 domande di L18 e porta la copertura a 1.018 verificate, con tutti i 25 moduli coperti; la 2.5.0 converte integralmente L02 e L09 e porta la copertura a 2.240 verificate; la 2.6.0 converte integralmente L04 e L06 e porta la copertura a 3.116 verificate; la 2.7.0 completa tutti i moduli e porta la copertura a 7.011 verificate, con zero sintetiche; la 2.7.1 elimina le 390 sintesi di modulo e le 123 descrizioni generiche residue, mantenendo 7.011 verificate e 163 test superati.
 
 ### Test end-to-end, accessibilità e performance
 
@@ -263,7 +265,7 @@ Se Chromium non è in un percorso standard, impostare `CHROMIUM_PATH`. I risulta
 
 ## Pubblicazione su GitHub Pages
 
-La versione **2.7.0** è online dal 19 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
+La versione **2.7.1** è online dal 20 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
 
 ```text
 https://ecopraf.github.io/Gilda-Driver-License/
@@ -347,7 +349,7 @@ Sono accettati anche i campi italiani `domanda`, `risposta`, `spiegazione`, `arg
 
 ## Limiti dichiarati
 
-- Il listato ufficiale **non contiene spiegazioni ministeriali**. La 2.7.0 completa lo strato editoriale: tutte le 7.011 domande hanno una spiegazione verificata, senza sintetiche né ripassi guidati. Le spiegazioni sono regole didattiche per modulo, confronti con il quesito VERO più vicino e, per i casi residui, la sintesi del modulo. Le spiegazioni complete e originali restano le 305 domande didattiche.
+- Il listato ufficiale **non contiene spiegazioni ministeriali**. La 2.7.1 completa lo strato editoriale: tutte le 7.011 domande hanno una spiegazione verificata, senza sintetiche, ripassi guidati, sintesi di modulo o descrizioni generiche. Le spiegazioni sono regole didattiche specifiche per modulo o per gruppo di segnali; restano spiegazioni editoriali, non ministeriali. Le spiegazioni complete e originali restano le 305 domande didattiche.
 - Le immagini dei segnali sono state ricavate dal listato e dalla raccolta QuizPatenteB. Alcuni segnali molto specifici (per esempio i limiti di velocità 30/50/90 km/h) usano uno schema SVG perché l’immagine ufficiale corrispondente non era univoca.
 - Non ci sono account né sincronizzazione: i progressi restano nel browser. Cancellando i dati del sito si perdono, salvo backup esportato.
 - Su iOS il salvataggio è legato a Safari e alla schermata Home; se il sito viene rimosso dai dati o l’app viene reinstallata, usa il backup JSON.

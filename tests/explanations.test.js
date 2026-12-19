@@ -15,7 +15,7 @@ const entries = Object.entries(explanations.explanations);
 
 test('lo strato editoriale copre tutte le 7.011 domande ufficiali', () => {
   assert.equal(explanations.version, '2.0.0');
-  assert.equal(explanations.updatedAt, '2026-12-19');
+  assert.equal(explanations.updatedAt, '2026-12-20');
   assert.equal(explanations.source, 'editorial');
   assert.equal(explanations.coverage.official, official.questions.length);
   assert.equal(explanations.coverage.explained, official.questions.length);
