@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.4.0 — 19 dicembre 2026
+
+Branch: `main`.
+
+### Aggiunto
+
+- **342 spiegazioni verificate per L18** su incroci e rotatorie: tutte le domande del modulo hanno ora una spiegazione specifica.
+- La banca passa a **1.018 `verified`** e **5.993 `synthetic`**, con **zero `module-link`**.
+- **Tutti i 25 moduli** hanno almeno una spiegazione verificata.
+- Le 816 aggiunte editoriali complessive restano in `data/quizzes/explanations-verified-additions.json`.
+- Test aggiornati a 1.018 verificate e controllo esplicito che tutti i 25 moduli siano coperti.
+- Documentazione 2.4.0 in `docs/audit-2.4.0.md`.
+
+### Note
+
+- Nessuna spiegazione è ministeriale e nessuna modifica la risposta VERO/FALSO ufficiale.
+- Le 5.993 sintetiche restano confronti automatici e sono etichettate **da verificare**.
+- Versione applicativa **2.4.0**; service worker rigenerato.
+
 ## 2.3.0 — 19 dicembre 2026
 
 Branch: `main`.

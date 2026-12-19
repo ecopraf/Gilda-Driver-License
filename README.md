@@ -8,11 +8,11 @@ La banca dati unisce due fonti, sempre indicate nell’interfaccia:
 
 | Fonte | Domande | Etichetta | Spiegazioni |
 |---|---:|---|---|
-| Listato ufficiale A/B, aggiornato al 30/10/2026 | 7.011 domande uniche | **Ministeriale** | Nessuna spiegazione ministeriale. Tutte le 7.011 domande hanno uno strato editoriale non ministeriale: 676 spiegazioni verificate, 6.335 sintetiche e 0 ripassi guidati |
+| Listato ufficiale A/B, aggiornato al 30/10/2026 | 7.011 domande uniche | **Ministeriale** | Nessuna spiegazione ministeriale. Tutte le 7.011 domande hanno uno strato editoriale non ministeriale: 1.018 spiegazioni verificate, 5.993 sintetiche e 0 ripassi guidati |
 | Domande didattiche originali | 305 (12-13 per argomento) | **Didattica originale** | Spiegazione completa e motivo per cui l’alternativa è errata |
 | Eventuale listato importato dall’utente | variabile | **Ministeriale** o **Importata** | In base ai campi del file |
 
-Le spiegazioni editoriali sono raccolte in `data/quizzes/explanations.json`, sono collegate alle domande per ID e non modificano mai la risposta VERO/FALSO ufficiale. Nell’interfaccia sono sempre etichettate **non ministeriali**; il pulsante **Ripassa il modulo** resta visibile come prima. La copertura è organizzata in due livelli effettivi: **676 spiegazioni verificate** (le 202 storiche di L14/L17 e le 474 ex voci guidate, ora riscritte per tutti i moduli interessati) e **6.335 spiegazioni sintetiche** che confrontano la frase con affermazioni corrette dello stesso listato. Non restano ripassi guidati senza testo specifico; il livello resta nell’interfaccia solo come fallback tecnico. Il livello è sempre visibile nell’interfaccia e nella sezione **Impostazioni → Banca dati**.
+Le spiegazioni editoriali sono raccolte in `data/quizzes/explanations.json`, sono collegate alle domande per ID e non modificano mai la risposta VERO/FALSO ufficiale. Nell’interfaccia sono sempre etichettate **non ministeriali**; il pulsante **Ripassa il modulo** resta visibile come prima. La copertura è organizzata in due livelli effettivi: **1.018 spiegazioni verificate** (le 202 storiche di L14/L17, le 474 ex voci guidate e le 342 di L18) e **5.993 spiegazioni sintetiche** che confrontano la frase con affermazioni corrette dello stesso listato. Tutti i 25 moduli hanno almeno una spiegazione verificata e non restano ripassi guidati senza testo specifico; il livello resta nell’interfaccia solo come fallback tecnico. Il livello è sempre visibile nell’interfaccia e nella sezione **Impostazioni → Banca dati**.
 
 Le domande ufficiali sono estratte dal PDF del listato A/B pubblicato dal Ministero delle Infrastrutture e dei Trasporti sul Portale dell’Automobilista. La pagina dei listati è aggiornata al **30/10/2026**; il PDF italiano attualmente collegato ha metadati del **29/10/2026**. Il testo normalizzato è identico a quello del PDF `210926` (metadati 17/09/2026): l’aggiornamento riguarda la data, non il contenuto. L’audit del manuale esterno dell’Autoscuola Tesan è in [`docs/audit-manuale-tesan.md`](docs/audit-manuale-tesan.md).
 
@@ -32,7 +32,7 @@ Le immagini dei segnali dell’enciclopedia provengono dal listato e dalla racco
 - **Impara**: 25 moduli con introduzione, regole spiegate, concetti chiave, esempi, schemi, errori tipici, trucchi, riepilogo e mini quiz. Ogni modulo di segnaletica mostra una sezione **“Riconosci i segnali sulla strada”** con immagini reali e schede apribili. Ogni modulo dichiara **fonti e data di verifica**, con stato “Verificato” o “Fonti mappate · verifica in corso”. Ripresa dal punto interrotto, preferiti, ricerca e avanzamento.
 - **Scenari**: 34 situazioni reali in 25 argomenti. Ogni scenario propone una scena, tre scelte e una spiegazione immediata del perché la risposta corretta è sicura; il modulo collegato permette di ripassare la regola. Le alternative vengono mescolate a ogni sessione, mantenendo invariata la risposta corretta. Le sessioni da cinque scenari alimentano le metriche degli scenari e gli argomenti; la precisione sulle domande resta separata.
 - **Ripassa**: 271 segnali e spie in 12 categorie, con immagine ufficiale o scaricata da Wikimedia Commons dove disponibile (266 voci illustrate: 249 SVG scaricati e 17 figure del listato), significato, comportamento richiesto, limiti, esempio pratico, errori tipici e ricerca. Include la raccolta **Spie e simboli del cruscotto** e la categoria **Incroci e precedenze**. Le schede sono più grandi e leggibili; ogni segnale mostra i **segnali simili**, permette il **confronto visivo fino a tre segnali** e il collegamento diretto a lezione e quiz sull’argomento.
-- **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste, adattivi e **ripasso programmato**. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione completa per le domande originali e uno strato editoriale non ministeriale per tutte le domande ufficiali: **Spiegazione didattica** per le 676 verificate e **Spiegazione sintetica · da verificare** per i confronti con il listato. Il collegamento al modulo da ripassare resta sempre presente. Dopo una risposta corretta puoi indicare **quanto ti sentivi sicura**: il ripasso si accorcia o si allontana di conseguenza. Sono incluse anche le domande con figura.
+- **Allenati**: quiz da 5, 10, 20 domande, per argomento, misti, sugli errori, sulle domande mai viste, adattivi e **ripasso programmato**. Nessuna ripetizione nella stessa sessione quando le domande bastano. Feedback immediato con spiegazione completa per le domande originali e uno strato editoriale non ministeriale per tutte le domande ufficiali: **Spiegazione didattica** per le 1.018 verificate e **Spiegazione sintetica · da verificare** per i confronti con il listato. Il collegamento al modulo da ripassare resta sempre presente. Dopo una risposta corretta puoi indicare **quanto ti sentivi sicura**: il ripasso si accorcia o si allontana di conseguenza. Sono incluse anche le domande con figura.
 - **Quiz visivo**: dentro **Ripassa**, dieci segnali da riconoscere con quattro opzioni, feedback immediato, significato e comportamento. Il risultato viene registrato tra i quiz completati.
 - **Esame**: 30 domande, 20 minuti, massimo 3 errori. La simulazione usa **solo domande ufficiali**. Navigazione libera, modifica delle risposte, consegna anticipata, consegna automatica allo scadere, nessun feedback durante la prova. Esito con errori, risposte corrette e spiegazione editoriale non ministeriale quando disponibile (**verificata**, **sintetica** o **ripasso guidato**); il modulo da ripassare resta sempre collegato. Ripasso mirato delle domande sbagliate.
 - **Esame personalizzato**: scegli argomento, numero di domande (10, 20 o 30), durata (10, 15, 20 o 30 minuti) ed eventualmente le domande didattiche. La soglia è proporzionale: 1 errore su 10 domande, 2 su 20, 3 su 30. Il timer e il riepilogo sono gli stessi, ma la prova non sostituisce la simulazione ministeriale.
@@ -79,11 +79,13 @@ La 2.0.4 corregge la formulazione di S33: distingue la scelta prudente di indoss
 
 La 2.0.5 corregge le miniature dei segnali nei moduli: le immagini più alte che larghe restano dentro il riquadro e non coprono più il nome. Il controllo E2E visita tutti i 25 moduli e verifica le dimensioni di ogni miniatura.
 
-La 2.1.0 avvia le **spiegazioni didattiche editoriali** per il listato ufficiale, senza modificare le risposte VERO/FALSO. Il pilota copre **202 domande** dei moduli 14 (distanza di sicurezza) e 17 (precedenze), con testo specifico e riferimenti al Codice della Strada. La banca delle spiegazioni è separata (`data/quizzes/explanations.json`), collegata per ID e caricata in modo opzionale: se il file manca, l’app continua a funzionare e mostra il comportamento precedente. Nell’interfaccia compare il badge **non ministeriale** e resta il pulsante **Ripassa il modulo**. Aggiunti test di copertura, schema, integrità delle risposte e un controllo E2E su L14 e L17.
+La 2.4.0 completa la copertura verificata con le **342 domande di L18** su incroci e rotatorie. La banca passa a **1.018 spiegazioni verificate** e **5.993 sintetiche**, con **zero ripassi guidati** e **tutti i 25 moduli** coperti da almeno una spiegazione specifica. Le 816 aggiunte editoriali complessive sono conservate in `data/quizzes/explanations-verified-additions.json`. Dettagli in [`docs/audit-2.4.0.md`](docs/audit-2.4.0.md).
 
 La 2.3.0 trasforma in **spiegazioni verificate** i 474 quesiti che nella 2.2.0 rimandavano ancora al modulo. Le 202 voci storiche di L14/L17 restano invariate; le nuove 474 coprono L01–L13, L15–L16 e L19–L25. La banca passa a **676 spiegazioni verificate** e **6.335 sintetiche**, con **zero ripassi guidati** residui. Le aggiunte sono conservate in `data/quizzes/explanations-verified-additions.json` e rigenerate in modo riproducibile. Dettagli in [`docs/audit-2.3.0.md`](docs/audit-2.3.0.md).
 
 La 2.2.0 completa la **copertura editoriale** delle 7.011 domande ufficiali. Le 202 spiegazioni verificate restano invariate; le altre 6.809 ricevono uno strato sintetico: 6.335 confronti con affermazioni corrette dello stesso listato e 474 ripassi guidati con rimando al modulo. Nessuna spiegazione è ministeriale e nessuna modifica la risposta VERO/FALSO. L’interfaccia distingue **Spiegazione didattica**, **Spiegazione sintetica · da verificare** e **Ripasso guidato**. Aggiunti il generatore `tools/generate_explanations.py`, il controllo `tools/check_explanations.py` e i test su copertura, orfani, metodi e qualità minima. Dettagli in [`docs/audit-2.2.0.md`](docs/audit-2.2.0.md).
+
+La 2.1.0 avvia le **spiegazioni didattiche editoriali** per il listato ufficiale, senza modificare le risposte VERO/FALSO. Il pilota copre **202 domande** dei moduli 14 (distanza di sicurezza) e 17 (precedenze), con testo specifico e riferimenti al Codice della Strada. La banca delle spiegazioni è separata (`data/quizzes/explanations.json`), collegata per ID e caricata in modo opzionale: se il file manca, l’app continua a funzionare e mostra il comportamento precedente. Nell’interfaccia compare il badge **non ministeriale** e resta il pulsante **Ripassa il modulo**. Aggiunti test di copertura, schema, integrità delle risposte e un controllo E2E su L14 e L17.
 
 La 2.0.2 è un aggiornamento di correttezza e affidabilità. Ribilancia le risposte corrette degli scenari tra A, B e C, mescola le alternative a ogni sessione senza mutare la banca né le statistiche e corregge due contenuti normativi: il sorpasso dei ciclisti (art. 148, comma 9-bis, L. 177/2024, su tutte le strade) e la distanza di sicurezza (i 100 m dell’art. 149, comma 2, non sono un minimo generale per tutte le auto). Aggiunge lo scenario sui limiti di potenza dei neopatentati B dal 14/12/2024 (75 kW/t e 105 kW per le M1), aggiorna i moduli 14, 15 e 23 e rende proporzionale la soglia dell’esame personalizzato: 1 errore su 10 domande, 2 su 20, 3 su 30. Il simulatore ministeriale resta 30 domande, 20 minuti e massimo 3 errori.
 
@@ -94,7 +96,7 @@ La 2.0.2 è un aggiornamento di correttezza e affidabilità. Ribilancia le rispo
 | Mini quiz per modulo | 5 domande |
 | Domande totali | 7.316 |
 | Domande del listato ufficiale | 7.011 |
-| Spiegazioni editoriali del listato | 7.011 (676 verificate, 6.335 sintetiche, 0 ripassi guidati) |
+| Spiegazioni editoriali del listato | 7.011 (1.018 verificate, 5.993 sintetiche, 0 ripassi guidati) |
 | Domande didattiche originali | 305 |
 | Figure dei quesiti incluse | 744 file, 3.959 associazioni |
 | Asset catalogati | 1.024 |
@@ -164,7 +166,7 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   │   ├── official.json      # 7.011 domande ufficiali + metadati
 │   │   ├── explanations.json  # 7.011 spiegazioni editoriali collegate per ID
 │   │   ├── explanations-meta.json # conteggi per il caricamento differito
-│   │   └── explanations-verified-additions.json # 474 spiegazioni verificate 2.3.0
+│   │   └── explanations-verified-additions.json # 816 spiegazioni verificate 2.3.0/2.4.0
 │   ├── signs/signs.json       # 271 segnali e spie, 12 categorie
 │   ├── scenarios/scenarios.json # 34 scenari in 25 argomenti
 │   └── assets/                # credits.json, catalog.json, mappe Commons e spie
@@ -226,7 +228,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
 - qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **163 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)); la 2.0.4 è verificata sul branch `hotfix/s33-normative-correction`; la 2.0.5 è verificata dal nuovo test E2E sulle miniature; la 2.1.0 aggiunge 5 test unitari sulle spiegazioni e un controllo E2E su L14 e L17; la 2.2.0 aggiunge la copertura completa, il controllo orfani e i test sui tre livelli editoriali; la 2.3.0 converte i 474 ripassi guidati in spiegazioni verificate e porta la copertura a 676 verificate e 0 guidate.
+Risultato attuale: **163 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)); la 2.0.4 è verificata sul branch `hotfix/s33-normative-correction`; la 2.0.5 è verificata dal nuovo test E2E sulle miniature; la 2.1.0 aggiunge 5 test unitari sulle spiegazioni e un controllo E2E su L14 e L17; la 2.2.0 aggiunge la copertura completa, il controllo orfani e i test sui tre livelli editoriali; la 2.3.0 converte i 474 ripassi guidati in spiegazioni verificate e porta la copertura a 676 verificate e 0 guidate; la 2.4.0 converte le 342 domande di L18 e porta la copertura a 1.018 verificate, con tutti i 25 moduli coperti.
 
 ### Test end-to-end, accessibilità e performance
 
@@ -255,7 +257,7 @@ Se Chromium non è in un percorso standard, impostare `CHROMIUM_PATH`. I risulta
 
 ## Pubblicazione su GitHub Pages
 
-La versione **2.3.0** è online dal 19 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
+La versione **2.4.0** è online dal 19 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
 
 ```text
 https://ecopraf.github.io/Gilda-Driver-License/
@@ -310,7 +312,7 @@ python3 tools/verify_official_pdf.py /percorso/Conseguimento+A-B+italiano.pdf
 
 3. Se il confronto segnala differenze, rigenera il JSON con lo script di importazione, oppure importa un JSON già pronto da **Impostazioni → Banca dati delle domande**.
 4. Mantieni `source: "official"` per le domande ministeriali e `sourceVersion` con la data del listato. Aggiorna anche `sourcePageUpdatedAt`, `sourceDocument`, `sourceDocumentDate`, `sourceDocumentUrl`, `sourceDocumentSha256` e i conteggi in `verification`.
-5. Rigenera lo strato editoriale con `npm run explanations` e controlla che non ci siano domande scoperte o spiegazioni orfane con `npm run check:explanations`. Le 676 voci verificate vengono preservate; le nuove aggiunte editoriali sono in `data/quizzes/explanations-verified-additions.json`; le altre vengono rigenerate dal confronto con il listato.
+5. Rigenera lo strato editoriale con `npm run explanations` e controlla che non ci siano domande scoperte o spiegazioni orfane con `npm run check:explanations`. Le 1.018 voci verificate vengono preservate; le nuove aggiunte editoriali sono in `data/quizzes/explanations-verified-additions.json`; le altre vengono rigenerate dal confronto con il listato.
 6. Esegui `npm test`, `npm run test:e2e` e rigenera il precache con `python3 tools/build_sw.py`.
 
 Formato minimo accettato dall’importazione:
@@ -339,7 +341,7 @@ Sono accettati anche i campi italiani `domanda`, `risposta`, `spiegazione`, `arg
 
 ## Limiti dichiarati
 
-- Il listato ufficiale **non contiene spiegazioni ministeriali**. La 2.3.0 aggiunge uno strato editoriale completo: 676 spiegazioni verificate e 6.335 sintetiche, senza ripassi guidati residui. Le sintetiche sono confronti automatici con affermazioni corrette del listato e richiedono una verifica umana prima di un uso estensivo. Le spiegazioni complete e originali restano le 305 domande didattiche.
+- Il listato ufficiale **non contiene spiegazioni ministeriali**. La 2.4.0 aggiunge uno strato editoriale completo: 1.018 spiegazioni verificate e 5.993 sintetiche, senza ripassi guidati residui e con tutti i 25 moduli coperti da almeno una spiegazione verificata. Le sintetiche sono confronti automatici con affermazioni corrette del listato e richiedono una verifica umana prima di un uso estensivo. Le spiegazioni complete e originali restano le 305 domande didattiche.
 - Le immagini dei segnali sono state ricavate dal listato e dalla raccolta QuizPatenteB. Alcuni segnali molto specifici (per esempio i limiti di velocità 30/50/90 km/h) usano uno schema SVG perché l’immagine ufficiale corrispondente non era univoca.
 - Non ci sono account né sincronizzazione: i progressi restano nel browser. Cancellando i dati del sito si perdono, salvo backup esportato.
 - Su iOS il salvataggio è legato a Safari e alla schermata Home; se il sito viene rimosso dai dati o l’app viene reinstallata, usa il backup JSON.
