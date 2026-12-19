@@ -1,8 +1,10 @@
-# Report qualità — versioni 2.0.3, 2.0.4, 2.0.5 e 2.1.0
+# Report qualità — versioni 2.0.3–2.2.0
 
-Data: **10 dicembre 2026**; aggiornamento 2.0.5 e 2.1.0: **18 dicembre 2026**.
-Branch: `feature/2.0.3-quality-improvements`; correzione S33 sul branch `hotfix/s33-normative-correction`; miniature dei moduli sul branch `hotfix/lesson-sign-thumbnails`; spiegazioni editoriali sul branch `feature/editorial-explanations`.
+Data: **10 dicembre 2026**; aggiornamenti 2.0.5 e 2.1.0: **18 dicembre 2026**; aggiornamento 2.2.0: **19 dicembre 2026**.
+Branch: `main`.
 
+> **2.2.0 — copertura editoriale completa.** La 2.2.0 porta le spiegazioni editoriali da 202 a **7.011** domande ufficiali: 202 `verified`, 6.335 `synthetic` con confronto nel listato e 474 `module-link` con ripasso guidato. Nessuna spiegazione è ministeriale e nessuna modifica la risposta VERO/FALSO. Dettagli in [`docs/audit-2.2.0.md`](audit-2.2.0.md).
+>
 > **2.1.0 — spiegazioni editoriali.** La 2.1.0 aggiunge 202 spiegazioni didattiche non ministeriali per le domande ufficiali di L14 e L17, con riferimenti normativi, senza modificare risposte, punteggi o timer. Dettagli in [`docs/audit-2.1.0.md`](audit-2.1.0.md).
 >
 > **2.0.5 — miniature dei segnali.** La 2.0.5 corregge le immagini alte che uscivano dal riquadro nella “Segnaletica del modulo” e aggiunge un controllo E2E su tutti i 25 moduli. Dettagli in [`docs/audit-2.0.5.md`](audit-2.0.5.md).
@@ -18,7 +20,7 @@ La 2.0.3 è stata unita a `main` e pubblicata su GitHub Pages il 10 dicembre 202
 - **E1**: scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista), per un totale di 34;
 - **F0**: nessun sistema SRS o modifica alla pianificazione del ripasso degli scenari.
 
-La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`. La 2.1.0 usa **2.1.0** e il service worker `2.1.0-ac795d832b`.
+La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`. La 2.1.0 usa **2.1.0** e il service worker `2.1.0-ac795d832b`. La 2.2.0 usa **2.2.0** e il service worker `2.2.0-db6e0c9086`.
 
 ## Comandi
 
@@ -32,7 +34,7 @@ npm run build     # artefatto statico in dist/
 
 `npm test` copre logica dei quiz, estrazione senza duplicati, valutazione dell’esame, timer, storage, import/export, ripasso programmato, fragilità, scenari, errori ricorrenti, esame personalizzato, integrità dei contenuti, manifest, service worker e budget di performance.
 
-Risultato locale: **159 test superati, 0 falliti** (2.1.0).
+Risultato locale: **163 test superati, 0 falliti** (2.2.0).
 
 Aggiunti o aggiornati nella 2.0.3:
 
@@ -58,9 +60,10 @@ Aggiunti o aggiornati nella 2.0.3:
 - progressi: metriche degli scenari separate, quattro punti colorati nel grafico, legenda con le quattro tipologie e `aria-label` verificato;
 - modalità offline dopo il precache del service worker;
 - performance del primo caricamento e assenza di richieste esterne;
-- accessibilità WCAG 2.1 A/AA con axe-core su 13 route, in tema chiaro e scuro.
+- accessibilità WCAG 2.1 A/AA con axe-core su 13 route, in tema chiaro e scuro;
+- spiegazioni editoriali: verificate L14/L17, sintetiche e ripasso guidato, con badge, riferimenti e modulo collegato.
 
-Esito E2E locale del 18 dicembre 2026: **tutti i controlli superati**, con **1.157 risorse** in precache. Performance locale 2.1.0: **119 ms DCL, 81 richieste, 6.152 KB**.
+Esito E2E locale del 19 dicembre 2026: **tutti i controlli superati**, con **1.158 risorse** in precache. Performance locale 2.2.0: **143 ms DCL, 81 richieste, 6.097 KB**.
 
 ### Verifica CI
 
@@ -81,6 +84,7 @@ Run GitHub Actions [48530025747](https://github.com/ecopraf/Gilda-Driver-License
 - Verifica 2.0.4: stessa pipeline, versione `2.0.4`, service worker `2.0.4-61caa65327`, S33 con la nuova formulazione.
 - Verifica 2.0.5: versione `2.0.5`, service worker `2.0.5-c29f31f09d`, miniature dei 25 moduli senza overflow.
 - Verifica 2.1.0: versione `2.1.0`, service worker `2.1.0-ac795d832b`, 202 spiegazioni editoriali su L14/L17, 159 test unitari e nuovo controllo E2E.
+- Verifica 2.2.0: versione `2.2.0`, service worker `2.2.0-db6e0c9086`, 7.011 spiegazioni editoriali (202 verificate, 6.335 sintetiche, 474 ripassi guidati), 163 test unitari e controllo orfani.
 
 ## Provenienza della banca ufficiale
 
@@ -145,9 +149,9 @@ Misura locale su Chromium headless, viewport mobile, server Python senza compres
 
 | Metrica | Valore |
 |---|---:|
-| DOMContentLoaded | 150 ms locale · 120 ms CI |
-| Richieste iniziali | 80 |
-| Payload iniziale | 6.088 KB |
+| DOMContentLoaded | 143 ms locale · 120 ms CI |
+| Richieste iniziali | 81 |
+| Payload iniziale | 6.097 KB |
 | Richieste esterne | 0 |
 | Immagini senza `alt` | 0 |
 

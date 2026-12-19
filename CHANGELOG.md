@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.2.0 — 19 dicembre 2026
+
+Branch: `main`.
+
+### Aggiunto
+
+- **Copertura editoriale completa** delle 7.011 domande ufficiali: 202 spiegazioni `verified` per L14 e L17, 6.335 spiegazioni `synthetic` con confronto nel listato e 474 `module-link` con ripasso guidato.
+- Generatore `tools/generate_explanations.py`: preserva le voci verificate, seleziona affermazioni corrette simili per le sintetiche e produce un fallback trasparente quando non esiste una corrispondenza sufficiente.
+- Controllo `tools/check_explanations.py` e script `npm run check:explanations`: rileva domande scoperte, spiegazioni orfane, conteggi e distribuzione per modulo.
+- Interfaccia a tre livelli: **Spiegazione didattica** (verificata), **Spiegazione sintetica · da verificare**, **Ripasso guidato**. Il badge **non ministeriale** resta sempre visibile.
+- Sezione **Impostazioni → Banca dati** con copertura, conteggi per livello e metodi.
+- Test su copertura completa, orfani, schema, metadati, integrità delle risposte e rendering UI dei tre livelli.
+- Controllo E2E su una spiegazione sintetica e un ripasso guidato.
+
+### Note
+
+- Nessuna spiegazione è ministeriale e nessuna modifica la risposta VERO/FALSO ufficiale.
+- Le 202 voci verificate della 2.1.0 restano invariate.
+- Le sintetiche sono confronti automatici con affermazioni corrette del listato e richiedono una verifica umana prima di un uso estensivo; i ripassi guidati rimandano al modulo.
+- Versione applicativa **2.2.0**; service worker rigenerato.
+
 ## 2.1.0 — 18 dicembre 2026
 
 Branch: `feature/editorial-explanations`.

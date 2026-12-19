@@ -499,6 +499,38 @@ async function testEditorialExplanations(browser) {
   console.log('✓ spiegazioni editoriali, badge non ministeriale e link ai moduli');
 }
 
+async function testSyntheticExplanations(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await page.evaluate(() => sessionStorage.setItem('gdl.retry.ids', JSON.stringify(['OFF-20141', 'OFF-20187'])));
+  await openApp(page, '#/quiz/avvia/ripasso');
+
+  await page.click('[data-choice="false"]');
+  await page.waitForSelector('.answer-note--synthetic');
+  let feedback = await page.locator('.feedback').innerText();
+  assert.match(feedback, /Spiegazione sintetica/i);
+  assert.match(feedback, /da verificare/i);
+  assert.match(feedback, /listato/i);
+  await page.click('[data-next]');
+  await page.waitForSelector('.quiz-q');
+
+  await page.click('[data-choice="true"]');
+  await page.waitForSelector('.answer-note--guided');
+  feedback = await page.locator('.feedback').innerText();
+  assert.match(feedback, /Ripasso guidato/i);
+  assert.match(feedback, /apri il modulo/i);
+  assert.match(feedback, /in preparazione/i);
+  assert.equal(await page.locator('.feedback a[href="#/lezione/L06"]').count(), 1, 'manca il modulo L06');
+  if (await page.locator('[data-next]').count()) await page.click('[data-next]');
+  await page.waitForSelector('#quiz-summary .card');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ spiegazioni sintetiche e ripasso guidato');
+}
+
 const executablePath = findChromium();
 if (!executablePath) {
   console.error('Chromium non trovato. Imposta CHROMIUM_PATH o installa Chromium/Chrome.');
@@ -511,6 +543,7 @@ try {
   await testRoutes(browser);
   await testLessonSignThumbnails(browser);
   await testEditorialExplanations(browser);
+  await testSyntheticExplanations(browser);
   await testDesktop(browser);
   await testQuiz(browser);
   await testExam(browser);

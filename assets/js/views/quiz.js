@@ -1,4 +1,4 @@
-import { data, topicLabel } from '../data.js';
+import { data, topicLabel, loadExplanations } from '../data.js';
 import { store, answerQuestion, rateQuestion, saveQuizSession, toggleFlag } from '../store.js';
 import { buildQuiz, summarizeQuiz, QUIZ_MODES } from '../core/quiz.js';
 import { icon } from '../icons.js';
@@ -39,6 +39,7 @@ function emptyView(mode, topic) {
 }
 
 export async function render({ params, query }) {
+  await loadExplanations();
   const mode = params.mode || 'rapido';
   const topic = query.topic || null;
   const ids = mode === 'ripasso' ? retryIds() : null;

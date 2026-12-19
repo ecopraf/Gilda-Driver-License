@@ -217,11 +217,21 @@ export function answerExplanation(question) {
     const refs = (Array.isArray(question?.normRefs) ? question.normRefs : [])
       .map((ref) => String(ref || '').trim())
       .filter(Boolean);
-    return `<div class="answer-note answer-note--editorial">
-      <div class="answer-note__title">${icon('book-open', 14)} Spiegazione didattica <span class="badge badge--soft">non ministeriale</span></div>
+    const verified = question?.explanationStatus === 'verified';
+    const guided = question?.explanationMethod === 'module-link';
+    const tone = guided ? 'guided' : verified ? 'editorial' : 'synthetic';
+    const title = guided ? 'Ripasso guidato' : verified ? 'Spiegazione didattica' : 'Spiegazione sintetica';
+    const badge = guided ? 'non ministeriale · apri il modulo' : verified ? 'non ministeriale' : 'non ministeriale · da verificare';
+    const meta = guided
+      ? 'La risposta VERO/FALSO è quella ufficiale del listato. La spiegazione specifica di questo quesito è in preparazione.'
+      : verified
+        ? 'La risposta VERO/FALSO è quella ufficiale del listato ministeriale.'
+        : 'Confronto automatico con affermazioni corrette dello stesso listato. La risposta VERO/FALSO è quella ufficiale.';
+    return `<div class="answer-note answer-note--${tone}">
+      <div class="answer-note__title">${icon('book-open', 14)} ${title} <span class="badge badge--soft">${badge}</span></div>
       <p>${escapeHtml(editorial)}</p>
       ${refs.length ? `<p class="answer-note__refs"><strong>Riferimenti:</strong> ${refs.map(escapeHtml).join(' · ')}</p>` : ''}
-      <p class="answer-note__meta">La risposta VERO/FALSO è quella ufficiale del listato ministeriale.</p>
+      <p class="answer-note__meta">${meta}</p>
     </div>`;
   }
   if (source === 'official' || source === 'ministeriale' || source === 'ufficiale') {

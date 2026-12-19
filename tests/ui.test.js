@@ -12,11 +12,12 @@ test('le domande ministeriali mostrano la risposta ufficiale, non una finta spie
   assert.doesNotMatch(html, /Domanda del listato ministeriale/);
 });
 
-test('le domande ufficiali con spiegazione editoriale mostrano il badge e i riferimenti', () => {
+test('le domande ufficiali con spiegazione verificata mostrano il badge e i riferimenti', () => {
   const html = answerExplanation({
     source: 'official',
     explanation: 'Testo generico del listato.',
     editorialExplanation: 'La distanza deve permettere l’arresto tempestivo.',
+    explanationStatus: 'verified',
     normRefs: ['art. 149, comma 1 CdS']
   });
   assert.match(html, /Spiegazione didattica/);
@@ -25,6 +26,32 @@ test('le domande ufficiali con spiegazione editoriale mostrano il badge e i rife
   assert.match(html, /art\. 149/);
   assert.match(html, /risposta VERO\/FALSO è quella ufficiale/);
   assert.doesNotMatch(html, /Testo generico del listato/);
+});
+
+test('le spiegazioni sintetiche sono etichettate come da verificare', () => {
+  const html = answerExplanation({
+    source: 'official',
+    editorialExplanation: 'La frase è corretta. In una domanda collegata del listato, si legge questa affermazione corretta.',
+    explanationStatus: 'synthetic',
+    explanationMethod: 'retrieval',
+    normRefs: ['Codice della Strada, artt. 39-49']
+  });
+  assert.match(html, /Spiegazione sintetica/);
+  assert.match(html, /da verificare/);
+  assert.match(html, /Confronto automatico/);
+});
+
+test('i quesiti senza spiegazione specifica mostrano il ripasso guidato', () => {
+  const html = answerExplanation({
+    source: 'official',
+    editorialExplanation: 'La frase è errata. La risposta ufficiale è FALSO. Apri il modulo e confronta la frase con la regola.',
+    explanationStatus: 'synthetic',
+    explanationMethod: 'module-link',
+    normRefs: ['Codice della Strada, artt. 39-49']
+  });
+  assert.match(html, /Ripasso guidato/);
+  assert.match(html, /apri il modulo/);
+  assert.match(html, /in preparazione/);
 });
 
 test('le domande originali mostrano la spiegazione didattica', () => {

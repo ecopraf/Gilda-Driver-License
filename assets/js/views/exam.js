@@ -1,4 +1,4 @@
-import { data, topicLabel } from '../data.js';
+import { data, topicLabel, loadExplanations } from '../data.js';
 import { store } from '../store.js';
 import { evaluateExam, Countdown } from '../core/exam.js';
 import { icon } from '../icons.js';
@@ -236,6 +236,8 @@ function resultView(id) {
 }
 
 export async function render({ path, params }) {
+  if (path === '/esame') loadExplanations().catch(() => {});
+  else await loadExplanations();
   if (path.startsWith('/esame/esito/')) return resultView(params.id);
   if (path.startsWith('/esame/run')) return renderRunner();
   return introView();

@@ -1,4 +1,4 @@
-import { data, getQuestion, topicLabel } from '../data.js';
+import { data, getQuestion, topicLabel, loadExplanations } from '../data.js';
 import { store, startLesson, saveLessonScroll, completeLesson, toggleFavorite, isFavorite, answerQuestion, rateQuestion } from '../store.js';
 import { icon } from '../icons.js';
 import { el, escapeHtml, toast, progressBar, sourceBadge, difficultyLabel, reviewLessonLink, answerExplanation, confidencePicker } from '../ui.js';
@@ -198,6 +198,7 @@ function mountMiniQuiz(container, questions, lesson) {
 }
 
 export async function render({ params }) {
+  loadExplanations().catch(() => {});
   const lesson = data.lessonById.get(params.id);
   if (!lesson) {
     return {

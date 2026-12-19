@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "updatedAt": "2026-12-19",
+  "scope": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L18",
+    "L19",
+    "L20",
+    "L21",
+    "L22",
+    "L23",
+    "L24",
+    "L25"
+  ],
+  "source": "editorial",
+  "notice": "Spiegazioni didattiche editoriali, non ministeriali. Le voci verified sono state riviste manualmente; le voci synthetic confrontano la frase con affermazioni corrette del listato oppure rimandano al modulo. La risposta VERO/FALSO resta quella ufficiale.",
+  "coverage": {
+    "official": 7011,
+    "explained": 7011,
+    "verified": 202,
+    "synthetic": 6809,
+    "retrieved": 6335,
+    "moduleLink": 474
+  }
+}

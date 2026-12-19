@@ -18,6 +18,9 @@ export const data = {
   examQuestions: [],
   officialMeta: null,
   explanationMeta: null,
+  explanations: {},
+  explanationsLoaded: false,
+  explanationsPromise: null,
   scenarios: [],
   scenarioById: new Map(),
   scenarioMeta: null,
@@ -79,12 +82,12 @@ function countSources(questions) {
 }
 
 export async function loadData() {
-  const [config, index, bank, officialBank, explanationBank, signData, assetCatalog, scenarioData] = await Promise.all([
+  const [config, index, bank, officialBank, explanationMetaBank, signData, assetCatalog, scenarioData] = await Promise.all([
     fetchJSON('./data/config/app.json'),
     fetchJSON('./data/lessons/index.json'),
     fetchJSON('./data/quizzes/bank.json'),
     fetchJSON('./data/quizzes/official.json'),
-    fetchOptionalJSON('./data/quizzes/explanations.json', { explanations: {} }),
+    fetchOptionalJSON('./data/quizzes/explanations-meta.json', { coverage: {} }),
     fetchJSON('./data/signs/signs.json'),
     fetchJSON('./data/assets/catalog.json'),
     fetchJSON('./data/scenarios/scenarios.json')
@@ -97,20 +100,7 @@ export async function loadData() {
   data.parts = config.parts || [];
   data.lessons = lessons;
   data.lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
-  const explanations = explanationBank.explanations || {};
-  const withEditorialExplanation = (question) => {
-    const entry = explanations[question.id];
-    if (!entry?.text) return question;
-    return {
-      ...question,
-      editorialExplanation: entry.text,
-      explanationSource: entry.source || 'editorial',
-      explanationStatus: entry.status || 'draft',
-      normRefs: Array.isArray(entry.normRefs) ? entry.normRefs : [],
-      explanationReviewedAt: entry.reviewedAt || null
-    };
-  };
-  const officialQuestions = (officialBank.questions || []).map(withEditorialExplanation);
+  const officialQuestions = (officialBank.questions || []).map((question) => ({ ...question }));
   const originalQuestions = bank.questions || [];
   const questionImagesEnabled = config.questionImagesEnabled !== false;
   const publicQuestions = (questions) => questionImagesEnabled
@@ -131,16 +121,20 @@ export async function loadData() {
     title: officialBank.title || 'Listato ufficiale patente A/B',
     notice: officialBank.notice || ''
   };
-  const editorialCount = activeOfficial.filter((question) => question.editorialExplanation).length;
+  const explanationCoverage = explanationMetaBank.coverage || {};
   data.explanationMeta = {
-    version: explanationBank.version || null,
-    updatedAt: explanationBank.updatedAt || null,
-    scope: explanationBank.scope || [],
-    source: explanationBank.source || 'editorial',
-    notice: explanationBank.notice || '',
-    count: Object.keys(explanations).length,
-    activeCount: editorialCount,
-    coverage: activeOfficial.length ? editorialCount / activeOfficial.length : 0
+    version: explanationMetaBank.version || null,
+    updatedAt: explanationMetaBank.updatedAt || null,
+    scope: explanationMetaBank.scope || [],
+    source: explanationMetaBank.source || 'editorial',
+    notice: explanationMetaBank.notice || '',
+    count: explanationCoverage.explained || 0,
+    activeCount: explanationCoverage.explained || 0,
+    verified: explanationCoverage.verified || 0,
+    synthetic: explanationCoverage.synthetic || 0,
+    retrieval: explanationCoverage.retrieved || 0,
+    moduleLink: explanationCoverage.moduleLink || 0,
+    coverage: activeOfficial.length ? (explanationCoverage.explained || 0) / activeOfficial.length : 0
   };
   data.builtinQuestions = [...activeOfficial, ...activeOriginal];
   data.bankMeta = {
@@ -180,6 +174,60 @@ export async function loadData() {
   return data;
 }
 
+function applyExplanations(questions = []) {
+  for (const question of questions) {
+    const entry = data.explanations[question.id];
+    if (!entry?.text) continue;
+    Object.assign(question, {
+      editorialExplanation: entry.text,
+      explanationSource: entry.source || 'editorial',
+      explanationStatus: entry.status || 'draft',
+      explanationMethod: entry.method || null,
+      explanationMatchScore: entry.matchScore ?? null,
+      explanationMatchScope: entry.matchScope || null,
+      normRefs: Array.isArray(entry.normRefs) ? entry.normRefs : [],
+      explanationReviewedAt: entry.reviewedAt || null
+    });
+  }
+}
+
+export async function loadExplanations() {
+  if (data.explanationsLoaded) return data.explanations;
+  if (data.explanationsPromise) return data.explanationsPromise;
+  data.explanationsPromise = fetchJSON('./data/quizzes/explanations.json')
+    .then((bank) => {
+      data.explanations = bank.explanations || {};
+      applyExplanations(data.officialQuestions);
+      applyExplanations(data.questions);
+      applyExplanations(data.examQuestions);
+      data.explanationsLoaded = true;
+      const entries = Object.values(data.explanations);
+      const activeCount = data.officialQuestions.filter((question) => question.editorialExplanation).length;
+      data.explanationMeta = {
+        ...data.explanationMeta,
+        version: bank.version || data.explanationMeta?.version,
+        updatedAt: bank.updatedAt || data.explanationMeta?.updatedAt,
+        scope: bank.scope || data.explanationMeta?.scope,
+        source: bank.source || 'editorial',
+        notice: bank.notice || '',
+        count: entries.length,
+        activeCount,
+        verified: entries.filter((entry) => entry.status === 'verified').length,
+        synthetic: entries.filter((entry) => entry.status === 'synthetic').length,
+        retrieval: entries.filter((entry) => entry.method === 'retrieval').length,
+        moduleLink: entries.filter((entry) => entry.method === 'module-link').length,
+        coverage: data.officialQuestions.length ? activeCount / data.officialQuestions.length : 0
+      };
+      return data.explanations;
+    })
+    .catch((error) => {
+      data.explanationsPromise = null;
+      console.warn('Spiegazioni non caricate', error);
+      return {};
+    });
+  return data.explanationsPromise;
+}
+
 export async function refreshImported() {
   const record = await getImportedBank();
   data.importedRecord = record || null;
@@ -196,6 +244,7 @@ export async function refreshImported() {
   };
   merged.questions = merged.questions.map(withLessonLink);
   data.questions = merged.questions;
+  if (data.explanationsLoaded) applyExplanations(data.questions);
   data.questionsById = new Map(data.questions.map((question) => [question.id, question]));
   data.sourceCounts = countSources(data.questions);
   data.examQuestions = data.questions.filter((question) => ['official', 'ministeriale', 'ufficiale'].includes(String(question.source || '')));

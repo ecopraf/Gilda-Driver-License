@@ -49,7 +49,7 @@ export function bankSection() {
         </div>
         <div class="provenance__row">
           <div class="stat__icon">${icon('book-open', 18)}</div>
-          <div style="flex:1"><b>Spiegazioni didattiche · ${info.explanations?.count || 0}</b><span>Spiegazioni editoriali, non ministeriali, con riferimenti al Codice della Strada.${info.explanations?.scope?.length ? ` Moduli coperti: ${escapeHtml(info.explanations.scope.join(', '))}.` : ''}</span></div>
+          <div style="flex:1"><b>Spiegazioni didattiche · ${info.explanations?.count || 0} (${Math.round((info.explanations?.coverage || 0) * 100)}%)</b><span>${info.explanations?.verified || 0} verificate manualmente, ${info.explanations?.synthetic || 0} sintetiche (${info.explanations?.retrieval || 0} con confronto nel listato, ${info.explanations?.moduleLink || 0} con ripasso guidato). Sono editoriali, non ministeriali, con riferimenti al Codice della Strada.</span></div>
         </div>
         <div class="provenance__row">
           <div class="stat__icon stat__icon--warn">${icon('upload', 18)}</div>
@@ -78,7 +78,7 @@ export function bankSection() {
   "sourceVersion": "2026.3"
 }</pre>
           <p>Sono accettati anche i campi italiani <code>domanda</code>, <code>risposta</code>, <code>spiegazione</code>, <code>argomento</code>, <code>fonte</code>. Le domande senza testo o senza risposta Vero/Falso vengono scartate.</p>
-          <p><strong>Nota importante:</strong> il listato ufficiale A/B aggiornato al 30/10/2026 è incluso nell’app. Le domande ufficiali non hanno una spiegazione ministeriale. Per ${info.explanations?.count || 0} domande dei moduli ${escapeHtml(info.explanations?.scope?.join(' e ') || 'del pilota')} è disponibile una <strong>spiegazione didattica editoriale</strong>, non ministeriale, con riferimenti normativi; le altre mostrano l’etichetta <strong>Risposta ufficiale</strong> e il modulo da ripassare. Le ${info.counts.original} domande originali hanno spiegazioni complete. Verifica sempre fonti e diritti d’uso prima di una pubblicazione commerciale.</p>
+          <p><strong>Nota importante:</strong> il listato ufficiale A/B aggiornato al 30/10/2026 è incluso nell’app. Le domande ufficiali non hanno una spiegazione ministeriale. Tutte le ${info.explanations?.count || 0} domande ufficiali hanno ora uno strato editoriale: ${info.explanations?.verified || 0} spiegazioni verificate manualmente, ${info.explanations?.synthetic || 0} spiegazioni sintetiche e ${info.explanations?.moduleLink || 0} ripassi guidati. Le spiegazioni sintetiche confrontano la frase con affermazioni corrette dello stesso listato; i ripassi guidati rimandano al modulo quando non c’è ancora una spiegazione specifica. Nessuna spiegazione è ministeriale. Le ${info.counts.original} domande originali hanno spiegazioni complete. Verifica sempre fonti e diritti d’uso prima di una pubblicazione commerciale.</p>
         </div>
       </details>
     </div>`);

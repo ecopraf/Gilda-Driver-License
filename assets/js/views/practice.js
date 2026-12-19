@@ -1,4 +1,4 @@
-import { data, topicLabel } from '../data.js';
+import { data, loadExplanations, topicLabel } from '../data.js';
 import { store } from '../store.js';
 import { icon } from '../icons.js';
 import { el, escapeHtml, ring, progressBar, emptyState, masteryBadge } from '../ui.js';
@@ -21,6 +21,7 @@ const MODE_CARDS = [
 ];
 
 export async function render() {
+  loadExplanations().catch(() => {});
   const state = store.state;
   const accuracy = overallAccuracy(state);
   const level = levelInfo(state, data.lessons);
