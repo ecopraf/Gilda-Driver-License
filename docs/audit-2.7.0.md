@@ -56,6 +56,13 @@ I moduli L03, L07, L08, L10, L11, L16 e L20 (1.492 domande) sono convertiti con 
 - Le spiegazioni sono editoriali, non ministeriali. Non sostituiscono il manuale di scuola guida e non modificano la risposta ufficiale.
 - La verifica è automatica e per famiglie di regole; non sostituisce una revisione umana domanda per domanda. I casi più delicati sono elencati qui e possono essere corretti con una nuova versione.
 
+## Deploy
+
+- Commit `c930201` su `main`.
+- Deploy GitHub Pages [50541946514](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/50541946514): job `test` e job `deploy` completati con successo.
+- Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
+- Verifica post-deploy: `data/config/app.json` risponde `2.7.0`; `explanations-meta.json` riporta `{official: 7011, verified: 7011, synthetic: 0}`; service worker `2.7.0-5ca51733ab`; home HTTP 200.
+
 ## Test e build
 
 - `npm test`: **163 test superati, 0 falliti**.
