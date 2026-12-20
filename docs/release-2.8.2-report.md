@@ -115,3 +115,16 @@ La baseline dichiarata dalla 2.8.1 era **186 test**. La suite 2.8.2 contiene **1
 - Deploy: esclusivamente tramite il workflow GitHub Pages esistente, dopo il push su `main`.
 
 La verifica di produzione viene aggiunta dopo il push.
+
+## 9. Verifica di produzione
+
+- Commit applicativo: `e09574f` (`Release 2.8.2: pause lesson timing in background`).
+- Workflow **Deploy GitHub Pages** `50614686028`: **success** (job `test` 2m30s, job `deploy` 16s).
+- Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
+- Verifica HTTP: **200**.
+- `data/config/app.json` in produzione: versione **2.8.2**, `contentUpdated` **2026-12-20**.
+- `service-worker.js` in produzione: versione **`2.8.2-ebea8064f2`**, **1.165 risorse** in precache.
+- Il workflow ha eseguito test unitari/statici, E2E, accessibilità e PWA/offline prima del deploy.
+- Annotazione non bloccante: GitHub segnala la deprecazione di Node.js 20 per `actions/checkout@v4` e `actions/setup-node@v4`; il job è comunque completato con successo.
+
+Il report è stato aggiornato dopo la verifica di produzione con un commit documentale; il codice applicativo verificato è quello di `e09574f`.
