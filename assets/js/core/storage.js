@@ -43,6 +43,7 @@ function sanitizeLesson(value) {
     status,
     scroll: clamp(Number(entry.scroll) || 0, 0, 1),
     completedAt: asString(entry.completedAt) || null,
+    startedAt: asString(entry.startedAt) || null,
     updatedAt: asString(entry.updatedAt) || null
   };
 }
@@ -223,6 +224,7 @@ export function normalizeState(raw, now = Date.now()) {
 
 export function createStore({ storage, key = DEFAULT_KEY, now = () => Date.now() } = {}) {
   let available = true;
+  let lastPersistError = null;
   try {
     const probe = '__gdl_probe__';
     storage.setItem(probe, '1');
@@ -251,12 +253,16 @@ export function createStore({ storage, key = DEFAULT_KEY, now = () => Date.now()
   };
 
   const persist = () => {
-    if (!available) return;
+    if (!available) return false;
     try {
       state.updatedAt = new Date(now()).toISOString();
       storage.setItem(key, JSON.stringify(state));
+      lastPersistError = null;
+      return true;
     } catch (error) {
+      lastPersistError = error;
       console.warn('Impossibile salvare i progressi (spazio esaurito?).', error);
+      return false;
     }
   };
 
@@ -265,6 +271,9 @@ export function createStore({ storage, key = DEFAULT_KEY, now = () => Date.now()
     available,
     get state() {
       return state;
+    },
+    get lastPersistError() {
+      return lastPersistError;
     },
     update(mutator, { silent = false } = {}) {
       const draft = clone(state);
@@ -283,6 +292,23 @@ export function createStore({ storage, key = DEFAULT_KEY, now = () => Date.now()
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
+    },
+    resetLearningData() {
+      const current = state;
+      state = normalizeState({
+        ...current,
+        lessons: {},
+        questionStats: {},
+        scenarioStats: {},
+        topicStats: {},
+        sessions: [],
+        activity: {},
+        streak: { current: 0, best: 0, lastDay: null },
+        favorites: { lessons: [], signs: [] }
+      }, now());
+      persist();
+      notify();
+      return state;
     },
     reset() {
       state = defaultState(now());

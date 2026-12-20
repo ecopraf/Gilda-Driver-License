@@ -48,6 +48,8 @@ function runner(active) {
   const clock = new Countdown({ durationMs: durationLimit, startedAt: active.startedAt });
   let submitted = false;
   let tickTimer = null;
+  const responseTimes = {};
+  let questionStartedAt = Date.now();
 
   const node = el(`
     <div class="stack">
@@ -134,11 +136,16 @@ function runner(active) {
       </div>`;
     drawGrid();
     drawTimer();
+    questionStartedAt = Date.now();
   }
 
   function choose(value) {
     if (submitted) return;
-    answers[questions[index].id] = value;
+    const question = questions[index];
+    if (responseTimes[question.id] == null) {
+      responseTimes[question.id] = Math.max(0, Date.now() - questionStartedAt);
+    }
+    answers[question.id] = value;
     save();
     drawQuestion();
   }
@@ -173,6 +180,7 @@ function runner(active) {
     const evaluation = evaluateExam(questions, answers, { maxErrors });
     const at = new Date().toISOString();
     const sessionId = addSession({
+      id: active.id,
       type: custom ? 'custom-exam' : 'exam',
       mode: custom ? 'personalizzata' : 'esame',
       custom,
@@ -188,7 +196,11 @@ function runner(active) {
     });
     for (const question of questions) {
       const given = answers[question.id];
-      answerQuestion(question, given === question.answer);
+      answerQuestion(question, given === question.answer, {
+        responseMs: responseTimes[question.id] ?? null,
+        mode: custom ? 'custom-exam' : 'exam',
+        sessionId: active.id
+      });
     }
     saveResult({
       id: sessionId,

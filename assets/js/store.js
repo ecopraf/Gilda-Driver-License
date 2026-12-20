@@ -1,31 +1,44 @@
 import { createStore } from './core/storage.js';
-import { recordAnswer, recordConfidence, recordLessonActivity, recordSession, touchDay } from './core/stats.js';
-import { recordScenarioAnswer } from './core/scenarios.js';
-import { makeId } from './core/format.js';
+import { createLearningService } from './core/learning-service.js';
+import { createEventStore } from './events/event-store.js';
+import { createLearningRepository } from './storage/repository-factory.js';
+import { INDIVIDUAL_IDENTITY } from './storage/identity.js';
+import { APP_VERSION, CONTENT_VERSION_FALLBACK } from './core/app-meta.js';
+import { data } from './data.js';
+import { touchDay } from './core/stats.js';
 
 export const store = createStore({ storage: window.localStorage });
+export const eventStore = createEventStore();
+export const repository = createLearningRepository({
+  identity: INDIVIDUAL_IDENTITY,
+  store,
+  eventStore
+});
+export const learningService = createLearningService({
+  repository,
+  appVersion: APP_VERSION,
+  getContentVersion: () => data.config?.contentUpdated || CONTENT_VERSION_FALLBACK
+});
 
 export function markOpen() {
   store.update((state) => touchDay(state), { silent: true });
 }
 
-export function answerQuestion(question, isCorrect, { responseMs = null } = {}) {
-  store.update((state) => recordAnswer(state, question, isCorrect, Date.now(), { responseMs }));
+export function answerQuestion(question, isCorrect, options = {}) {
+  return learningService.answerQuestion(question, isCorrect, options);
 }
 
-export function rateQuestion(question, confidence) {
-  store.update((state) => recordConfidence(state, question, confidence));
+export function rateQuestion(question, confidence, options = {}) {
+  return learningService.rateQuestion(question, confidence, options);
 }
 
 export function addSession(session) {
-  const prefix = session.type === 'exam' ? 'exam' : session.type === 'custom-exam' ? 'custom' : session.type === 'scenario' ? 'scenario' : 'quiz';
-  const id = session.id || makeId(prefix);
-  store.update((state) => recordSession(state, { ...session, id }));
-  return id;
+  return learningService.addSession(session);
 }
 
-export function saveQuizSession({ mode, questions, summary, durationMs, at = new Date().toISOString() }) {
+export function saveQuizSession({ id = null, mode, questions, summary, durationMs, at = new Date().toISOString() }) {
   return addSession({
+    id,
     type: 'quiz',
     mode,
     at,
@@ -42,12 +55,13 @@ export function saveQuizSession({ mode, questions, summary, durationMs, at = new
   });
 }
 
-export function answerScenario(scenario, choiceId, isCorrect) {
-  store.update((state) => recordScenarioAnswer(state, scenario, choiceId, isCorrect, Date.now()));
+export function answerScenario(scenario, choiceId, isCorrect, options = {}) {
+  return learningService.answerScenario(scenario, choiceId, isCorrect, options);
 }
 
-export function saveScenarioSession({ scenarios, summary, durationMs, at = new Date().toISOString() }) {
+export function saveScenarioSession({ id = null, scenarios, summary, durationMs, at = new Date().toISOString() }) {
   return addSession({
+    id,
     type: 'scenario',
     mode: 'scenario',
     at,
@@ -65,45 +79,19 @@ export function saveScenarioSession({ scenarios, summary, durationMs, at = new D
 }
 
 export function startLesson(lessonId) {
-  const current = store.state.lessons[lessonId];
-  if (current) return;
-  store.update((state) => {
-    state.lessons[lessonId] = { status: 'started', scroll: 0, completedAt: null, updatedAt: new Date().toISOString() };
-  }, { silent: true });
+  return learningService.startLesson(lessonId);
 }
 
 export function saveLessonScroll(lessonId, scroll) {
-  store.update((state) => {
-    const entry = state.lessons[lessonId] || { status: 'started', completedAt: null };
-    state.lessons[lessonId] = {
-      ...entry,
-      status: entry.status === 'done' ? 'done' : 'started',
-      scroll: Math.min(1, Math.max(0, scroll)),
-      updatedAt: new Date().toISOString()
-    };
-  }, { silent: true });
+  return learningService.saveLessonScroll(lessonId, scroll);
 }
 
 export function completeLesson(lessonId) {
-  const alreadyDone = store.state.lessons[lessonId]?.status === 'done';
-  store.update((state) => {
-    const entry = state.lessons[lessonId] || { scroll: 1 };
-    state.lessons[lessonId] = {
-      ...entry,
-      status: 'done',
-      scroll: 1,
-      completedAt: entry.completedAt || new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    };
-    if (!alreadyDone) recordLessonActivity(state, lessonId);
-  });
-  return !alreadyDone;
+  return learningService.completeLesson(lessonId);
 }
 
 export function reopenLesson(lessonId) {
-  store.update((state) => {
-    if (state.lessons[lessonId]) state.lessons[lessonId].status = 'started';
-  });
+  return learningService.reopenLesson(lessonId);
 }
 
 export function toggleFavorite(kind, id) {
@@ -144,7 +132,7 @@ export function updateProfile(patch) {
 }
 
 export function resetProgress() {
-  store.reset();
+  return repository.reset();
 }
 
 export function setFlag(name, value) {

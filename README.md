@@ -79,6 +79,8 @@ La 2.0.4 corregge la formulazione di S33: distingue la scelta prudente di indoss
 
 La 2.0.5 corregge le miniature dei segnali nei moduli: le immagini più alte che larghe restano dentro il riquadro e non coprono più il nome. Il controllo E2E visita tutti i 25 moduli e verifica le dimensioni di ogni miniatura.
 
+La 2.8.0 separa il motore didattico dalla persistenza. `LearningService` orchestra quiz, esami, scenari e lezioni tramite `LearningRepository`; `LocalRepository` mantiene la chiave `gdl.state.v1` e i backup esistenti. Vengono introdotti gli eventi `QuestionAttempt`, `LearningSession`, `ScenarioAttempt` e `LessonProgressEvent`, salvati in IndexedDB con fallback in memoria, senza sostituire gli aggregati. Il reset dei progressi ora preserva profilo e impostazioni. Non vengono introdotti Supabase, login, tenant o ruoli: la 2.8.0 prepara soltanto l’architettura per la 2.9.0. Dettagli in [`docs/architecture-2.8.0.md`](docs/architecture-2.8.0.md) e [`docs/release-2.8.0-report.md`](docs/release-2.8.0-report.md).
+
 La 2.7.1 rifinisce la qualità delle spiegazioni: converte le **390 voci che usavano ancora la sintesi del modulo** e le **123 voci di segnaletica con descrizione generica** in regole specifiche. Restano **7.011 spiegazioni verificate**, **0 sintetiche**, **0 ripassi guidati**, ma senza più formule generiche. Le regole sono in `tools/fallback_rules.py` e lo script riproducibile è `tools/improve_fallbacks.py`. Dettagli in [`docs/audit-2.7.1.md`](docs/audit-2.7.1.md).
 
 La 2.7.0 completa la conversione di **tutti i moduli**: le 2.805 domande normative di L01, L05, L12, L13, L15, L19, L21, L22, L23, L24 e L25 ricevono spiegazioni verificate; le 1.492 domande dei moduli di segnaletica erano già state convertite nella stessa release. La banca passa a **7.011 spiegazioni verificate**, **0 sintetiche** e **0 ripassi guidati**. Dettagli e limiti del metodo in [`docs/audit-2.7.0.md`](docs/audit-2.7.0.md).
@@ -142,7 +144,9 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │   └── js/
 │       ├── core/              # logica pura e testabile
 │       │   ├── date.js, format.js, rng.js
-│       │   ├── storage.js     # stato versionato + localStorage
+│       │   ├── storage.js     # stato locale normalizzato + localStorage
+│       │   ├── app-meta.js    # versione app e schema eventi
+│       │   ├── learning-service.js # orchestrazione didattica su repository
 │       │   ├── stats.js       # statistiche, padronanza, prontezza
 │       │   ├── quiz.js        # estrazione domande e modalità
 │       │   ├── srs.js         # ripasso programmato e sicurezza percepita
@@ -151,9 +155,16 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 │       │   ├── scenarios.js   # risposte e statistiche degli scenari
 │       │   ├── mistakes.js    # errori ricorrenti per argomento
 │       │   └── import.js      # validazione e merge dei listati
+│       ├── events/
+│       │   ├── model.js       # QuestionAttempt, LearningSession, ...
+│       │   └── event-store.js # ledger IndexedDB con fallback memoria
+│       ├── storage/
+│       │   ├── identity.js    # identità individuale / futura scuola
+│       │   ├── local-repository.js # adapter locale
+│       │   └── repository-factory.js # selezione adapter
 │       ├── data.js            # caricamento contenuti e indice di ricerca
 │       ├── db.js              # IndexedDB per la banca importata
-│       ├── store.js           # stato applicativo e azioni
+│       ├── store.js           # composition root e azioni dell’app
 │       ├── router.js          # routing hash
 │       ├── chrome.js          # sidebar, topbar, tabbar, onboarding
 │       ├── ui.js              # DOM helper, modali, toast, grafici
@@ -188,6 +199,8 @@ Applicazione statica in HTML, CSS e JavaScript ES6+, senza dipendenze runtime e 
 
 - **Nessun framework**: moduli ES nativi, caricati direttamente dal browser.
 - **Stato versionato**: `localStorage` con chiave `gdl.state.v1`; normalizzazione dei dati corrotti e migrazione tollerante.
+- **Persistenza tramite adapter**: `LocalRepository` mantiene lo stato e il backup esistenti; il motore didattico usa un contratto sostituibile in vista della 2.9.0.
+- **Event ledger**: `QuestionAttempt`, `LearningSession`, `ScenarioAttempt` e `LessonProgressEvent` sono salvati in IndexedDB `gdl-events`, con fallback in memoria; gli aggregati restano la fonte dell’interfaccia.
 - **Banca importata**: `IndexedDB` separato, così un listato esterno non viene mai confuso con le domande incluse.
 - **Routing hash**: funziona su qualsiasi hosting statico e offline, senza regole di rewrite.
 - **Timer**: basato su timestamp di inizio, non su un contatore incrementale; sopravvive a reload e schede in background.
@@ -236,7 +249,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
 - qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **163 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)); la 2.0.4 è verificata sul branch `hotfix/s33-normative-correction`; la 2.0.5 è verificata dal nuovo test E2E sulle miniature; la 2.1.0 aggiunge 5 test unitari sulle spiegazioni e un controllo E2E su L14 e L17; la 2.2.0 aggiunge la copertura completa, il controllo orfani e i test sui tre livelli editoriali; la 2.3.0 converte i 474 ripassi guidati in spiegazioni verificate e porta la copertura a 676 verificate e 0 guidate; la 2.4.0 converte le 342 domande di L18 e porta la copertura a 1.018 verificate, con tutti i 25 moduli coperti; la 2.5.0 converte integralmente L02 e L09 e porta la copertura a 2.240 verificate; la 2.6.0 converte integralmente L04 e L06 e porta la copertura a 3.116 verificate; la 2.7.0 completa tutti i moduli e porta la copertura a 7.011 verificate, con zero sintetiche; la 2.7.1 elimina le 390 sintesi di modulo e le 123 descrizioni generiche residue, mantenendo 7.011 verificate e 163 test superati.
+Risultato attuale: **182 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)); la 2.0.4 è verificata sul branch `hotfix/s33-normative-correction`; la 2.0.5 è verificata dal nuovo test E2E sulle miniature; la 2.1.0 aggiunge 5 test unitari sulle spiegazioni e un controllo E2E su L14 e L17; la 2.2.0 aggiunge la copertura completa, il controllo orfani e i test sui tre livelli editoriali; la 2.3.0 converte i 474 ripassi guidati in spiegazioni verificate e porta la copertura a 676 verificate e 0 guidate; la 2.4.0 converte le 342 domande di L18 e porta la copertura a 1.018 verificate, con tutti i 25 moduli coperti; la 2.5.0 converte integralmente L02 e L09 e porta la copertura a 2.240 verificate; la 2.6.0 converte integralmente L04 e L06 e porta la copertura a 3.116 verificate; la 2.7.0 completa tutti i moduli e porta la copertura a 7.011 verificate, con zero sintetiche; la 2.7.1 elimina le 390 sintesi di modulo e le 123 descrizioni generiche residue, mantenendo 7.011 verificate e 163 test superati; la 2.8.0 aggiunge 19 test su eventi, repository e learning service e porta il totale a 182.
 
 ### Test end-to-end, accessibilità e performance
 
@@ -265,7 +278,7 @@ Se Chromium non è in un percorso standard, impostare `CHROMIUM_PATH`. I risulta
 
 ## Pubblicazione su GitHub Pages
 
-La versione **2.7.1** è online dal 20 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
+La versione **2.8.0** è online dal 20 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
 
 ```text
 https://ecopraf.github.io/Gilda-Driver-License/

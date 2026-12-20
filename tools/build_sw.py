@@ -2,14 +2,14 @@ import hashlib, pathlib, json
 root = pathlib.Path(__file__).resolve().parent.parent
 patterns = [
     "index.html", "manifest.json",
-    "assets/css/*.css", "assets/js/*.js", "assets/js/core/*.js", "assets/js/views/*.js",
+    "assets/css/*.css", "assets/js/*.js", "assets/js/core/*.js", "assets/js/views/*.js", "assets/js/storage/*.js", "assets/js/events/*.js",
     "icons/*.png", "icons/*.svg", "assets/images/official/*.png", "assets/images/official/*.jpg", "assets/images/signs/*.svg", "assets/images/spie-cruscotto/*.svg", "assets/images/diagrams/*.svg",
     "data/config/app.json", "data/lessons/*.json", "data/quizzes/*.json", "data/signs/*.json", "data/scenarios/*.json", "data/assets/*.json",
 ]
 files = []
 for pattern in patterns:
     files.extend(sorted(root.glob(pattern)))
-files = sorted(set(files))
+files = sorted(f for f in set(files) if f.name != "explanations-verified-additions.json")
 rels = [str(f.relative_to(root)).replace("\\", "/") for f in files]
 h = hashlib.sha1()
 for rel, f in zip(rels, files):

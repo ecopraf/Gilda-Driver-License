@@ -180,6 +180,19 @@ async function testQuiz(browser) {
     return state.sessions.filter((session) => session.type === 'quiz').length;
   });
   assert.ok(quizSessions >= 1, 'sessione quiz non salvata');
+  await page.waitForFunction(async () => (await window.__GDL__.eventStore.count({ type: 'question_attempt' })) >= 5, null, { timeout: 5000 });
+  const quizEvents = await page.evaluate(async () => {
+    const attempts = await window.__GDL__.eventStore.all({ type: 'question_attempt' });
+    const sessions = await window.__GDL__.eventStore.all({ type: 'learning_session' });
+    return {
+      attempts: attempts.map((event) => ({ sessionId: event.sessionId, mode: event.mode, responseMs: event.responseMs })),
+      sessions: sessions.map((event) => ({ sessionType: event.sessionType, id: event.id }))
+    };
+  });
+  assert.equal(quizEvents.attempts.length, 5, 'tentativi quiz non registrati');
+  assert.ok(quizEvents.attempts.every((event) => event.sessionId && event.mode === 'rapido'), 'tentativi quiz senza sessione o modalità');
+  assert.ok(quizEvents.attempts.every((event) => Number.isFinite(event.responseMs) && event.responseMs >= 0), 'tempi di risposta quiz non validi');
+  assert.ok(quizEvents.sessions.some((event) => event.sessionType === 'quiz' && quizEvents.attempts.some((attempt) => attempt.sessionId === event.id)), 'LearningSession quiz non collegata ai tentativi');
   assert.deepEqual(errors, []);
   await context.close();
   console.log('✓ quiz completo, feedback, spiegazioni, salvataggio e accessibilità');
@@ -221,6 +234,18 @@ async function testExam(browser) {
     return state.sessions.filter((session) => session.type === 'exam').length;
   });
   assert.ok(examSessions >= 1, 'sessione esame non salvata');
+  await page.waitForFunction(async () => (await window.__GDL__.eventStore.count({ type: 'question_attempt' })) >= 30, null, { timeout: 5000 });
+  const examEvents = await page.evaluate(async () => {
+    const attempts = await window.__GDL__.eventStore.all({ type: 'question_attempt' });
+    const sessions = await window.__GDL__.eventStore.all({ type: 'learning_session' });
+    return {
+      attempts: attempts.map((event) => ({ sessionId: event.sessionId, mode: event.mode })),
+      sessions: sessions.map((event) => ({ sessionType: event.sessionType, id: event.id }))
+    };
+  });
+  assert.equal(examEvents.attempts.length, 30, 'tentativi esame non registrati');
+  assert.ok(examEvents.attempts.every((event) => event.sessionId && event.mode === 'exam'), 'tentativi esame senza sessione o modalità');
+  assert.ok(examEvents.sessions.some((event) => event.sessionType === 'exam' && examEvents.attempts.some((attempt) => attempt.sessionId === event.id)), 'LearningSession esame non collegata ai tentativi');
   assert.deepEqual(errors, []);
   await context.close();
   console.log('✓ esame 30 domande, timer persistente, consegna, esito e salvataggio');
@@ -273,6 +298,18 @@ async function testScenarios(browser) {
     return state.sessions.filter((session) => session.type === 'scenario').length;
   });
   assert.ok(scenarioSessions >= 2, 'sessioni scenario non salvate');
+  await page.waitForFunction(async () => (await window.__GDL__.eventStore.count({ type: 'scenario_attempt' })) >= 6, null, { timeout: 5000 });
+  const scenarioEvents = await page.evaluate(async () => {
+    const attempts = await window.__GDL__.eventStore.all({ type: 'scenario_attempt' });
+    const sessions = await window.__GDL__.eventStore.all({ type: 'learning_session' });
+    return {
+      attempts: attempts.map((event) => ({ sessionId: event.sessionId, responseMs: event.responseMs })),
+      sessions: sessions.map((event) => ({ sessionType: event.sessionType, id: event.id }))
+    };
+  });
+  assert.equal(scenarioEvents.attempts.length, 6, 'tentativi scenario non registrati');
+  assert.ok(scenarioEvents.attempts.every((event) => event.sessionId), 'tentativi scenario senza sessione');
+  assert.ok(scenarioEvents.sessions.some((event) => event.sessionType === 'scenario' && scenarioEvents.attempts.some((attempt) => attempt.sessionId === event.id)), 'LearningSession scenario non collegata ai tentativi');
   assert.deepEqual(errors, []);
   await context.close();
   console.log('✓ scenari: risposta corretta/errata, ripasso errori e salvataggio');

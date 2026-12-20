@@ -1,5 +1,6 @@
 import { data, getQuestion, topicLabel, loadExplanations } from '../data.js';
 import { store, startLesson, saveLessonScroll, completeLesson, toggleFavorite, isFavorite, answerQuestion, rateQuestion } from '../store.js';
+import { createEventId } from '../events/model.js';
 import { icon } from '../icons.js';
 import { el, escapeHtml, toast, progressBar, sourceBadge, difficultyLabel, reviewLessonLink, answerExplanation, confidencePicker } from '../ui.js';
 import { diagramSVG, hasDiagram } from '../diagrams.js';
@@ -74,7 +75,7 @@ function sourcesHTML(lesson) {
   </details>`;
 }
 
-function mountMiniQuiz(container, questions, lesson) {
+function mountMiniQuiz(container, questions, lesson, sessionId) {
   let index = 0;
   let answered = false;
   const answers = new Map();
@@ -163,7 +164,7 @@ function mountMiniQuiz(container, questions, lesson) {
       const responseMs = Math.max(0, Date.now() - questionStartedAt);
       answers.set(question.id, value);
       answered = true;
-      answerQuestion(question, value === question.answer, { responseMs });
+      answerQuestion(question, value === question.answer, { responseMs, mode: 'lesson', sessionId });
       draw();
       questionStartedAt = Date.now();
       return;
@@ -209,6 +210,7 @@ export async function render({ params }) {
   }
 
   startLesson(lesson.id);
+  const lessonSessionId = createEventId('lesson-session');
   const state = store.state;
   const entry = state.lessons[lesson.id] || {};
   const sections = (lesson.sections || []).filter(Boolean);
@@ -387,7 +389,7 @@ export async function render({ params }) {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  if (miniQuestions.length) mountMiniQuiz(node.querySelector('#mini-quiz'), miniQuestions, lesson);
+  if (miniQuestions.length) mountMiniQuiz(node.querySelector('#mini-quiz'), miniQuestions, lesson, lessonSessionId);
   else node.querySelector('#mini-quiz')?.remove();
 
   const saved = Number(entry.scroll) || 0;

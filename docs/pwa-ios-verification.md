@@ -1,7 +1,7 @@
 # Verifica PWA su iPhone e iPad
 
-Data della verifica automatica: **10 dicembre 2026**.
-Versione verificata: **2.0.3**.
+Data della verifica automatica: **10 dicembre 2026**; aggiornamento 2.8.0: **20 dicembre 2026**.
+Versione verificata: **2.8.0**.
 Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
 
 ## Stato delle verifiche
@@ -19,15 +19,15 @@ La suite automatica verifica il comportamento della PWA in Chromium. **Non dimos
 La suite `npm run test:e2e` usa Chromium headless con viewport mobile 390×844 e controlla:
 
 - manifest con `lang: it`, `start_url`, `scope`, `display: standalone`, icone 192/512 e maskable;
-- service worker attivo con **1.156 risorse** in precache;
+- service worker attivo con **1.165 risorse** in precache;
 - ricaricamento della dashboard con rete disattivata dopo il primo caricamento;
 - barra superiore con indicatore **Offline**;
 - nessun errore JavaScript durante navigazione, quiz, esame, scenari e modalità offline;
 - assenza di overflow orizzontale sulle schermate principali;
 - accessibilità WCAG 2.1 A/AA senza violazioni gravi o critiche su 13 route, in tema chiaro e scuro;
-- 154 test unitari e statici superati.
+- 182 test unitari e statici superati, inclusi event model, event store e repository.
 
-I progressi sono salvati in `localStorage`; questa verifica copre il comportamento del service worker e del layout mobile in Chromium. **Non sostituisce un test su un iPhone o iPad fisico**, perché Safari iOS ha regole proprie su cache, storage e installazione.
+I progressi sono salvati in `localStorage`; gli eventi didattici sono salvati in IndexedDB (`gdl-events`) e non sono necessari per il rendering offline. Questa verifica copre il comportamento del service worker e del layout mobile in Chromium. **Non sostituisce un test su un iPhone o iPad fisico**, perché Safari iOS ha regole proprie su cache, storage e installazione.
 
 ## Checklist manuale su iPhone/iPad
 

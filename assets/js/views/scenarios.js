@@ -1,5 +1,6 @@
 import { data, topicLabel } from '../data.js';
 import { store, answerScenario, saveScenarioSession } from '../store.js';
+import { createEventId } from '../events/model.js';
 import { SCENARIO_SESSION_SIZE, pickScenarios, scenarioTopicCounts, summarizeScenarios } from '../core/scenarios.js';
 import { icon } from '../icons.js';
 import { el, escapeHtml, ring, progressBar, emptyState, toast, difficultyLabel, setDocumentTitle } from '../ui.js';
@@ -124,10 +125,10 @@ function introView() {
   };
 }
 
-function summaryView(scenarios, results, startedAt, { topic }) {
+function summaryView(scenarios, results, startedAt, { topic, sessionId }) {
   const summary = summarizeScenarios(results);
   const duration = Date.now() - startedAt;
-  const saved = saveScenarioSession({ scenarios, summary, durationMs: duration });
+  const saved = saveScenarioSession({ id: sessionId, scenarios, summary, durationMs: duration });
   if (summary.ratio >= 0.8) toast('Ottimo: sai applicare le regole.', { type: 'success' });
 
   const node = el(`
@@ -204,6 +205,8 @@ function runnerView({ query }) {
 
   const results = [];
   const startedAt = Date.now();
+  const sessionId = createEventId('scenario-session');
+  let scenarioStartedAt = Date.now();
   let index = 0;
   let answered = false;
   let selectedChoice = null;
@@ -280,13 +283,13 @@ function runnerView({ query }) {
     selectedChoice = choiceId;
     answered = true;
     results.push({ scenario, choiceId, correct });
-    answerScenario(scenario, choiceId, correct);
+    answerScenario(scenario, choiceId, correct, { responseMs: Math.max(0, Date.now() - scenarioStartedAt), sessionId });
     draw();
   }
 
   function next() {
     if (index + 1 >= scenarios.length) {
-      const result = summaryView(scenarios, results, startedAt, { topic });
+      const result = summaryView(scenarios, results, startedAt, { topic, sessionId });
       saved = true;
       node.querySelector('.quiz-top').style.display = 'none';
       card.replaceChildren(result.node);
@@ -298,6 +301,7 @@ function runnerView({ query }) {
     index += 1;
     answered = false;
     selectedChoice = null;
+    scenarioStartedAt = Date.now();
     draw();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -331,7 +335,7 @@ function runnerView({ query }) {
       if (!saved && results.length) {
         const summary = summarizeScenarios(results);
         saved = true;
-        saveScenarioSession({ scenarios: scenarios.slice(0, results.length), summary, durationMs: Date.now() - startedAt });
+        saveScenarioSession({ id: sessionId, scenarios: scenarios.slice(0, results.length), summary, durationMs: Date.now() - startedAt });
       }
     }
   };

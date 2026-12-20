@@ -1,4 +1,4 @@
-import { store, resetProgress } from '../store.js';
+import { store, repository, resetProgress } from '../store.js';
 import { icon } from '../icons.js';
 import { el, toast, confirmDialog, downloadFile } from '../ui.js';
 import { dayKey, formatDateTime } from '../core/date.js';
@@ -14,7 +14,7 @@ export function backupSection() {
       <div class="row" style="gap:8px;flex-wrap:wrap">
         <button class="btn btn--primary" type="button" id="export-progress">${icon('download', 16)} Esporta progressi</button>
         <button class="btn btn--ghost" type="button" id="import-progress-btn">${icon('upload', 16)} Importa progressi</button>
-        <button class="btn btn--danger" type="button" id="reset-progress">${icon('trash', 16)} Azzera tutto</button>
+        <button class="btn btn--danger" type="button" id="reset-progress">${icon('trash', 16)} Azzera i progressi</button>
         <input type="file" id="import-progress" accept="application/json,.json" hidden>
       </div>
       <p class="tiny muted" style="margin-top:10px">Il file contiene lezioni, risposte, statistiche e preferiti. Non contiene domande né dati personali oltre al nome che hai scelto.</p>
@@ -26,7 +26,7 @@ export function backupSection() {
     </div>`);
 
   node.querySelector('#export-progress').addEventListener('click', () => {
-    downloadFile(`gilda-drive-license-progressi-${dayKey()}.json`, store.exportText());
+    downloadFile(`gilda-drive-license-progressi-${dayKey()}.json`, repository.exportText());
     toast('Backup esportato. Conservalo in un posto sicuro.', { type: 'success' });
   });
 
@@ -35,7 +35,7 @@ export function backupSection() {
   importInput.addEventListener('change', async () => {
     const file = importInput.files?.[0];
     if (!file) return;
-    const result = store.importText(await file.text());
+    const result = await repository.importData(await file.text());
     if (!result.ok) {
       toast(result.error, { type: 'danger', duration: 5000 });
       return;
@@ -46,9 +46,9 @@ export function backupSection() {
 
   node.querySelector('#reset-progress').addEventListener('click', async () => {
     const ok = await confirmDialog({
-      title: 'Azzerare tutti i progressi?',
-      message: 'Verranno eliminati lezioni completate, risposte, statistiche, preferiti e storico esami. L’operazione non si può annullare. Se vuoi, esporta prima un backup.',
-      confirmLabel: 'Azzera tutto',
+      title: 'Azzerare i progressi didattici?',
+      message: 'Verranno eliminati lezioni completate, risposte, statistiche, preferiti e storico esami. Profilo e impostazioni restano invariati. L’operazione non si può annullare. Se vuoi, esporta prima un backup.',
+      confirmLabel: 'Azzera i progressi',
       cancelLabel: 'Annulla',
       danger: true
     });

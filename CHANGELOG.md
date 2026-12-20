@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.8.0 — 20 dicembre 2026
+
+Branch: `main`.
+
+### Architettura
+
+- Nuovo `assets/js/core/learning-service.js`: orchestrazione delle azioni didattiche tramite un contratto di persistenza, senza accesso diretto a DOM, `localStorage` o IndexedDB.
+- Nuovo `assets/js/storage/local-repository.js`: adapter locale che mantiene la chiave `gdl.state.v1` e il formato dei backup esistenti.
+- Nuovo `assets/js/storage/repository-factory.js` e `assets/js/storage/identity.js`: predisposizione per l’identità individuale e per la futura identità autoscuola, senza login, tenant o ruoli visibili.
+- Nuovo `assets/js/events/model.js`: `QuestionAttempt`, `LearningSession`, `ScenarioAttempt`, `LessonProgressEvent` e `ConfidenceRating`.
+- Nuovo `assets/js/events/event-store.js`: event ledger in IndexedDB `gdl-events`, con fallback in memoria e scrittura non bloccante.
+- Il reset dei progressi è circoscritto ai dati didattici: profilo, impostazioni e flag restano invariati.
+
+### Compatibilità
+
+- I progressi e i backup 2.7.1 restano compatibili.
+- Le statistiche aggregate, l’SRS, il ripasso, i quiz, l’esame e gli scenari mantengono il comportamento precedente.
+- Il service worker precacha i nuovi moduli `events/` e `storage/` e non precarica il file editoriale `explanations-verified-additions.json`.
+
+### Test e documentazione
+
+- **182 test unitari e statici** superati; E2E, accessibilità e PWA/offline verificati.
+- Nuovi test per event model, event store, repository, compatibilità 2.7.1, reset circoscritto, quota e learning service.
+- Documentazione in `docs/architecture-2.8.0.md` e `docs/release-2.8.0-report.md`.
+- Versione applicativa **2.8.0**.
+
+### Note
+
+- Nessuna dipendenza da Supabase, autenticazione, database esterno o API a pagamento.
+- Gli eventi sono supplementari: gli aggregati restano la fonte dell’interfaccia 2.8.0.
+- La sincronizzazione cloud, la dashboard insegnante e il multi-tenant sono rinviati alla 2.9.0.
+
+
 
 ## 2.7.1 — 20 dicembre 2026
 

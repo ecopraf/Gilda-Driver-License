@@ -1,5 +1,5 @@
 import { loadData, data, bankInfo } from './data.js';
-import { store, markOpen } from './store.js';
+import { store, repository, eventStore, markOpen } from './store.js';
 import { createRouter } from './router.js';
 import { initChrome, setPath, setPage, refreshChrome, onboarding } from './chrome.js';
 import { el, escapeHtml, setDocumentTitle, toast } from './ui.js';
@@ -139,7 +139,7 @@ async function boot() {
   registerServiceWorker();
   store.subscribe(() => refreshChrome());
 
-  window.__GDL__ = { store, data, router, bankInfo };
+  window.__GDL__ = { store, data, router, bankInfo, repository, eventStore };
 }
 
 boot();

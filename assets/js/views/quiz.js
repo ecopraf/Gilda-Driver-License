@@ -1,5 +1,6 @@
 import { data, topicLabel, loadExplanations } from '../data.js';
 import { store, answerQuestion, rateQuestion, saveQuizSession, toggleFlag } from '../store.js';
+import { createEventId } from '../events/model.js';
 import { buildQuiz, summarizeQuiz, QUIZ_MODES } from '../core/quiz.js';
 import { icon } from '../icons.js';
 import { el, escapeHtml, toast, progressBar, ring, sourceBadge, difficultyLabel, emptyState, reviewLessonLink, answerExplanation, confidencePicker } from '../ui.js';
@@ -45,6 +46,7 @@ export async function render({ params, query }) {
   const ids = mode === 'ripasso' ? retryIds() : null;
   const built = buildQuiz(data.questions, { mode, topic, state: store.state, ids });
   const questions = built.questions;
+  const sessionId = createEventId('quiz-session');
 
   if (!questions.length) return emptyView(mode, topic);
 
@@ -168,7 +170,7 @@ export async function render({ params, query }) {
 
     if (!saved) {
       saved = true;
-      saveQuizSession({ mode, questions, summary, durationMs: duration });
+      saveQuizSession({ id: sessionId, mode, questions, summary, durationMs: duration });
       if (summary.ratio >= 0.8) toast('Bel risultato! Continua così.', { type: 'success' });
     }
 
@@ -228,7 +230,7 @@ export async function render({ params, query }) {
     if (typeof answers.get(question.id) === 'boolean') return;
     const responseMs = Math.max(0, Date.now() - questionStartedAt);
     answers.set(question.id, value);
-    answerQuestion(question, value === question.answer, { responseMs });
+    answerQuestion(question, value === question.answer, { responseMs, mode, sessionId });
     drawQuestion();
     questionStartedAt = Date.now();
   }
@@ -296,7 +298,7 @@ export async function render({ params, query }) {
       if (!saved && answers.size) {
         const summary = summarizeQuiz(questions, Object.fromEntries(answers));
         saved = true;
-        saveQuizSession({ mode, questions, summary, durationMs: Date.now() - startedAt });
+        saveQuizSession({ id: sessionId, mode, questions, summary, durationMs: Date.now() - startedAt });
       }
     }
   };

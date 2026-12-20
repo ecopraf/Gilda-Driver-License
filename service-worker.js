@@ -1,5 +1,5 @@
 /* Generato da tools/build_sw.py — non modificare a mano */
-const VERSION = "2.7.1-237702d154";
+const VERSION = "2.8.0-be9583cd72";
 const CACHE = `gdl-${VERSION}`;
 const CORE = [
   "./",
@@ -1072,11 +1072,13 @@ const CORE = [
   "assets/images/spie-cruscotto/servosterzo.svg",
   "assets/images/spie-cruscotto/temperatura-liquido.svg",
   "assets/js/chrome.js",
+  "assets/js/core/app-meta.js",
   "assets/js/core/date.js",
   "assets/js/core/exam.js",
   "assets/js/core/format.js",
   "assets/js/core/import.js",
   "assets/js/core/insights.js",
+  "assets/js/core/learning-service.js",
   "assets/js/core/mistakes.js",
   "assets/js/core/quiz.js",
   "assets/js/core/rng.js",
@@ -1088,12 +1090,17 @@ const CORE = [
   "assets/js/data.js",
   "assets/js/db.js",
   "assets/js/diagrams.js",
+  "assets/js/events/event-store.js",
+  "assets/js/events/model.js",
   "assets/js/icons.js",
   "assets/js/main.js",
   "assets/js/router.js",
   "assets/js/sign-visual.js",
   "assets/js/signs-render.js",
   "assets/js/signs-symbols.js",
+  "assets/js/storage/identity.js",
+  "assets/js/storage/local-repository.js",
+  "assets/js/storage/repository-factory.js",
   "assets/js/store.js",
   "assets/js/ui.js",
   "assets/js/views/credits.js",
@@ -1149,7 +1156,6 @@ const CORE = [
   "data/lessons/index.json",
   "data/quizzes/bank.json",
   "data/quizzes/explanations-meta.json",
-  "data/quizzes/explanations-verified-additions.json",
   "data/quizzes/explanations.json",
   "data/quizzes/official.json",
   "data/scenarios/scenarios.json",
