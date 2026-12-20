@@ -550,6 +550,54 @@ async function testLessonSignThumbnails(browser) {
   console.log('✓ miniature dei segnali contenute nei moduli');
 }
 
+async function testLessonLifecycle(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await openApp(page, '#/lezione/L01');
+  await page.waitForFunction(() => Boolean(window.__GDL__.store.state.lessons.L01));
+
+  const activeMs = () => page.evaluate(() => window.__GDL__.store.state.lessons.L01?.activeMs || 0);
+  const setVisibility = (hidden) => page.evaluate((value) => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => value });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (value ? 'hidden' : 'visible') });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, hidden);
+
+  await page.waitForTimeout(400);
+  await setVisibility(true);
+  const paused = await activeMs();
+  assert.ok(paused > 0, 'la lezione non ha registrato tempo attivo prima della pausa');
+  await page.waitForTimeout(700);
+  assert.equal(await activeMs(), paused, 'il tempo è avanzato con la scheda nascosta');
+
+  await setVisibility(false);
+  await page.waitForTimeout(400);
+  await setVisibility(true);
+  const resumed = await activeMs();
+  assert.ok(resumed > paused, 'il conteggio non è ripreso dopo il ritorno visibile');
+
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  await page.waitForTimeout(500);
+  assert.equal(await activeMs(), resumed, 'pagehide ha aggiunto tempo nascosto');
+  await setVisibility(false);
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  await page.waitForTimeout(400);
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  const afterBfcache = await activeMs();
+  assert.ok(afterBfcache > resumed, 'pageshow non ha ripreso il conteggio');
+
+  await openApp(page, '#/impara');
+  const afterNavigation = await activeMs();
+  assert.ok(afterNavigation >= afterBfcache, 'la navigazione ha perso il tempo accumulato');
+  assert.ok(afterNavigation - afterBfcache < 3000, 'la navigazione ha aggiunto tempo non attivo');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ tempo lezione: pausa in background, ripresa, pagehide/pageshow e navigazione');
+}
+
 async function testEditorialExplanations(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   const page = await context.newPage();
@@ -622,6 +670,7 @@ const browser = await chromium.launch({ executablePath, headless: true, args: ['
 try {
   await testRoutes(browser);
   await testLessonSignThumbnails(browser);
+  await testLessonLifecycle(browser);
   await testEditorialExplanations(browser);
   await testVerifiedCoverage(browser);
   await testDesktop(browser);

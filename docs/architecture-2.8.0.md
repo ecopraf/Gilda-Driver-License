@@ -92,7 +92,7 @@ Il contratto implementato da `LocalRepository` è:
 | `countEvents(options)` | conta gli eventi |
 | `exportData()` / `exportText()` | esporta il backup dello stato |
 | `importData(backup)` | importa un backup JSON o un oggetto |
-| `reset()` | azzera solo i dati didattici, preservando profilo e impostazioni |
+| `reset()` | azzera i dati didattici e, dalla 2.8.1, anche l’event store `gdl-events`; preserva profilo, impostazioni e flag |
 
 `LocalRepository` mantiene la chiave `gdl.state.v1` e il formato del backup della 2.7.1. Non elimina dati esistenti e non richiede una migrazione dello stato.
 
@@ -148,7 +148,11 @@ UI
       → repository.saveAttempt(event)        # IndexedDB, non bloccante
 ```
 
-Per quiz, esame, lezioni e scenari la vista genera un `sessionId` stabile e lo passa al servizio. Per l’esame il tempo di risposta viene misurato dalla visualizzazione della domanda alla prima risposta; se l’utente cambia risposta, il tempo resta quello del primo tentativo. Le domande non risposte producono un tentativo con `responseMs: null` e `answerCorrect: false`, coerentemente con la valutazione dell’esame.
+Per quiz, esame, lezioni e scenari la vista genera un `sessionId` stabile e lo passa al servizio. Per l’esame il tempo di risposta viene misurato dalla visualizzazione della domanda alla prima risposta; se l’utente cambia risposta, il tempo resta quello del primo tentativo.
+
+Le domande non risposte producono un tentativo con `answerGiven: null`, `answerCorrect: null` e `responseMs: null`: l’event ledger non inventa una risposta VERO/FALSO. La valutazione dell’esame continua a conteggiarle come errori, con la soglia invariata di 3 errori massimi.
+
+> **Evoluzione 2.8.1–2.8.2.** La 2.8.0 forzava `answerCorrect` a `false` anche per le domande senza risposta. La 2.8.1 ha introdotto la semantica `null`/`null`; la 2.8.2 la mantiene e la documenta come comportamento corrente.
 
 ## 8. Compatibilità
 
@@ -157,7 +161,7 @@ Per quiz, esame, lezioni e scenari la vista genera un `sessionId` stabile e lo p
 - I backup 2.7.1 restano importabili.
 - Le sessioni, le statistiche, l’SRS, il ripasso e l’esame mantengono lo stesso comportamento.
 - `store.reset()` resta disponibile come reset completo tecnico; l’interfaccia usa `resetProgress()` → `LocalRepository.reset()` → `resetLearningData()`, che preserva profilo, impostazioni e flag.
-- Le lezioni esistenti non richiedono un nuovo campo obbligatorio: `startedAt` è opzionale e viene aggiunto ai nuovi avvii.
+- Le lezioni esistenti non richiedono un nuovo campo obbligatorio: `startedAt` e `activeMs` sono opzionali; i dati senza `activeMs` partono da zero.
 - Il service worker precacha i nuovi moduli `assets/js/events/*.js` e `assets/js/storage/*.js`.
 
 ## 9. Multi-identità
@@ -219,3 +223,15 @@ La 2.8.1 non cambia il contratto tra viste, `LearningService` e repository. Cons
 - Il tempo delle lezioni è un aggregato `activeMs` alimentato da sessioni di apertura esplicite (`endLessonSession()`); `LessonProgressEvent.elapsedMs` registra il tempo effettivo, non l’intervallo di calendario.
 
 Dettagli e verifiche in [`release-2.8.1-report.md`](release-2.8.1-report.md).
+
+## 15. Aggiornamento 2.8.2 — sessioni di lettura
+
+La 2.8.2 completa il conteggio del tempo delle lezioni senza cambiare il contratto del repository.
+
+- `LearningService` distingue una sessione **attiva** da una **in pausa**. `pauseLessonSession()` chiude l’intervallo attivo e aggiorna `activeMs`; `resumeLessonSession()` riapre l’intervallo solo se la lezione non è completata.
+- `startLesson()` è idempotente: una seconda chiamata sulla stessa lezione non azzera il timer né crea una nuova sessione. Una lezione `done` non viene riavviata automaticamente.
+- `completeLesson()` salva il tempo una sola volta e chiude la sessione; una seconda chiamata non produce un evento duplicato.
+- `lesson.js` ascolta `visibilitychange`, `pagehide` e `pageshow`. Quando la scheda è nascosta mette in pausa e salva la posizione; quando torna visibile riprende solo una lezione ancora attiva. `pagehide` mette in pausa senza chiudere, così il ripristino dalla back-forward cache può riprendere senza perdere il tempo già accumulato.
+- Il cleanup della vista rimuove tutti i listener, salva la posizione e chiude la sessione. Il debounce dello scroll viene annullato quando la pagina diventa nascosta e non può estendere il conteggio.
+
+Dettagli e matrice dei test in [`release-2.8.2-report.md`](release-2.8.2-report.md).

@@ -86,6 +86,14 @@ export function saveLessonScroll(lessonId, scroll) {
   return learningService.saveLessonScroll(lessonId, scroll);
 }
 
+export function pauseLessonSession(lessonId) {
+  return learningService.pauseLessonSession(lessonId);
+}
+
+export function resumeLessonSession(lessonId) {
+  return learningService.resumeLessonSession(lessonId);
+}
+
 export function endLessonSession(lessonId) {
   return learningService.endLessonSession(lessonId);
 }

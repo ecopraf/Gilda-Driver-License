@@ -13,6 +13,8 @@
 
 **Aggiornamento 2.8.1 (21 dicembre 2026):** consolidamento senza nuove funzionalità cloud. Le domande non risposte sono eventi distinti (`answerGiven: null`, `answerCorrect: null`), il reset locale cancella anche `gdl-events`, e il tempo delle lezioni è un aggregato di sessioni attive (`activeMs`). Dettagli in [`release-2.8.1-report.md`](release-2.8.1-report.md).
 
+**Aggiornamento 2.8.2 (21 dicembre 2026):** il tempo delle lezioni viene sospeso con scheda in background tramite `visibilitychange`, `pagehide` e `pageshow`; le sessioni sono idempotenti e una lezione completata non viene riaperta. Nessuna modifica a banca dati, autenticazione, tenant o cloud. Dettagli in [`release-2.8.2-report.md`](release-2.8.2-report.md).
+
 **Legenda:**
 
 - **[FATTO]** verificato direttamente nel codice, nei dati, nei test, nella CI o nella produzione.

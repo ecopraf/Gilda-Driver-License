@@ -169,3 +169,141 @@ test('le lezioni non conteggiano la pausa tra due aperture', async () => {
   assert.equal(completed.elapsedMs, 8 * 60 * 1000);
   assert.equal(store.state.lessons.L01.activeMs, 8 * 60 * 1000);
 });
+
+test('startLesson ripetuto non azzera né duplica la sessione', async () => {
+  const { store, service, advance } = makeService();
+  service.startLesson('L01');
+  advance(10000);
+  service.startLesson('L01');
+  advance(5000);
+  service.completeLesson('L01');
+  await flush();
+  assert.equal(store.state.lessons.L01.activeMs, 15000);
+});
+
+test('la pausa in background non conteggia il tempo nascosto', async () => {
+  const { store, service, saved, advance } = makeService();
+  service.startLesson('L02');
+  advance(30000);
+  assert.equal(service.pauseLessonSession('L02'), 30000);
+  advance(60 * 60 * 1000);
+  service.completeLesson('L02');
+  await flush();
+
+  const completed = saved.lessons.filter((event) => event.eventType === 'completed').at(-1);
+  assert.equal(completed.elapsedMs, 30000);
+  assert.equal(store.state.lessons.L02.activeMs, 30000);
+});
+
+test('la ripresa dopo il background continua dal tempo attivo', async () => {
+  const { store, service, saved, advance } = makeService();
+  service.startLesson('L02');
+  advance(30000);
+  service.pauseLessonSession('L02');
+  advance(60 * 60 * 1000);
+  assert.equal(service.resumeLessonSession('L02'), true);
+  advance(20000);
+  service.completeLesson('L02');
+  await flush();
+
+  const completed = saved.lessons.filter((event) => event.eventType === 'completed').at(-1);
+  assert.equal(completed.elapsedMs, 50000);
+  assert.equal(store.state.lessons.L02.activeMs, 50000);
+});
+
+test('visibilitychange ripetuti non raddoppiano il tempo', async () => {
+  const { store, service, advance } = makeService();
+  service.startLesson('L03');
+  advance(10000);
+  service.pauseLessonSession('L03');
+  assert.equal(service.pauseLessonSession('L03'), 0);
+  assert.equal(service.resumeLessonSession('L03'), true);
+  assert.equal(service.resumeLessonSession('L03'), false);
+  advance(5000);
+  service.pauseLessonSession('L03');
+  advance(60 * 60 * 1000);
+  service.resumeLessonSession('L03');
+  advance(5000);
+  service.completeLesson('L03');
+  await flush();
+  assert.equal(store.state.lessons.L03.activeMs, 20000);
+});
+
+test('pagehide e cleanup non conteggiano due volte lo stesso intervallo', async () => {
+  const { store, service, advance } = makeService();
+  service.startLesson('L04');
+  advance(15000);
+  service.pauseLessonSession('L04');
+  service.endLessonSession('L04');
+  advance(60 * 60 * 1000);
+  service.completeLesson('L04');
+  await flush();
+  assert.equal(store.state.lessons.L04.activeMs, 15000);
+});
+
+test('la navigazione chiude la sessione e la riapertura parte da zero', async () => {
+  const { store, service, advance } = makeService();
+  service.startLesson('L05');
+  advance(10000);
+  service.endLessonSession('L05');
+  advance(2 * 60 * 60 * 1000);
+  service.startLesson('L05');
+  advance(5000);
+  service.completeLesson('L05');
+  await flush();
+  assert.equal(store.state.lessons.L05.activeMs, 15000);
+});
+
+test('il completamento salva il tempo una sola volta', async () => {
+  const { store, service, saved, advance } = makeService();
+  service.startLesson('L06');
+  advance(10000);
+  assert.equal(service.completeLesson('L06'), true);
+  advance(5000);
+  assert.equal(service.completeLesson('L06'), false);
+  await flush();
+
+  assert.equal(saved.lessons.filter((event) => event.eventType === 'completed').length, 1);
+  assert.equal(store.state.lessons.L06.activeMs, 10000);
+});
+
+test('una lezione completata non viene riaperta da startLesson o resume', async () => {
+  const { store, service, advance } = makeService();
+  service.startLesson('L07');
+  advance(5000);
+  service.completeLesson('L07');
+  advance(60 * 60 * 1000);
+  assert.equal(service.startLesson('L07'), false);
+  assert.equal(service.resumeLessonSession('L07'), false);
+  service.completeLesson('L07');
+  await flush();
+  assert.equal(store.state.lessons.L07.activeMs, 5000);
+});
+
+test('lo scroll mentre la scheda è nascosta non estende il conteggio', async () => {
+  const { store, service, advance } = makeService();
+  service.startLesson('L08');
+  advance(10000);
+  service.pauseLessonSession('L08');
+  advance(60 * 60 * 1000);
+  service.saveLessonScroll('L08', 0.75);
+  assert.equal(store.state.lessons.L08.activeMs, 10000);
+  service.resumeLessonSession('L08');
+  advance(5000);
+  service.completeLesson('L08');
+  await flush();
+  assert.equal(store.state.lessons.L08.activeMs, 15000);
+});
+
+test('pagehide e pageshow simulati non perdono né duplicano il tempo', async () => {
+  const { store, service, advance } = makeService();
+  service.startLesson('L09');
+  advance(20000);
+  service.pauseLessonSession('L09');
+  advance(60 * 60 * 1000);
+  service.resumeLessonSession('L09');
+  advance(10000);
+  service.completeLesson('L09');
+  await flush();
+  assert.equal(store.state.lessons.L09.activeMs, 30000);
+});

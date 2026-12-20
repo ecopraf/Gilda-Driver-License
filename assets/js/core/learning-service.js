@@ -28,7 +28,7 @@ export function createLearningService({
 
   function flushLessonSession(lessonId, at) {
     const session = lessonSessions.get(lessonId);
-    if (!session) return 0;
+    if (!session || !session.active) return 0;
     const elapsed = Math.max(0, at - session.startedAt);
     session.startedAt = at;
     return elapsed;
@@ -149,15 +149,15 @@ export function createLearningService({
     const at = now();
     const existing = repository.state.lessons[lessonId];
     if (existing) {
-      addLessonActiveMs(lessonId, at, flushLessonSession(lessonId, at));
-      lessonSessions.set(lessonId, { startedAt: at });
-      return;
+      if (existing.status === 'done') return false;
+      if (!lessonSessions.has(lessonId)) lessonSessions.set(lessonId, { startedAt: at, active: true });
+      return true;
     }
     const iso = new Date(at).toISOString();
     repository.update((state) => {
       state.lessons[lessonId] = { status: 'started', scroll: 0, completedAt: null, startedAt: iso, activeMs: 0, updatedAt: iso };
     }, { silent: true });
-    lessonSessions.set(lessonId, { startedAt: at });
+    lessonSessions.set(lessonId, { startedAt: at, active: true });
     safeEventSave(repository.saveLessonProgress(createLessonProgressEvent({
       lessonId,
       eventType: 'started',
@@ -166,6 +166,7 @@ export function createLearningService({
       appVersion,
       contentVersion: contentVersion()
     })));
+    return true;
   }
 
   function saveLessonScroll(lessonId, scroll) {
@@ -186,9 +187,13 @@ export function createLearningService({
 
   function completeLesson(lessonId) {
     const at = now();
-    const elapsed = flushLessonSession(lessonId, at);
     const current = repository.state.lessons[lessonId];
     const alreadyDone = current?.status === 'done';
+    if (alreadyDone) {
+      lessonSessions.delete(lessonId);
+      return false;
+    }
+    const elapsed = flushLessonSession(lessonId, at);
     const activeMs = Math.max(0, Math.round((Number(current?.activeMs) || 0) + elapsed));
     repository.update((state) => {
       const entry = state.lessons[lessonId] || { scroll: 1 };
@@ -215,6 +220,32 @@ export function createLearningService({
     return !alreadyDone;
   }
 
+  function pauseLessonSession(lessonId) {
+    const at = now();
+    const session = lessonSessions.get(lessonId);
+    if (!session || !session.active) return 0;
+    const elapsed = Math.max(0, at - session.startedAt);
+    session.active = false;
+    session.startedAt = null;
+    addLessonActiveMs(lessonId, at, elapsed);
+    return elapsed;
+  }
+
+  function resumeLessonSession(lessonId) {
+    const at = now();
+    const entry = repository.state.lessons[lessonId];
+    if (!entry || entry.status === 'done') return false;
+    const session = lessonSessions.get(lessonId);
+    if (session) {
+      if (session.active) return false;
+      session.active = true;
+      session.startedAt = at;
+      return true;
+    }
+    lessonSessions.set(lessonId, { startedAt: at, active: true });
+    return true;
+  }
+
   function endLessonSession(lessonId) {
     const at = now();
     const elapsed = flushLessonSession(lessonId, at);
@@ -233,7 +264,7 @@ export function createLearningService({
       entry.activeMs = Math.max(0, Math.round((Number(entry.activeMs) || 0) + elapsed));
       entry.updatedAt = new Date(at).toISOString();
     });
-    lessonSessions.set(lessonId, { startedAt: at });
+    lessonSessions.set(lessonId, { startedAt: at, active: true });
     safeEventSave(repository.saveLessonProgress(createLessonProgressEvent({
       lessonId,
       eventType: 'reopened',
@@ -251,6 +282,8 @@ export function createLearningService({
     answerScenario,
     startLesson,
     saveLessonScroll,
+    pauseLessonSession,
+    resumeLessonSession,
     endLessonSession,
     completeLesson,
     reopenLesson

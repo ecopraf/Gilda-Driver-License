@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.8.2 — 21 dicembre 2026
+
+Branch: `main`.
+
+### Corretto
+
+- **Tempo delle lezioni in background**: il conteggio viene messo in pausa quando `document.hidden` diventa vero e riprende solo al ritorno visibile. Il tempo trascorso con scheda, browser o app in background non viene attribuito alla lettura.
+- **Lifecycle completo**: `lesson.js` gestisce `visibilitychange`, `pagehide` e `pageshow`; `pagehide` mette in pausa senza chiudere, così il ripristino dalla back-forward cache può riprendere la stessa sessione.
+- **Idempotenza**: `startLesson()` non azzera una sessione già attiva, `pauseLessonSession()` e `resumeLessonSession()` ignorano eventi ripetuti, `completeLesson()` salva il tempo una sola volta e una lezione `done` non viene riaperta automaticamente.
+- **Scroll nascosto**: il callback e il debounce dello scroll non eseguono conteggio mentre la pagina è nascosta.
+- **Cleanup**: la vista rimuove `scroll`, `visibilitychange`, `pagehide` e `pageshow`, annulla i timer, salva la posizione e chiude la sessione.
+
+### Documentazione
+
+- Corretta la sezione 7 di `docs/architecture-2.8.0.md`: le domande non risposte sono `answerGiven: null`, `answerCorrect: null`, `responseMs: null`; la valutazione dell’esame continua a contarli come errori.
+- Aggiunta la sezione 15 sull’evoluzione delle sessioni di lettura 2.8.2.
+- Nuovo `docs/release-2.8.2-report.md`.
+
+### Test
+
+- **196 test unitari e statici** superati, 0 falliti.
+- Nuovi test deterministici su pausa/ripresa, eventi lifecycle ripetuti, `pagehide` + cleanup, navigazione, completamento singolo, ritorno dopo completamento, scroll nascosto e back-forward cache simulata.
+- E2E aggiornato con un controllo reale di `visibilitychange`, `pagehide`, `pageshow` e navigazione sulla lezione.
+
+### Note
+
+- Nessuna modifica alla banca ministeriale, alle domande o alle spiegazioni.
+- Nessun backend, login, tenant, ruolo o servizio cloud.
+- Gli eventi restano supplementari e non sono inclusi nel backup dei progressi.
+
+
+
 ## 2.8.1 — 21 dicembre 2026
 
 Branch: `main`.

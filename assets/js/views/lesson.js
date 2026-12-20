@@ -1,5 +1,5 @@
 import { data, getQuestion, topicLabel, loadExplanations } from '../data.js';
-import { store, startLesson, saveLessonScroll, endLessonSession, completeLesson, toggleFavorite, isFavorite, answerQuestion, rateQuestion } from '../store.js';
+import { store, startLesson, saveLessonScroll, pauseLessonSession, resumeLessonSession, endLessonSession, completeLesson, toggleFavorite, isFavorite, answerQuestion, rateQuestion } from '../store.js';
 import { createEventId } from '../events/model.js';
 import { icon } from '../icons.js';
 import { el, escapeHtml, toast, progressBar, sourceBadge, difficultyLabel, reviewLessonLink, answerExplanation, confidencePicker } from '../ui.js';
@@ -210,6 +210,7 @@ export async function render({ params }) {
   }
 
   startLesson(lesson.id);
+  if (!document.hidden) resumeLessonSession(lesson.id);
   const lessonSessionId = createEventId('lesson-session');
   const state = store.state;
   const entry = state.lessons[lesson.id] || {};
@@ -356,10 +357,40 @@ export async function render({ params }) {
   let lastPercent = -1;
   let raf = 0;
 
+  function saveCurrentScroll() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    if (max > 0) saveLessonScroll(lesson.id, clamp(window.scrollY / max, 0, 1));
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      pauseLessonSession(lesson.id);
+      saveCurrentScroll();
+    } else if (!completed) {
+      resumeLessonSession(lesson.id);
+    }
+  }
+
+  function onPageHide() {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    pauseLessonSession(lesson.id);
+    saveCurrentScroll();
+  }
+
+  function onPageShow() {
+    if (!document.hidden && !completed) resumeLessonSession(lesson.id);
+  }
+
   function onScroll() {
+    if (document.hidden) return;
     if (raf) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
+      if (document.hidden) return;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? clamp(window.scrollY / max, 0, 1) : 1;
@@ -387,6 +418,10 @@ export async function render({ params }) {
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  window.addEventListener('pagehide', onPageHide);
+  window.addEventListener('pageshow', onPageShow);
+  if (document.hidden) pauseLessonSession(lesson.id);
   onScroll();
 
   if (miniQuestions.length) mountMiniQuiz(node.querySelector('#mini-quiz'), miniQuestions, lesson, lessonSessionId);
@@ -411,12 +446,13 @@ export async function render({ params }) {
     subtitle: `Modulo ${String(lesson.order).padStart(2, '0')} · ${lesson.topicLabel || topicLabel(lesson.topic)}`,
     cleanup() {
       window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
       cancelAnimationFrame(raf);
       clearTimeout(saveTimer);
       clearTimeout(resumeTimer);
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      if (max > 0) saveLessonScroll(lesson.id, clamp(window.scrollY / max, 0, 1));
+      saveCurrentScroll();
       endLessonSession(lesson.id);
     }
   };
