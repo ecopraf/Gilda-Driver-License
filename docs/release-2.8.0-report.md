@@ -165,7 +165,7 @@ La build include i nuovi moduli, i test non vengono copiati in `dist/` e l’art
 
 ## 9. Verifica PWA e offline
 
-- `service-worker.js` è stato rigenerato con versione `2.8.0-be9583cd72`.
+- `service-worker.js` è stato rigenerato con versione `2.8.0-699d58733d`.
 - Il precache contiene **1.165 risorse**.
 - `data/quizzes/explanations-verified-additions.json` è escluso dal precache perché non è usato a runtime.
 - La verifica offline in Chromium è passata.
@@ -212,7 +212,7 @@ La 2.8.0 è pronta per iniziare la 2.9.0, non per considerarla completata. La ba
 - Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
 - Verifica HTTP: **200**.
 - `data/config/app.json` in produzione: versione **2.8.0**, `contentUpdated` **2026-12-20**.
-- `service-worker.js` in produzione: versione **2.8.0-be9583cd72**.
+- `service-worker.js` in produzione: versione **2.8.0-699d58733d**.
 - Il workflow ha eseguito test unitari/statici, E2E, accessibilità e PWA/offline prima del deploy.
 
 Il report è stato aggiornato dopo la verifica di produzione con un commit documentale; il codice applicativo verificato è quello di `ddf2327`.

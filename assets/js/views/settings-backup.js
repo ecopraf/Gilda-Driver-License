@@ -53,7 +53,7 @@ export function backupSection() {
       danger: true
     });
     if (!ok) return;
-    resetProgress();
+    await resetProgress();
     sessionStorage.removeItem('gdl.exam.active');
     sessionStorage.removeItem('gdl.retry.ids');
     toast('Progressi azzerati. Si riparte da zero.', { type: 'warn' });
