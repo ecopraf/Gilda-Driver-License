@@ -64,11 +64,12 @@ test('salva e ricarica i progressi', () => {
   const store = createStore({ storage, now: () => 1000 });
   store.update((state) => {
     state.profile.name = 'Gilda';
-    state.lessons.L01 = { status: 'done', scroll: 1 };
+    state.lessons.L01 = { status: 'done', scroll: 1, activeMs: 45000 };
   });
   const reloaded = createStore({ storage, now: () => 2000 });
   assert.equal(reloaded.state.profile.name, 'Gilda');
   assert.equal(reloaded.state.lessons.L01.status, 'done');
+  assert.equal(reloaded.state.lessons.L01.activeMs, 45000);
   assert.equal(storage.size, 1);
 });
 

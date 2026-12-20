@@ -1,7 +1,7 @@
 # Verifica PWA su iPhone e iPad
 
-Data della verifica automatica: **10 dicembre 2026**; aggiornamento 2.8.0: **20 dicembre 2026**.
-Versione verificata: **2.8.0**.
+Data della verifica automatica: **10 dicembre 2026**; aggiornamento 2.8.0: **20 dicembre 2026**; aggiornamento 2.8.1: **21 dicembre 2026**.
+Versione verificata: **2.8.1**.
 Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
 
 ## Stato delle verifiche
@@ -25,7 +25,7 @@ La suite `npm run test:e2e` usa Chromium headless con viewport mobile 390×844 e
 - nessun errore JavaScript durante navigazione, quiz, esame, scenari e modalità offline;
 - assenza di overflow orizzontale sulle schermate principali;
 - accessibilità WCAG 2.1 A/AA senza violazioni gravi o critiche su 13 route, in tema chiaro e scuro;
-- 182 test unitari e statici superati, inclusi event model, event store e repository.
+- 186 test unitari e statici superati, inclusi event model, event store, repository, reset e tempo effettivo delle lezioni.
 
 I progressi sono salvati in `localStorage`; gli eventi didattici sono salvati in IndexedDB (`gdl-events`) e non sono necessari per il rendering offline. Questa verifica copre il comportamento del service worker e del layout mobile in Chromium. **Non sostituisce un test su un iPhone o iPad fisico**, perché Safari iOS ha regole proprie su cache, storage e installazione.
 

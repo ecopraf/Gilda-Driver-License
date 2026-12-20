@@ -117,7 +117,7 @@ export function createEventStore({ indexedDB = globalThis.indexedDB, now = () =>
 
   async function clear() {
     memory.length = 0;
-    if (backend !== 'indexeddb') return { ok: true };
+    if (backend !== 'indexeddb') return { ok: true, backend: 'memory' };
     try {
       const db = await database();
       await new Promise((resolve, reject) => {
@@ -127,9 +127,9 @@ export function createEventStore({ indexedDB = globalThis.indexedDB, now = () =>
         tx.onerror = () => reject(tx.error);
         tx.onabort = () => reject(tx.error);
       });
-      return { ok: true };
+      return { ok: true, backend: 'indexeddb' };
     } catch (error) {
-      return { ok: false, error: String(error?.message || error) };
+      return { ok: false, backend: 'indexeddb', error: String(error?.message || error) };
     }
   }
 

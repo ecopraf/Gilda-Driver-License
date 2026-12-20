@@ -79,6 +79,8 @@ La 2.0.4 corregge la formulazione di S33: distingue la scelta prudente di indoss
 
 La 2.0.5 corregge le miniature dei segnali nei moduli: le immagini più alte che larghe restano dentro il riquadro e non coprono più il nome. Il controllo E2E visita tutti i 25 moduli e verifica le dimensioni di ogni miniatura.
 
+La 2.8.1 consolida l’event ledger della 2.8.0. Le domande lasciate senza risposta negli esami vengono registrate con `answerGiven: null` e `answerCorrect: null`, senza inventare una risposta, mentre il risultato dell’esame continua a conteggiarle come errori. Il reset dei progressi ora svuota anche l’archivio IndexedDB `gdl-events` e segnala all’utente un eventuale errore di cancellazione. Il tempo delle lezioni è calcolato come tempo effettivo di apertura: `activeMs` accumula le sessioni e non include le pause tra un’apertura e l’altra. Dettagli in [`docs/release-2.8.1-report.md`](docs/release-2.8.1-report.md).
+
 La 2.8.0 separa il motore didattico dalla persistenza. `LearningService` orchestra quiz, esami, scenari e lezioni tramite `LearningRepository`; `LocalRepository` mantiene la chiave `gdl.state.v1` e i backup esistenti. Vengono introdotti gli eventi `QuestionAttempt`, `LearningSession`, `ScenarioAttempt` e `LessonProgressEvent`, salvati in IndexedDB con fallback in memoria, senza sostituire gli aggregati. Il reset dei progressi ora preserva profilo e impostazioni. Non vengono introdotti Supabase, login, tenant o ruoli: la 2.8.0 prepara soltanto l’architettura per la 2.9.0. Dettagli in [`docs/architecture-2.8.0.md`](docs/architecture-2.8.0.md) e [`docs/release-2.8.0-report.md`](docs/release-2.8.0-report.md).
 
 La 2.7.1 rifinisce la qualità delle spiegazioni: converte le **390 voci che usavano ancora la sintesi del modulo** e le **123 voci di segnaletica con descrizione generica** in regole specifiche. Restano **7.011 spiegazioni verificate**, **0 sintetiche**, **0 ripassi guidati**, ma senza più formule generiche. Le regole sono in `tools/fallback_rules.py` e lo script riproducibile è `tools/improve_fallbacks.py`. Dettagli in [`docs/audit-2.7.1.md`](docs/audit-2.7.1.md).
@@ -249,7 +251,7 @@ I test usano il test runner nativo di Node (nessuna dipendenza) e coprono:
 - catalogo asset: 1.024 record, percorsi esistenti, 744 figure in `assets/images/official/`, 3.959 associazioni, coerenza tra `signs.json`, `catalog.json` e `credits.json`;
 - qualità statica: manifest PWA, requisiti di accessibilità di `index.html`, precache completa di moduli/CSS/dati, budget di dimensione e presenza della verifica PWA iOS.
 
-Risultato attuale: **182 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)); la 2.0.4 è verificata sul branch `hotfix/s33-normative-correction`; la 2.0.5 è verificata dal nuovo test E2E sulle miniature; la 2.1.0 aggiunge 5 test unitari sulle spiegazioni e un controllo E2E su L14 e L17; la 2.2.0 aggiunge la copertura completa, il controllo orfani e i test sui tre livelli editoriali; la 2.3.0 converte i 474 ripassi guidati in spiegazioni verificate e porta la copertura a 676 verificate e 0 guidate; la 2.4.0 converte le 342 domande di L18 e porta la copertura a 1.018 verificate, con tutti i 25 moduli coperti; la 2.5.0 converte integralmente L02 e L09 e porta la copertura a 2.240 verificate; la 2.6.0 converte integralmente L04 e L06 e porta la copertura a 3.116 verificate; la 2.7.0 completa tutti i moduli e porta la copertura a 7.011 verificate, con zero sintetiche; la 2.7.1 elimina le 390 sintesi di modulo e le 123 descrizioni generiche residue, mantenendo 7.011 verificate e 163 test superati; la 2.8.0 aggiunge 19 test su eventi, repository e learning service e porta il totale a 182.
+Risultato attuale: **186 test superati, 0 falliti**. La 2.0.3 è stata verificata anche nella CI GitHub Actions ([run 48530025747](https://github.com/ecopraf/Gilda-Driver-License/actions/runs/48530025747)); la 2.0.4 è verificata sul branch `hotfix/s33-normative-correction`; la 2.0.5 è verificata dal nuovo test E2E sulle miniature; la 2.1.0 aggiunge 5 test unitari sulle spiegazioni e un controllo E2E su L14 e L17; la 2.2.0 aggiunge la copertura completa, il controllo orfani e i test sui tre livelli editoriali; la 2.3.0 converte i 474 ripassi guidati in spiegazioni verificate e porta la copertura a 676 verificate e 0 guidate; la 2.4.0 converte le 342 domande di L18 e porta la copertura a 1.018 verificate, con tutti i 25 moduli coperti; la 2.5.0 converte integralmente L02 e L09 e porta la copertura a 2.240 verificate; la 2.6.0 converte integralmente L04 e L06 e porta la copertura a 3.116 verificate; la 2.7.0 completa tutti i moduli e porta la copertura a 7.011 verificate, con zero sintetiche; la 2.7.1 elimina le 390 sintesi di modulo e le 123 descrizioni generiche residue, mantenendo 7.011 verificate e 163 test superati; la 2.8.0 aggiunge 19 test su eventi, repository e learning service e porta il totale a 182; la 2.8.1 aggiunge 4 test su domande non risposte, reset degli eventi e tempo effettivo delle lezioni e porta il totale a 186.
 
 ### Test end-to-end, accessibilità e performance
 
@@ -264,7 +266,8 @@ La suite `tools/e2e.mjs` avvia un server statico, usa Chromium headless e verifi
 - navigazione, quiz rapido completo, feedback, provenienza e riepilogo;
 - spiegazioni editoriali su una domanda L14 e una L17: badge non ministeriale, riferimenti normativi e pulsante del modulo;
 - spiegazione sintetica e ripasso guidato: badge, testo, modulo collegato e assenza di errori JavaScript;
-- esame da 30 domande, timer che avanza, ripresa dopo reload, consegna ed esito;
+- esame da 30 domande, timer che avanza, ripresa dopo reload, consegna, esito e semantica delle domande non risposte;
+- reset dei progressi: cancellazione degli eventi, conservazione del profilo e ricaricamento dell’app;
 - scenari: cinque situazioni, feedback, spiegazione e salvataggio;
 - esame personalizzato: 10 domande, timer, esito e salvataggio separato;
 - progressi: metriche degli scenari separate, grafico con quattro tipologie e legenda accessibile;
@@ -278,7 +281,7 @@ Se Chromium non è in un percorso standard, impostare `CHROMIUM_PATH`. I risulta
 
 ## Pubblicazione su GitHub Pages
 
-La versione **2.8.0** è online dal 20 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
+La versione **2.8.1** è online dal 21 dicembre 2026. L'app usa percorsi relativi, quindi funziona anche nella sottocartella GitHub Pages:
 
 ```text
 https://ecopraf.github.io/Gilda-Driver-License/

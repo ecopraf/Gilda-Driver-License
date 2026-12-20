@@ -44,6 +44,7 @@ function sanitizeLesson(value) {
     scroll: clamp(Number(entry.scroll) || 0, 0, 1),
     completedAt: asString(entry.completedAt) || null,
     startedAt: asString(entry.startedAt) || null,
+    activeMs: Math.max(0, Math.round(Number(entry.activeMs) || 0)),
     updatedAt: asString(entry.updatedAt) || null
   };
 }

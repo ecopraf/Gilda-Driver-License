@@ -25,6 +25,7 @@ export function toIso(value = Date.now()) {
 }
 
 function nonNegative(value) {
+  if (value === null || value === undefined || value === '') return null;
   const number = Number(value);
   return Number.isFinite(number) && number >= 0 ? Math.round(number) : null;
 }
@@ -45,6 +46,7 @@ export function createQuestionAttempt({
   appVersion = 'unknown',
   contentVersion = 'unknown'
 } = {}) {
+  const given = typeof answerGiven === 'boolean' ? answerGiven : null;
   return {
     schemaVersion: EVENT_SCHEMA_VERSION,
     type: EVENT_TYPES.QUESTION_ATTEMPT,
@@ -53,8 +55,8 @@ export function createQuestionAttempt({
     topicId: question?.topic || 'altro',
     sessionId: sessionId || null,
     mode: String(mode || 'quiz'),
-    answerGiven: typeof answerGiven === 'boolean' ? answerGiven : null,
-    answerCorrect: Boolean(answerCorrect),
+    answerGiven: given,
+    answerCorrect: given === null ? null : typeof answerCorrect === 'boolean' ? answerCorrect : null,
     responseMs: nonNegative(responseMs),
     occurredAt: toIso(occurredAt),
     confidence: confidenceValue(confidence),

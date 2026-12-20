@@ -11,6 +11,8 @@
 
 **Aggiornamento 2.8.0 (20 dicembre 2026):** sono stati implementati il contratto `LearningRepository`, l’adapter `LocalRepository`, `LearningService`, il modello eventi e l’event store IndexedDB, insieme all’identità astratta individuale/scuola. Non sono stati implementati Supabase, autenticazione, tenant, ruoli, RLS, outbox o dashboard insegnante; restano rinviati alla 2.9.0. Dettagli in [`architecture-2.8.0.md`](architecture-2.8.0.md) e [`release-2.8.0-report.md`](release-2.8.0-report.md).
 
+**Aggiornamento 2.8.1 (21 dicembre 2026):** consolidamento senza nuove funzionalità cloud. Le domande non risposte sono eventi distinti (`answerGiven: null`, `answerCorrect: null`), il reset locale cancella anche `gdl-events`, e il tempo delle lezioni è un aggregato di sessioni attive (`activeMs`). Dettagli in [`release-2.8.1-report.md`](release-2.8.1-report.md).
+
 **Legenda:**
 
 - **[FATTO]** verificato direttamente nel codice, nei dati, nei test, nella CI o nella produzione.

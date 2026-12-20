@@ -1,5 +1,5 @@
 import { data, getQuestion, topicLabel, loadExplanations } from '../data.js';
-import { store, startLesson, saveLessonScroll, completeLesson, toggleFavorite, isFavorite, answerQuestion, rateQuestion } from '../store.js';
+import { store, startLesson, saveLessonScroll, endLessonSession, completeLesson, toggleFavorite, isFavorite, answerQuestion, rateQuestion } from '../store.js';
 import { createEventId } from '../events/model.js';
 import { icon } from '../icons.js';
 import { el, escapeHtml, toast, progressBar, sourceBadge, difficultyLabel, reviewLessonLink, answerExplanation, confidencePicker } from '../ui.js';
@@ -417,6 +417,7 @@ export async function render({ params }) {
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       if (max > 0) saveLessonScroll(lesson.id, clamp(window.scrollY / max, 0, 1));
+      endLessonSession(lesson.id);
     }
   };
 }

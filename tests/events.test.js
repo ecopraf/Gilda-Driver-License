@@ -63,6 +63,23 @@ test('QuestionAttempt non inventa tempi o confidence non validi', () => {
   assert.equal(event.confidence, null);
 });
 
+test('QuestionAttempt distingue una domanda non risposta', () => {
+  const event = createQuestionAttempt({
+    question,
+    answerGiven: null,
+    answerCorrect: null,
+    responseMs: null,
+    mode: 'exam'
+  });
+  assert.equal(event.answerGiven, null);
+  assert.equal(event.answerCorrect, null);
+  assert.equal(event.responseMs, null);
+
+  const inconsistent = createQuestionAttempt({ question, answerGiven: null, answerCorrect: false });
+  assert.equal(inconsistent.answerGiven, null);
+  assert.equal(inconsistent.answerCorrect, null);
+});
+
 test('LearningSession calcola startedAt da finishedAt e durationMs', () => {
   const event = createLearningSession({
     id: 'session_2',
@@ -124,6 +141,8 @@ test('event store in memoria accoda, filtra, conta ed esporta', async () => {
   assert.equal(exported.events.length, 3);
   assert.equal(exported.app, 'gilda-drive-license-events');
 
-  await store.clear();
+  const cleared = await store.clear();
+  assert.equal(cleared.ok, true);
+  assert.equal(cleared.backend, 'memory');
   assert.equal(await store.count(), 0);
 });

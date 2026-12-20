@@ -196,10 +196,14 @@ function runner(active) {
     });
     for (const question of questions) {
       const given = answers[question.id];
-      answerQuestion(question, given === question.answer, {
-        responseMs: responseTimes[question.id] ?? null,
+      const hasAnswer = typeof given === 'boolean';
+      const isCorrect = hasAnswer && given === question.answer;
+      answerQuestion(question, isCorrect, {
+        responseMs: hasAnswer ? responseTimes[question.id] ?? null : null,
         mode: custom ? 'custom-exam' : 'exam',
-        sessionId: active.id
+        sessionId: active.id,
+        answerGiven: hasAnswer ? given : null,
+        answerCorrect: hasAnswer ? isCorrect : null
       });
     }
     saveResult({

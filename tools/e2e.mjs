@@ -198,6 +198,38 @@ async function testQuiz(browser) {
   console.log('✓ quiz completo, feedback, spiegazioni, salvataggio e accessibilità');
 }
 
+async function testReset(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await page.evaluate(async () => {
+    await window.__GDL__.eventStore.append({
+      id: 'e2e-reset-event',
+      type: 'question_attempt',
+      occurredAt: new Date().toISOString()
+    });
+  });
+  assert.ok(await page.evaluate(async () => (await window.__GDL__.eventStore.count()) > 0), 'evento di prova non creato');
+
+  await openApp(page, '#/impostazioni');
+  await page.click('#reset-progress');
+  await page.waitForSelector('.modal [data-ok]');
+  await page.click('.modal [data-ok]');
+  await page.waitForTimeout(1800);
+  await page.waitForLoadState('networkidle');
+  const result = await page.evaluate(async () => ({
+    events: await window.__GDL__.eventStore.count(),
+    profile: JSON.parse(localStorage.getItem('gdl.state.v1')).profile.name
+  }));
+  assert.equal(result.events, 0, 'il reset non ha svuotato l’archivio eventi');
+  assert.equal(result.profile, 'Prova E2E', 'il reset ha cancellato il profilo');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ reset progressi: eventi cancellati, profilo preservato');
+}
+
 async function testExam(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   const page = await context.newPage();
@@ -239,13 +271,25 @@ async function testExam(browser) {
     const attempts = await window.__GDL__.eventStore.all({ type: 'question_attempt' });
     const sessions = await window.__GDL__.eventStore.all({ type: 'learning_session' });
     return {
-      attempts: attempts.map((event) => ({ sessionId: event.sessionId, mode: event.mode })),
+      attempts: attempts.map((event) => ({
+        sessionId: event.sessionId,
+        mode: event.mode,
+        answerGiven: event.answerGiven,
+        answerCorrect: event.answerCorrect,
+        responseMs: event.responseMs
+      })),
       sessions: sessions.map((event) => ({ sessionType: event.sessionType, id: event.id }))
     };
   });
   assert.equal(examEvents.attempts.length, 30, 'tentativi esame non registrati');
   assert.ok(examEvents.attempts.every((event) => event.sessionId && event.mode === 'exam'), 'tentativi esame senza sessione o modalità');
   assert.ok(examEvents.sessions.some((event) => event.sessionType === 'exam' && examEvents.attempts.some((attempt) => attempt.sessionId === event.id)), 'LearningSession esame non collegata ai tentativi');
+  const unanswered = examEvents.attempts.filter((event) => event.answerGiven === null);
+  assert.equal(unanswered.length, 29, 'le domande non risposte non sono registrate come tali');
+  assert.ok(unanswered.every((event) => event.answerCorrect === null && event.responseMs === null), 'una domanda non risposta ha una risposta o un tempo inventati');
+  const answered = examEvents.attempts.filter((event) => typeof event.answerGiven === 'boolean');
+  assert.equal(answered.length, 1, 'la risposta data non è registrata');
+  assert.ok(answered.every((event) => typeof event.answerCorrect === 'boolean'), 'la risposta data non ha una correttezza booleana');
   assert.deepEqual(errors, []);
   await context.close();
   console.log('✓ esame 30 domande, timer persistente, consegna, esito e salvataggio');
@@ -582,6 +626,7 @@ try {
   await testVerifiedCoverage(browser);
   await testDesktop(browser);
   await testQuiz(browser);
+  await testReset(browser);
   await testExam(browser);
   await testScenarios(browser);
   await testCustomExam(browser);

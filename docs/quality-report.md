@@ -1,8 +1,10 @@
-# Report qualità — versioni 2.0.3–2.8.0
+# Report qualità — versioni 2.0.3–2.8.1
 
-Data: **10 dicembre 2026**; aggiornamenti 2.0.5 e 2.1.0: **18 dicembre 2026**; aggiornamenti 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0 e 2.7.1: **19–20 dicembre 2026**.
+Data: **10 dicembre 2026**; aggiornamenti 2.0.5 e 2.1.0: **18 dicembre 2026**; aggiornamenti 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0 e 2.7.1: **19–20 dicembre 2026**; aggiornamento 2.8.1: **21 dicembre 2026**.
 Branch: `main`.
 
+> **2.8.1 — consolidamento event ledger, reset e tempi.** Le domande non risposte hanno `answerGiven: null` e `answerCorrect: null`; il reset svuota anche `gdl-events`; il tempo delle lezioni usa `activeMs` e non conta le pause tra aperture. La suite passa a **186 test**; E2E, accessibilità e PWA/offline restano verdi. Dettagli in [`docs/release-2.8.1-report.md`](release-2.8.1-report.md).
+>
 > **2.8.0 — architettura repository/eventi.** La 2.8.0 introduce `LearningService`, `LocalRepository`, il modello eventi e l’event store IndexedDB, mantenendo invariati quiz, esame, scenari, SRS, statistiche e backup. La suite passa a **182 test**; E2E, accessibilità e PWA/offline restano verdi. Dettagli in [`docs/architecture-2.8.0.md`](architecture-2.8.0.md) e [`docs/release-2.8.0-report.md`](release-2.8.0-report.md).
 >
 > **2.7.1 — spiegazioni residue rifinite. Tutte le 7.011 domande ufficiali hanno una spiegazione `verified`; 0 `synthetic`, 0 `module-link`, 0 `Regola del modulo` e 0 `non ha il significato indicato`.** La 2.7.1 converte le 390 voci che usavano la sintesi del modulo e le 123 voci di segnaletica con descrizione generica in regole specifiche. Il metodo è documentato in [`docs/audit-2.7.1.md`](audit-2.7.1.md). La 2.7.0 resta il riferimento per la conversione completa dei 25 moduli, descritta in [`docs/audit-2.7.0.md`](audit-2.7.0.md).
@@ -30,7 +32,7 @@ La 2.0.3 è stata unita a `main` e pubblicata su GitHub Pages il 10 dicembre 202
 - **E1**: scenari S32 (nebbia in autostrada), S33 (avaria in corsia di emergenza) e S34 (primo soccorso a un motociclista), per un totale di 34;
 - **F0**: nessun sistema SRS o modifica alla pianificazione del ripasso degli scenari.
 
-La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`. La 2.1.0 usa **2.1.0** e il service worker `2.1.0-ac795d832b`. La 2.2.0 usa **2.2.0** e il service worker `2.2.0-db6e0c9086`; la 2.3.0 usa **2.3.0** e il service worker `2.3.0-7a695c0394`; la 2.4.0 usa **2.4.0** e il service worker `2.4.0-46c8abede4`; la 2.5.0 usa **2.5.0** e il service worker `2.5.0-61a537e434`; la 2.6.0 usa **2.6.0** e il service worker `2.6.0-0e3ab67545`; la 2.7.0 usa **2.7.0** e il service worker `2.7.0-5ca51733ab`; la 2.7.1 usa **2.7.1** e il service worker `2.7.1-237702d154`; la 2.8.0 usa **2.8.0** e il service worker `2.8.0-699d58733d`.
+La 2.0.3 usava **2.0.3** in `package.json`, `package-lock.json`, `data/config/app.json` e nel service worker generato. La 2.0.4 usa **2.0.4** e il service worker `2.0.4-61caa65327`. La 2.0.5 usa **2.0.5** e il service worker `2.0.5-c29f31f09d`. La 2.1.0 usa **2.1.0** e il service worker `2.1.0-ac795d832b`. La 2.2.0 usa **2.2.0** e il service worker `2.2.0-db6e0c9086`; la 2.3.0 usa **2.3.0** e il service worker `2.3.0-7a695c0394`; la 2.4.0 usa **2.4.0** e il service worker `2.4.0-46c8abede4`; la 2.5.0 usa **2.5.0** e il service worker `2.5.0-61a537e434`; la 2.6.0 usa **2.6.0** e il service worker `2.6.0-0e3ab67545`; la 2.7.0 usa **2.7.0** e il service worker `2.7.0-5ca51733ab`; la 2.7.1 usa **2.7.1** e il service worker `2.7.1-237702d154`; la 2.8.0 usa **2.8.0** e il service worker `2.8.0-699d58733d`; la 2.8.1 usa **2.8.1** e il service worker `2.8.1-f9177ecfa0`.
 
 ## Comandi
 
@@ -44,7 +46,7 @@ npm run build     # artefatto statico in dist/
 
 `npm test` copre logica dei quiz, estrazione senza duplicati, valutazione dell’esame, timer, storage, import/export, ripasso programmato, fragilità, scenari, errori ricorrenti, esame personalizzato, integrità dei contenuti, manifest, service worker e budget di performance.
 
-Risultato locale: **182 test superati, 0 falliti** (2.8.0).
+Risultato locale: **186 test superati, 0 falliti** (2.8.1).
 
 Aggiunti o aggiornati nella 2.0.3:
 

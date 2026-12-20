@@ -209,3 +209,13 @@ La suite 2.8.0 comprende:
 - Dashboard insegnante.
 - Shell `schools/` e branding runtime.
 - Importazione degli eventi nel backup o in un archivio separato.
+
+## 14. Aggiornamento 2.8.1
+
+La 2.8.1 non cambia il contratto tra viste, `LearningService` e repository. Consolida tre punti dell’adapter locale:
+
+- `QuestionAttempt` rappresenta una domanda non risposta con `answerGiven: null` e `answerCorrect: null`; il risultato dell’esame continua a trattarla come errore.
+- `LocalRepository.reset()` cancella anche `gdl-events` e restituisce l’esito della cancellazione, così un futuro adapter cloud potrà adottare lo stesso contratto senza modificare le viste.
+- Il tempo delle lezioni è un aggregato `activeMs` alimentato da sessioni di apertura esplicite (`endLessonSession()`); `LessonProgressEvent.elapsedMs` registra il tempo effettivo, non l’intervallo di calendario.
+
+Dettagli e verifiche in [`release-2.8.1-report.md`](release-2.8.1-report.md).

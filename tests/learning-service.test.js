@@ -65,6 +65,24 @@ test('answerQuestion deriva la risposta data per una risposta sbagliata', async 
   assert.equal(saved.attempts[0].answerCorrect, false);
 });
 
+test('una domanda non risposta resta distinta da una risposta errata', async () => {
+  const { store, service, saved } = makeService();
+  const question = { id: 'Q4', topic: 'precedenza', answer: false };
+  service.answerQuestion(question, false, {
+    mode: 'exam',
+    sessionId: 'session_unanswered',
+    answerGiven: null,
+    answerCorrect: null
+  });
+  await flush();
+
+  assert.equal(saved.attempts[0].answerGiven, null);
+  assert.equal(saved.attempts[0].answerCorrect, null);
+  assert.equal(saved.attempts[0].responseMs, null);
+  assert.equal(store.state.questionStats.Q4.seen, 1);
+  assert.equal(store.state.questionStats.Q4.wrong, 1);
+});
+
 test('rateQuestion registra la sicurezza senza alterare la correttezza', async () => {
   const { store, service, saved } = makeService();
   const question = { id: 'Q3', topic: 'sosta', answer: false };
@@ -132,4 +150,22 @@ test('le lezioni registrano started/completed con tempo effettivo', async () => 
   assert.equal(store.state.activity['2026-12-20'].lessons, 1);
   assert.equal(saved.lessons[1].eventType, 'completed');
   assert.equal(saved.lessons[1].elapsedMs, 60000);
+});
+
+test('le lezioni non conteggiano la pausa tra due aperture', async () => {
+  const { store, service, saved, advance } = makeService();
+  service.startLesson('L01');
+  advance(5 * 60 * 1000);
+  service.saveLessonScroll('L01', 0.5);
+  service.endLessonSession('L01');
+
+  advance(2 * 24 * 60 * 60 * 1000);
+  service.startLesson('L01');
+  advance(3 * 60 * 1000);
+  service.completeLesson('L01');
+  await flush();
+
+  const completed = saved.lessons.filter((event) => event.eventType === 'completed').at(-1);
+  assert.equal(completed.elapsedMs, 8 * 60 * 1000);
+  assert.equal(store.state.lessons.L01.activeMs, 8 * 60 * 1000);
 });

@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.8.1 — 21 dicembre 2026
+
+Branch: `main`.
+
+### Corretto
+
+- **Domande non risposte negli esami**: `QuestionAttempt` usa `answerGiven: null` e `answerCorrect: null`, con `responseMs: null`. Non viene più inventata una risposta VERO/FALSO. La valutazione dell’esame continua a conteggiare le domande non risposte come errori.
+- **Reset dei progressi**: `LocalRepository.reset()` svuota anche l’event store IndexedDB `gdl-events`. Restituisce `{ state, eventsCleared, eventBackend, eventError }`; l’interfaccia avvisa se la cancellazione degli eventi non riesce, senza perdere la conferma del reset degli aggregati.
+- **Tempo effettivo delle lezioni**: `LessonProgressEvent.elapsedMs` non usa più la differenza tra `startedAt` e il completamento. Il tempo viene accumulato in `activeMs` per sessione di apertura; `endLessonSession()` chiude la sessione quando si lascia la lezione, quindi le pause tra aperture diverse non vengono conteggiate.
+- **Compatibilità dati**: `activeMs` è normalizzato e preservato nei backup; i dati 2.8.0 e precedenti senza `activeMs` partono da zero. La chiave `gdl.state.v1` e il formato dei backup restano invariati.
+
+### Test
+
+- **186 test unitari e statici** superati, 0 falliti.
+- Nuovi test su domanda non risposta, coerenza `answerGiven`/`answerCorrect`, reset con cancellazione eventi, errore di cancellazione, persistenza di `activeMs` e pausa tra due aperture della stessa lezione.
+- E2E aggiornato: 29 domande non risposte su 30 hanno `answerGiven: null` e `answerCorrect: null`; il reset cancella gli eventi e conserva il profilo; tutte le verifiche precedenti restano verdi.
+
+### Note
+
+- Nessuna modifica alla banca ministeriale, alle domande o alle spiegazioni.
+- Nessun backend, login, tenant, ruolo o servizio cloud.
+- Gli eventi restano supplementari rispetto agli aggregati e non sono inclusi nel backup dei progressi.
+- Documentazione in `docs/release-2.8.1-report.md`.
+
+
+
 ## 2.8.0 — 20 dicembre 2026
 
 Branch: `main`.

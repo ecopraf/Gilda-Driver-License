@@ -53,11 +53,23 @@ export function backupSection() {
       danger: true
     });
     if (!ok) return;
-    await resetProgress();
+    let result;
+    try {
+      result = await resetProgress();
+    } catch (error) {
+      toast(`Impossibile azzerare i progressi: ${error?.message || 'errore sconosciuto'}.`, { type: 'danger', duration: 6000 });
+      return;
+    }
     sessionStorage.removeItem('gdl.exam.active');
     sessionStorage.removeItem('gdl.retry.ids');
-    toast('Progressi azzerati. Si riparte da zero.', { type: 'warn' });
-    setTimeout(() => window.location.reload(), 700);
+    if (result?.eventsCleared === false) {
+      console.warn('Progressi azzerati, ma l’archivio eventi non è stato cancellato.', result.eventError);
+      toast('Progressi azzerati, ma non è stato possibile cancellare l’archivio eventi. Riprova o svuota i dati del sito.', { type: 'danger', duration: 7000 });
+      setTimeout(() => window.location.reload(), 2500);
+    } else {
+      toast('Progressi azzerati. Si riparte da zero.', { type: 'warn' });
+      setTimeout(() => window.location.reload(), 700);
+    }
   });
 
   return node;

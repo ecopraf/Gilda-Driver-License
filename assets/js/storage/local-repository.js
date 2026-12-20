@@ -56,7 +56,14 @@ export function createLocalRepository({
   }
 
   async function reset() {
-    return store.resetLearningData();
+    const events = await eventStore.clear();
+    const state = store.resetLearningData();
+    return {
+      state,
+      eventsCleared: events.ok === true,
+      eventBackend: events.backend || eventStore.backend,
+      eventError: events.error || null
+    };
   }
 
   return {

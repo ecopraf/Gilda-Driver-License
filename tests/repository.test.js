@@ -84,7 +84,7 @@ test('i backup 2.7.1 restano importabili', async () => {
   assert.equal(store.state.questionStats.Q1.seen, 4);
 });
 
-test('reset circoscritto conserva profilo, impostazioni e flag', async () => {
+test('reset circoscritto conserva profilo, impostazioni e flag e svuota gli eventi', async () => {
   const { store, repository } = makeRepository();
   store.update((state) => {
     state.profile.name = 'Gilda';
@@ -97,7 +97,14 @@ test('reset circoscritto conserva profilo, impostazioni e flag', async () => {
     state.favorites.lessons.push('L01');
   });
 
-  const state = await repository.reset();
+  await repository.saveAttempt({ id: 'a1', type: 'question_attempt', occurredAt: '2026-12-20T10:00:00.000Z' });
+  assert.equal(await repository.countEvents(), 1);
+
+  const result = await repository.reset();
+  const state = result.state;
+  assert.equal(result.eventsCleared, true);
+  assert.equal(result.eventBackend, 'memory');
+  assert.equal(await repository.countEvents(), 0);
   assert.equal(state.profile.name, 'Gilda');
   assert.equal(state.profile.onboarded, true);
   assert.equal(state.settings.dailyGoal, 25);
@@ -106,6 +113,20 @@ test('reset circoscritto conserva profilo, impostazioni e flag', async () => {
   assert.deepEqual(state.questionStats, {});
   assert.deepEqual(state.sessions, []);
   assert.deepEqual(state.favorites, { lessons: [], signs: [] });
+});
+
+test('il reset segnala un errore di cancellazione degli eventi senza perdere i progressi', async () => {
+  const store = createStore({ storage: memoryStorage() });
+  const eventStore = {
+    backend: 'indexeddb',
+    clear: async () => ({ ok: false, backend: 'indexeddb', error: 'archivio bloccato' })
+  };
+  const repository = createLocalRepository({ identity: INDIVIDUAL_IDENTITY, store, eventStore });
+  const result = await repository.reset();
+  assert.equal(result.eventsCleared, false);
+  assert.equal(result.eventBackend, 'indexeddb');
+  assert.equal(result.eventError, 'archivio bloccato');
+  assert.ok(result.state);
 });
 
 test('lo store segnala gli errori di scrittura senza perdere lo stato in memoria', () => {
