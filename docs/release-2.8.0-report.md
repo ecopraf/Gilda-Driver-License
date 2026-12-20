@@ -207,12 +207,13 @@ La 2.8.0 è pronta per iniziare la 2.9.0, non per considerarla completata. La ba
 
 ## 14. Deploy e verifica produzione
 
-- Push su `main`: commit `f9dde42` (“Add 2.8.0 release report”), dopo il commit di implementazione `ddf2327`.
-- Workflow **Deploy GitHub Pages** `50557499437`: **success** (job `test` 2m17s, job `deploy` 18s).
+- Commit di implementazione: `ddf2327`.
+- Push iniziale su `main`: `f9dde42`; workflow **Deploy GitHub Pages** `50557499437`: **success**.
+- Correzione finale (await del reset e service worker rigenerato): commit `b323a29`; workflow **Deploy GitHub Pages** `50558314827`: **success**.
 - Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
 - Verifica HTTP: **200**.
 - `data/config/app.json` in produzione: versione **2.8.0**, `contentUpdated` **2026-12-20**.
 - `service-worker.js` in produzione: versione **2.8.0-699d58733d**.
 - Il workflow ha eseguito test unitari/statici, E2E, accessibilità e PWA/offline prima del deploy.
 
-Il report è stato aggiornato dopo la verifica di produzione con un commit documentale; il codice applicativo verificato è quello di `ddf2327`.
+Il report è stato aggiornato dopo la verifica di produzione con un commit documentale; il codice applicativo verificato è quello di `b323a29`.
