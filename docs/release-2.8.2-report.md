@@ -91,13 +91,17 @@ La baseline dichiarata dalla 2.8.1 era **186 test**. La suite 2.8.2 contiene **1
 - La navigazione tra lezioni non crea sessioni fantasma.
 - Il conteggio dopo più aperture resta coerente.
 - PWA e modalità offline restano verdi.
+- La validazione manuale sulla PWA iOS installata è stata confermata dall’utente ed è registrata nella sezione 10.
 
 ## 6. Limitazioni residue
 
-- Se il browser viene terminato senza `pagehide`, cleanup o visibility change, l’ultimo intervallo non può essere salvato. Non viene comunque attribuito tempo di background.
-- Gli eventi restano esclusi dal backup JSON dei progressi, come nelle release precedenti.
-- La verifica manuale su iPhone/iPad fisico resta separata.
-- Nessuna sincronizzazione cloud, autenticazione, tenant o ruolo.
+Le seguenti limitazioni sono note e **non sono considerate bloccanti** per Gilda Individual 2.8.2:
+
+- Se il browser o il sistema operativo termina l’applicazione senza consegnare eventi di lifecycle, l’ultimo intervallo attivo non ancora salvato può andare perso.
+- Il tempo in background non deve mai essere stimato o aggiunto artificialmente.
+- L’event ledger resta escluso dal backup JSON dei progressi corrente.
+- Il backup/esportazione dell’event ledger deve essere affrontato prima di introdurre sincronizzazione cloud o analisi storiche cross-device.
+- Nessuna sincronizzazione cloud, autenticazione, tenant o ruolo è inclusa nella 2.8.2.
 
 ## 7. Versioni
 
@@ -114,7 +118,7 @@ La baseline dichiarata dalla 2.8.1 era **186 test**. La suite 2.8.2 contiene **1
 - E2E: route, accessibilità, quiz, reset, esame, scenari, esame personalizzato, progressi, lifecycle lezione, PWA offline e performance tutti superati.
 - Deploy: esclusivamente tramite il workflow GitHub Pages esistente, dopo il push su `main`.
 
-La verifica di produzione viene aggiunta dopo il push.
+La verifica di produzione è registrata nella sezione 9.
 
 ## 9. Verifica di produzione
 
@@ -128,3 +132,21 @@ La verifica di produzione viene aggiunta dopo il push.
 - Annotazione non bloccante: GitHub segnala la deprecazione di Node.js 20 per `actions/checkout@v4` e `actions/setup-node@v4`; il job è comunque completato con successo.
 
 Il report è stato aggiornato dopo la verifica di produzione con un commit documentale; il codice applicativo verificato è quello di `e09574f`.
+
+## 10. Manual iOS PWA validation
+
+I test manuali sono stati eseguiti sulla **PWA iOS installata**. Gli esiti sono stati confermati manualmente dall’utente.
+
+Non sono stati forniti modello del dispositivo, versione iOS, versione del browser, durate esatte o evidenze grezze; questi dati non vengono inventati né registrati.
+
+| # | Test manuale | Esito |
+|---:|---|---|
+| 1 | Misurazione del tempo attivo della lezione | **PASSED** |
+| 2 | Passaggio a un’altra app e ritorno | **PASSED** |
+| 3 | Blocco dello schermo e successiva ripresa | **PASSED** |
+| 4 | Pausa/ripresa del lifecycle PWA | **PASSED** |
+| 5 | Navigazione tra lezioni | **PASSED** |
+| 6 | Stabilità del tempo di una lezione completata | **PASSED** |
+| 7 | Nessun tempo di background aggiunto alla durata della lezione | **PASSED** |
+
+La validazione manuale conferma il comportamento della PWA installata su iOS. Non sostituisce i test automatici, che restano la verifica riproducibile della release.
