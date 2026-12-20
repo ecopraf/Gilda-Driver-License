@@ -204,3 +204,15 @@ La 2.8.0 è pronta per iniziare la 2.9.0, non per considerarla completata. La ba
 - test di sicurezza cross-tenant;
 - dashboard insegnante;
 - strategia di migrazione degli eventi e dei dati locali.
+
+## 14. Deploy e verifica produzione
+
+- Push su `main`: commit `f9dde42` (“Add 2.8.0 release report”), dopo il commit di implementazione `ddf2327`.
+- Workflow **Deploy GitHub Pages** `50557499437`: **success** (job `test` 2m17s, job `deploy` 18s).
+- Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
+- Verifica HTTP: **200**.
+- `data/config/app.json` in produzione: versione **2.8.0**, `contentUpdated` **2026-12-20**.
+- `service-worker.js` in produzione: versione **2.8.0-be9583cd72**.
+- Il workflow ha eseguito test unitari/statici, E2E, accessibilità e PWA/offline prima del deploy.
+
+Il report è stato aggiornato dopo la verifica di produzione con un commit documentale; il codice applicativo verificato è quello di `ddf2327`.
