@@ -1,7 +1,8 @@
 # ADR 0007 — Topologia di deployment
 
-- **Status:** PROPOSED
+- **Status:** PROPOSED — REVIEWED (pending approval)
 - **Date:** 2026-12-21
+- **Review:** 2026-12-21 — reviewed, pending user approval
 - **Decision owners:** Engineering
 - **Supersedes:** none
 
@@ -79,3 +80,24 @@ Gilda Autoscuole richiede auth, API, Supabase, header di sicurezza, cache separa
 - Nessun service worker scuole cachea auth/API.
 - Staging e produzione Supabase separati.
 - Nessuna chiave service role in Vercel client.
+
+## Review 2026-12-21
+
+**Verdict: ACCEPT WITH CHANGES.** Origini separate confermate. Manca la configurazione concreta di build, dominio e redirect.
+
+**Required before acceptance**
+
+- Definire il progetto Vercel: root `schools/` o build output `dist/schools`; non pubblicare l’individuale.
+- Escludere `schools/` dall’artefatto GitHub Pages (`tools/build_site.mjs`).
+- Decidere dominio e redirect URL Supabase per login, reset, inviti e preview.
+- Definire `SUPABASE_URL` e `SUPABASE_ANON_KEY` come variabili pubbliche; service role solo server.
+- Definire manifest, `id`, icone e service worker distinti.
+- Aggiungere CSP/HSTS e cache `no-store` per auth/API.
+
+**Open questions**
+
+- Dominio: `app.gilda.it` o altro? **[PRODUCT]**
+- Preview Vercel possono usare Supabase staging? Raccomandazione: sì, con allowlist e dati test.
+- Service worker scuole nella 2.9? Raccomandazione: sì, cache solo contenuti pubblici.
+
+**Review reference:** `docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`

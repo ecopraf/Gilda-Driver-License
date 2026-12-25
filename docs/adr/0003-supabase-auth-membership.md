@@ -1,7 +1,8 @@
 # ADR 0003 — Supabase Auth, membership e ruoli
 
-- **Status:** PROPOSED
+- **Status:** PROPOSED — REVIEWED (pending approval)
 - **Date:** 2026-12-21
+- **Review:** 2026-12-21 — reviewed, pending user approval
 - **Decision owners:** Product + Engineering + Privacy
 - **Supersedes:** none
 
@@ -79,3 +80,24 @@ Il vincolo è non costruire autenticazione custom e non mettere mai la `service_
 - Nessuna route protetta senza guardia.
 - Nessun ruolo scritto dal client senza Edge Function.
 - Test negativi per anonimo, studente, teacher, admin e altro workspace.
+
+## Review 2026-12-21
+
+**Verdict: ACCEPT WITH CHANGES.** Supabase Auth è confermato. Mancano regole di invito, sessione e cancellazione.
+
+**Required before acceptance**
+
+- Se l’email esiste già: aggiungere membership, non creare un duplicato; se non esiste: creare account.
+- Definire inviti: TTL, single-use, revoca, rate limit, enumerazione, email di consegna.
+- Definire limiti: owner gestisce owner/admin; admin gestisce teacher/student; teacher non invita.
+- Definire status membership e revoca immediata.
+- Definire persistenza sessione (storage browser Supabase) e CSP; niente cookie custom nella 2.9.
+- Definire cancellazione account staff/allievi/minori con audit.
+
+**Open questions**
+
+- MFA obbligatoria per owner/admin o solo disponibile? Raccomandazione: disponibile in 2.9.
+- Email di invito riutilizzabile dopo revoca? Raccomandazione: no.
+- Cambio email: gestito da Supabase Auth con UX e audit.
+
+**Review reference:** `docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`

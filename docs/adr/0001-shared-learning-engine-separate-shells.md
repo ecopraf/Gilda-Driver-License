@@ -1,7 +1,8 @@
 # ADR 0001 — Motore didattico condiviso, shell separate
 
-- **Status:** PROPOSED
+- **Status:** PROPOSED — REVIEWED (pending approval)
 - **Date:** 2026-12-21
+- **Review:** 2026-12-21 — reviewed, pending user approval
 - **Decision owners:** Product + Engineering
 - **Supersedes:** none
 
@@ -97,3 +98,22 @@ La decisione è rispettata se:
 - il service worker individuale non serve route scuole;
 - il service worker scuole non cachea auth/API;
 - la suite individuale 196/196 resta verde.
+
+## Review 2026-12-21
+
+**Verdict: ACCEPT WITH CHANGES.** La separazione delle shell è confermata. Prima dell’approvazione va reso esplicito il confine di build/artefatto e la regola di condivisione.
+
+**Required before acceptance**
+
+- Definire “shared” come `core/` puro, `data/` versionato, UI presentazionale senza store globale.
+- Vietare al core import di `store.js`, `assets/js/schools/`, Supabase, `window` e `localStorage`.
+- Definire due artefatti separati: individuale e scuole, con esclusione reciproca.
+- Definire manifest, `id` e service worker distinti.
+- Aggiungere un test statico che impedisca a Supabase di entrare nel bundle individuale.
+
+**Open questions**
+
+- Branding scuola 2.9: solo runtime o anche manifest/icone? Raccomandazione: solo runtime.
+- Routing scuole: route proprie o hash condiviso? Raccomandazione: route proprie.
+
+**Review reference:** `docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`

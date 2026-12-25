@@ -1,7 +1,8 @@
 # ADR 0006 — Identità e onboarding degli allievi
 
-- **Status:** PROPOSED
+- **Status:** PROPOSED — REVIEWED (pending approval)
 - **Date:** 2026-12-21
+- **Review:** 2026-12-21 — reviewed, pending user approval
 - **Decision owners:** Product + Privacy + Engineering
 - **Supersedes:** none
 
@@ -51,7 +52,7 @@ La scuola crea l’account o emette un codice monouso; l’allievo imposta una p
 **Adottare un approccio progressivo:**
 
 1. **MVP 2.9.0:** onboarding **email-first** per staff e allievi; per i minori è ammessa l’email del genitore/tutore, con informativa e base giuridica da validare.
-2. **Alternativa 2.9.x/3.0:** codice di attivazione emesso dalla scuola, implementato tramite Edge Function, solo dopo una decisione esplicita su privacy, sicurezza e supporto.
+2. **Alternativa 3.0 (o 2.9.1 esplicito):** codice di attivazione emesso dalla scuola, implementato tramite Edge Function, solo dopo una decisione esplicita su privacy, sicurezza e supporto. Non fa parte della 2.9.0.
 3. **Non raccogliere data di nascita.** Se serve una policy minori, usare un flag `is_minor` attestato dalla scuola o una fascia d’età, con validazione legale.
 4. **Nessuna email sintetica o account anonimo** come scorciatoia non documentata.
 
@@ -83,3 +84,23 @@ La scuola crea l’account o emette un codice monouso; l’allievo imposta una p
 - Nessun account anonimo in produzione.
 - Nessuna email sintetica senza decisione documentata.
 - Il codice di attivazione, se introdotto, è monouso, con scadenza e audit.
+
+## Review 2026-12-21
+
+**Verdict: ACCEPT WITH CHANGES / OPEN QUESTIONS.** Email-first è confermato per la 2.9. Il codice di attivazione non è pronto per la 2.9.
+
+**Required before acceptance**
+
+- Email-first è l’unica modalità 2.9; il codice passa a 3.0 o a un 2.9.1 esplicito.
+- Definire recupero password per allievi con email del genitore/tutore.
+- Non introdurre `is_minor` nella 2.9 senza obbligo legale; se serve, definire chi lo attesta e chi lo vede.
+- Definire cancellazione account allievo/minore con richiesta tracciata.
+- Allineare le etichette di release.
+
+**Open questions**
+
+- Email del genitore/tutore ammessa? Raccomandazione: sì, con consenso/informativa.
+- Codice di attivazione necessario per il primo pilota? Se sì, diventa P0 e richiede Edge Function dedicata.
+- Chi approva la cancellazione di un minore? Scuola + tutore, con audit.
+
+**Review reference:** `docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`

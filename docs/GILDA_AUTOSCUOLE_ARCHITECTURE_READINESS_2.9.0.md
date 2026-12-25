@@ -8,7 +8,7 @@
 **Tipo di attività:** audit e pianificazione, sola documentazione  
 **Data:** 21 dicembre 2026
 
-**Documenti collegati:** [backlog 2.9.0](GILDA_AUTOSCUOLE_BACKLOG_2.9.0.md) · [ADR](adr/README.md)
+**Documenti collegati:** [backlog 2.9.0](GILDA_AUTOSCUOLE_BACKLOG_2.9.0.md) · [ADR](adr/README.md) · [revisione ADR](GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md)
 
 > Questo documento non implementa la 2.9.0. Non introduce Supabase, autenticazione, tenant, RLS, sincronizzazione, migrazioni o modifiche al codice applicativo. Le decisioni marcate **PROPOSTA** richiedono approvazione prima dello sviluppo.
 
@@ -1009,3 +1009,16 @@ La 2.9.0 può partire se e solo se:
 6. la 2.9.0 resta senza sync progressi e senza dashboard.
 
 La 2.8.2 resta formalmente chiusa. Questo audit non modifica codice, banca dati, contenuti, versione o service worker.
+
+---
+
+## 16. ADR review addendum
+
+La revisione tecnica degli ADR è stata completata in [`docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`](GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md).
+
+- I sette ADR sono `PROPOSED — REVIEWED`, **non ancora approvati**.
+- Le decisioni D1–D12 e le domande Q1–Q12 sono elencate nella revisione.
+- La sequenza P0 è stata corretta: E4-01 è P0, E5-02 dipende da E2-02, E1-02 dipende da E5-01.
+- Il primo incremento eseguibile è **Incremento A — Contract & boundary hardening**, senza Supabase/auth/dati reali.
+- Il primo slice cloud (**Incremento B**) resta bloccato dai gate G0.1, G0.5, G0.6, G0.7, G0.8, G0.9.
+- La 2.8.2 resta chiusa e invariata; nessun codice è stato modificato.

@@ -1,7 +1,8 @@
 # ADR 0002 — Modello workspace/tenant
 
-- **Status:** PROPOSED
+- **Status:** PROPOSED — REVIEWED (pending approval)
 - **Date:** 2026-12-21
+- **Review:** 2026-12-21 — reviewed, pending user approval
 - **Decision owners:** Product + Engineering
 - **Supersedes:** none
 
@@ -84,3 +85,24 @@ Un workspace è il confine di tenant. `kind` distingue `individual` e `school`. 
 - Nessuna tabella di apprendimento senza `workspace_id`.
 - Nessuna query che accetti `workspace_id` dal client senza membership.
 - Test cross-workspace per ogni tabella.
+
+## Review 2026-12-21
+
+**Verdict: ACCEPT WITH CHANGES.** Il confine `workspace_id` è confermato. Mancano regole necessarie per schema e RLS.
+
+**Required before acceptance**
+
+- `workspaces.status`: `active`, `suspended`, `archived`.
+- `workspace_memberships.status`: `invited`, `active`, `suspended`, `revoked`.
+- Almeno un owner per workspace; più owner ammessi; trasferimento esplicito e audit.
+- `workspace_id` mai nullable; l’individuale resta locale finché non crea un workspace personale in 3.0.
+- Definire `classes`, `class_memberships`, `class_teachers` o rinviarli esplicitamente.
+- Definire cancellazione/archiviazione e slug unico.
+
+**Open questions**
+
+- Più owner per scuola? Raccomandazione: sì.
+- Cancellazione scuola immediata o solo archiviazione? **[VALIDAZIONE LEGALE/PRODUCT]**
+- Allievo in più classi? Raccomandazione: sì.
+
+**Review reference:** `docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`

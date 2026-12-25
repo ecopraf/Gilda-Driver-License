@@ -1,7 +1,8 @@
 # ADR 0004 — Local-first, event ledger e sync
 
-- **Status:** PROPOSED
+- **Status:** PROPOSED — REVIEWED (pending approval)
 - **Date:** 2026-12-21
+- **Review:** 2026-12-21 — reviewed, pending user approval
 - **Decision owners:** Engineering
 - **Supersedes:** none
 
@@ -51,11 +52,11 @@ Sincronizzare `questionStats`/`sessions` senza eventi.
 
 La 2.9.0 prepara solo le decisioni:
 
-- event envelope v2 con `eventId`, `workspaceId`, `userId`, `deviceId`, `clientSeq`, `occurredAt`, `receivedAt`, `schemaVersion`;
+- event envelope v2 con `eventId`, `workspaceId`, `userId`, `deviceId`, `clientSeq`, `occurredAt`, `receivedAt`, `schemaVersion`, `assignmentId`, `appVersion`, `contentVersion`; `receivedAt` è generato dal server, non dal client;
 - namespace storage per workspace/utente;
 - backup v2 compatibile;
 - policy di conflitto;
-- outbox/inbox e ack definiti, non implementati.
+- outbox/inbox e ack definiti, non implementati: stati `pending`, `sending`, `synced`, `failed`, `dead`, retry/backoff e limite tentativi.
 
 ### Regole
 
@@ -98,3 +99,24 @@ La 2.9.0 prepara solo le decisioni:
 - Nessun upload senza membership attiva.
 - Nessun duplicato dopo retry.
 - Nessun dato di un workspace nella cache di un altro.
+
+## Review 2026-12-21
+
+**Verdict: ACCEPT WITH CHANGES.** Local-first e outbox sono confermati. L’envelope e la state machine vanno completati.
+
+**Required before acceptance**
+
+- Envelope completo: `eventId`, `workspaceId`, `userId`, `deviceId`, `clientSeq`, `occurredAt`, `receivedAt`, `schemaVersion`, `assignmentId`, `appVersion`, `contentVersion`; `receivedAt` è server-only.
+- Outbox: `pending`, `sending`, `synced`, `failed`, `dead`; retry/backoff, batch, limite tentativi.
+- Versioning eventi: upcast/migrazione esplicita.
+- Clock skew: `occurredAt` client, `receivedAt` server; `clientSeq` per dispositivo.
+- Decidere `sign_attempt` per il quiz visivo e lo snapshot del risultato d’esame.
+- Retention locale e limite di crescita.
+
+**Open questions**
+
+- Ledger canonico anche per l’individuale in 3.0? Raccomandazione: sì, opt-in.
+- Dashboard insegnante include i segnali? Se sì, aggiungere `sign_attempt`.
+- Risultato esame ricostruito o snapshot? Raccomandazione: ricostruito.
+
+**Review reference:** `docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`

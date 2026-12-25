@@ -5,6 +5,8 @@
 **Target:** Gilda Autoscuole **2.9.0 — Identity and school foundation**  
 **Tipo:** backlog di pianificazione; nessuna implementazione in questa fase
 
+**Revisione ADR:** [`docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`](GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md) — ADR `PROPOSED — REVIEWED`, pending approval
+
 ## 1. Come leggere il backlog
 
 ### Priorità
@@ -35,13 +37,15 @@ Le stime sono **[IPOTESI]** per un solo sviluppatore senior, senza contare la re
 
 | ID | Attività | Perché è bloccante | Output |
 |---|---|---|---|
-| G0.1 | Approvare le ADR in `docs/adr/` | Evita decisioni implicite su shell, workspace, auth e sync | ADR `ACCEPTED` o modificate |
+| G0.1 | Approvare le ADR `PROPOSED — REVIEWED` in `docs/adr/` | Evita decisioni implicite su shell, workspace, auth e sync | ADR `ACCEPTED`; review in `docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md` |
 | G0.2 | Riconciliare la documentazione contraddittoria | Evita di pianificare su stato vecchio | PWA/quality/architecture allineati |
 | G0.3 | Formalizzare il contratto `LearningRepository` | Un adapter cloud non può divergere in silenzio | Contratto + contract test |
-| G0.4 | Definire envelope eventi e namespace storage | La 2.9 deve nascere già compatibile con la 3.0 | Specifica versionata |
+| G0.4 | Approvare lo scope envelope/namespace e le decisioni D7/D8 | La 2.9 deve nascere già compatibile con la 3.0 | Decisioni approvate; specifica in E0-06/E6-01/E6-02 |
 | G0.5 | Ottenere parere legale su privacy/minori/DPA | L’onboarding allievi e la retention dipendono da questo | Checklist legale firmata |
 | G0.6 | Creare progetto Supabase staging EU e dominio staging | Senza ambiente non si testano auth/RLS | URL, chiavi anon, accesso limitato |
 | G0.7 | Definire la matrice ruoli/permessi | RLS e UX dipendono dalla matrice | Matrice approvata |
+| G0.8 | Decidere dominio, redirect URL e progetto Vercel | Auth e preview non funzionano senza allowlist | Dominio/redirect decisi |
+| G0.9 | Decidere persistenza sessione e CSP | La sicurezza auth dipende da questa scelta | Decisione D6 approvata |
 
 ---
 
@@ -72,7 +76,7 @@ Le stime sono **[IPOTESI]** per un solo sviluppatore senior, senza contare la re
 | E0-03 | Correggere il wording “contratto LearningRepository” nell’architettura | P0 | G0.3 | Documento non ambiguo | Distingue contratto implicito da contratto esplicito | S |
 | E0-04 | Creare `assets/js/core/repository-contract.js` con JSDoc e guardrail | P0 | G0.3 | Contratto unico | `LearningService` e adapter usano la stessa forma; test di contratto | M |
 | E0-05 | Estrarre una suite di contract test per `LocalRepository` | P0 | E0-04 | Test riusabili dal futuro `SchoolRepository` | Stessa suite passa su locale; fixture comuni | M |
-| E0-06 | Definire l’envelope eventi v2 e il namespace storage | P0 | G0.4 | Specifica scritta | Campi, versioni, chiavi, migrazione; nessuna implementazione cloud | M |
+| E0-06 | Scrivere la specifica envelope eventi v2 + namespace storage | P0 | G0.4 | Specifica scritta | Campi, versioni, chiavi, migrazione; nessuna implementazione cloud | M |
 | E0-07 | Aggiungere un test che impedisca import Supabase nel bundle individuale | P0 | E0-04 | Individuale isolato | Test statico su `assets/js` individuale | S |
 | E0-08 | Correggere il copy “spiegazioni sintetiche” in `settings-bank.js` | P2 | E0-02 | UI coerente | Il testo non presuppone sintetiche quando sono 0 | S |
 
@@ -81,7 +85,7 @@ Le stime sono **[IPOTESI]** per un solo sviluppatore senior, senza contare la re
 | ID | Task | Priorità | Dipende da | Risultato atteso | Criteri di accettazione | Complessità |
 |---|---|---|---|---|---|---|
 | E1-01 | Configurare Supabase staging EU e variabili pubbliche | P0 | G0.6 | Ambiente di test | Progetto separato da prod; chiave anon solo client; segreti in CI | M |
-| E1-02 | Implementare login email/password | P0 | E1-01 | Accesso staff | Login, errori, rate limit, redirect; nessun token in URL | L |
+| E1-02 | Implementare login email/password | P0 | E1-01, E5-01, G0.9 | Accesso staff | Login, errori, rate limit, redirect; nessun token in URL | L |
 | E1-03 | Implementare recupero password e conferma email | P0 | E1-02 | Recupero account | Email inviata; token monouso; scadenza; test | M |
 | E1-04 | Implementare sessione, refresh, logout e scadenza | P0 | E1-02 | Sessione sicura | Refresh; logout pulisce stato; route protette | M |
 | E1-05 | Aggiungere route guard e redirect | P0 | E1-04 | Nessuna vista protetta senza auth | Utente anonimo → login; utente autenticato → workspace | M |
@@ -117,7 +121,7 @@ Le stime sono **[IPOTESI]** per un solo sviluppatore senior, senza contare la re
 
 | ID | Task | Priorità | Dipende da | Risultato atteso | Criteri di accettazione | Complessità |
 |---|---|---|---|---|---|---|
-| E4-01 | Creare schema classi e appartenenze | P1 | E2-01 | Classi/gruppi | `classes`, `class_memberships`, `class_teachers`; indici | L |
+| E4-01 | Creare schema classi e appartenenze | P0 | E2-01 | Classi/gruppi | `classes`, `class_memberships`, `class_teachers`; indici | L |
 | E4-02 | Implementare invito allievo email-first | P0 | E2-05, E3-05 | Allievo entra | Email/guardian; ruolo student; scadenza; audit | L |
 | E4-03 | Implementare onboarding allievo e accettazione invito | P0 | E4-02 | Primo accesso | Nome; password; workspace; nessun dato extra | M |
 | E4-04 | Spike codice di attivazione senza email | P1 | E4-03, G0.5 | Opzione per minori | Fattibilità, sicurezza, UX e costi documentati | M |
@@ -128,12 +132,12 @@ Le stime sono **[IPOTESI]** per un solo sviluppatore senior, senza contare la re
 
 | ID | Task | Priorità | Dipende da | Risultato atteso | Criteri di accettazione | Complessità |
 |---|---|---|---|---|---|---|
-| E5-01 | Creare seconda shell/entry point scuole | P0 | ADR deployment | Prodotto separato | Build separata; origine separata; individuale invariata | L |
-| E5-02 | Implementare login/onboarding/workspace switch UI | P0 | E1-05, E2-03 | UX scuola | Accessibile; responsive; stati vuoti/errore | L |
+| E5-01 | Creare seconda shell/entry point scuole | P0 | G0.1, G0.8 | Prodotto separato | Build separata; origine separata; individuale invariata | L |
+| E5-02 | Implementare login/onboarding UI | P0 | E1-05, E2-02 | UX scuola | Accessibile; responsive; stati vuoti/errore; workspace switch in E2-03 | L |
 | E5-03 | Implementare routing e navigazione per ruolo | P1 | E5-02, E3-01 | Ogni ruolo vede il suo | Guardie; 404; nessun link morto | M |
 | E5-04 | Separare service worker/cache scuole | P0 | E5-01 | Nessun dato auth in cache | `/api`/`/auth` bypass; test offline | M |
 | E5-05 | Implementare branding runtime di base | P2 | E5-02 | Nome/colori scuola | Token CSS; fallback Gilda; nessun manifest per tenant | M |
-| E5-06 | Implementare selettore scuola e logout sicuro | P0 | E5-02 | Cambio utente pulito | Flush/warning; pulizia cache/outbox | M |
+| E5-06 | Implementare logout sicuro e cambio utente | P0 | E5-02 | Cambio utente pulito | Flush/warning; pulizia cache/outbox; workspace switch in E2-03 | M |
 
 ### E6 — Sync readiness (solo design/specifica nella 2.9)
 
@@ -218,7 +222,24 @@ Le stime sono **[IPOTESI]** per un solo sviluppatore senior, senza contare la re
 
 ---
 
-## 6. Checklist di accettazione 2.9.0
+## 6. Sequenza P0 validata
+
+La sequenza è a fasi, non a epic. Ogni fase deve chiudere il proprio gate prima della successiva.
+
+| Fase | Obiettivo | Task | Gate di uscita |
+|---|---|---|---|
+| **A. Contract & boundary** | Contratto, envelope, namespace, backup spec | E0-01…E0-07, E6-01…E6-04, E8-04 | 196/196 + contract test; nessun import Supabase; docs riconciliati |
+| **B. Staging & shell** | Ambiente e casa del prodotto | G0.6, G0.8, G0.9, E1-01, E5-01, E5-04, E3-09, E8-01 | Shell scuole; header; staging; nessun dato reale |
+| **C. Auth vertical** | Login/logout/recupero | E1-02…E1-05 | Staff accede; route protette; sessione |
+| **D. Workspace owner** | Una scuola esiste | E2-01, E2-02, E3-01, E3-02, E3-05, E3-06, E3-08 | Owner crea scuola; audit; nessun accesso cross-workspace |
+| **E. Invite & class** | Teacher e student entrano | E2-05, E2-06, E4-01, E4-02, E4-03, E4-05, E3-03, E3-04, E3-07 | Teacher solo classi; student solo sé; test negativi |
+| **F. Hardening** | Privacy, PWA, ops | E1-06, E5-02, E5-03, E5-05, E5-06, E7-01…E7-05, E8-02, E8-03, E8-05…E8-09 | Checklist 2.9.0 completa |
+
+**Correzioni applicate:** E4-01 è P0; E5-02 dipende da E2-02; E1-02 dipende da E5-01; E0-06 non duplica E6-01/E6-02; G0.8/G0.9 coprono dominio/redirect/sessione.
+
+---
+
+## 7. Checklist di accettazione 2.9.0
 
 - [ ] 2.8.2 individuale invariata: 196 test + 14 E2E verdi.
 - [ ] Login/logout/recupero password funzionanti.
@@ -234,7 +255,7 @@ Le stime sono **[IPOTESI]** per un solo sviluppatore senior, senza contare la re
 - [ ] Privacy/DPIA/DPA avviati e documentati.
 - [ ] Nessuna sync progressi, dashboard o assegnazione nella 2.9.0.
 
-## 7. Fuori scope 2.9.0
+## 8. Fuori scope 2.9.0
 
 - Sincronizzazione dei progressi.
 - Dashboard insegnante.
@@ -243,3 +264,21 @@ Le stime sono **[IPOTESI]** per un solo sviluppatore senior, senza contare la re
 - Branding premium e domini personalizzati.
 - Modifica della banca domande o dei contenuti didattici.
 - Riscrittura dell’app individuale.
+
+---
+
+## 9. Primo incremento di implementazione
+
+### Incremento A — Contract & boundary hardening
+
+Primo incremento eseguibile, **senza Supabase, auth, dominio o dati reali**.
+
+**Scope:** E0-01…E0-07, E6-01…E6-04, E8-04.
+
+**Deliverable:** contratto `repository-contract.js`; contract test; specifica envelope v2; specifica namespace/backup v2; test isolamento Supabase; docs riconciliati.
+
+**Acceptance:** 196/196 + E2E verdi; contract test su locale e fake adapter; nessun import Supabase; nessun cambio versione/SW/dati.
+
+### Incremento B — Auth/workspace vertical slice
+
+Dopo G0.1, G0.5, G0.6, G0.7, G0.8, G0.9: staging, shell scuole, login/logout, owner crea scuola, una membership teacher, RLS base e test cross-workspace. Nessun progresso, dashboard o assegnazione.

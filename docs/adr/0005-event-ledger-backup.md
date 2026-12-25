@@ -1,7 +1,8 @@
 # ADR 0005 — Event ledger canonico e backup v2
 
-- **Status:** PROPOSED
+- **Status:** PROPOSED — REVIEWED (pending approval)
 - **Date:** 2026-12-21
+- **Review:** 2026-12-21 — reviewed, pending user approval
 - **Decision owners:** Engineering + Product
 - **Supersedes:** none
 
@@ -47,10 +48,10 @@ Gli eventi sono la verità storica; gli aggregati sono materializzazioni/derivat
 
 - `learning_events` è la fonte storica nella 3.0.
 - `learning_progress`/`lesson_progress` sono derivati/materializzati.
-- Il backup v2 include `state` + `events` + `meta`, con `backupVersion`, `stateVersion`, `eventSchemaVersion`, `appVersion`, `contentVersion`.
+- Il backup v2 include `state` + `events` + `meta`, con `backupVersion`, `stateVersion`, `eventSchemaVersion`, `appVersion`, `contentVersion`. `version` resta la versione dello stato; `backupVersion` è la versione dell’involucro.
 - Gli eventi sono opzionali: l’utente può esportare “solo progressi” o “progressi + storia”.
 - L’importatore 3.0 accetta v1 (solo aggregati) e v2.
-- Il backup v2 non è supportato dalla 2.8.2; la 2.8.2 ignorerebbe gli eventi. Documentarlo.
+- Il backup v2 non è supportato dalla 2.8.2. L’importatore 2.8.2 accetterebbe `state` e scarterebbe `events`: non fallisce, ma perde la storia. Documentarlo esplicitamente.
 - Il backup scuola non include dati di altri allievi; l’export scuola è amministrativo e auditato.
 
 ## Consequences
@@ -81,3 +82,23 @@ Gli eventi sono la verità storica; gli aggregati sono materializzazioni/derivat
 - Il backup v2 dichiara le versioni.
 - Gli eventi non vengono importati in un workspace diverso senza conferma.
 - Nessun dato di altri utenti nel backup scuola.
+
+## Review 2026-12-21
+
+**Verdict: ACCEPT WITH CHANGES.** Eventi canonici e backup opzionale sono confermati. Il formato va reso univoco e la compatibilità 2.8.2 va descritta correttamente.
+
+**Required before acceptance**
+
+- Correggere la frase su 2.8.2: importa gli aggregati e scarta gli eventi, non “non può leggere”.
+- Distinguere `version` (stato) da `backupVersion` (involucro).
+- Scegliere un solo formato canonico per gli eventi; `eventStore.exportAll()` e il backup v2 non devono divergere.
+- Mappare la release: specifica in 2.9, implementazione in 3.0; il backup individuale 2.9 resta v1.
+- Aggiungere validazione, conteggi, checksum e import cross-workspace con conferma/audit.
+
+**Open questions**
+
+- Eventi inclusi di default o su scelta? Raccomandazione: scelta esplicita, default “solo progressi”.
+- Export scuola separato e auditato? Raccomandazione: sì.
+- Cifratura del backup? **[VALIDAZIONE LEGALE]**; almeno documentare i dati personali contenuti.
+
+**Review reference:** `docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`
