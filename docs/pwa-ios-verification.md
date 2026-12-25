@@ -1,6 +1,6 @@
 # Verifica PWA su iPhone e iPad
 
-Data della verifica automatica: **10 dicembre 2026**; aggiornamento 2.8.0: **20 dicembre 2026**; aggiornamento 2.8.1: **21 dicembre 2026**; aggiornamento 2.8.2: **21 dicembre 2026**.
+Data della verifica automatica: **10 dicembre 2026**; aggiornamento 2.8.0: **20 dicembre 2026**; aggiornamento 2.8.1: **21 dicembre 2026**; aggiornamento 2.8.2: **21 dicembre 2026**; Increment A 2.9.0: **21 dicembre 2026**.
 Versione verificata: **2.8.2**.
 Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
 
@@ -9,10 +9,10 @@ Produzione: <https://ecopraf.github.io/Gilda-Driver-License/>.
 | Tipo | Stato | Note |
 |---|---|---|
 | Automatica in Chromium headless | Eseguita | `npm test` e `npm run test:e2e` |
-| Manuale su iPhone fisico | **Da eseguire** | Non sostituibile dalla CI |
-| Manuale su iPad fisico | **Da eseguire** | Non sostituibile dalla CI |
+| Manuale su iPhone fisico | **PASSED — 7 test lifecycle** | Eseguito sulla PWA iOS installata; dettagli nella sezione 10 di `release-2.8.2-report.md` |
+| Manuale su iPad fisico | **Non registrato** | La checklist completa non è stata registrata |
 
-La suite automatica verifica il comportamento della PWA in Chromium. **Non dimostra** che Safari iOS installi, conservi o riprenda l’app allo stesso modo. Le righe della checklist manuale restano quindi “Da eseguire” finché non vengono provate su un dispositivo reale.
+La suite automatica verifica il comportamento della PWA in Chromium. **Non dimostra** che Safari iOS installi, conservi o riprenda l’app allo stesso modo. La validazione manuale 2.8.2 ha superato i 7 test lifecycle registrati nel release report; le altre righe della checklist restano “Da eseguire” perché non esiste un’evidenza equivalente.
 
 ## Cosa è stato verificato automaticamente
 
@@ -26,13 +26,13 @@ La suite `npm run test:e2e` usa Chromium headless con viewport mobile 390×844 e
 - assenza di overflow orizzontale sulle schermate principali;
 - pausa e ripresa del tempo lezione con `visibilitychange`, `pagehide` e `pageshow`;
 - accessibilità WCAG 2.1 A/AA senza violazioni gravi o critiche su 13 route, in tema chiaro e scuro;
-- 196 test unitari e statici superati, inclusi event model, event store, repository, reset, tempo effettivo e pausa in background delle lezioni.
+- 216 test unitari e statici superati (196 baseline 2.8.2 + 20 contract test Increment A), inclusi event model, event store, repository, reset, tempo effettivo e pausa in background delle lezioni.
 
 I progressi sono salvati in `localStorage`; gli eventi didattici sono salvati in IndexedDB (`gdl-events`) e non sono necessari per il rendering offline. Questa verifica copre il comportamento del service worker e del layout mobile in Chromium. **Non sostituisce un test su un iPhone o iPad fisico**, perché Safari iOS ha regole proprie su cache, storage e installazione.
 
-## Checklist manuale su iPhone/iPad
+## Checklist manuale completa su iPhone/iPad
 
-Eseguire una volta su iPhone e una volta su iPad, con iOS/iPadOS aggiornato. Annotare data, modello e versione del sistema.
+Eseguire una volta su iPhone e una volta su iPad, con iOS/iPadOS aggiornato. Annotare data, modello e versione del sistema. Le righe non coperte dai 7 test lifecycle restano da eseguire e non vanno considerate superate.
 
 | # | Passo | Risultato atteso | Esito |
 |---:|---|---|---|

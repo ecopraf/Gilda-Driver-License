@@ -1,3 +1,8 @@
+function cloneEvent(value) {
+  if (typeof structuredClone === 'function') return structuredClone(value);
+  return JSON.parse(JSON.stringify(value));
+}
+
 const DB_NAME = 'gdl-events';
 const DB_VERSION = 1;
 const STORE = 'events';
@@ -37,10 +42,24 @@ function filterEvents(events, { type = null, sessionId = null, limit = null } = 
   return Number.isFinite(max) && max > 0 ? filtered.slice(-max) : filtered;
 }
 
-export function createEventStore({ indexedDB = globalThis.indexedDB, now = () => Date.now() } = {}) {
+export function createEventStore({ indexedDB = globalThis.indexedDB, now = () => Date.now(), isWriteBlocked = () => false } = {}) {
   const memory = [];
   let dbPromise = null;
   const backend = canUseIndexedDB(indexedDB) ? 'indexeddb' : 'memory';
+
+  function recoveryBlocked() {
+    try { return Boolean(isWriteBlocked()); } catch { return true; }
+  }
+
+  function recoveryResult(extra = {}) {
+    return {
+      ok: false,
+      backend,
+      code: 'RECOVERY_ACTIVE',
+      error: 'Recupero locale richiesto prima di modificare o cancellare gli eventi.',
+      ...extra
+    };
+  }
 
   function database() {
     if (!canUseIndexedDB(indexedDB)) return Promise.reject(new Error('IndexedDB non disponibile.'));
@@ -61,22 +80,25 @@ export function createEventStore({ indexedDB = globalThis.indexedDB, now = () =>
   }
 
   async function append(event) {
+    if (recoveryBlocked()) return recoveryResult();
     if (!event?.id) throw new Error('Evento senza id.');
+    const stored = cloneEvent(event);
     if (backend === 'memory') {
-      memory.push(event);
+      memory.push(stored);
       return { ok: true, backend: 'memory' };
     }
     try {
-      await appendToDatabase([event]);
+      await appendToDatabase([stored]);
       return { ok: true, backend: 'indexeddb' };
     } catch (error) {
-      memory.push(event);
+      memory.push(stored);
       return { ok: false, backend: 'memory', error: String(error?.message || error) };
     }
   }
 
   async function appendMany(events = []) {
-    const valid = events.filter((event) => event?.id);
+    if (recoveryBlocked()) return recoveryResult({ count: 0 });
+    const valid = events.filter((event) => event?.id).map(cloneEvent);
     if (!valid.length) return { ok: true, count: 0 };
     if (backend === 'memory') {
       memory.push(...valid);
@@ -108,14 +130,64 @@ export function createEventStore({ indexedDB = globalThis.indexedDB, now = () =>
     }
     const merged = new Map();
     for (const event of [...stored, ...memory]) merged.set(event.id, event);
-    return filterEvents([...merged.values()], options);
+    return filterEvents([...merged.values()], options).map(cloneEvent);
+  }
+
+  async function get(id) {
+    if (!id) return null;
+    if (backend === 'indexeddb') {
+      try {
+        const db = await database();
+        const stored = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE, 'readonly');
+          const request = tx.objectStore(STORE).get(id);
+          request.onsuccess = () => resolve(request.result || null);
+          request.onerror = () => reject(request.error);
+        });
+        if (stored) return cloneEvent(stored);
+      } catch {
+        /* fall through to memory */
+      }
+    }
+    const found = memory.find((event) => event.id === id);
+    return found ? cloneEvent(found) : null;
   }
 
   async function count(options = {}) {
     return (await all(options)).length;
   }
 
+  async function deleteMany(ids = []) {
+    if (recoveryBlocked()) return recoveryResult({ deleted: 0, missing: ids });
+    const unique = [...new Set(ids.filter((id) => typeof id === 'string' && id))];
+    if (!unique.length) return { ok: true, deleted: 0, missing: [], backend };
+    const missing = [];
+    if (backend === 'memory') {
+      for (const id of unique) {
+        const index = memory.findIndex((event) => event.id === id);
+        if (index >= 0) memory.splice(index, 1);
+        else missing.push(id);
+      }
+      return { ok: true, deleted: unique.length - missing.length, missing, backend };
+    }
+    try {
+      const db = await database();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        const store = tx.objectStore(STORE);
+        for (const id of unique) store.delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+      return { ok: true, deleted: unique.length, missing: [], backend };
+    } catch (error) {
+      return { ok: false, deleted: 0, missing: unique, backend, error: String(error?.message || error) };
+    }
+  }
+
   async function clear() {
+    if (recoveryBlocked()) return recoveryResult();
     memory.length = 0;
     if (backend !== 'indexeddb') return { ok: true, backend: 'memory' };
     try {
@@ -147,7 +219,9 @@ export function createEventStore({ indexedDB = globalThis.indexedDB, now = () =>
     append,
     appendMany,
     all,
+    get,
     count,
+    deleteMany,
     clear,
     exportAll
   };

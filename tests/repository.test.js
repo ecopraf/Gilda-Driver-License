@@ -70,6 +70,9 @@ test('i backup 2.7.1 restano importabili', async () => {
     version: 1,
     exportedAt: '2026-12-20T10:00:00.000Z',
     state: {
+      version: 1,
+      createdAt: '2026-01-01T10:00:00.000Z',
+      updatedAt: '2026-12-20T10:00:00.000Z',
       profile: { name: 'Vecchia utente', onboarded: true },
       settings: { theme: 'dark', dailyGoal: 15, motivational: false },
       lessons: { L02: { status: 'started', scroll: 0.4 } },
