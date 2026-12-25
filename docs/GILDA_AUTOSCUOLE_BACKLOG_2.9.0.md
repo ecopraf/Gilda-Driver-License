@@ -74,8 +74,9 @@ Le stime sono **[IPOTESI]** per un solo sviluppatore senior, senza contare la re
 | E0-01 | Riconciliare `pwa-ios-verification.md` con la validazione iOS PASSED del release report | P0 | G0.2 | Stato manuale coerente | Nessun “Da eseguire” contraddittorio; link al release report; nessun dato inventato | S |
 | E0-02 | Aggiornare `quality-report.md` con E2E 2.8.2 (1.165 risorse, 140 ms DCL, 88 richieste) | P0 | G0.2 | Report qualità attuale | Valori allineati all’E2E corrente | S |
 | E0-03 | Correggere il wording “contratto LearningRepository” nell’architettura | P0 | G0.3 | Documento non ambiguo | Distingue contratto implicito da contratto esplicito | S |
-| E0-04 | Creare `assets/js/core/repository-contract.js` con JSDoc e guardrail | P0 | G0.3 | Contratto unico | `LearningService` e adapter usano la stessa forma; test di contratto | M |
+| E0-04 | Creare `packages/repository-contract/index.js` con JSDoc e guardrail | P0 | G0.3 | Contratto unico | `LearningService` e adapter usano la stessa forma; test di contratto | M |
 | E0-05 | Estrarre una suite di contract test per `LocalRepository` | P0 | E0-04 | Test riusabili dal futuro `SchoolRepository` | Stessa suite passa su locale; fixture comuni | M |
+| E0-09 | Aggiungere test di isolamento della build Individual | P0 | E0-07 | Nessun artefatto Autoscuole in `dist/` | Build reale; niente `apps/`, `packages/`, `docs/`, Supabase | S |
 | E0-06 | Scrivere la specifica envelope eventi v2 + namespace storage | P0 | G0.4 | Specifica scritta | Campi, versioni, chiavi, migrazione; nessuna implementazione cloud | M |
 | E0-07 | Aggiungere un test che impedisca import Supabase nel bundle individuale | P0 | E0-04 | Individuale isolato | Test statico su `assets/js` individuale | S |
 | E0-08 | Correggere il copy “spiegazioni sintetiche” in `settings-bank.js` | P2 | E0-02 | UI coerente | Il testo non presuppone sintetiche quando sono 0 | S |
@@ -282,3 +283,22 @@ Primo incremento eseguibile, **senza Supabase, auth, dominio o dati reali**.
 ### Incremento B — Auth/workspace vertical slice
 
 Dopo G0.1, G0.5, G0.6, G0.7, G0.8, G0.9: staging, shell scuole, login/logout, owner crea scuola, una membership teacher, RLS base e test cross-workspace. Nessun progresso, dashboard o assegnazione.
+
+---
+
+## 10. Stato Increment A (21 dicembre 2026)
+
+| Task | Stato | Evidenza |
+|---|---|---|
+| E0-01 | **Completato con limite** | PWA iOS: 7 test lifecycle PASSED; checklist completa non registrata e non dichiarata superata |
+| E0-02 | **Completato** | `quality-report.md` aggiornato: 216 test, 1.165 risorse, 151 ms DCL |
+| E0-03 | **Completato** | `architecture-2.8.0.md` distingue contratto implicito e package esplicito |
+| E0-04 | **Completato** | `packages/repository-contract/index.js` |
+| E0-05 | **Completato** | `tests/repository-contract.test.js` |
+| E0-06 | **Completato** | `docs/GILDA_2.9.0_CONTRACTS.md` |
+| E0-07 | **Completato** | `tests/build-isolation.test.js` |
+| E0-09 | **Completato** | Build reale senza `apps/`, `packages/`, `docs/`, `tests/`, `tools/` |
+| E0-08 | **Non eseguito** | P2, fuori Increment A |
+| E1–E8 | **Non avviati** | Increment B, bloccati dai gate |
+
+**Limite esplicito:** i package di fondazione non sono ancora importati dalla shell Individual. L’adozione runtime richiede una rigenerazione del service worker e una modifica di versione, vietate in Increment A. La compatibilità è dimostrata dai test, non dall’uso runtime.

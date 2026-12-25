@@ -1022,3 +1022,26 @@ La revisione tecnica degli ADR è stata completata in [`docs/GILDA_AUTOSCUOLE_AD
 - Il primo incremento eseguibile è **Incremento A — Contract & boundary hardening**, senza Supabase/auth/dati reali.
 - Il primo slice cloud (**Incremento B**) resta bloccato dai gate G0.1, G0.5, G0.6, G0.7, G0.8, G0.9.
 - La 2.8.2 resta chiusa e invariata; nessun codice è stato modificato.
+
+---
+
+## 17. Addendum — Increment A implementato (21 dicembre 2026)
+
+L’Increment A è stato implementato come contratto eseguibile, specifica e test, senza modificare Gilda Individual 2.8.2, la versione o il service worker.
+
+Artefatti:
+
+- `packages/repository-contract/index.js`
+- `packages/learning-events/envelope.js`
+- `packages/storage-namespace/index.js`
+- `packages/progress-engine/backup.js`
+- `tools/build/individual.mjs`
+- `tools/build_site.mjs` con superficie di build esplicita
+- `docs/GILDA_2.9.0_CONTRACTS.md`
+- 20 nuovi test di contratto, envelope, namespace, backup e isolamento build
+
+Risultati: **216/216 test**, **14/14 E2E**, build Individual **1.171 file / 24 MB** senza `docs/`, `tests/`, `tools/`, `apps/` o `packages/`, versione **2.8.2** e service worker **`2.8.2-ebea8064f2` invariati**.
+
+Limite: i package non sono ancora importati dalla shell Individual. L’adozione runtime richiede rigenerazione SW e bump versione e appartiene all’Increment B. Gli ADR restano `PROPOSED — REVIEWED`.
+
+Dettagli: [`GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md`](GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md).

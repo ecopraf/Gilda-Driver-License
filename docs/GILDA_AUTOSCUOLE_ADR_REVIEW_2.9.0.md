@@ -473,3 +473,13 @@ Dopo i gate G0.1, G0.5, G0.6, G0.7, G0.8, G0.9:
 - [ ] La sequenza P0 della sezione 8 è approvata.
 - [ ] L’Incremento A è autorizzato.
 - [ ] L’Incremento B resta bloccato finché i gate non sono chiusi.
+
+---
+
+## Addendum — Increment A (21 dicembre 2026)
+
+L’Increment A è stato eseguito senza modificare la produzione 2.8.2. I contratti sono stati formalizzati nei package e verificati da test; l’adozione runtime è rinviata all’Increment B perché richiede una rigenerazione del service worker e una modifica di versione.
+
+Gli ADR restano **`PROPOSED — REVIEWED`**: l’implementazione dei contratti non equivale all’approvazione delle decisioni architetturali. I gate G0.1, G0.5, G0.6, G0.7, G0.8 e G0.9 restano aperti.
+
+Dettagli: [`GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md`](GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md).

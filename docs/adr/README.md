@@ -18,3 +18,11 @@ Questi ADR registrano le decisioni necessarie per iniziare la 2.9.0. Lo stato **
 - Ogni ADR deve indicare contesto, opzioni, decisione, conseguenze e stato.
 - Le decisioni che richiedono validazione legale sono marcate come tali.
 - Nessun ADR autorizza da solo l’implementazione: la 2.9.0 parte solo dopo l’approvazione esplicita.
+
+---
+
+## Increment A — nota di stato (21 dicembre 2026)
+
+L’Increment A ha prodotto contratti eseguibili e test in `packages/` e una build Individual esplicita. Gli ADR restano **`PROPOSED — REVIEWED`**: nessuna decisione è stata marcata `ACCEPTED`. L’adozione runtime dei contratti, Supabase, auth, workspace, RLS e sync restano fuori dall’Increment A.
+
+Report: [`../GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md`](../GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md).

@@ -1,9 +1,9 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { INDIVIDUAL_BUILD_INCLUDE, INDIVIDUAL_REQUIRED_OUTPUT, assertIndividualBuildSurface } from './build/individual.mjs';
 
 const root = process.cwd();
 const out = join(root, 'dist');
-const excluded = new Set(['.git', '.github', 'dist', 'node_modules', 'tests', 'tools', 'AGENTS.md', 'README.md', 'CHANGELOG.md']);
 
 function copyEntry(source, destination) {
   if (statSync(source).isDirectory()) {
@@ -16,13 +16,16 @@ function copyEntry(source, destination) {
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const entry of readdirSync(root)) {
-  if (!excluded.has(entry)) copyEntry(join(root, entry), join(out, entry));
+for (const entry of INDIVIDUAL_BUILD_INCLUDE) {
+  const source = join(root, entry);
+  if (!existsSync(source)) throw new Error(`build incompleta: manca la sorgente ${entry}`);
+  copyEntry(source, join(out, entry));
 }
 
-for (const required of ['index.html', 'manifest.json', 'service-worker.js', 'data/config/app.json']) {
+for (const required of INDIVIDUAL_REQUIRED_OUTPUT) {
   if (!existsSync(join(out, required))) throw new Error(`build incompleta: manca ${required}`);
 }
+assertIndividualBuildSurface(readdirSync(out));
 
 const files = [];
 const walk = (dir) => {
