@@ -1,0 +1,100 @@
+# ADR 0004 — Local-first, event ledger e sync
+
+- **Status:** PROPOSED
+- **Date:** 2026-12-21
+- **Decision owners:** Engineering
+- **Supersedes:** none
+
+## Context
+
+L’individuale è local-first e funziona offline. Gli eventi sono già salvati in IndexedDB `gdl-events`, ma:
+
+- non hanno `workspaceId`, `userId`, `deviceId`;
+- non hanno una sequenza per dispositivo;
+- non hanno un’idempotency key esplicita;
+- non hanno outbox, retry o ack server;
+- non sono inclusi nel backup;
+- `eventStore.all()` carica tutto;
+- il fallback in memoria non sopravvive alla chiusura.
+
+Gilda Autoscuole richiede studio offline e sincronizzazione affidabile, ma la 2.9.0 non deve ancora sincronizzare i progressi.
+
+## Options
+
+### A. Cloud-first
+
+L’app scrive solo su Supabase; offline non è supportato.
+
+**Pro:** semplicità di sync.
+
+**Contro:** inaccettabile per l’uso in aula/mobile; perdita di funzionalità offline; dipendenza dalla rete.
+
+### B. Local-first con event ledger e outbox
+
+Scrittura locale immediata, eventi append-only, outbox IndexedDB, sync batch in background.
+
+**Pro:** offline reale; eventi affidabili; il server può deduplicare; analytics ricostruibili.
+
+**Contro:** complessità di outbox, idempotenza, conflitti e migrazione.
+
+### C. Local-first con solo aggregati
+
+Sincronizzare `questionStats`/`sessions` senza eventi.
+
+**Pro:** più semplice.
+
+**Contro:** conflitti last-write-wins, perdita di storia, dashboard insegnante non spiegabile, impossibile ricostruire.
+
+## Decision
+
+**Adottare l’opzione B, implementata nella 3.0.0.**
+
+La 2.9.0 prepara solo le decisioni:
+
+- event envelope v2 con `eventId`, `workspaceId`, `userId`, `deviceId`, `clientSeq`, `occurredAt`, `receivedAt`, `schemaVersion`;
+- namespace storage per workspace/utente;
+- backup v2 compatibile;
+- policy di conflitto;
+- outbox/inbox e ack definiti, non implementati.
+
+### Regole
+
+- Eventi append-only; nessun update del passato.
+- `eventId` UUID client = idempotency key.
+- `clientSeq` monotona per dispositivo; non è un ordine globale.
+- Sync batch piccola, retry con backoff.
+- Flush su online, apertura, visibility e fine sessione.
+- Background Sync non è la strategia principale (iOS).
+- Logout con flush o warning; pulizia cache/outbox.
+- SRS ricalcolato o locale derivato, non verità cloud.
+- Lesson progress: completed vince, scroll massimo, updatedAt più recente.
+- Assignment: server autoritativo.
+
+## Consequences
+
+### Positive
+
+- Offline reale e storia completa.
+- Dashboard insegnante ricostruibile.
+- Deduplicazione server-side.
+- Migrazione futura senza riscrivere il motore.
+
+### Negative / trade-off
+
+- Outbox e merge sono complessi.
+- Lo storage locale cresce; serve retention/pulizia.
+- Il backup eventi è grande (≈353 byte/evento; 10k ≈ 3,37 MB).
+- Test multi-device e clock skew sono obbligatori.
+
+### Follow-up
+
+- Task E6-01…E6-06.
+- 3.0-01…3.0-07.
+- ADR 0005 per backup.
+
+## Compliance
+
+- Nessun evento senza `eventId` e `workspaceId` nella 3.0.
+- Nessun upload senza membership attiva.
+- Nessun duplicato dopo retry.
+- Nessun dato di un workspace nella cache di un altro.
