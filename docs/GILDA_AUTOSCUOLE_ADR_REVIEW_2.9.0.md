@@ -30,7 +30,7 @@ Non ho modificato codice, contenuti, versione o service worker.
 | Working tree | pulito all’inizio della revisione |
 | Documenti audit | presenti: readiness, backlog, 7 ADR, indice ADR |
 | Versione applicativa | 2.8.2 |
-| Test correnti | 196/196 unitari/statici; E2E 2.8.2 verde |
+| Test correnti | 216/216 unitari/statici (196 baseline + 20 Increment A); E2E 2.8.2 verde |
 | Produzione | HTTP 200, 2.8.2, SW `2.8.2-ebea8064f2` |
 
 **Conclusione preliminare:** il commit `562712a` è la base corretta per la revisione, ma non è ancora sul remoto. La revisione e le modifiche documentali devono restare locali finché l’utente non chiede il push.
@@ -369,7 +369,7 @@ Gli ADR sono una buona base, ma **non sono ancora implementation-ready**. Le dec
 
 | Fase | Obiettivo | Task | Gate di uscita |
 |---|---|---|---|
-| **A. Contract & boundary** | Rendere espliciti contratto, envelope, namespace, backup | E0-01…E0-07, E6-01…E6-04, E8-04 | 196/196 + contract test; nessun import Supabase; docs riconciliati |
+| **A. Contract & boundary** | Rendere espliciti contratto, envelope, namespace, backup | E0-01…E0-07, E6-01…E6-04, E8-04 | 216/216 + contract test; nessun import Supabase; docs riconciliati |
 | **B. Staging & shell** | Ambiente e casa del prodotto | G0.6, G0.8, G0.9, E1-01, E5-01, E5-04, E3-09, E8-01 | Shell scuole raggiungibile; header; staging; nessun dato reale |
 | **C. Auth vertical** | Login/logout/recupero | E1-02…E1-05 | Utente staff accede; route protette; sessione |
 | **D. Workspace owner** | Una scuola esiste | E2-01, E2-02, E3-01, E3-02, E3-05, E3-06, E3-08 | Owner crea scuola; audit; nessun accesso cross-workspace |
@@ -409,7 +409,7 @@ Dopo le correzioni, nessun task P0 dipende da un task P1. E4-01 è P0; E5-02 non
 
 **Deliverable**
 
-1. `assets/js/core/repository-contract.js` con JSDoc e guardrail.
+1. `packages/repository-contract/index.js` con JSDoc e guardrail.
 2. `LearningService` e `LocalRepository` allineati al contratto.
 3. Contract test riusabili per un futuro `SchoolRepository`.
 4. Specifica envelope eventi v2 + fixture JSON.
@@ -419,7 +419,7 @@ Dopo le correzioni, nessun task P0 dipende da un task P1. E4-01 è P0; E5-02 non
 
 **Criteri di accettazione**
 
-- 196/196 test + E2E 2.8.2 verdi.
+- 216/216 test + E2E 2.8.2 verdi.
 - Contract test verdi su `LocalRepository` e su un fake adapter.
 - Nessun import Supabase in `assets/js` individuale.
 - Nessun cambiamento di versione, service worker o dati.

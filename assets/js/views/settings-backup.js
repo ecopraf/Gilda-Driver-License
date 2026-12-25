@@ -40,7 +40,12 @@ export function backupSection() {
       toast(result.error, { type: 'danger', duration: 5000 });
       return;
     }
-    toast('Progressi importati. Ricarico l’app…', { type: 'success' });
+    const warnings = Array.isArray(result.warnings) ? result.warnings.filter(Boolean) : [];
+    if (warnings.length) {
+      toast(`Progressi importati con avvisi: ${warnings.join(' ')} Ricarico l’app…`, { type: 'warn', duration: 7000 });
+    } else {
+      toast('Progressi importati. Ricarico l’app…', { type: 'success' });
+    }
     setTimeout(() => window.location.reload(), 800);
   });
 
@@ -62,14 +67,27 @@ export function backupSection() {
     }
     sessionStorage.removeItem('gdl.exam.active');
     sessionStorage.removeItem('gdl.retry.ids');
-    if (result?.eventsCleared === false) {
-      console.warn('Progressi azzerati, ma l’archivio eventi non è stato cancellato.', result.eventError);
-      toast('Progressi azzerati, ma non è stato possibile cancellare l’archivio eventi. Riprova o svuota i dati del sito.', { type: 'danger', duration: 7000 });
-      setTimeout(() => window.location.reload(), 2500);
-    } else {
-      toast('Progressi azzerati. Si riparte da zero.', { type: 'warn' });
-      setTimeout(() => window.location.reload(), 700);
+    if (result?.ok !== true) {
+      const partial = result?.stateReset === true && result?.eventsCleared === false;
+      const deviceFailed = result?.deviceRemoved === false;
+      const message = deviceFailed
+        ? 'Progressi ed eventi azzerati, ma il device ID non è stato rimosso. Il reset non è completo: ricarica solo dopo aver risolto il problema.'
+        : partial
+          ? 'I progressi sono stati azzerati in memoria, ma non è stato possibile cancellare l’archivio eventi. L’operazione non è stata salvata: ricarica solo dopo aver risolto il problema.'
+          : result?.stateReset === false
+            ? 'Impossibile cancellare l’archivio eventi. I progressi non sono stati modificati.'
+            : 'Impossibile azzerare i progressi: il salvataggio locale non è riuscito. I progressi precedenti restano validi.';
+      console.warn('Reset progressi non completato.', result);
+      toast(message, { type: 'danger', duration: 7000 });
+      return;
     }
+    if (result.eventsCleared === false) {
+      console.warn('Progressi azzerati, ma l’archivio eventi non è stato cancellato.', result.eventError);
+      toast('Progressi azzerati, ma non è stato possibile cancellare l’archivio eventi. L’operazione non è stata completata.', { type: 'danger', duration: 7000 });
+      return;
+    }
+    toast('Progressi azzerati. Si riparte da zero.', { type: 'warn' });
+    setTimeout(() => window.location.reload(), 700);
   });
 
   return node;

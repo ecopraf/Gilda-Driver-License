@@ -298,17 +298,19 @@ Configurazione consigliata:
 2. **Source**: *GitHub Actions*;
 3. apri **Actions → Deploy GitHub Pages → Run workflow** (oppure fai un push su `main`).
 
-Il workflow prepara una cartella `dist`, carica l'artefatto e pubblica il sito. Non serve build: `index.html`, `assets/`, `data/`, `icons/`, `manifest.json` e `service-worker.js` sono già pronti. `.nojekyll` evita l'elaborazione Jekyll.
+Il workflow esegue `npm run build`, prepara una cartella `dist`, carica l'artefatto e pubblica il sito. La build copia i moduli JavaScript in `assets-v/<fingerprint>/` e riscrive `index.html` e il precache del service worker: in questo modo un vecchio client non può riutilizzare un vecchio `assets/js/main.js` dalla cache. `.nojekyll` evita l'elaborazione Jekyll.
 
 Se GitHub Pages non è disponibile per il repository privato, rendi il repository pubblico (le figure sono dichiarate di pubblico dominio) oppure usa un piano GitHub che includa Pages per repository privati.
 
 Il service worker usa lo scope della propria posizione, quindi cache e modalità offline funzionano anche sotto `/Gilda-Driver-License/`.
 
+Nota sul safe upgrade: la build impedisce la combinazione pericolosa “HTML nuovo + `assets/js/main.js` vecchio in cache” e il nuovo service worker elimina le cache `gdl-*` precedenti. Un client che apre per la prima volta **offline** con un `index.html` già in cache del vecchio service worker può ancora eseguire il vecchio bootstrap: il codice già installato offline non è sostituibile senza una connessione. Dopo un caricamento online il nuovo service worker viene installato e le cache vecchie vengono rimosse.
+
 Per ottenere l'URL senza trattini `https://ecopraf.github.io/GildaDriverLicense/` bisogna rinominare il repository in `GildaDriverLicense`.
 
 ## Deploy su Vercel
 
-Il progetto è un sito statico puro: per lo sviluppo non serve una build. La pipeline usa `npm run build` per creare l’artefatto `dist/` da pubblicare, escludendo test e strumenti di sviluppo.
+Il progetto è un sito statico puro, ma la pubblicazione usa `npm run build` per creare l’artefatto `dist/` con i moduli JavaScript versionati. La build è necessaria per il safe upgrade della PWA: non pubblicare la radice senza build, perché `index.html` e il service worker devono puntare alla stessa fingerprint JavaScript.
 
 ```bash
 npm i -g vercel
@@ -316,14 +318,16 @@ vercel          # anteprima
 vercel --prod   # produzione
 ```
 
-In alternativa, importa il repository su Vercel e lascia vuoto il comando di build; la directory di output è la radice. `vercel.json` imposta già:
+In alternativa, importa il repository su Vercel: `vercel.json` imposta già `buildCommand: npm run build` e `outputDirectory: dist`. La configurazione include:
 
 - `cleanUrls` e niente trailing slash;
-- `Cache-Control` conservativo per `service-worker.js` e `data/*`;
+- `Cache-Control` conservativo per `service-worker.js`, `/` e `index.html`;
+- cache immutabile per `assets-v/*`, che contiene solo file con fingerprint;
+- `Cache-Control` conservativo per `data/*`;
 - `Content-Type` corretto per il manifest;
 - header di sicurezza di base.
 
-Il file `.vercelignore` esclude `tools/`, `tests/` e `AGENTS.md`: le figure dei quesiti sono incluse nel deploy. Dopo il deploy, il service worker si registra automaticamente. Per installare su iPhone: Safari → Condividi → **Aggiungi alla schermata Home**.
+Il file `.vercelignore` esclude `tests/` e `AGENTS.md`, ma include `tools/` perché servono alla build. Dopo il deploy, il service worker si registra automaticamente. Per installare su iPhone: Safari → Condividi → **Aggiungi alla schermata Home**.
 
 ## Aggiornare o importare la banca dati
 

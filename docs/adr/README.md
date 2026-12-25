@@ -26,3 +26,7 @@ Questi ADR registrano le decisioni necessarie per iniziare la 2.9.0. Lo stato **
 L’Increment A ha prodotto contratti eseguibili e test in `packages/` e una build Individual esplicita. Gli ADR restano **`PROPOSED — REVIEWED`**: nessuna decisione è stata marcata `ACCEPTED`. L’adozione runtime dei contratti, Supabase, auth, workspace, RLS e sync restano fuori dall’Increment A.
 
 Report: [`../GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md`](../GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md).
+
+## B1-01a — nota di stato (21 dicembre 2026)
+
+B1-01a ha chiuso le decisioni tecniche Q-B1-01…Q-B1-10 e ha chiarito in ADR 0004 la distinzione tra `envelopeVersion`, `eventVersion`, `appVersion` e `contentVersion`. **Gli ADR restano `PROPOSED — REVIEWED`**: la chiarificazione non è un'approvazione e non autorizza sync, Supabase, auth o Autoscuole. La specifica consolidata è [`../GILDA_B1_01_REPOSITORY_AND_EVENT_CONTRACT_SPEC_2.9.0.md`](../GILDA_B1_01_REPOSITORY_AND_EVENT_CONTRACT_SPEC_2.9.0.md).

@@ -42,7 +42,7 @@ Non è pronta per essere pubblicata come Gilda Autoscuole. È pronta per iniziar
 | Versione applicativa | `2.8.2` in `package.json`, `package-lock.json`, `app-meta.js`, `data/config/app.json` |
 | Service worker | `2.8.2-ebea8064f2`, **1.165 risorse** in precache |
 | Produzione | HTTP **200**, `app.json` **2.8.2**, service worker **2.8.2-ebea8064f2** |
-| Test unitari/statici | **196/196 superati** |
+| Test unitari/statici | **216/216 superati** (196 baseline 2.8.2 + 20 Increment A) |
 | E2E Chromium | **14 controlli superati**, inclusi lifecycle lezioni, PWA/offline e accessibilità |
 | Performance E2E | **140 ms DCL, 88 richieste, 6.123 KB** |
 | Spiegazioni | copertura completa 7.011/7.011, nessun orfano |
@@ -113,7 +113,7 @@ LocalRepository
 | Routing e guardie | **Assente come autorizzazione** | `main.js:102-121`: route hash statiche, nessun guard, nessun ruolo. |
 | Configurazione | **Implementata, statica** | `data/config/app.json` contiene esame, parti, 25 argomenti, livelli; nessuna configurazione tenant. |
 | PWA/offline | **Implementata per il singolo prodotto** | `manifest.json` statico; `service-worker.js:1-4`, `:1238-1252`; precache 1.165 risorse. Nessun branding o cache per tenant. |
-| Test | **Implementati per l’individuale** | 196 test unitari/statici, 14 controlli E2E; nessun test auth/RLS/sync. |
+| Test | **Implementati per l’individuale** | 216 test unitari/statici (196 baseline + 20 Increment A), 14 controlli E2E; nessun test auth/RLS/sync. |
 
 ### 2.3 Flusso di scrittura attuale
 
@@ -306,8 +306,7 @@ L’audit precedente raccomandava 2.8.0 come “separazione del motore e della p
 assets/js/
 ├── core/                       # condiviso, puro
 │   ├── learning-service.js
-│   ├── repository-contract.js  # nuovo: contratto esplicito + JSDoc
-│   └── ...
+│   └── ...                     # packages/repository-contract: contratto esplicito + JSDoc
 ├── events/
 │   ├── model.js                # envelope versionato
 │   └── event-store.js          # locale, con namespace
@@ -818,7 +817,7 @@ La soluzione deve restare gestibile da una persona:
 
 ### 12.1 Baseline attuale
 
-- **196/196** test unitari/statici.
+- **216/216** test unitari/statici (196 baseline 2.8.2 + 20 Increment A).
 - **14** controlli E2E Chromium.
 - Accessibilità WCAG 2.1 A/AA su 13 route, tema chiaro/scuro.
 - PWA/offline con 1.165 risorse.

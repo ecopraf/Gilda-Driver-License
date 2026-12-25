@@ -229,7 +229,7 @@ La sequenza è a fasi, non a epic. Ogni fase deve chiudere il proprio gate prima
 
 | Fase | Obiettivo | Task | Gate di uscita |
 |---|---|---|---|
-| **A. Contract & boundary** | Contratto, envelope, namespace, backup spec | E0-01…E0-07, E6-01…E6-04, E8-04 | 196/196 + contract test; nessun import Supabase; docs riconciliati |
+| **A. Contract & boundary** | Contratto, envelope, namespace, backup spec | E0-01…E0-07, E6-01…E6-04, E8-04 | 216/216 + contract test; nessun import Supabase; docs riconciliati |
 | **B. Staging & shell** | Ambiente e casa del prodotto | G0.6, G0.8, G0.9, E1-01, E5-01, E5-04, E3-09, E8-01 | Shell scuole; header; staging; nessun dato reale |
 | **C. Auth vertical** | Login/logout/recupero | E1-02…E1-05 | Staff accede; route protette; sessione |
 | **D. Workspace owner** | Una scuola esiste | E2-01, E2-02, E3-01, E3-02, E3-05, E3-06, E3-08 | Owner crea scuola; audit; nessun accesso cross-workspace |
@@ -242,7 +242,7 @@ La sequenza è a fasi, non a epic. Ogni fase deve chiudere il proprio gate prima
 
 ## 7. Checklist di accettazione 2.9.0
 
-- [ ] 2.8.2 individuale invariata: 196 test + 14 E2E verdi.
+- [ ] 2.8.2 individuale invariata: 216 test + 14 E2E verdi.
 - [ ] Login/logout/recupero password funzionanti.
 - [ ] Owner crea scuola e invita admin/teacher/student.
 - [ ] Un utente può appartenere a più workspace.
@@ -276,9 +276,9 @@ Primo incremento eseguibile, **senza Supabase, auth, dominio o dati reali**.
 
 **Scope:** E0-01…E0-07, E6-01…E6-04, E8-04.
 
-**Deliverable:** contratto `repository-contract.js`; contract test; specifica envelope v2; specifica namespace/backup v2; test isolamento Supabase; docs riconciliati.
+**Deliverable:** contratto `packages/repository-contract/index.js`; contract test; specifica envelope v2; specifica namespace/backup v2; test isolamento Supabase; docs riconciliati.
 
-**Acceptance:** 196/196 + E2E verdi; contract test su locale e fake adapter; nessun import Supabase; nessun cambio versione/SW/dati.
+**Acceptance:** 216/216 + E2E verdi; contract test su locale e fake adapter; nessun import Supabase; nessun cambio versione/SW/dati.
 
 ### Incremento B — Auth/workspace vertical slice
 

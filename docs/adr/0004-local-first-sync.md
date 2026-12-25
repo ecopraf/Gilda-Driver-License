@@ -52,7 +52,7 @@ Sincronizzare `questionStats`/`sessions` senza eventi.
 
 La 2.9.0 prepara solo le decisioni:
 
-- event envelope v2 con `eventId`, `workspaceId`, `userId`, `deviceId`, `clientSeq`, `occurredAt`, `receivedAt`, `schemaVersion`, `assignmentId`, `appVersion`, `contentVersion`; `receivedAt` è generato dal server, non dal client;
+- event envelope v2 con `envelopeVersion`, `eventId`, `eventType`, `eventVersion`, `workspaceId`, `userId`, `deviceId`, `clientSeq`, `occurredAt`, `receivedAt`, `assignmentId`, `appVersion`, `contentVersion`; `receivedAt` è generato dal server, non dal client;
 - namespace storage per workspace/utente;
 - backup v2 compatibile;
 - policy di conflitto;
@@ -106,7 +106,7 @@ La 2.9.0 prepara solo le decisioni:
 
 **Required before acceptance**
 
-- Envelope completo: `eventId`, `workspaceId`, `userId`, `deviceId`, `clientSeq`, `occurredAt`, `receivedAt`, `schemaVersion`, `assignmentId`, `appVersion`, `contentVersion`; `receivedAt` è server-only.
+- Envelope completo: `envelopeVersion`, `eventId`, `eventType`, `eventVersion`, `workspaceId`, `userId`, `deviceId`, `clientSeq`, `occurredAt`, `receivedAt`, `assignmentId`, `appVersion`, `contentVersion`; `receivedAt` è server-only.
 - Outbox: `pending`, `sending`, `synced`, `failed`, `dead`; retry/backoff, batch, limite tentativi.
 - Versioning eventi: upcast/migrazione esplicita.
 - Clock skew: `occurredAt` client, `receivedAt` server; `clientSeq` per dispositivo.
@@ -118,5 +118,19 @@ La 2.9.0 prepara solo le decisioni:
 - Ledger canonico anche per l’individuale in 3.0? Raccomandazione: sì, opt-in.
 - Dashboard insegnante include i segnali? Se sì, aggiungere `sign_attempt`.
 - Risultato esame ricostruito o snapshot? Raccomandazione: ricostruito.
+- **B1-01a (proposta, non approvata):** riepilogo d'esame persistente in `state.sessions`; dettaglio risposte in `sessionStorage` come cache, non nel backup Individual B1; ricostruzione dal ledger rinviata a 3.0.
 
 **Review reference:** `docs/GILDA_AUTOSCUOLE_ADR_REVIEW_2.9.0.md`
+
+## B1-01a clarification — 2026-12-21
+
+**Status:** still **PROPOSED — REVIEWED**, not accepted.
+
+B1-01a clarifies the envelope naming for implementation:
+
+- `envelopeVersion` describes the envelope structure; current value 2.
+- `eventVersion` describes the payload schema for the event type; current value 1.
+- `schemaVersion` remains only a legacy flat-event alias; it is not a canonical envelope field.
+- `appVersion` is the build; `contentVersion` is the didactic content version.
+
+This clarification does not approve the ADR, outbox, sync, Supabase or Autoscuole implementation. Those remain pending explicit human approval and B3/3.0 work.

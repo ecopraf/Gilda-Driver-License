@@ -97,7 +97,7 @@ La decisione è rispettata se:
 - il bundle individuale non contiene import Supabase;
 - il service worker individuale non serve route scuole;
 - il service worker scuole non cachea auth/API;
-- la suite individuale 196/196 resta verde.
+- la suite individuale 216/216 (196 baseline 2.8.2 + 20 Increment A) resta verde.
 
 ## Review 2026-12-21
 

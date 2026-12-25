@@ -51,6 +51,7 @@ async function startServer() {
 function collectErrors(page) {
   const errors = [];
   page.on('console', (message) => {
+    if (process.env.E2E_TRACE_CONSOLE) console.log(`  [browser ${message.type()}] ${message.text()}`);
     if (message.type() === 'error') errors.push(`console: ${message.text()}`);
   });
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
@@ -657,6 +658,167 @@ async function testVerifiedCoverage(browser) {
   assert.deepEqual(errors, []);
   await context.close();
   console.log('✓ copertura verificata L01 e L06');
+}
+
+async function testRecovery(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await page.evaluate(() => {
+    const raw = localStorage.getItem('gdl.state.v1');
+    const state = JSON.parse(raw);
+    state.profile.foo = 'bar';
+    localStorage.setItem('gdl.state.v1', JSON.stringify(state));
+    localStorage.removeItem('gdl.recovery.v1');
+  });
+  const original = await page.evaluate(() => localStorage.getItem('gdl.state.v1'));
+  await openApp(page);
+  await page.waitForSelector('#recovery-screen');
+  const recovery = await page.evaluate(() => ({
+    raw: localStorage.getItem('gdl.state.v1'),
+    quarantine: JSON.parse(localStorage.getItem('gdl.recovery.v1')),
+    hasDiagnostics: Boolean(window.__GDL__)
+  }));
+  assert.equal(recovery.raw, original, 'il payload originale è stato modificato al boot');
+  assert.equal(recovery.quarantine.items[0].raw, original, 'la quarantena non conserva il raw esatto');
+  assert.equal(recovery.hasDiagnostics, false, 'window.__GDL__ è stata esposta durante il recovery');
+  const recoveryText = await page.locator('#recovery-screen').innerText();
+  assert.match(recoveryText, /Recupero dei dati locali/);
+  assert.match(recoveryText, /state\.profile\.foo/);
+
+  const downloadPromise = page.waitForEvent('download');
+  await page.click('#recovery-export');
+  const download = await downloadPromise;
+  assert.match(download.suggestedFilename(), /gilda-recovery-raw/);
+  assert.equal(readFileSync(await download.path(), 'utf8'), original, 'il download non contiene il raw esatto');
+
+  await page.click('#recovery-apply');
+  await page.waitForTimeout(300);
+  assert.match(await page.locator('#recovery-screen').innerText(), /parziale/i);
+  const afterPartial = await page.evaluate(() => ({
+    state: JSON.parse(localStorage.getItem('gdl.state.v1')),
+    quarantine: JSON.parse(localStorage.getItem('gdl.recovery.v1'))
+  }));
+  assert.equal(afterPartial.state.profile.foo, undefined, 'il campo non valido è rimasto nello stato recuperato');
+  assert.equal(afterPartial.quarantine.items[0].raw, original, 'il recupero parziale ha eliminato il raw originale');
+
+  await page.click('#recovery-accept');
+  await page.waitForTimeout(1300);
+  await page.waitForLoadState('networkidle');
+  assert.equal(await page.locator('#recovery-screen').count(), 0, 'la schermata di recovery non è stata chiusa');
+  assert.equal(await page.evaluate(() => localStorage.getItem('gdl.recovery.v1')), null, 'la quarantena non è stata rimossa dopo l’accettazione');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ recovery: raw preservato, nessuna scrittura automatica, export e recupero parziale');
+}
+
+async function testRecoveryAcceptMissingState(browser) {
+  console.log('  [recovery-accept] start');
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  console.log('  [recovery-accept] onboarded');
+  await page.evaluate(() => {
+    const raw = localStorage.getItem('gdl.state.v1');
+    const state = JSON.parse(raw);
+    state.profile.foo = 'bar';
+    localStorage.setItem('gdl.state.v1', JSON.stringify(state));
+    localStorage.removeItem('gdl.recovery.v1');
+  });
+  console.log('  [recovery-accept] corrupted');
+  await openApp(page);
+  await page.waitForSelector('#recovery-screen');
+  console.log('  [recovery-accept] recovery visible');
+  await page.click('#recovery-apply');
+  await page.waitForTimeout(300);
+  const original = await page.evaluate(() => JSON.parse(localStorage.getItem('gdl.recovery.v1')).items[0].raw);
+  console.log('  [recovery-accept] applied');
+  await page.evaluate(() => localStorage.removeItem('gdl.state.v1'));
+  console.log('  [recovery-accept] state removed');
+  await page.click('#recovery-accept');
+  await page.waitForTimeout(300);
+  console.log('  [recovery-accept] accept clicked');
+  const after = await page.evaluate(() => ({
+    state: localStorage.getItem('gdl.state.v1'),
+    quarantine: localStorage.getItem('gdl.recovery.v1'),
+    status: document.querySelector('#recovery-status')?.textContent || ''
+  }));
+  assert.equal(after.state, null, 'lo stato rimosso è stato ricreato senza verifica');
+  assert.ok(after.quarantine, 'la quarantena è stata eliminata senza stato persistito');
+  assert.match(after.status, /non è (?:più )?presente|quarantena/i);
+  assert.equal(await page.$('#recovery-accept'), null, 'l’accettazione resta offerta con stato mancante');
+  assert.ok(await page.$('#recovery-apply'), 'il recupero non viene riproposto dopo lo stato mancante');
+  const downloadPromise = page.waitForEvent('download');
+  await page.click('#recovery-export');
+  const download = await downloadPromise;
+  assert.equal(readFileSync(await download.path(), 'utf8'), original, 'il raw non è più esportabile dopo il rifiuto');
+  await openApp(page);
+  await page.waitForSelector('#recovery-screen');
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('gdl.recovery.v1')).items[0].raw), original);
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ recovery: accept rifiutato se lo stato persistito manca, raw ancora esportabile');
+}
+
+async function testMalformedRecovery(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await openApp(page);
+  await onboard(page);
+  await page.evaluate(() => {
+    localStorage.setItem('gdl.state.v1', '{payload-non-json');
+    localStorage.removeItem('gdl.recovery.v1');
+  });
+  await openApp(page);
+  await page.waitForSelector('#recovery-screen');
+  assert.match(await page.locator('#recovery-screen').innerText(), /JSON malformato|non è JSON valido/i);
+  await page.click('#recovery-apply');
+  await page.waitForTimeout(250);
+  const after = await page.evaluate(() => ({
+    raw: localStorage.getItem('gdl.state.v1'),
+    quarantine: JSON.parse(localStorage.getItem('gdl.recovery.v1'))
+  }));
+  assert.equal(after.raw, '{payload-non-json', 'il raw malformato è stato sovrascritto');
+  assert.equal(after.quarantine.items[0].raw, '{payload-non-json', 'la quarantena non conserva il raw malformato');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ recovery: JSON malformato esportabile e non distrutto');
+}
+
+async function testProductionDiagnostics(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await page.goto(`${base}?plain=${Date.now()}#/`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(250);
+  const surface = await page.evaluate(() => ({
+    hasGdl: Boolean(window.__GDL__),
+    hasStore: Boolean(window.__GDL__?.store),
+    hasEventStore: Boolean(window.__GDL__?.eventStore),
+    hasRepository: Boolean(window.__GDL__?.repository),
+    hasData: Boolean(window.__GDL__?.data),
+    hasRouter: Boolean(window.__GDL__?.router),
+    frozen: Object.isFrozen(window.__GDL__),
+    repositoryFrozen: Object.isFrozen(window.__GDL__?.repository),
+    repositoryStateIsClone: Boolean(window.__GDL__?.repository?.state)
+  }));
+  assert.equal(surface.hasGdl, true, 'manca la diagnostica read-only');
+  assert.equal(surface.hasStore, false, 'store è esposta in produzione');
+  assert.equal(surface.hasEventStore, false, 'eventStore è esposta in produzione');
+  assert.equal(surface.hasRepository, true, 'repository non è esposta');
+  assert.equal(surface.hasData, false, 'data è esposta in produzione');
+  assert.equal(surface.hasRouter, false, 'router è esposta in produzione');
+  assert.equal(surface.frozen, true, 'la superficie diagnostica non è congelata');
+  assert.equal(surface.repositoryFrozen, true, 'la diagnostica repository non è congelata');
+  assert.equal(surface.repositoryStateIsClone, true, 'manca lo stato read-only della diagnostica');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('✓ diagnostica: store/eventStore non esposti in produzione');
 }
 
 const executablePath = findChromium();

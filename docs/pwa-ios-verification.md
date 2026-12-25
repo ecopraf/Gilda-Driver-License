@@ -26,7 +26,7 @@ La suite `npm run test:e2e` usa Chromium headless con viewport mobile 390×844 e
 - assenza di overflow orizzontale sulle schermate principali;
 - pausa e ripresa del tempo lezione con `visibilitychange`, `pagehide` e `pageshow`;
 - accessibilità WCAG 2.1 A/AA senza violazioni gravi o critiche su 13 route, in tema chiaro e scuro;
-- 196 test unitari e statici superati, inclusi event model, event store, repository, reset, tempo effettivo e pausa in background delle lezioni.
+- 216 test unitari e statici superati (196 baseline 2.8.2 + 20 contract test Increment A), inclusi event model, event store, repository, reset, tempo effettivo e pausa in background delle lezioni.
 
 I progressi sono salvati in `localStorage`; gli eventi didattici sono salvati in IndexedDB (`gdl-events`) e non sono necessari per il rendering offline. Questa verifica copre il comportamento del service worker e del layout mobile in Chromium. **Non sostituisce un test su un iPhone o iPad fisico**, perché Safari iOS ha regole proprie su cache, storage e installazione.
 
