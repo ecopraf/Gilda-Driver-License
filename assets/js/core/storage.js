@@ -216,7 +216,11 @@ function validateSession(value, path, errors) {
   }
 }
 
-export function validateExtensionValue(value, path, errors, seen = new WeakSet()) {
+export function validateExtensionValue(value, path, errors, seen = new WeakSet(), depth = 0) {
+  if (depth > 64) {
+    errors.push(`${path}: annidamento eccessivo`);
+    return;
+  }
   if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
   if (typeof value === 'number') {
     if (!Number.isFinite(value)) errors.push(`${path}: numero non valido`);
@@ -232,7 +236,7 @@ export function validateExtensionValue(value, path, errors, seen = new WeakSet()
   }
   if (Array.isArray(value)) {
     seen.add(value);
-    value.forEach((entry, index) => validateExtensionValue(entry, `${path}[${index}]`, errors, seen));
+    value.forEach((entry, index) => validateExtensionValue(entry, `${path}[${index}]`, errors, seen, depth + 1));
     return;
   }
   if (!isJsonPlainObject(value)) {
@@ -241,7 +245,7 @@ export function validateExtensionValue(value, path, errors, seen = new WeakSet()
   }
   seen.add(value);
   for (const [key, entry] of Object.entries(value)) {
-    validateExtensionValue(entry, `${path}.${key}`, errors, seen);
+    validateExtensionValue(entry, `${path}.${key}`, errors, seen, depth + 1);
   }
 }
 

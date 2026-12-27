@@ -256,7 +256,6 @@ export function createLocalRepository({
 
   async function saveEvent(event, options = {}) {
     assertRecoveryClear('saveEvent');
-    assertRecoveryClear('saveEvent');
     const normalized = validateEvent(event);
     return enqueue(async () => {
       const existing = await eventStore.get?.(normalized.id);
@@ -264,7 +263,7 @@ export function createLocalRepository({
         if (sameEvent(existing, normalized)) {
           return {
             ok: true,
-            durable: true,
+            durable: eventStore.backend !== 'memory',
             status: 'duplicate',
             duplicate: true,
             eventId: normalized.id,
@@ -327,7 +326,6 @@ export function createLocalRepository({
 
   async function importEvents(archive) {
     assertRecoveryClear('importEvents');
-    assertRecoveryClear('importEvents');
     const parsed = parseJson(archive);
     const events = Array.isArray(parsed) ? parsed : parsed?.events;
     if (!Array.isArray(events)) {
@@ -339,27 +337,42 @@ export function createLocalRepository({
     for (const event of events) validateEvent(event);
 
     return enqueue(async () => {
-      let importedEvents = 0;
+      // 1) classificazione completa prima di qualunque scrittura
+      const toImport = [];
+      const batch = new Map();
       let duplicateEvents = 0;
       for (const event of events) {
+        if (batch.has(event.id)) {
+          if (sameEvent(batch.get(event.id), event)) { duplicateEvents += 1; continue; }
+          throw createRepositoryError(REPOSITORY_ERROR_CODES.CONFLICT, `Evento ${event.id} duplicato con contenuto diverso nel batch.`);
+        }
+        batch.set(event.id, event);
         const existing = await eventStore.get?.(event.id);
         if (existing) {
-          if (sameEvent(existing, event)) duplicateEvents += 1;
-          else throw createRepositoryError(REPOSITORY_ERROR_CODES.CONFLICT, `Evento ${event.id} in conflitto.`);
-          continue;
+          if (sameEvent(existing, event)) { duplicateEvents += 1; continue; }
+          throw createRepositoryError(REPOSITORY_ERROR_CODES.CONFLICT, `Evento ${event.id} in conflitto.`);
         }
-        const result = await eventStore.append(event);
-        if (!result.ok) {
-          throw storageError(result.error || 'Import eventi non riuscito.', { details: { eventId: event.id } });
-        }
-        importedEvents += 1;
+        toImport.push(event);
       }
-      return { ok: true, importedEvents, duplicateEvents, warnings: [] };
+      if (!toImport.length) return { ok: true, importedEvents: 0, duplicateEvents, warnings: [] };
+
+      // 2) scrittura del batch in un'unica operazione: tutto o niente
+      const result = await eventStore.appendMany(toImport);
+      if (!result || result.ok !== true) {
+        const conflict = result?.conflict === true;
+        throw createRepositoryError(
+          conflict ? REPOSITORY_ERROR_CODES.CONFLICT : REPOSITORY_ERROR_CODES.IMPORT_ERROR,
+          conflict
+            ? 'Evento già presente durante la scrittura: import annullato senza modifiche.'
+            : (result?.error ? `Import eventi non riuscito: ${result.error}` : 'Import eventi non riuscito.'),
+          { details: { batchSize: toImport.length, wrote: 0 } }
+        );
+      }
+      return { ok: true, importedEvents: toImport.length, duplicateEvents, warnings: [] };
     });
   }
 
   async function deleteEvents(eventIds = []) {
-    assertRecoveryClear('deleteEvents');
     assertRecoveryClear('deleteEvents');
     if (!Array.isArray(eventIds)) throw validationError('deleteEvents richiede un array di id.');
     return enqueue(async () => {
@@ -501,11 +514,13 @@ export function createLocalRepository({
     return store.exportText();
   }
 
+  const unknownKeysOf = (validation) => (Array.isArray(validation?.unknownKeys) ? [...validation.unknownKeys] : []);
+
   async function importData(backup) {
     if (recoveryActive()) {
       const error = recoveryActiveError('importData');
       setError(error, 'import');
-      return { ok: false, error, state: cloneState(store.state), warnings: [] };
+      return { ok: false, error, state: cloneState(store.state), warnings: [], unknownKeys: [] };
     }
     let text;
     try {
@@ -513,12 +528,22 @@ export function createLocalRepository({
     } catch (cause) {
       const error = createRepositoryError(REPOSITORY_ERROR_CODES.IMPORT_ERROR, 'Backup non serializzabile.', { cause });
       setError(error, 'import');
-      return { ok: false, error, state: cloneState(store.state) };
+      return { ok: false, error, state: cloneState(store.state), unknownKeys: [] };
     }
     let validation = null;
     try {
       validation = await validateBackup(backup);
-    } catch {/* importText produrrà l'errore definitivo */}
+    } catch {
+      // validateBackup ha gia classificato l'errore: store.importText resta la fonte definitiva
+    }
+    if (validation && validation.ok !== true) {
+      const error = validation.error || createRepositoryError(
+        REPOSITORY_ERROR_CODES.IMPORT_ERROR,
+        'Backup non valido.'
+      );
+      setError(error, 'import');
+      return { ok: false, error, state: cloneState(store.state), warnings: [], unknownKeys: unknownKeysOf(validation) };
+    }
     const result = store.importText(text);
     if (!result.ok) {
       const code = result.code === REPOSITORY_ERROR_CODES.STORAGE_UNAVAILABLE
@@ -532,7 +557,7 @@ export function createLocalRepository({
         ? storageError(result.cause || result.error, { details: { operation: 'import' } })
         : createRepositoryError(code, result.error || 'Import non riuscito.', { cause: result.cause, details: result.details });
       setError(error, 'import');
-      return { ok: false, error, state: cloneState(store.state) };
+      return { ok: false, error, state: cloneState(store.state), unknownKeys: unknownKeysOf(validation) };
     }
     markStatePersisted();
     if (lastErrorSource === 'import') {
@@ -542,7 +567,8 @@ export function createLocalRepository({
     return {
       ...result,
       state: result.state ? cloneState(result.state) : cloneState(store.state),
-      warnings: validation?.ok ? (validation.warnings || []) : (result.warnings || [])
+      warnings: validation?.ok ? (validation.warnings || []) : (result.warnings || []),
+      unknownKeys: unknownKeysOf(validation)
     };
   }
 
@@ -567,7 +593,7 @@ export function createLocalRepository({
         ok: false,
         eventsCleared: false,
         eventBackend: eventStore.backend || 'memory',
-        eventError: error?.message || 'Cancellazione dellâarchivio eventi non riuscita.'
+        eventError: error?.message || 'Cancellazione dell’archivio eventi non riuscita.'
       };
     }
   }

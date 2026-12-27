@@ -32,12 +32,28 @@ export function backupSection() {
 
   const importInput = node.querySelector('#import-progress');
   node.querySelector('#import-progress-btn').addEventListener('click', () => importInput.click());
+  const errorMessage = (error) => (typeof error === 'string' ? error : error?.message) || '';
   importInput.addEventListener('change', async () => {
     const file = importInput.files?.[0];
     if (!file) return;
-    const result = await repository.importData(await file.text());
+    importInput.value = '';
+    const text = await file.text();
+    const validation = await repository.validateBackup(text);
+    if (!validation || validation.ok !== true) {
+      toast(errorMessage(validation?.error) || 'Backup non valido: nessun dato è stato modificato.', { type: 'danger', duration: 5000 });
+      return;
+    }
+    const confirmed = await confirmDialog({
+      title: 'Sostituire i progressi attuali?',
+      message: `Il file «${file.name}» sostituirà i progressi salvati su questo dispositivo (lezioni, risposte, statistiche, preferiti e storico esami). Profilo e impostazioni restano invariati. L’operazione non si può annullare: se vuoi conservare i dati attuali, esporta prima un backup.`,
+      confirmLabel: 'Importa e sostituisci',
+      cancelLabel: 'Annulla',
+      danger: true
+    });
+    if (!confirmed) return;
+    const result = await repository.importData(text);
     if (!result.ok) {
-      toast(result.error, { type: 'danger', duration: 5000 });
+      toast(errorMessage(result.error) || 'Importazione non riuscita.', { type: 'danger', duration: 5000 });
       return;
     }
     const warnings = Array.isArray(result.warnings) ? result.warnings.filter(Boolean) : [];

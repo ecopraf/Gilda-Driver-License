@@ -96,21 +96,43 @@ export function createEventStore({ indexedDB = globalThis.indexedDB, now = () =>
     }
   }
 
+  // Scrittura atomica di un batch: su IndexedDB una sola transazione con add()
+  // (una chiave già presente annulla l'intera transazione), su memoria un unico
+  // push sincrono. In caso di errore nessun evento resta scritto, nemmeno nel
+  // livello in memoria: un import parziale non deve mai essere visibile.
   async function appendMany(events = []) {
     if (recoveryBlocked()) return recoveryResult({ count: 0 });
     const valid = events.filter((event) => event?.id).map(cloneEvent);
-    if (!valid.length) return { ok: true, count: 0 };
+    if (!valid.length) return { ok: true, count: 0, backend };
     if (backend === 'memory') {
       memory.push(...valid);
       return { ok: true, backend: 'memory', count: valid.length };
     }
-    try {
-      await appendToDatabase(valid);
-      return { ok: true, backend: 'indexeddb', count: valid.length };
-    } catch (error) {
-      memory.push(...valid);
-      return { ok: false, backend: 'memory', count: valid.length, error: String(error?.message || error) };
-    }
+    const db = await database();
+    return new Promise((resolve) => {
+      let settled = false;
+      let requestError = null;
+      const fail = (transactionError) => {
+        if (settled) return;
+        settled = true;
+        const cause = requestError || transactionError;
+        const conflict = cause?.name === 'ConstraintError' || /constraint|already exists/i.test(String(cause?.message || ''));
+        resolve({ ok: false, backend: 'indexeddb', count: 0, conflict, error: String(cause?.message || cause || 'Scrittura eventi non riuscita.') });
+      };
+      const tx = db.transaction(STORE, 'readwrite');
+      const store = tx.objectStore(STORE);
+      for (const event of valid) {
+        const request = store.add(event);
+        request.onerror = () => { requestError = requestError || request.error || new Error('Evento già presente: scrittura rifiutata.'); };
+      }
+      tx.oncomplete = () => {
+        if (settled) return;
+        settled = true;
+        resolve({ ok: true, backend: 'indexeddb', count: valid.length });
+      };
+      tx.onerror = () => fail(tx.error);
+      tx.onabort = () => fail(tx.error);
+    }).catch((error) => ({ ok: false, backend: 'indexeddb', count: 0, conflict: false, error: String(error?.message || error) }));
   }
 
   async function all(options = {}) {

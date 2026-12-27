@@ -116,6 +116,10 @@ export function closeModal() {
   if (activeModal) activeModal.close();
 }
 
+// Contratto: title e message sono TESTO SEMPLICE, mai HTML. Il corpo viene
+// costruito come nodo DOM e riempito con textContent, così nessun valore
+// dinamico (es. nomi di file) può diventare markup o codice eseguibile.
+// Per HTML intenzionale usare openModal direttamente, che ha contratto esplicito.
 export function confirmDialog({
   title = 'Confermi?',
   message = '',
@@ -131,9 +135,13 @@ export function confirmDialog({
       modal.close();
       resolve(value);
     };
+    const body = document.createElement('p');
+    body.className = 'muted';
+    body.style.margin = '0';
+    body.textContent = String(message ?? '');
     const modal = openModal({
-      title,
-      body: `<p class="muted" style="margin:0">${message}</p>`,
+      title: escapeHtml(String(title ?? '')),
+      body,
       footer: `<button class="btn btn--ghost" data-cancel>${escapeHtml(cancelLabel)}</button><button class="btn ${danger ? 'btn--danger-solid' : 'btn--primary'}" data-ok>${escapeHtml(confirmLabel)}</button>`,
       onClose: () => finish(false)
     });

@@ -135,6 +135,33 @@ type ImportResult = {
 }
 ```
 
+**Ambito di applicazione (allineato all'implementazione 2.9.0).** `ImportResult` descrive un'importazione **canonica completa** (stato + ledger eventi in un'unica operazione). Quel percorso appartiene a B1-05 e **non è implementato**: oggi non esiste alcuna operazione che scriva stato ed eventi insieme, quindi `stateCommitted`, `eventsCommitted` e `rollback` non sono mai applicabili e non vengono restituiti. Non sono stati aggiunti come costanti per non suggerire un commit multi-dominio che non avviene.
+
+Le due operazioni realmente disponibili restituiscono forme più ristrette e non ambigue:
+
+```ts
+// importData(backup): sostituisce SOLO lo stato (i progressi). Il ledger eventi non è toccato.
+type ProgressImportResult = {
+  ok: boolean;
+  state: State;              // stato risultante (clone), anche in caso di errore
+  warnings: string[];        // avvisi di normalizzazione/migrazione
+  unknownKeys: string[];     // chiavi top-level non riconosciute segnalate dalla validazione del backup (anche in caso di rifiuto)
+  error?: RepositoryError;   // presente solo se ok === false
+}
+
+// importEvents(archive): scrive SOLO eventi, in modo atomico. Lo stato non è toccato.
+type EventsImportResult = {
+  ok: true;                  // il fallimento è segnalato con un throw (ConflictError/ImportError), mai con ok:false
+  importedEvents: number;
+  duplicateEvents: number;
+  warnings: string[];
+}
+```
+
+- Per `importData`, `ok: true` implica che lo stato è stato **persistito** (scrittura verificata) prima del ritorno; in caso di errore lo stato precedente resta invariato e `state` lo riflette. La durabilità non è un campo separato perché la scrittura dello stato è sincrona su localStorage e il fallimento è già un errore.
+- Per `importEvents`, `ok: true` implica che **tutti** gli eventi del batch sono stati scritti nella singola transazione del backend, oppure che erano già presenti identici (`duplicateEvents`). La durabilità del singolo evento resta descritta da `SaveResult.durable`; l'import non la ridichiara per non introdurre un secondo significato.
+- `rollback` resta riservato all'import canonico completo: le due operazioni disponibili sono atomiche per costruzione (stato: unica scrittura; eventi: unica transazione), quindi non c'è nulla da compensare.
+
 ### `ResetResult`
 
 ```ts
@@ -361,6 +388,12 @@ type ListEventsOptions = {
 - **Errori:** `ImportError`, `UnsupportedVersionError`, `IntegrityError`, `ConflictError`.
 - **Async:** sì.
 - **Consistenza:** la scrittura eventi è atomica per batch; nessuna modifica allo stato.
+- **Idempotenza (per `id`, non per contenuto):**
+  - l'identità di un evento è il suo campo `id`; il confronto è l'uguaglianza JSON completa dell'evento;
+  - stesso `id` con contenuto identico → contato in `duplicateEvents`, **non** riscritto;
+  - stesso `id` con contenuto diverso → `ConflictError`, **nessuna sovrascrittura** e nessun evento del batch scritto;
+  - `id` diversi con contenuto identico → vengono importati **entrambi**: non esiste deduplicazione per contenuto semantico (né hash, né normalizzazione);
+  - la classificazione avviene prima della scrittura; il vincolo di chiave primaria del backend (`add()` in un'unica transazione) chiude la finestra di concorrenza tra schede.
 
 #### `deleteEvents(eventIds, options?): Promise<DeleteResult>`
 

@@ -1,6 +1,6 @@
 import { store } from '../store.js';
 import { icon } from '../icons.js';
-import { el, escapeHtml, toast, downloadFile } from '../ui.js';
+import { el, escapeHtml, toast, downloadFile, confirmDialog } from '../ui.js';
 
 function rawPreview(raw) {
   return raw.length > 12000 ? `${raw.slice(0, 12000)}\n\n[…anteprima troncata: usa Esporta o Copia per il payload completo]` : raw;
@@ -132,10 +132,16 @@ export function renderRecoveryView() {
     if (result.applied) renderRecoveryView();
   });
 
-  node.querySelector('#recovery-accept')?.addEventListener('click', () => {
-    console.log('recovery accept: before');
+  node.querySelector('#recovery-accept')?.addEventListener('click', async () => {
+    const confirmed = await confirmDialog({
+      title: 'Accettare il recupero parziale?',
+      message: 'La quarantena viene chiusa e il payload originale eliminato da questo dispositivo. Se vuoi conservarlo, esportalo prima: l’operazione non si può annullare.',
+      confirmLabel: 'Accetta recupero',
+      cancelLabel: 'Annulla',
+      danger: true
+    });
+    if (!confirmed) return;
     const result = store.acceptRecovery();
-    console.log('recovery accept: result', result?.status);
     if (result.ok) {
       toast('Quarantena chiusa. Ricarico l’app…', { type: 'success' });
       setTimeout(() => window.location.reload(), 700);
