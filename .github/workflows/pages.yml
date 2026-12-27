@@ -49,7 +49,9 @@ jobs:
         with:
           node-version: '22'
       - name: Build production artifact
-        run: npm run build
+        run: |
+          python3 tools/build_sw.py
+          npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

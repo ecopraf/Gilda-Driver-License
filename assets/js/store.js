@@ -8,7 +8,7 @@ import { data } from './data.js';
 import { touchDay } from './core/stats.js';
 
 export const store = createStore({ storage: window.localStorage });
-export const eventStore = createEventStore();
+export const eventStore = createEventStore({ isWriteBlocked: () => Boolean(store.recovery?.active) });
 export const repository = createLearningRepository({
   identity: INDIVIDUAL_IDENTITY,
   store,
@@ -21,7 +21,9 @@ export const learningService = createLearningService({
 });
 
 export function markOpen() {
+  if (store.recovery?.active) return false;
   store.update((state) => touchDay(state), { silent: true });
+  return true;
 }
 
 export function answerQuestion(question, isCorrect, options = {}) {

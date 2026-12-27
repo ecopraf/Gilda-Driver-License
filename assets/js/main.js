@@ -16,6 +16,7 @@ import { render as customExamView } from './views/custom-exam.js';
 import { render as progressView } from './views/progress.js';
 import { render as settingsView } from './views/settings.js';
 import { render as creditsView } from './views/credits.js';
+import { renderRecoveryView } from './views/recovery.js';
 
 function fallbackView({ path }) {
   return {
@@ -86,7 +87,22 @@ function registerServiceWorker() {
   else window.addEventListener('load', register, { once: true });
 }
 
+function productionDiagnostics() {
+  const repositoryView = Object.freeze({
+    get state() { return repository.state; },
+    load: (...args) => repository.load(...args),
+    exportData: (...args) => repository.exportData(...args),
+    exportText: (...args) => repository.exportText(...args),
+    validateBackup: (...args) => repository.validateBackup(...args)
+  });
+  return Object.freeze({ repository: repositoryView });
+}
+
 async function boot() {
+  if (store.recovery?.active) {
+    renderRecoveryView();
+    return;
+  }
   try {
     await loadData();
   } catch (error) {
@@ -139,7 +155,11 @@ async function boot() {
   registerServiceWorker();
   store.subscribe(() => refreshChrome());
 
-  window.__GDL__ = { store, data, router, bankInfo, repository, eventStore };
+  const isLocalHost = ['127.0.0.1', 'localhost', '::1'].includes(window.location.hostname);
+  const isE2E = isLocalHost && new URLSearchParams(window.location.search).has('e2e');
+  window.__GDL__ = Object.freeze(isE2E
+    ? { data, router, bankInfo, repository, store, eventStore }
+    : productionDiagnostics());
 }
 
 boot();

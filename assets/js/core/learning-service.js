@@ -1,4 +1,5 @@
 import { recordAnswer, recordConfidence, recordLessonActivity, recordSession } from './stats.js';
+import { assertLearningRepository } from './storage.js';
 import { recordScenarioAnswer } from './scenarios.js';
 import {
   createConfidenceRating,
@@ -10,9 +11,15 @@ import {
 } from '../events/model.js';
 
 function safeEventSave(promise) {
-  Promise.resolve(promise).catch((error) => {
-    console.warn('Evento didattico non salvato.', error);
-  });
+  Promise.resolve(promise)
+    .then((result) => {
+      if (result && result.ok === false) {
+        console.warn('Evento didattico non salvato.', result.error || result);
+      }
+    })
+    .catch((error) => {
+      console.warn('Evento didattico non salvato.', error);
+    });
 }
 
 export function createLearningService({
@@ -22,6 +29,7 @@ export function createLearningService({
   getContentVersion = () => 'unknown'
 } = {}) {
   if (!repository) throw new Error('LearningService richiede un repository.');
+  assertLearningRepository(repository, { label: 'LearningService' });
 
   const contentVersion = () => String(getContentVersion?.() || 'unknown');
   const lessonSessions = new Map();

@@ -56,7 +56,7 @@ views/
         │     ├── core/stats.js
         │     ├── core/scenarios.js
         │     ├── events/model.js
-        │     └── storage/learning-repository (contratto)
+        │     └── packages/repository-contract (contratto esplicito 2.9.0)
         ├── core/storage.js
         ├── events/event-store.js
         └── storage/repository-factory.js
@@ -74,7 +74,7 @@ Regole rispettate:
 
 ## 4. Contratto del repository
 
-Il contratto implementato da `LocalRepository` è:
+Il contratto **implicito** implementato da `LocalRepository` nella 2.8.2 è:
 
 | Operazione | Comportamento |
 |---|---|
@@ -96,7 +96,9 @@ Il contratto implementato da `LocalRepository` è:
 
 `LocalRepository` mantiene la chiave `gdl.state.v1` e il formato del backup della 2.7.1. Non elimina dati esistenti e non richiede una migrazione dello stato.
 
-La factory `createLearningRepository()` accetta un’identità. In 2.8.0 supporta solo `individual`; per `school` restituisce un errore esplicito. La 2.9.0 potrà aggiungere `SupabaseRepository` senza modificare `learning-service.js`.
+Dalla 2.9.0 Increment A il contratto è formalizzato in `packages/repository-contract/index.js` e verificato da `tests/repository-contract.test.js`. Il package non è ancora importato dalla shell Individual: l’adozione runtime richiederebbe una rigenerazione del service worker e sarà fatta nell’Increment B. La compatibilità con `LocalRepository` è già testata.
+
+La factory `createLearningRepository()` accetta un’identità. In 2.8.0 supporta solo `individual`; per `school` restituisce un errore esplicito. La 2.9.0 potrà aggiungere `SchoolRepository` senza modificare `learning-service.js`, dopo l’adozione runtime del contratto.
 
 ## 5. Event model
 

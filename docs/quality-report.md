@@ -3,6 +3,8 @@
 Data: **10 dicembre 2026**; aggiornamenti 2.0.5 e 2.1.0: **18 dicembre 2026**; aggiornamenti 2.2.0, 2.3.0, 2.4.0, 2.5.0, 2.6.0, 2.7.0 e 2.7.1: **19–20 dicembre 2026**; aggiornamento 2.8.1: **21 dicembre 2026**; aggiornamento 2.8.2: **21 dicembre 2026**.
 Branch: `main`.
 
+> **Increment A 2.9.0 — contratti di fondazione.** Aggiunti 20 test per repository contract, event envelope, namespace, backup e isolamento build. La suite passa a **216 test**; E2E 14 controlli verdi, 1.165 risorse, 151 ms DCL, 88 richieste, 6.123 KB. Nessuna modifica a versione, service worker, UI o dati Individual. Dettagli in [`docs/GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md`](GILDA_INCREMENT_A_2.9.0_IMPLEMENTATION_REPORT.md).
+>
 > **2.8.2 — tempo lezioni in background.** Il conteggio si ferma con `visibilitychange`/`pagehide` e riprende con `visibilitychange`/`pageshow`; lezioni completate e eventi ripetuti non riaprono sessioni. La suite passa a **196 test**; E2E, accessibilità e PWA/offline restano verdi. Dettagli in [`docs/release-2.8.2-report.md`](release-2.8.2-report.md).
 >
 > **2.8.1 — consolidamento event ledger, reset e tempi.** Le domande non risposte hanno `answerGiven: null` e `answerCorrect: null`; il reset svuota anche `gdl-events`; il tempo delle lezioni usa `activeMs` e non conta le pause tra aperture. La suite passa a **186 test**; E2E, accessibilità e PWA/offline restano verdi. Dettagli in [`docs/release-2.8.1-report.md`](release-2.8.1-report.md).
@@ -48,7 +50,7 @@ npm run build     # artefatto statico in dist/
 
 `npm test` copre logica dei quiz, estrazione senza duplicati, valutazione dell’esame, timer, storage, import/export, ripasso programmato, fragilità, scenari, errori ricorrenti, esame personalizzato, integrità dei contenuti, manifest, service worker e budget di performance.
 
-Risultato locale: **196 test superati, 0 falliti** (2.8.2).
+Risultato locale: **216 test superati, 0 falliti** (196 baseline 2.8.2 + 20 contract test Increment A).
 
 Aggiunti o aggiornati nella 2.0.3:
 
@@ -77,7 +79,7 @@ Aggiunti o aggiornati nella 2.0.3:
 - accessibilità WCAG 2.1 A/AA con axe-core su 13 route, in tema chiaro e scuro;
 - spiegazioni editoriali: verificate L14/L17, sintetiche e ripasso guidato, con badge, riferimenti e modulo collegato.
 
-Esito E2E locale del 19 dicembre 2026: **tutti i controlli superati**, con **1.159 risorse** in precache. Performance locale 2.6.0: **123 ms DCL, 81 richieste, 6.097 KB**.
+Esito E2E locale del 21 dicembre 2026: **tutti i 14 controlli superati**, con **1.165 risorse** in precache. Performance locale 2.8.2: **151 ms DCL, 88 richieste, 6.123 KB**.
 
 ### Verifica CI
 
